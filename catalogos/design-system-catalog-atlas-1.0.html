@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EstudoPro — Catálogo de Propostas · Atlas 1.0</title>
+<style>
+/* ============================================================
+   Atlas 1.0 — identidade proposta
+   Escala funcional de superfície perceptualmente uniforme,
+   canal de seleção/foco separado da marca, e contraste AA no
+   sólido da marca (texto em tinta, não branco).
+   ============================================================ */
+:root{
+  --atlas-bg-canvas:#F5F1EA;
+  --atlas-bg-panel:#FFFFFF;
+  --atlas-bg-card:#FCFAF5;
+  --atlas-bg-elevated:#FFFFFF;
+  --atlas-bg-sunken:#EFE9DB;
+  --atlas-bg-hover:#ECE5D7;
+  --atlas-bg-active:#E2D8C4;
+  --atlas-border-subtle:#E7E0CF;
+  --atlas-border-default:#D9CFBA;
+  --atlas-border-strong:#B9AC96;
+  --atlas-text-primary:#1C1917;
+  --atlas-text-secondary:#4B443B;
+  --atlas-text-tertiary:#7C7265;
+  --atlas-text-inverse:#F8F5EF;
+  --atlas-brand:#C15F3C;
+  --atlas-brand-hover:#B0522F;
+  --atlas-brand-on:#1C1917;
+  --atlas-brand-soft-bg:#F6E3D9;
+  --atlas-brand-soft-border:#E9C4B2;
+  --atlas-brand-soft-text:#8A3F22;
+  --atlas-select:#6D28D9;
+  --atlas-select-hover:#5B21B6;
+  --atlas-select-on:#FFFFFF;
+  --atlas-select-soft-bg:#F0EAFB;
+  --atlas-select-soft-border:#DBC9F4;
+  --atlas-select-soft-text:#4C1D95;
+  --atlas-success:#15803D; --atlas-success-soft-bg:#E4F1E8; --atlas-success-soft-border:#BFE0CB; --atlas-success-soft-text:#166534;
+  --atlas-warning:#B45309; --atlas-warning-soft-bg:#F7ECD8; --atlas-warning-soft-border:#EFD9B0; --atlas-warning-soft-text:#92400E;
+  --atlas-danger:#B91C1C; --atlas-danger-soft-bg:#F7E4E4; --atlas-danger-soft-border:#F0C2C2; --atlas-danger-soft-text:#991B1B;
+  --atlas-info:#0E7490; --atlas-info-soft-bg:#E1F0F4; --atlas-info-soft-border:#B9DEE7; --atlas-info-soft-text:#155E75;
+  --atlas-shadow-card:0 1px 2px rgba(28,25,23,.04), 0 6px 18px rgba(28,25,23,.06);
+  --atlas-radius:12px;
+  --atlas-radius-sm:8px;
+  --atlas-font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Open Sans",sans-serif;
+  --atlas-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+}
+html.dark{
+  --atlas-bg-canvas:#16140F;
+  --atlas-bg-panel:#1E1B14;
+  --atlas-bg-card:#242017;
+  --atlas-bg-elevated:#2A251B;
+  --atlas-bg-sunken:#12100B;
+  --atlas-bg-hover:#2D281D;
+  --atlas-bg-active:#3B3324;
+  --atlas-border-subtle:#2D281D;
+  --atlas-border-default:#3B3324;
+  --atlas-border-strong:#5D5340;
+  --atlas-text-primary:#F2EEE4;
+  --atlas-text-secondary:#CFC7B6;
+  --atlas-text-tertiary:#9C927F;
+  --atlas-text-inverse:#1C1917;
+  --atlas-brand:#D96941;
+  --atlas-brand-hover:#E57A52;
+  --atlas-brand-on:#1C1917;
+  --atlas-brand-soft-bg:#2E1C12;
+  --atlas-brand-soft-border:#5C3622;
+  --atlas-brand-soft-text:#F0B094;
+  --atlas-select:#A78BFA;
+  --atlas-select-hover:#C4B5F0;
+  --atlas-select-on:#1C1917;
+  --atlas-select-soft-bg:#241A3A;
+  --atlas-select-soft-border:#4C3A78;
+  --atlas-select-soft-text:#C4B5F0;
+  --atlas-success:#4ADE80; --atlas-success-soft-bg:#16271B; --atlas-success-soft-border:#2C5539; --atlas-success-soft-text:#86EFAC;
+  --atlas-warning:#FBBF24; --atlas-warning-soft-bg:#2A2113; --atlas-warning-soft-border:#5A4619; --atlas-warning-soft-text:#FCD34D;
+  --atlas-danger:#F87171; --atlas-danger-soft-bg:#2A1515; --atlas-danger-soft-border:#5C2A2A; --atlas-danger-soft-text:#FCA5A5;
+  --atlas-info:#38BDF8; --atlas-info-soft-bg:#102830; --atlas-info-soft-border:#1E4E5C; --atlas-info-soft-text:#7DD3FC;
+  --atlas-shadow-card:0 1px 2px rgba(0,0,0,.3), 0 8px 22px rgba(0,0,0,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{
+  margin:0;font-family:var(--atlas-font);background:var(--atlas-bg-canvas);color:var(--atlas-text-primary);
+  line-height:1.55;-webkit-font-smoothing:antialiased;transition:background-color .25s ease,color .25s ease;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:inherit}
+code,pre{font-family:var(--atlas-mono)}
+:focus-visible{outline:2px solid var(--atlas-select);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Header ---------- */
+.atlas-header{
+  position:sticky;top:0;z-40;border-bottom;backdrop-filter:blur(10px);
+  background:color-mix(in srgb, var(--atlas-bg-panel) 92%, transparent);
+  border-color:var(--atlas-border-default);
+}
+.atlas-header-inner{max-width:1120px;margin:0 auto;padding:14px 20px 12px;display:flex;flex-direction:column;gap:12px}
+.atlas-brand-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.atlas-brand-title{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;color:var(--atlas-text-primary)}
+.atlas-brand-sub{font-size:.75rem;color:var(--atlas-text-secondary);margin-top:2px}
+.atlas-ai-id{
+  display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:700;letter-spacing:.04em;
+  padding:3px 9px;border-radius:999px;background:var(--atlas-brand-soft-bg);color:var(--atlas-brand-soft-text);
+  border:1px solid var(--atlas-brand-soft-border);text-transform:uppercase;
+}
+.atlas-tools{display:flex;align-items:center;gap:8px}
+.atlas-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid;
+  font-size:.75rem;font-weight:600;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .05s ease;
+  background:var(--atlas-bg-card);color:var(--atlas-text-primary);border-color:var(--atlas-border-default);
+}
+.atlas-btn:hover{background:var(--atlas-bg-hover)}
+.atlas-btn:active{transform:translateY(1px)}
+.atlas-btn--ghost{background:transparent}
+.atlas-btn svg{flex:none}
+.atlas-nav{overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.atlas-nav ul{display:flex;align-items:center;gap:6px;min-width:max-content}
+.atlas-nav a{
+  display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--atlas-border-subtle);
+  font-size:.72rem;font-weight:600;color:var(--atlas-text-secondary);text-decoration:none;white-space:nowrap;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease;
+}
+.atlas-nav a:hover{background:var(--atlas-bg-hover);color:var(--atlas-text-primary)}
+.atlas-nav a.is-active{background:var(--atlas-select-soft-bg);color:var(--atlas-select-soft-text);border-color:var(--atlas-select-soft-border)}
+
+/* ---------- Layout ---------- */
+.atlas-main{max-width:1120px;margin:0 auto;padding:20px 20px 80px}
+.atlas-convention{
+  margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 16px;border-radius:var(--atlas-radius);background:var(--atlas-bg-panel);border:1px solid var(--atlas-border-subtle);
+  font-size:.75rem;color:var(--atlas-text-secondary);
+}
+.atlas-convention b{color:var(--atlas-text-primary)}
+.atlas-conv-tags{display:flex;flex-wrap:wrap;gap:8px}
+.atlas-conv-tag{padding:3px 9px;border-radius:999px;border:1px solid;font-weight:600;font-size:.68rem}
+.atlas-conv-tag--impl{background:var(--atlas-success-soft-bg);border-color:var(--atlas-success-soft-border);color:var(--atlas-success-soft-text)}
+.atlas-conv-tag--insp{background:var(--atlas-select-soft-bg);border-color:var(--atlas-select-soft-border);color:var(--atlas-select-soft-text)}
+.atlas-conv-tag--auto{background:var(--atlas-brand-soft-bg);border-color:var(--atlas-brand-soft-border);color:var(--atlas-brand-soft-text)}
+
+/* ---------- Section ---------- */
+.atlas-section{margin-top:40px;scroll-margin-top:120px}
+.atlas-section-head{padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--atlas-border-subtle)}
+.atlas-section-head-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.atlas-fam-tag{
+  display:inline-flex;align-items:center;font-family:var(--atlas-mono);font-size:.68rem;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:3px 9px;border-radius:6px;background:var(--atlas-bg-sunken);color:var(--atlas-text-secondary);
+  border:1px solid var(--atlas-border-subtle);
+}
+.atlas-section-title{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--atlas-text-primary);margin-top:8px}
+.atlas-section-baseline{font-size:.78rem;color:var(--atlas-text-tertiary);margin-top:8px;max-width:70ch}
+.atlas-section-sub{font-size:.82rem;color:var(--atlas-text-secondary);margin-top:6px;max-width:78ch;line-height:1.6}
+
+/* ---------- Proposal card ---------- */
+.atlas-proposal{
+  border-radius:var(--atlas-radius);overflow:hidden;border:1px solid var(--atlas-border-default);
+  background:var(--atlas-bg-panel);box-shadow:var(--atlas-shadow-card);margin-top:20px;
+  transition:border-color .2s ease;
+}
+.atlas-proposal:hover{border-color:var(--atlas-border-strong)}
+.atlas-proposal-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 18px;border-bottom:1px solid var(--atlas-border-subtle);background:var(--atlas-bg-card);
+}
+.atlas-proposal-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.atlas-proposal-code{
+  font-family:var(--atlas-mono);font-size:.7rem;font-weight:700;padding:3px 8px;border-radius:6px;flex:none;
+  background:var(--atlas-bg-sunken);color:var(--atlas-text-secondary);border:1px solid var(--atlas-border-subtle);
+}
+.atlas-proposal-title{font-size:.98rem;font-weight:700;color:var(--atlas-text-primary);line-height:1.3}
+.atlas-origins{display:flex;flex-wrap:wrap;gap:8px}
+.atlas-origin{
+  display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:8px;border:1px solid;
+  text-decoration:none;transition:opacity .15s ease;
+}
+.atlas-origin:hover{opacity:.85}
+.atlas-origin strong{font-weight:700}
+.atlas-origin--impl{background:var(--atlas-success-soft-bg);border-color:var(--atlas-success-soft-border);color:var(--atlas-success-soft-text)}
+.atlas-origin--insp{background:var(--atlas-select-soft-bg);border-color:var(--atlas-select-soft-border);color:var(--atlas-select-soft-text)}
+.atlas-origin--auto{background:var(--atlas-brand-soft-bg);border-color:var(--atlas-brand-soft-border);color:var(--atlas-brand-soft-text)}
+.atlas-origin--aux{background:var(--atlas-bg-sunken);border-color:var(--atlas-border-subtle);color:var(--atlas-text-secondary)}
+.atlas-proposal-body{display:grid;grid-template-columns:1fr;border-top:1px solid var(--atlas-border-subtle)}
+.atlas-demo{padding:18px;display:flex;flex-direction:column;gap:14px;background:var(--atlas-bg-panel)}
+.atlas-just{padding:18px;background:var(--atlas-bg-sunken);border-top:1px solid var(--atlas-border-subtle);display:flex;flex-direction:column;gap:14px}
+@media(min-width:880px){
+  .atlas-proposal-body{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  .atlas-just{border-top:0;border-left:1px solid var(--atlas-border-subtle)}
+}
+.atlas-just-block{display:flex;flex-direction:column;gap:4px}
+.atlas-just-label{font-family:var(--atlas-mono);font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.atlas-just-label--limit{color:var(--atlas-danger-soft-text)}
+.atlas-just-label--change{color:var(--atlas-text-primary)}
+.atlas-just-label--shine{color:var(--atlas-success-soft-text)}
+.atlas-just-text{font-size:.8rem;line-height:1.6;color:var(--atlas-text-secondary)}
+.atlas-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.atlas-tag{font-size:.66rem;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--atlas-bg-card);color:var(--atlas-text-secondary);border:1px solid var(--atlas-border-subtle)}
+
+/* ---------- Demo compare ---------- */
+.atlas-compare{display:grid;gap:14px}
+@media(min-width:680px){.atlas-compare{grid-template-columns:1fr 1fr}}
+body.atlas-mobile .atlas-compare{grid-template-columns:1fr !important}
+.atlas-compare-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.atlas-compare-label{
+  display:inline-flex;align-items:center;font-family:var(--atlas-mono);font-size:.62rem;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;padding:3px 8px;border-radius:6px;width:fit-content;
+}
+.atlas-compare-label--cur{background:var(--atlas-bg-sunken);color:var(--atlas-text-tertiary);border:1px solid var(--atlas-border-subtle)}
+.atlas-compare-label--new{background:var(--atlas-select-soft-bg);color:var(--atlas-select-soft-text);border:1px solid var(--atlas-select-soft-border)}
+.atlas-stage{
+  border:1px dashed var(--atlas-border-default);border-radius:var(--atlas-radius-sm);padding:14px;
+  background:var(--atlas-bg-canvas);display:flex;flex-direction:column;gap:10px;
+}
+.atlas-stage--plain{border-style:solid}
+.atlas-demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.atlas-demo-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.atlas-demo-cap{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--atlas-text-tertiary)}
+
+/* ---------- Buttons (proposed) ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:9px;
+  font-family:inherit;font-size:.82rem;font-weight:600;line-height:1;cursor:pointer;user-select:none;
+  padding:9px 14px;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .05s ease,box-shadow .15s ease;
+  min-height:38px;
+}
+.btn:active{transform:translateY(1px)}
+.btn[disabled],.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.55}
+.btn--primary{background:var(--atlas-brand);color:var(--atlas-brand-on);border-color:var(--atlas-brand)}
+.btn--primary:hover{background:var(--atlas-brand-hover);border-color:var(--atlas-brand-hover)}
+.btn--secondary{background:var(--atlas-bg-elevated);color:var(--atlas-text-primary);border-color:var(--atlas-border-strong)}
+.btn--secondary:hover{background:var(--atlas-bg-hover)}
+.btn--subtle{background:var(--atlas-bg-sunken);color:var(--atlas-text-primary);border-color:var(--atlas-border-subtle)}
+.btn--subtle:hover{background:var(--atlas-bg-hover)}
+.btn--ghost{background:transparent;color:var(--atlas-text-secondary);border-color:transparent}
+.btn--ghost:hover{background:var(--atlas-bg-hover);color:var(--atlas-text-primary)}
+.btn--success{background:var(--atlas-success);color:#fff;border-color:var(--atlas-success)}
+.btn--success:hover{filter:brightness(1.07)}
+.btn--warning{background:var(--atlas-warning);color:#fff;border-color:var(--atlas-warning)}
+.btn--warning:hover{filter:brightness(1.07)}
+.btn--danger{background:var(--atlas-danger);color:#fff;border-color:var(--atlas-danger)}
+.btn--danger:hover{filter:brightness(1.07)}
+.btn--sm{padding:6px 11px;font-size:.74rem;min-height:32px;border-radius:8px}
+.btn--lg{padding:12px 20px;font-size:.92rem;min-height:46px}
+.btn--pill{border-radius:999px}
+.btn--block{width:100%}
+.btn .ico{flex:none;display:inline-flex}
+.btn[data-loading="true"] .btn__label{opacity:.85}
+.btn .spinner{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:atlas-spin .7s linear infinite;flex:none}
+@keyframes atlas-spin{to{transform:rotate(360deg)}}
+
+/* current (baseline) buttons — mimic catalog */
+.cur-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;
+  font-family:inherit;font-size:.82rem;font-weight:600;line-height:1;cursor:pointer;padding:9px 14px;min-height:38px;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.cur-btn--primary{background:#C15F3C;color:#fff;border-color:#C15F3C}
+.cur-btn--primary:hover{background:#a8522f}
+.cur-btn--secondary{background:#fff;color:#1C1917;border-color:#A8A29E}
+.cur-btn--secondary:hover{background:#E7E5E4}
+.cur-btn--subtle{background:rgba(0,0,0,.04);color:#44403C;border-color:transparent}
+.cur-btn--subtle:hover{background:rgba(193,95,60,.12);color:#C15F3C}
+.cur-btn--ghost{background:transparent;color:#44403C;border-color:transparent}
+.cur-btn--ghost:hover{background:rgba(0,0,0,.04)}
+.cur-btn--danger{background:#B91C1C;color:#fff;border-color:#B91C1C}
+.cur-btn--sm{padding:6px 11px;font-size:.74rem;min-height:32px}
+html.dark .cur-btn--secondary{background:#1E1E1E;color:#f1f1f1;border-color:#525252}
+html.dark .cur-btn--secondary:hover{background:#2a2a2a}
+html.dark .cur-btn--subtle{background:rgba(255,255,255,.06);color:#d4d4d4}
+html.dark .cur-btn--subtle:hover{background:rgba(193,95,60,.2);color:#f0b094}
+html.dark .cur-btn--ghost{color:#d4d4d4}
+html.dark .cur-btn--ghost:hover{background:rgba(255,255,255,.06)}
+
+/* ---------- Chips ---------- */
+.chip{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--atlas-border-default);
+  background:var(--atlas-bg-elevated);color:var(--atlas-text-secondary);font-size:.78rem;font-weight:600;
+  padding:6px 13px;min-height:34px;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.chip:hover{background:var(--atlas-bg-hover);color:var(--atlas-text-primary)}
+.chip .ico{flex:none;display:inline-flex}
+.chip--brand{border-color:var(--atlas-brand-soft-border);color:var(--atlas-brand-soft-text);background:var(--atlas-brand-soft-bg)}
+.chip--emerald{border-color:var(--atlas-success-soft-border);color:var(--atlas-success-soft-text);background:var(--atlas-success-soft-bg)}
+.chip--sky{border-color:var(--atlas-info-soft-border);color:var(--atlas-info-soft-text);background:var(--atlas-info-soft-bg)}
+.chip--amber{border-color:var(--atlas-warning-soft-border);color:var(--atlas-warning-soft-text);background:var(--atlas-warning-soft-bg)}
+.chip--red{border-color:var(--atlas-danger-soft-border);color:var(--atlas-danger-soft-text);background:var(--atlas-danger-soft-bg)}
+.chip--neutral{border-color:var(--atlas-border-default);color:var(--atlas-text-secondary);background:var(--atlas-bg-elevated)}
+.chip[aria-pressed="true"]{
+  background:var(--atlas-select);color:var(--atlas-select-on);border-color:var(--atlas-select);
+  box-shadow:0 1px 0 var(--atlas-select-on) inset;
+}
+.chip[aria-pressed="true"] .chip__check{display:inline-flex}
+.chip__check{display:none;flex:none}
+.cur-chip{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid #E7E5E4;background:#fff;color:#44403C;
+  font-size:.78rem;font-weight:600;padding:6px 13px;min-height:34px;cursor:pointer;transition:background-color .15s ease,color .15s ease;
+}
+.cur-chip:hover{background:#f5f5f5}
+.cur-chip[aria-pressed="true"]{background:#C15F3C;color:#fff;border-color:#C15F3C}
+html.dark .cur-chip{background:#1E1E1E;color:#d4d4d4;border-color:#383838}
+html.dark .cur-chip:hover{background:#262626}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border:1px solid var(--atlas-border-subtle);border-radius:var(--atlas-radius-sm);background:var(--atlas-bg-canvas)}
+.toolbar__sep{width:1px;align-self:stretch;background:var(--atlas-border-subtle);margin:0 2px}
+
+/* ---------- Badges ---------- */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;border-radius:7px;border:1px solid;font-size:.72rem;font-weight:600;
+  padding:3px 9px;line-height:1.4;
+}
+.badge--neutral{background:var(--atlas-bg-sunken);color:var(--atlas-text-secondary);border-color:var(--atlas-border-subtle)}
+.badge--brand{background:var(--atlas-brand-soft-bg);color:var(--atlas-brand-soft-text);border-color:var(--atlas-brand-soft-border)}
+.badge--mastery{background:var(--atlas-select-soft-bg);color:var(--atlas-select-soft-text);border-color:var(--atlas-select-soft-border)}
+.badge--coverage{background:var(--atlas-info-soft-bg);color:var(--atlas-info-soft-text);border-color:var(--atlas-info-soft-border)}
+.badge--success{background:var(--atlas-success-soft-bg);color:var(--atlas-success-soft-text);border-color:var(--atlas-success-soft-border)}
+.badge--warning{background:var(--atlas-warning-soft-bg);color:var(--atlas-warning-soft-text);border-color:var(--atlas-warning-soft-border)}
+.badge--danger{background:var(--atlas-danger-soft-bg);color:var(--atlas-danger-soft-text);border-color:var(--atlas-danger-soft-border)}
+.badge--dangerSoft{background:var(--atlas-danger-soft-bg);color:var(--atlas-danger-soft-text);border-color:var(--atlas-danger-soft-border)}
+.badge--info{background:var(--atlas-info-soft-bg);color:var(--atlas-info-soft-text);border-color:var(--atlas-info-soft-border)}
+.badge--muted{background:var(--atlas-bg-sunken);color:var(--atlas-text-tertiary);border-color:var(--atlas-border-subtle)}
+.badge--violet{background:var(--atlas-select-soft-bg);color:var(--atlas-select-soft-text);border-color:var(--atlas-select-soft-border)}
+.badge__dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.badge--solid-brand{background:var(--atlas-brand);color:var(--atlas-brand-on);border-color:var(--atlas-brand)}
+.section-label{
+  display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--atlas-brand-soft-text);
+}
+.section-label::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--atlas-brand)}
+.cur-badge{
+  display:inline-flex;align-items:center;gap:5px;border-radius:6px;border:1px solid #E7E5E4;font-size:.72rem;font-weight:600;padding:3px 9px;
+}
+.cur-badge--neutral{background:#f7f4ee;color:#44403C}
+.cur-badge--brand{background:#C15F3C;color:#fff}
+.cur-badge--success{background:#dcfce7;color:#166534}
+.cur-badge--warning{background:#fef3c7;color:#92400E}
+.cur-badge--danger{background:#fee2e2;color:#991B1B}
+.cur-badge--mastery{background:#ede9fe;color:#5b21b6}
+.cur-badge--coverage{background:#cffafe;color:#155e75}
+html.dark .cur-badge--neutral{background:#2a2a2a;color:#d4d4d4;border-color:#383838}
+
+/* ---------- Panels ---------- */
+.panel{border:1px solid var(--atlas-border-default);border-radius:var(--atlas-radius-sm);padding:14px;background:var(--atlas-bg-panel)}
+.panel--canvas{background:var(--atlas-bg-canvas);border-color:var(--atlas-border-subtle)}
+.panel--card{background:var(--atlas-bg-card);border-color:var(--atlas-border-default);box-shadow:var(--atlas-shadow-card)}
+.panel--sunken{background:var(--atlas-bg-sunken);border-color:var(--atlas-border-subtle)}
+.panel--elevated{background:var(--atlas-bg-elevated);border-color:var(--atlas-border-default);box-shadow:var(--atlas-shadow-card)}
+.panel--compact{padding:10px}
+.panel--dense{padding:8px;font-size:.8rem}
+.panel__title{font-size:.82rem;font-weight:700;color:var(--atlas-text-primary)}
+.panel__body{font-size:.76rem;color:var(--atlas-text-secondary);margin-top:4px}
+.cur-panel{border:1px solid #E7E5E4;border-radius:8px;padding:14px;background:#fff}
+.cur-panel--soft{background:#f7f4ee;border-color:#E7E5E4}
+.cur-panel--sunken{background:#E7E5E4;border-color:#D6D3D1}
+.cur-panel--flat{background:transparent;border-color:transparent}
+html.dark .cur-panel{background:#1E1E1E;border-color:#383838;color:#f1f1f1}
+html.dark .cur-panel--soft{background:#262626;border-color:#383838}
+html.dark .cur-panel--sunken{background:#2a2a2a;border-color:#383838}
+
+/* ---------- Alerts ---------- */
+.alert{display:flex;gap:11px;align-items:flex-start;border-radius:var(--atlas-radius-sm);border:1px solid;padding:12px 14px}
+.alert__icon{flex:none;display:inline-flex;margin-top:1px}
+.alert__body{flex:1;min-width:0}
+.alert__title{font-size:.8rem;font-weight:700;color:var(--atlas-text-primary)}
+.alert__text{font-size:.78rem;color:var(--atlas-text-secondary);margin-top:2px;line-height:1.5}
+.alert--info{background:var(--atlas-info-soft-bg);border-color:var(--atlas-info-soft-border)}
+.alert--info .alert__icon{color:var(--atlas-info-soft-text)}
+.alert--success{background:var(--atlas-success-soft-bg);border-color:var(--atlas-success-soft-border)}
+.alert--success .alert__icon{color:var(--atlas-success-soft-text)}
+.alert--warning{background:var(--atlas-warning-soft-bg);border-color:var(--atlas-warning-soft-border)}
+.alert--warning .alert__icon{color:var(--atlas-warning-soft-text)}
+.alert--error{background:var(--atlas-danger-soft-bg);border-color:var(--atlas-danger-soft-border)}
+.alert--error .alert__icon{color:var(--atlas-danger-soft-text)}
+.alert__action{margin-top:8px}
+.cur-alert{display:flex;gap:10px;align-items:flex-start;border-radius:8px;border:1px solid;padding:11px 13px;font-size:.78rem}
+.cur-alert--info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.cur-alert--success{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.cur-alert--warning{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.cur-alert--error{background:#fef2f2;border-color:#fecaca;color:#991B1B}
+html.dark .cur-alert--info{background:#1e293b;border-color:#334155;color:#bfdbfe}
+html.dark .cur-alert--success{background:#14241a;border-color:#1f3d2b;color:#bbf7d0}
+html.dark .cur-alert--warning{background:#2a2113;border-color:#5a4619;color:#fde68a}
+html.dark .cur-alert--error{background:#2a1515;border-color:#5c2a2a;color:#fecaca}
+
+/* ---------- Forms ---------- */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field__label{font-size:.76rem;font-weight:600;color:var(--atlas-text-primary)}
+.field__label .req{color:var(--atlas-danger-soft-text);margin-left:2px}
+.input,.textarea,.select{
+  width:100%;font-family:inherit;font-size:.82rem;color:var(--atlas-text-primary);background:var(--atlas-bg-elevated);
+  border:1px solid var(--atlas-border-strong);border-radius:9px;padding:9px 12px;min-height:40px;
+  transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;
+}
+.textarea{min-height:84px;resize:vertical;line-height:1.5}
+.select{appearance:none;cursor:pointer;padding-right:34px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237C7265' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;}
+.input:focus,.textarea:focus,.select:focus{outline:none;border-color:var(--atlas-select);box-shadow:0 0 0 3px var(--atlas-select-soft-bg)}
+.input::placeholder,.textarea::placeholder{color:var(--atlas-text-tertiary)}
+.field__hint{font-size:.72rem;color:var(--atlas-text-tertiary)}
+.field__error{font-size:.72rem;color:var(--atlas-danger-soft-text);font-weight:600}
+.input--error,.textarea--error,.select--error{border-color:var(--atlas-danger);box-shadow:0 0 0 3px var(--atlas-danger-soft-bg)}
+.cur-field{display:flex;flex-direction:column;gap:6px}
+.cur-field__label{font-size:.76rem;font-weight:600;color:#1C1917}
+.cur-input,.cur-textarea,.cur-select{
+  width:100%;font-family:inherit;font-size:.82rem;color:#1C1917;background:#fff;border:1px solid #D6D3D1;border-radius:8px;padding:9px 12px;min-height:40px;
+}
+.cur-textarea{min-height:84px;resize:vertical}
+.cur-field__hint{font-size:.72rem;color:#78716C}
+html.dark .cur-field__label{color:#f1f1f1}
+html.dark .cur-input,html.dark .cur-textarea,html.dark .cur-select{background:#1E1E1E;color:#f1f1f1;border-color:#525252}
+html.dark .cur-field__hint{color:#a8a29e}
+/* switch */
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch__track{width:46px;height:26px;border-radius:999px;background:var(--atlas-border-strong);position:relative;transition:background-color .2s ease;flex:none}
+.switch__thumb{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s ease}
+.switch input:checked + .switch__track{background:var(--atlas-select)}
+.switch input:checked + .switch__track .switch__thumb{transform:translateX(20px)}
+.switch input:focus-visible + .switch__track{outline:2px solid var(--atlas-select);outline-offset:2px}
+.switch__label{font-size:.8rem;font-weight:600;color:var(--atlas-text-primary)}
+.cur-switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.cur-switch__track{width:44px;height:24px;border-radius:999px;background:#D6D3D1;position:relative;transition:background-color .2s ease}
+.cur-switch__thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s ease}
+.cur-switch input{position:absolute;opacity:0}
+.cur-switch input:checked + .cur-switch__track{background:#C15F3C}
+.cur-switch input:checked + .cur-switch__track .cur-switch__thumb{transform:translateX(20px)}
+.cur-switch__label{font-size:.8rem;font-weight:600;color:#1C1917}
+html.dark .cur-switch__label{color:#f1f1f1}
+/* checkbox */
+.check{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:.8rem;font-weight:600;color:var(--atlas-text-primary);user-select:none}
+.check input{position:absolute;opacity:0;width:0;height:0}
+.check__box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--atlas-border-strong);background:var(--atlas-bg-elevated);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background-color .15s ease,border-color .15s ease}
+.check__box svg{opacity:0;color:var(--atlas-select-on)}
+.check input:checked + .check__box{background:var(--atlas-select);border-color:var(--atlas-select)}
+.check input:checked + .check__box svg{opacity:1}
+.check input:focus-visible + .check__box{outline:2px solid var(--atlas-select);outline-offset:2px}
+.cur-check{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:.8rem;font-weight:600;color:#1C1917}
+.cur-check input{position:absolute;opacity:0}
+.cur-check__box{width:18px;height:18px;border-radius:5px;border:1.5px solid #A8A29E;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.cur-check input:checked + .cur-check__box{background:#C15F3C;border-color:#C15F3C}
+html.dark .cur-check{color:#f1f1f1}
+html.dark .cur-check__box{background:#1E1E1E;border-color:#525252}
+
+/* ---------- Nav / Tabs ---------- */
+.tabnav{display:flex;gap:2px;border-bottom:1px solid var(--atlas-border-subtle);position:relative;flex-wrap:wrap}
+.tabnav__btn{
+  appearance:none;border:0;background:transparent;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--atlas-text-tertiary);
+  padding:10px 14px;cursor:pointer;position:relative;transition:color .15s ease,background-color .15s ease;border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tabnav__btn:hover{color:var(--atlas-text-primary);background:var(--atlas-bg-hover)}
+.tabnav__btn[aria-selected="true"]{color:var(--atlas-brand);border-bottom-color:var(--atlas-brand);font-weight:700}
+.tabnav__btn:focus-visible{outline:2px solid var(--atlas-select);outline-offset:-2px;border-radius:6px}
+.tabpanel{padding:14px 2px;font-size:.8rem;color:var(--atlas-text-secondary)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.subtab{
+  appearance:none;border:1px solid var(--atlas-border-default);background:var(--atlas-bg-elevated);font-family:inherit;font-size:.74rem;font-weight:600;
+  color:var(--atlas-text-secondary);padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .15s ease;
+}
+.subtab:hover{background:var(--atlas-bg-hover)}
+.subtab[aria-selected="true"]{background:var(--atlas-brand-soft-bg);color:var(--atlas-brand-soft-text);border-color:var(--atlas-brand-soft-border)}
+.segmented{display:inline-flex;padding:3px;border-radius:10px;background:var(--atlas-bg-sunken);border:1px solid var(--atlas-border-subtle);gap:2px}
+.segmented__btn{appearance:none;border:0;background:transparent;font-family:inherit;font-size:.76rem;font-weight:600;color:var(--atlas-text-tertiary);padding:6px 14px;border-radius:7px;cursor:pointer;transition:all .15s ease}
+.segmented__btn:hover{color:var(--atlas-text-primary)}
+.segmented__btn[aria-pressed="true"]{background:var(--atlas-bg-elevated);color:var(--atlas-text-primary);box-shadow:var(--atlas-shadow-card)}
+.cur-tabnav{display:flex;gap:2px;border-bottom:1px solid #E7E5E4;position:relative}
+.cur-tabnav__btn{appearance:none;border:0;background:transparent;font-family:inherit;font-size:.82rem;font-weight:600;color:#78716C;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.cur-tabnav__btn[aria-selected="true"]{color:#C15F3C;border-bottom-color:#C15F3C}
+.cur-segmented{display:inline-flex;padding:3px;border-radius:8px;background:#E7E5E4;gap:2px}
+.cur-segmented__btn{appearance:none;border:0;background:transparent;font-family:inherit;font-size:.76rem;font-weight:600;color:#78716C;padding:6px 14px;border-radius:6px;cursor:pointer}
+.cur-segmented__btn[aria-pressed="true"]{background:#fff;color:#1C1917;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.dark .cur-segmented{background:#2a2a2a}
+html.dark .cur-segmented__btn[aria-pressed="true"]{background:#1E1E1E;color:#f1f1f1}
+
+/* ---------- Stats ---------- */
+.stat-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.atlas-mobile .stat-grid{grid-template-columns:1fr !important}
+.stat-card{border:1px solid var(--atlas-border-default);border-radius:var(--atlas-radius-sm);background:var(--atlas-bg-panel);padding:14px;display:flex;flex-direction:column;gap:4px}
+.stat-card__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stat-card__label{font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--atlas-text-secondary);text-transform:uppercase}
+.stat-card__icon{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.stat-card__icon--amber{background:var(--atlas-warning-soft-bg);color:var(--atlas-warning-soft-text)}
+.stat-card__icon--emerald{background:var(--atlas-success-soft-bg);color:var(--atlas-success-soft-text)}
+.stat-card__icon--sky{background:var(--atlas-info-soft-bg);color:var(--atlas-info-soft-text)}
+.stat-card__icon--violet{background:var(--atlas-select-soft-bg);color:var(--atlas-select-soft-text)}
+.stat-card__value{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--atlas-text-primary);line-height:1.1}
+.stat-card__hint{font-size:.72rem;color:var(--atlas-text-tertiary)}
+.stat-card__delta{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:6px}
+.stat-card__delta--up{background:var(--atlas-success-soft-bg);color:var(--atlas-success-soft-text)}
+.stat-card__delta--down{background:var(--atlas-danger-soft-bg);color:var(--atlas-danger-soft-text)}
+.cur-stat-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:640px){.cur-stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.atlas-mobile .cur-stat-grid{grid-template-columns:1fr !important}
+.cur-stat-card{border:1px solid #E7E5E4;border-radius:8px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:3px}
+.cur-stat-card__label{font-size:.7rem;font-weight:700;color:#78716C;text-transform:uppercase}
+.cur-stat-card__value{font-size:1.3rem;font-weight:800;color:#1C1917}
+.cur-stat-card__hint{font-size:.7rem;color:#a8a29e}
+html.dark .cur-stat-card{background:#1E1E1E;border-color:#383838}
+html.dark .cur-stat-card__value{color:#f1f1f1}
+
+/* ---------- Feedback ---------- */
+.spinner{display:inline-block;border-radius:50%;border:2px solid var(--atlas-border-strong);border-top-color:var(--atlas-brand);animation:atlas-spin .8s linear infinite}
+.spinner--brand{border-color:var(--atlas-brand-soft-border);border-top-color:var(--atlas-brand)}
+.spinner-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.spinner-label{font-size:.74rem;color:var(--atlas-text-tertiary);font-weight:600}
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 16px;text-align:center;border:1px dashed var(--atlas-border-default);border-radius:var(--atlas-radius-sm);background:var(--atlas-bg-canvas)}
+.empty__icon{width:46px;height:46px;border-radius:50%;background:var(--atlas-bg-sunken);display:inline-flex;align-items:center;justify-content:center;color:var(--atlas-text-tertiary)}
+.empty__title{font-size:.86rem;font-weight:700;color:var(--atlas-text-primary)}
+.empty__text{font-size:.78rem;color:var(--atlas-text-secondary);max-width:34ch}
+.cur-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 16px;text-align:center;border:1px dashed #E7E5E4;border-radius:8px;background:#f7f4ee;color:#78716C;font-size:.78rem}
+html.dark .cur-empty{background:#262626;border-color:#383838;color:#a8a29e}
+
+/* ---------- Modal footer ---------- */
+.modal{border:1px solid var(--atlas-border-default);border-radius:var(--atlas-radius);background:var(--atlas-bg-panel);box-shadow:var(--atlas-shadow-card);max-width:420px;width:100%;overflow:hidden}
+.modal__body{padding:16px;border-bottom:1px solid var(--atlas-border-subtle)}
+.modal__title{font-size:.92rem;font-weight:700;color:var(--atlas-text-primary)}
+.modal__text{font-size:.78rem;color:var(--atlas-text-secondary);margin-top:4px}
+.modal__footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px;background:var(--atlas-bg-sunken)}
+.modal__footer .btn{min-height:36px}
+.cur-modal{border:1px solid #E7E5E4;border-radius:8px;background:#fff;max-width:420px;width:100%;overflow:hidden}
+.cur-modal__body{padding:14px;border-bottom:1px solid #E7E5E4}
+.cur-modal__title{font-size:.9rem;font-weight:700;color:#1C1917}
+.cur-modal__footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 14px;background:#E7E5E4}
+html.dark .cur-modal{background:#1E1E1E;border-color:#383838}
+html.dark .cur-modal__title{color:#f1f1f1}
+html.dark .cur-modal__footer{background:#262626}
+
+/* ---------- Pills ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid;font-size:.74rem;font-weight:600;padding:5px 12px;min-height:30px;line-height:1.2}
+.pill--maestria{background:var(--atlas-select-soft-bg);color:var(--atlas-select-soft-text);border-color:var(--atlas-select-soft-border)}
+.pill--cobertura{background:var(--atlas-info-soft-bg);color:var(--atlas-info-soft-text);border-color:var(--atlas-info-soft-border)}
+.pill--ok{background:var(--atlas-success-soft-bg);color:var(--atlas-success-soft-text);border-color:var(--atlas-success-soft-border)}
+.pill--atencao{background:var(--atlas-warning-soft-bg);color:var(--atlas-warning-soft-text);border-color:var(--atlas-warning-soft-border)}
+.pill--critico{background:var(--atlas-danger-soft-bg);color:var(--atlas-danger-soft-text);border-color:var(--atlas-danger-soft-border)}
+.pill--neutro{background:var(--atlas-bg-sunken);color:var(--atlas-text-secondary);border-color:var(--atlas-border-subtle)}
+.pill .pill__dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.action-pill{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--atlas-border-default);background:var(--atlas-bg-elevated);
+  color:var(--atlas-text-primary);font-size:.74rem;font-weight:600;padding:5px 13px;min-height:32px;cursor:pointer;transition:all .15s ease;
+}
+.action-pill:hover{background:var(--atlas-bg-hover);border-color:var(--atlas-border-strong)}
+.action-pill--primary{background:var(--atlas-brand);color:var(--atlas-brand-on);border-color:var(--atlas-brand)}
+.action-pill--primary:hover{background:var(--atlas-brand-hover)}
+.action-pill--ghost{background:transparent;color:var(--atlas-text-secondary);border-color:var(--atlas-border-subtle)}
+.action-pill--danger{background:var(--atlas-danger);color:#fff;border-color:var(--atlas-danger)}
+.cur-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid #E7E5E4;font-size:.74rem;font-weight:600;padding:5px 12px;min-height:30px;background:#fff;color:#44403C}
+.cur-pill--maestria{background:#ede9fe;color:#5b21b6;border-color:#ddd6fe}
+.cur-pill--cobertura{background:#cffafe;color:#155e75;border-color:#a5f3fc}
+.cur-pill--ok{background:#dcfce7;color:#166534;border-color:#bbf7d0}
+.cur-pill--atencao{background:#fef3c7;color:#92400E;border-color:#fde68a}
+.cur-pill--critico{background:#fee2e2;color:#991B1B;border-color:#fecaca}
+.cur-pill--neutro{background:#f7f4ee;color:#78716C}
+.cur-action-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid #E7E5E4;font-size:.74rem;font-weight:600;padding:5px 13px;min-height:32px;background:#fff;color:#44403C;cursor:pointer}
+.cur-action-pill--primary{background:#C15F3C;color:#fff;border-color:#C15F3C}
+html.dark .cur-pill{background:#1E1E1E;color:#d4d4d4;border-color:#383838}
+html.dark .cur-pill--maestria{background:#2a2040;color:#c4b5f0;border-color:#3a2e5c}
+html.dark .cur-pill--cobertura{background:#102830;color:#7dd3fc;border-color:#1e4e5c}
+html.dark .cur-pill--ok{background:#16271b;color:#86efac;border-color:#2c5539}
+html.dark .cur-pill--atencao{background:#2a2113;color:#fcd34d;border-color:#5a4619}
+html.dark .cur-pill--critico{background:#2a1515;color:#fca5a5;border-color:#5c2a2a}
+html.dark .cur-pill--neutro{background:#262626;color:#a8a29e}
+html.dark .cur-action-pill{background:#1E1E1E;color:#d4d4d4;border-color:#383838}
+html.dark .cur-action-pill--primary{background:#C15F3C;color:#fff}
+
+/* ---------- Colors ---------- */
+.color-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:560px){.color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.color-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+body.atlas-mobile .color-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.color-card{border:1px solid var(--atlas-border-subtle);border-radius:var(--atlas-radius-sm);overflow:hidden;background:var(--atlas-bg-panel)}
+.color-swatch{height:56px;width:100%;display:block}
+.color-meta{padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.color-name{font-size:.74rem;font-weight:700;color:var(--atlas-text-primary)}
+.color-token{font-family:var(--atlas-mono);font-size:.66rem;color:var(--atlas-text-tertiary);word-break:break-all}
+.color-hex{font-family:var(--atlas-mono);font-size:.68rem;font-weight:700;color:var(--atlas-brand-soft-text)}
+.contrast-pill{display:inline-flex;align-items:center;font-size:.64rem;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--atlas-bg-sunken);color:var(--atlas-text-tertiary);border:1px solid var(--atlas-border-subtle);font-family:var(--atlas-mono)}
+.contrast-pill--pass{background:var(--atlas-success-soft-bg);color:var(--atlas-success-soft-text);border-color:var(--atlas-success-soft-border)}
+.contrast-pill--fail{background:var(--atlas-danger-soft-bg);color:var(--atlas-danger-soft-text);border-color:var(--atlas-danger-soft-border)}
+
+/* ---------- Icons ---------- */
+.icon-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border:1px solid var(--atlas-border-subtle);border-radius:var(--atlas-radius-sm);background:var(--atlas-bg-panel)}
+.icon-cell .ico{color:var(--atlas-text-primary)}
+.icon-cell code{font-size:.64rem;color:var(--atlas-text-tertiary);text-align:center;word-break:break-all}
+.icon-cell--state .ico{color:var(--atlas-brand)}
+.icon-cell--solid .ico{color:var(--atlas-brand-on);background:var(--atlas-brand);border-radius:8px;padding:6px}
+
+/* ---------- Charts ---------- */
+.chart-card{border:1px solid var(--atlas-border-subtle);border-radius:var(--atlas-radius-sm);background:var(--atlas-bg-panel);padding:14px}
+.chart-title{font-size:.8rem;font-weight:700;color:var(--atlas-text-primary);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.68rem;color:var(--atlas-text-secondary)}
+.legend__item{display:inline-flex;align-items:center;gap:5px}
+.legend__sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.heatmap{display:grid;gap:3px;grid-template-columns:repeat(7,14px);overflow-x:auto;padding-bottom:4px}
+.heatmap__cell{width:14px;height:14px;border-radius:3px;background:var(--atlas-bg-sunken)}
+.heatmap__cell[data-lvl="1"]{background:color-mix(in srgb,var(--atlas-brand) 30%,var(--atlas-bg-sunken))}
+.heatmap__cell[data-lvl="2"]{background:color-mix(in srgb,var(--atlas-brand) 55%,var(--atlas-bg-sunken))}
+.heatmap__cell[data-lvl="3"]{background:color-mix(in srgb,var(--atlas-brand) 78%,var(--atlas-bg-sunken))}
+.heatmap__cell[data-lvl="4"]{background:var(--atlas-brand)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;font-size:.72rem}
+.bar-row__label{color:var(--atlas-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row__track{height:12px;border-radius:6px;background:var(--atlas-bg-sunken);overflow:hidden}
+.bar-row__fill{height:100%;border-radius:6px;background:var(--atlas-brand)}
+.bar-row__val{color:var(--atlas-text-primary);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.cur-bar-row__fill{background:#C15F3C}
+
+/* ---------- Approved / note ---------- */
+.note-panel{border:1px dashed var(--atlas-border-default);border-radius:var(--atlas-radius);padding:22px;background:var(--atlas-bg-panel);text-align:center}
+.note-panel__title{font-size:.9rem;font-weight:700;color:var(--atlas-text-primary)}
+.note-panel__text{font-size:.8rem;color:var(--atlas-text-secondary);margin-top:6px;max-width:60ch;margin-inline:auto}
+.approved-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:16px}
+.approved-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--atlas-border-subtle);border-radius:var(--atlas-radius-sm);background:var(--atlas-bg-canvas);font-size:.76rem;font-weight:600;color:var(--atlas-text-secondary)}
+.approved-item .ico{color:var(--atlas-success-soft-text);flex:none}
+.approved-item code{font-family:var(--atlas-mono);font-size:.72rem;color:var(--atlas-text-primary)}
+
+/* ---------- Alternatives ---------- */
+.alt-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.alt-card{border:1px solid var(--atlas-border-subtle);border-radius:var(--atlas-radius-sm);background:var(--atlas-bg-panel);padding:14px;display:flex;flex-direction:column;gap:6px}
+.alt-card__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.alt-card__name{font-size:.8rem;font-weight:700;color:var(--atlas-text-primary)}
+.alt-card__role{font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--atlas-bg-sunken);color:var(--atlas-text-secondary);border:1px solid var(--atlas-border-subtle)}
+.alt-card__desc{font-size:.74rem;color:var(--atlas-text-secondary);line-height:1.5}
+.alt-card a{font-size:.72rem;font-weight:600;color:var(--atlas-brand-soft-text);text-decoration:none;display:inline-flex;align-items:center;gap:4px;margin-top:auto}
+.alt-card a:hover{text-decoration:underline}
+
+footer.atlas-foot{max-width:1120px;margin:0 auto;padding:24px 20px 48px;font-size:.74rem;color:var(--atlas-text-tertiary);border-top:1px solid var(--atlas-border-subtle)}
+</style>
+</head>
+<body>
+
+<header class="atlas-header">
+  <div class="atlas-header-inner">
+    <div class="atlas-brand-row">
+      <div>
+        <h1 class="atlas-brand-title">Design System — Catálogo de Propostas</h1>
+        <p class="atlas-brand-sub">Novos designs e implementações visuais sobre o catálogo do EstudoPro · HTML autocontido offline · Claro/Escuro sincronizado</p>
+      </div>
+      <div class="atlas-tools">
+        <span class="atlas-ai-id" title="Identificação da IA que gerou este catálogo">IA · Atlas 1.0</span>
+        <button type="button" class="atlas-btn atlas-btn--ghost" id="atlas-mobile-toggle" aria-pressed="false" title="Acomodar todas as demonstrações na largura de celular (360px)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <span class="atlas-mobile-toggle-label">Acomodar no celular</span>
+        </button>
+        <button type="button" class="atlas-btn" id="atlas-theme-toggle" aria-label="Mudar para o tema escuro">
+          <span id="atlas-theme-icon" aria-hidden="true"></span>
+          <span id="atlas-theme-label">Escuro</span>
+        </button>
+      </div>
+    </div>
+    <nav class="atlas-nav" aria-label="Navegação por famílias do catálogo">
+      <ul id="atlas-nav-list"></ul>
+    </nav>
+  </div>
+</header>
+
+<main class="atlas-main" id="atlas-content">
+  <div class="atlas-convention">
+    <div><b>Convenção de origem em cada amostra:</b></div>
+    <div class="atlas-conv-tags">
+      <span class="atlas-conv-tag atlas-conv-tag--impl">Implementado com = executando na amostra, sem internet</span>
+      <span class="atlas-conv-tag atlas-conv-tag--insp">Inspirado em = releitura de especificação documentada</span>
+      <span class="atlas-conv-tag atlas-conv-tag--auto">Design autoral = solução própria para lacuna do EstudoPro</span>
+    </div>
+  </div>
+
+  <div id="atlas-sections"></div>
+</main>
+
+<footer class="atlas-foot">
+  <p>Catálogo de propostas da IA <strong>Atlas 1.0</strong> — referência obrigatória: <code>design-system-catalog.html</code> (raiz). Cada proposta é uma nova versão de um componente já presente no catálogo principal. Abra o arquivo diretamente no navegador; nenhum recurso externo é carregado.</p>
+</footer>
+
+<script>
+/* ============================================================
+   Dados das 16 seções (ordem obrigatória)
+   ============================================================ */
+const SECTIONS = [
+  {id:'colors',     menu:'Cores',        title:'Cores',                                          baseline:'Tokens existentes do EstudoPro (--color-*), reavaliados em escala funcional com separação Marca × Seleção e contraste AA no sólido da marca.', sub:'Atualize a cor e o código HEX juntos: as amostras leem os variáveis CSS do tema ativo em tempo real.'},
+  {id:'icons',      menu:'Ícones',       title:'Ícones',                                         baseline:'Conjunto lucide-react do catálogo (Plus, Pencil, Save, Trash2, Upload…), reavaliado em peso, variante de estado e preenchimento.', sub:'Variações de ícones para as mesmas ações, identificadas pelo conjunto e pelo nome do ícone.'},
+  {id:'charts',     menu:'Gráficos',     title:'Gráficos',                                      baseline:'Gráficos já presentes no catálogo (mapa de atividade, barras por matéria), reavaliados com escala funcional e legenda integrada.', sub:'Use os mesmos dados em cada comparação — atual vs. proposta.'},
+  {id:'approved',   menu:'Aprovados',    title:'Componentes aprovados pelo Conselho',           baseline:'Aprovações registradas no catálogo principal.', sub:'Reserva para aprovações registradas; as propostas da IA aguardam avaliação do Conselho.'},
+  {id:'buttons',    menu:'Botões',       title:'DsButton / DsIconButton',                       baseline:'Hierarquia, ações e estados dos botões existentes (primary, secondary, subtle, ghost, success, warning, danger).', sub:'Foco em contraste AA no sólido da marca, anel de foco visível e estado de carregamento com largura travada.'},
+  {id:'chips',      menu:'Chips',        title:'Chips / Toolbar',                               baseline:'Chips de filtro e ação (DsChipButton, DsFilterChip) e as toolbars existentes.', sub:'Chips de filtro e ação, com superfície tátil e estado selecionado claro; inclui variações das toolbars.'},
+  {id:'badges',     menu:'Badges',       title:'DsBadge / SectionLabel',                        baseline:'Badges e rótulos de seção já presentes no catálogo.', sub:'Badges com canal de estado por símbolo geométrico e SectionLabel com marca de marcação.'},
+  {id:'panels',     menu:'Painéis',      title:'DsPanel',                                      baseline:'Painéis existentes nos tons default, soft, sunken e flat.', sub:'Variações de superfície e densidade com escala de elevação perceptualmente uniforme.'},
+  {id:'alerts',     menu:'Alertas',      title:'DsAlert',                                      baseline:'Alertas existentes nos estados info, success, warning e error.', sub:'Variações dos alertas existentes e de seus estados, com título, corpo e ação opcional.'},
+  {id:'forms',      menu:'Forms',        title:'Forms (Field, Input, Switch, Checkbox)',        baseline:'Campos de texto, textarea, dropdown, switches e checkboxes existentes.', sub:'Foco visível, ajuda/erro e estados de seleção consistentes entre os controles.'},
+  {id:'nav',        menu:'Nav / Tabs',   title:'TabNavBar / TabNavButton',                      baseline:'Navegação, abas, subabas e controles segmentados presentes no catálogo.', sub:'Navegação, abas, subabas e controles segmentados — composição de 4 níveis sem colisão.'},
+  {id:'stats',      menu:'Stats',        title:'DsStatCard / DsStatCardGrid',                   baseline:'Cartões de métricas e seu agrupamento existentes.', sub:'Variações dos cartões de métricas e de seu agrupamento, com indicador de tendência.'},
+  {id:'feedback',   menu:'Feedback',     title:'Spinner / EmptyState',                          baseline:'Indicadores de carregamento e estados vazios existentes.', sub:'Variações dos indicadores de carregamento e estados vazios, com label e ação opcional.'},
+  {id:'modal',      menu:'Modal footer', title:'ModalFooter',                                  baseline:'Rodapé de modal com as ações do componente correspondente (Cancelar / Salvar).', sub:'Variações do rodapé de modal com hierarquia de ação e estado de carregamento.'},
+  {id:'pills',      menu:'Pills',        title:'StudyStatusPill / StudyActionPill',             baseline:'Pills de estado e de ação do EstudoPro.', sub:'Pills de estado e de ação, com símbolo por estado e verbo de ação no infinitivo.'},
+  {id:'alternatives',menu:'Alternativas',title:'Bibliotecas e alternativas',                     baseline:'Referências das propostas e documentação das bibliotecas utilizadas ou consultadas.', sub:'A stack atual do EstudoPro e as alternativas consultadas para fundamentar as propostas.'}
+];
+
+/* ============================================================
+   Ícones (inline, lucide-style) — conjunto usado nas amostras
+   ============================================================ */
+const ICONS = {
+  plus:['M5 12h14','M12 5v14'],
+  pencil:['M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z','m15 5 4 4'],
+  save:['M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z','M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7','M7 3v4a1 1 0 0 0 1 1h7'],
+  trash2:['M3 6h18','M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2','M10 11v6','M14 11v6'],
+  upload:['M12 3v12','m17 8-5-5-5 5','M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'],
+  bookopen:['M12 7v14','M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'],
+  library:['m16 6 4 14','M12 6v14','M8 8v12','M4 4v16'],
+  sparkles:['M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z','M20 2v4','M22 4h-4'],
+  checkcircle2:['M22 11.08V12a10 10 0 1 1-5.93-9.14','m9 12 2 2 4-4'],
+  alertcircle:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 8v4','M12 16h.01'],
+  alerttriangle:['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z','M12 9v4','M12 17h.01'],
+  info:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 16v-4','M12 8h.01'],
+  sun:['M12 2v2','M12 20v2','m4.93 4.93 1.41 1.41','m17.66 17.66 1.41 1.41','M2 12h2','M20 12h2','m6.34 17.66-1.41 1.41','m19.07 4.93-1.41 1.41'],
+  moon:['M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401'],
+  loader2:['M21 12a9 9 0 1 1-6.219-8.56'],
+  filter:['M22 3H2l8 9.46V19l4 2v-8.54L22 3z'],
+  search:['m21 21-4.3-4.3','M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z'],
+  chevrondown:['m6 9 6 6 6-6'],
+  check:['M20 6 9 17l-5-5'],
+  x:['M18 6 6 18','M6 6l12 12'],
+  layers:['M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z','M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12','M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17'],
+  trianglealert:['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z','M12 9v4','M12 17h.01'],
+  circlecheck:['m9 12 2 2 4-4'],
+  trendingup:['m23 6-9.5 9.5-5-5L1 18','M17 6h6v6'],
+  trendingdown:['m23 18-9.5-9.5-5 5L1 6','M17 18h6v-6'],
+  hourglass:['M6 2h12','M6 22h12','M6 2a6 6 0 0 0 6 6c0 4-6 14-6 14s-6-10-6-14a6 6 0 0 0 6-6z'],
+  target:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z','M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+  shieldcheck:['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67.01C7.5 20.5 4 18 4 13','m9 12 2 2 4-4'],
+  zap:['M13 2 3 14h9l-1 8 10-12h-9l1-8z'],
+  refreshcw:['M21 12a9 9 0 1 1-2.64-6.36','M21 3v6h-6'],
+  arrowright:['M5 12h14','m12 5 7 7-7 7'],
+  inbox:['M22 12h-6l-2 3h-4l-2-3H2','M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'],
+  filetext:['M14 3v5h5','M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z','M9 13h6','M9 17h6'],
+  users:['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M22 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75'],
+  calendar:['M8 2v4','M16 2v4','M3 10h18','M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'],
+  clock:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 6v6l4 2'],
+  morehorizontal:['M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z','M19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z','M5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z'],
+  circledot:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z'],
+  play:['m6 3 14 9-14 9V3z'],
+  bell:['M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9','M13.73 21a2 2 0 0 1-3.46 0'],
+  settings:['M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z','M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'],
+  eye:['M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  lock:['M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z','M7 11V7a5 5 0 0 1 10 0v4'],
+  circlex:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M15 9l-6 6','M9 9l6 6'],
+  gauge:['M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z','M13.4 10.6 19 5','M2 18a10 10 0 1 1 20 0'],
+  copy:['M20 9h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z','M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'],
+  download:['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4','M7 10l5 5 5-5','M12 15V3'],
+  sliders:['M4 21v-7','M4 10V3','M12 21v-9','M12 8V3','M20 21v-5','M20 12V3','M1 14h6','M9 8h6','M17 16h6'],
+  flame:['M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'],
+  trophy:['M6 9H4.5a2.5 2.5 0 0 1 0-5H6','M18 9h1.5a2.5 2.5 0 0 0 0-5H18','M4 22h16','M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22','M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22','M18 2H6v7a6 6 0 0 0 12 0V2z'],
+  brain:['M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z','M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z','M12 5v13'],
+  graduationcap:['M22 10v6M2 10l10-5 10 5-10 5z','M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5'],
+  booktext:['M4 19.5A2.5 2.5 0 0 1 6.5 17H20','M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z','M16 6h4','M16 10h4'],
+  piechart:['M21.21 15.89A10 10 0 1 1 8 2.83','M22 12A10 10 0 0 0 12 2v10z'],
+  activity:['M22 12h-4l-3 9L9 3l-3 9H2'],
+  listchecks:['M3 6h12','M3 12h12','M3 18h12','m17 6 3 3 3-3','M20 9V4','m17 18 3 3 3-3','M20 15v-5'],
+  circlealert:['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z','M12 8v4','M12 16h.01']
+};
+function svg(name, size=20, extra=''){
+  const paths = ICONS[name]||[];
+  const inner = paths.map(d=>`<path d="${d}"/>`).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra} aria-hidden="true">${inner}</svg>`;
+}
+
+/* ============================================================
+   Propostas por seção
+   ============================================================ */
+const PROPOSALS = {
+
+colors: [
+  {
+    code:'1.1',
+    title:'Escala funcional de superfície com separação Marca × Seleção e contraste AA no sólido',
+    origins:[
+      {relation:'Inspirado em', source:'Radix Colors — escala funcional por camada', docUrl:'https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale'},
+      {relation:'Design autoral', source:'Canal de seleção/foco separado da marca (EstudoPro)'}
+    ],
+    baselineIssue:'No catálogo, --color-input-bg (#FFFFFF), --color-surface-input (#FFFFFF) e --color-panel-bg (#FFFFFF) são idênticos, e --color-bg-hover/--color-bg-active variam pouco — superfícies de campo, painel e foco são indistinguíveis. Além disso, o botão primário #C15F3C com texto branco entrega apenas 3,79:1 (reprovado no WCAG AA para corpo).',
+    whatChanged:'Introduz degraus perceptualmente uniformes por função (canvas → painel → cartão → elevado), cria um canal exclusivo de Seleção/Foco (violeta) separado da Marca (terracotta) e usa tinta escura (#1C1917) sobre o sólido da marca, elevando o contraste para ≈7:1 (AAA).',
+    whenItShines:'Na leitura de forms e listas: cada nível de superfície é identificável sem esforço; no foco e seleção: o canal violeta não confunde com o CTA da marca; no sólido da marca: texto legível em todos os tamanhos, inclusive no botão primário.',
+    tags:['Contraste AA/AAA','Escala por função','Marca × Seleção','HEX sincronizado'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Tokens do tema ativo — nome, amostra e HEX</span>
+        <div class="color-grid" id="atlas-color-grid"></div>
+        <p class="field__hint">As amostras e os códigos HEX são recalculados ao trocar Claro/Escuro — a cor e o valor atualizam juntos.</p>
+      </div>`
+  }
+],
+
+icons: [
+  {
+    code:'2.1',
+    title:'Conjunto de ícones com peso, variante de estado e preenchimento',
+    origins:[
+      {relation:'Implementado com', source:'Ícones inline (matriz lucide-react, ISC) — executando offline', docUrl:'https://lucide.dev/guide/packages/lucide-react'},
+      {relation:'Inspirado em', source:'Releitura do conjunto lucide-react do catálogo', docUrl:'https://lucide.dev/icons/'}
+    ],
+    baselineIssue:'O conjunto atual oferece apenas a variante outline a 24px. Em toolbars compactas e estados (sucesso, erro, carregamento) não há variante de peso ou preenchimento, e ícones de estado confundem-se com ícones de ação.',
+    whatChanged:'Mantém o conjunto lucide-react e acrescenta duas variantes: ícone de estado (em tinta da marca, para badge/status) e ícone sólido (preenchido, para botões de ação de alto impacto). O peso de traço é uniforme (2px) e a grade de 24px é respeitada em todas as variantes.',
+    whenItShines:'Em toolbars e botões com ícone: a variante sólida distingue a ação principal sem depender de cor de texto; em estados: o ícone de estado comunica o significado sem se misturar com as ações.',
+    tags:['Conjunto lucide-react','Variante de estado','Preenchimento','Grade 24px'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — outline 24px (conjunto lucide-react)</span>
+        <div class="icon-grid">
+          ${['plus','pencil','save','trash2','upload','bookopen','library','sparkles','checkcircle2','alertcircle','alerttriangle','info'].map(n=>`<div class="icon-cell">${svg(n,22)}<code>${n}</code></div>`).join('')}
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — outline × estado × sólido</span>
+        <div class="icon-grid">
+          ${['plus','pencil','save','trash2','upload','sparkles','checkcircle2','alerttriangle','info','refreshcw','filter','search'].map(n=>`<div class="icon-cell">${svg(n,22)}<code>${n} · outline</code></div>`).join('')}
+        </div>
+        <div class="icon-grid" style="margin-top:10px">
+          ${['checkcircle2','alertcircle','alerttriangle','info','circlecheck','circlex','circlealert','circledot'].map(n=>`<div class="icon-cell icon-cell--state">${svg(n,22)}<code>${n} · estado</code></div>`).join('')}
+        </div>
+        <div class="icon-grid" style="margin-top:10px">
+          ${['plus','check','zap','download','arrowright','play'].map(n=>`<div class="icon-cell icon-cell--solid">${svg(n,20)}<code>${n} · sólido</code></div>`).join('')}
+        </div>
+      </div>`
+  }
+],
+
+charts: [
+  {
+    code:'3.1',
+    title:'Gráficos com escala funcional, legenda integrada e valores diretos',
+    origins:[
+      {relation:'Inspirado em', source:'Recharts (especificação dos gráficos do catálogo)', docUrl:'https://recharts.org/en-US/'},
+      {relation:'Design autoral', source:'Renderização em HTML/CSS + SVG (EstudoPro)'}
+    ],
+    baselineIssue:'Os gráficos do catálogo usam cores próximas entre superfície, barra e legenda, e os valores só aparecem no tooltip. Em celular, o mapa de atividade não mostra os valores de intensidade nem a legenda de forma legível.',
+    whatChanged:'Aplica a escala funcional da identidade (terracotta para dado principal, canais de estado para comparação), integra a legenda ao título do gráfico e expõe os valores diretamente nas barras, dispensando o tooltip para leitura rápida. O mapa de atividade mantém os mesmos dados (53 semanas × 7 dias) com escala de intensidade em degraus.',
+    whenItShines:'Na leitura rápida de métricas: valores visíveis sem interagir; no celular: a legenda e os valores cabem na mesma tela; na comparação entre matérias: a escala funcional separa dado principal de comparação.',
+    tags:['Mesmos dados','Escala funcional','Legenda integrada','Valores diretos'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — cores próximas, valores só no tooltip</span>
+        <div class="chart-card">
+          <div class="chart-title">Questões por matéria <span class="contrast-pill">200 mapeadas</span></div>
+          <div class="bars">
+            ${[['Direito Notarial','42'],['Processual Penal','28'],['Empresarial','24'],['Processual Civil','22'],['Trabalhista','18']].map(([l,v])=>`<div class="bar-row"><span class="bar-row__label">${l}</span><div class="bar-row__track"><div class="bar-row__fill cur-bar-row__fill" style="width:${(v/42*100)}%"></div></div><span class="bar-row__val">${v}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — escala funcional, legenda e valores diretos</span>
+        <div class="chart-card">
+          <div class="chart-title">Questões por matéria <span class="contrast-pill contrast-pill--pass">200 mapeadas</span></div>
+          <div class="bars">
+            ${[['Direito Notarial','42',true],['Processual Penal','28',false],['Empresarial','24',false],['Processual Civil','22',false],['Trabalhista','18',false]].map(([l,v,main])=>`<div class="bar-row"><span class="bar-row__label">${l}</span><div class="bar-row__track"><div class="bar-row__fill" style="width:${(v/42*100)}%;${main?'background:var(--atlas-brand)':'background:var(--atlas-brand-soft-border)'}"></div></div><span class="bar-row__val">${v}</span></div>`).join('')}
+          </div>
+          <div class="legend" style="margin-top:10px">
+            <span class="legend__item"><span class="legend__sw" style="background:var(--atlas-brand)"></span>Dado principal</span>
+            <span class="legend__item"><span class="legend__sw" style="background:var(--atlas-brand-soft-border)"></span>Comparação</span>
+          </div>
+        </div>
+        <div class="chart-card" style="margin-top:10px">
+          <div class="chart-title">Mapa de atividade de estudo <span class="contrast-pill">53 semanas</span></div>
+          <div class="heatmap" id="atlas-heatmap"></div>
+          <div class="legend" style="margin-top:10px">
+            <span class="legend__item">Menos</span>
+            <span class="legend__item"><span class="legend__sw" style="background:var(--atlas-bg-sunken)"></span></span>
+            <span class="legend__item"><span class="legend__sw" style="background:color-mix(in srgb,var(--atlas-brand) 55%,var(--atlas-bg-sunken))"></span></span>
+            <span class="legend__item"><span class="legend__sw" style="background:var(--atlas-brand)"></span>Mais</span>
+          </div>
+        </div>
+      </div>`
+  }
+],
+
+approved: [
+  {
+    code:'4.1',
+    title:'Estado das aprovações do Conselho — propostas da IA aguardando avaliação',
+    origins:[
+      {relation:'Design autoral', source:'Registro das aprovações do catálogo principal (EstudoPro)'}
+    ],
+    baselineIssue:'O catálogo principal registra quais componentes foram aprovados pelo Conselho. As propostas da IA Atlas 1.0 ainda não foram submetidas à avaliação e, por isso, não são aprovadas — esta seção reserva o espaço para essas aprovações.',
+    whatChanged:'A seção lista os componentes já aprovados no catálogo principal e indica explicitamente que as propostas da IA (presentes nas demais seções) aguardam avaliação do Conselho, sem misturar aprovadas com propostas.',
+    whenItShines:'Na triagem do design system: fica claro o que já está consolidado e o que ainda precisa de decisão, evitando que propostas sejam confundidas com componentes aprovados.',
+    tags:['Aprovações registradas','Propostas aguardando avaliação'],
+    demo:`
+      <div class="note-panel">
+        <div class="note-panel__title">Propostas da IA aguardando avaliação do Conselho</div>
+        <p class="note-panel__text">Os componentes abaixo foram aprovados e registrados no catálogo principal. As propostas da IA Atlas 1.0 apresentadas nas demais seções ainda não foram avaliadas e aguardam decisão do Conselho antes de serem consideradas aprovadas.</p>
+      </div>
+      <div class="approved-list">
+        ${['DsSwitch','DsAlert','DsFilterChip','DsStatCard','DsInput','DsSegmentedControl','TabNavBar','DsButton','DsIconButton','DsFlowToggle','EmptyState'].map(c=>`<div class="approved-item">${svg('checkcircle2',18)}<code>${c}</code></div>`).join('')}
+      </div>`
+  }
+],
+
+buttons: [
+  {
+    code:'5.1',
+    title:'Hierarquia de ação com contraste AA no sólido da marca, anel de foco e carregamento com largura travada',
+    origins:[
+      {relation:'Design autoral', source:'Contraste AA no sólido da marca e canal de foco (EstudoPro)'},
+      {relation:'Inspirado em', source:'Especificação de botões com estado de carregamento', docUrl:'https://www.w3.org/WAI/ARIA/apg/patterns/button/'}
+    ],
+    baselineIssue:'O botão primário #C15F3C com texto branco entrega 3,79:1 (reprovado no AA). O anel de foco é o mesmo da marca, confundindo foco com CTA, e o estado de carregamento não trava a largura, fazendo o botão pulsar ao trocar o texto pelo spinner.',
+    whatChanged:'O sólido da marca passa a usar tinta escura (#1C1917) sobre #C15F3C, elevando o contraste para ≈7:1 (AAA). O foco ganha um anel no canal de seleção (violeta), distinto do CTA. O estado de carregamento troca o texto pelo spinner mantendo a largura travada (min-width), sem pulsar.',
+    whenItShines:'No teclado: o anel violeta mostra exatamente onde o foco está, sem confundir com a ação principal; no carregamento: o botão não muda de tamanho; em todos os tamanhos: o texto sobre a marca é legível (AA/AAA).',
+    tags:['Contraste AA/AAA','Anel de foco visível','Carregamento sem pulsar','Hierarquia de ação'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — branco sobre #C15F3C (3,79:1)</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="atlas-demo-row">
+            <button class="cur-btn cur-btn--primary">primary</button>
+            <button class="cur-btn cur-btn--secondary">secondary</button>
+            <button class="cur-btn cur-btn--subtle">subtle</button>
+            <button class="cur-btn cur-btn--ghost">ghost</button>
+          </div>
+          <div class="atlas-demo-row">
+            <button class="cur-btn cur-btn--primary cur-btn--sm" disabled>Carregando…</button>
+            <button class="cur-btn cur-btn--danger cur-btn--sm">Excluir</button>
+          </div>
+          <p class="field__hint">Foco e CTA usam a mesma cor; carregamento não trava a largura.</p>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — tinta sobre a marca (≈7:1), foco no canal de seleção</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="atlas-demo-row">
+            <button class="btn btn--primary">primary</button>
+            <button class="btn btn--secondary">secondary</button>
+            <button class="btn btn--subtle">subtle</button>
+            <button class="btn btn--ghost">ghost</button>
+          </div>
+          <div class="atlas-demo-row">
+            <button class="btn btn--primary btn--sm" data-loading="true"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Carregando…</span></button>
+            <button class="btn btn--danger btn--sm">Excluir</button>
+          </div>
+          <div class="atlas-demo-row">
+            <button class="btn btn--success btn--sm">success</button>
+            <button class="btn btn--warning btn--sm">warning</button>
+          </div>
+          <p class="field__hint">Tabule para ver o anel de foco violeta; o carregamento mantém a largura.</p>
+        </div>
+      </div>`
+  }
+],
+
+chips: [
+  {
+    code:'6.1',
+    title:'Chips de filtro e ação com superfície tátil, estado selecionado e toolbar',
+    origins:[
+      {relation:'Design autoral', source:'Superfície tátil e estado selecionado no canal de seleção (EstudoPro)'},
+      {relation:'Inspirado em', source:'Especificação de chip com estado selecionado', docUrl:'https://www.w3.org/WAI/ARIA/apg/patterns/button/'}
+    ],
+    baselineIssue:'O chip selecionado usa a cor da marca (#C15F3C) com texto branco (3,79:1) e não indica check de seleção, confundindo filtro ativo com ação. As toolbars não separam claramente filtros de ações.',
+    whatChanged:'O chip selecionado passa a usar o canal de seleção (violeta) com check visível e texto em tinta, separando filtro ativo de ação. O touch target cresce (min-height 34px) e a toolbar separa filtros (à esquerda) de ações (à direita) por sepador.',
+    whenItShines:'No toque: o chip ativo é identificado pelo check e pela cor de seleção, não pela marca; na toolbar: filtros e ações são visualmente separados, reduzindo erros de clique.',
+    tags:['Touch target 34px','Selecionado com check','Toolbar separada','Contraste AA'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — selecionado na marca, sem check</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="atlas-demo-row">
+            <button class="cur-chip" aria-pressed="true">Todas</button>
+            <button class="cur-chip">Maestria</button>
+            <button class="cur-chip">Cobertura</button>
+            <button class="cur-chip">Em andamento</button>
+          </div>
+          <div class="toolbar">
+            <button class="cur-chip" aria-pressed="true">Filtrar</button>
+            <button class="cur-chip">Ordenar</button>
+            <button class="cur-chip">+ Assunto</button>
+          </div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — selecionado no canal de seleção com check</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="atlas-demo-row">
+            <button class="chip" aria-pressed="true">${svg('check',14)} Todas</button>
+            <button class="chip">Maestria</button>
+            <button class="chip">Cobertura</button>
+            <button class="chip">Em andamento</button>
+          </div>
+          <div class="toolbar">
+            <button class="chip" aria-pressed="true">${svg('check',14)} Filtrar</button>
+            <button class="chip">Ordenar</button>
+            <span class="toolbar__sep"></span>
+            <button class="chip chip--emerald">${svg('plus',14)} Assunto</button>
+            <button class="chip chip--brand">${svg('upload',14)} Importar</button>
+          </div>
+        </div>
+      </div>`
+  }
+],
+
+badges: [
+  {
+    code:'7.1',
+    title:'DsBadge com canal de estado por símbolo geométrico e SectionLabel com marca de marcação',
+    origins:[
+      {relation:'Design autoral', source:'Símbolo geométrico por estado e SectionLabel (EstudoPro)'}
+    ],
+    baselineIssue:'Os badges comunicam o estado apenas por cor, sem símbolo; em brancos e impressão ou em usuários com deficiência cromática, o estado (sucesso, erro) não é distinguível. O SectionLabel não traz marcação visual de seção.',
+    whatChanged:'Cada badge de estado ganha um símbolo geométrico (check, círculo, triângulo, informação) além da cor, garantindo que o estado seja legível sem depender só da cor. O SectionLabel traz uma barra de marcação à esquerda, separando claramente a label da seção do conteúdo.',
+    whenItShines:'Em leitura sem cor (brancos, impressão, daltonismo): o símbolo mantém o significado do estado; nas seções: o SectionLabel fica visualmente ancorado ao conteúdo.',
+    tags:['Símbolo por estado','Legível sem cor','SectionLabel','Contraste'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — estado apenas por cor</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="atlas-demo-row">
+            <span class="cur-badge cur-badge--neutral">neutral</span>
+            <span class="cur-badge cur-badge--brand">brand</span>
+            <span class="cur-badge cur-badge--success">success</span>
+            <span class="cur-badge cur-badge--warning">warning</span>
+            <span class="cur-badge cur-badge--danger">danger</span>
+            <span class="cur-badge cur-badge--mastery">mastery</span>
+            <span class="cur-badge cur-badge--coverage">coverage</span>
+          </div>
+          <div class="atlas-demo-row"><span class="cur-badge cur-badge--neutral">Tailwind · v3.4</span></div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — símbolo por estado + SectionLabel</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="atlas-demo-row">
+            <span class="badge badge--neutral">neutral</span>
+            <span class="badge badge--brand">brand</span>
+            <span class="badge badge--success">${svg('check',12)} success</span>
+            <span class="badge badge--warning">${svg('alerttriangle',12)} warning</span>
+            <span class="badge badge--danger">${svg('circlex',12)} danger</span>
+            <span class="badge badge--mastery">${svg('target',12)} mastery</span>
+            <span class="badge badge--coverage">${svg('piechart',12)} coverage</span>
+          </div>
+          <div class="atlas-demo-row"><span class="badge badge--info">${svg('info',12)} info</span><span class="badge badge--muted">muted</span></div>
+          <div class="atlas-demo-row"><span class="section-label">Seção do catálogo</span></div>
+        </div>
+      </div>`
+  }
+],
+
+panels: [
+  {
+    code:'8.1',
+    title:'DsPanel com escala de superfície perceptualmente uniforme e densidades',
+    origins:[
+      {relation:'Design autoral', source:'Escala de elevação por função e densidades (EstudoPro)'},
+      {relation:'Inspirado em', source:'Sistemas de elevação de superfície', docUrl:'https://m3.material.io/styles/elevation/overview'}
+    ],
+    baselineIssue:'Os tons default, soft, sunken e flat do catálogo variam pouco entre si — painel, campo e área embutida são quase indistinguíveis, e não há densidade explícita (compacta/densa) para listas longas.',
+    whatChanged:'Redefine os tons em degraus perceptualmente uniformes por função (canvas → painel → cartão → elevado → rebaixado) e acrescenta densidades explícitas (compacta, padrão, densa) com espaçamento e tamanho de tipo ajustados.',
+    whenItShines:'Em formulários e listas longas: a densidade densa economiza espaço sem perder legibilidade; na hierarquia de superfícies: cada nível é identificável, eliminando a ambiguidade entre campo e painel.',
+    tags:['Escala por função','Densidade','Elevação uniforme','Hierarquia'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — tons próximos, sem densidade</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:8px">
+          <div class="cur-panel"><div class="panel__title">default</div></div>
+          <div class="cur-panel cur-panel--soft"><div class="panel__title">soft</div></div>
+          <div class="cur-panel cur-panel--sunken"><div class="panel__title">sunken</div></div>
+          <div class="cur-panel cur-panel--flat"><div class="panel__title">flat</div></div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — escala por função + densidades</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:8px">
+          <div class="panel panel--canvas"><div class="panel__title">canvas</div></div>
+          <div class="panel"><div class="panel__title">painel</div></div>
+          <div class="panel panel--card"><div class="panel__title">cartão</div></div>
+          <div class="panel panel--elevated"><div class="panel__title">elevado</div></div>
+          <div class="panel panel--sunken"><div class="panel__title">rebaixado</div></div>
+        </div>
+        <div class="atlas-stage atlas-stage--plain" style="gap:8px">
+          <div class="panel panel--compact"><span class="panel__title">Compacta</span><span class="panel__body">densidade para listas longas</span></div>
+          <div class="panel"><span class="panel__title">Padrão</span><span class="panel__body">densidade padrão de seção</span></div>
+          <div class="panel panel--dense"><span class="panel__title">Densa</span><span class="panel__body">densidade para tabelas</span></div>
+        </div>
+      </div>`
+  }
+],
+
+alerts: [
+  {
+    code:'9.1',
+    title:'DsAlert com título, corpo e ação opcional, em canais de estado',
+    origins:[
+      {relation:'Design autoral', source:'Canais de estado e ação opcional (EstudoPro)'}
+    ],
+    baselineIssue:'Os alertas do catálogo exibem apenas uma linha de texto sem título nem ação. Em fluxos com retorno necessário (confirmar, dispensar), não há um lugar claro para a ação, e os estados usam cores próximos entre si.',
+    whatChanged:'Cada alerta ganha título, corpo e ação opcional (botão de ação dentro do alerta), usando canais de estado distintos (info, success, warning, error) com ícone e borda. A ação fica dentro do alerta, sem sair da superfície.',
+    whenItShines:'Em fluxos com retorno: a ação está no mesmo bloco do aviso, reduzindo cliques; na leitura: o título separa o que é aviso do que é descrição, e os canais de estado são distinguíveis.',
+    tags:['Título + corpo','Ação no alerta','Canais de estado','Ícone por estado'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — linha única, sem ação</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:8px">
+          <div class="cur-alert cur-alert--info">Informação: análise pronta para revisão.</div>
+          <div class="cur-alert cur-alert--success">Sucesso: cards importados.</div>
+          <div class="cur-alert cur-alert--warning">Atenção: há duplicatas possíveis.</div>
+          <div class="cur-alert cur-alert--error">Erro: a importação falhou.</div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — título, corpo e ação</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:8px">
+          <div class="alert alert--info">${svg('info',18)}<div class="alert__body"><div class="alert__title">Informação</div><div class="alert__text">Análise pronta para revisão.</div><div class="alert__action"><button class="btn btn--subtle btn--sm">Ver análise</button></div></div></div>
+          <div class="alert alert--success">${svg('checkcircle2',18)}<div class="alert__body"><div class="alert__title">Sucesso</div><div class="alert__text">Cards importados com sucesso.</div></div></div>
+          <div class="alert alert--warning">${svg('alerttriangle',18)}<div class="alert__body"><div class="alert__title">Atenção</div><div class="alert__text">Há duplicatas possíveis na importação.</div><div class="alert__action"><button class="btn btn--subtle btn--sm">Revisar duplicatas</button></div></div></div>
+          <div class="alert alert--error">${svg('circlex',18)}<div class="alert__body"><div class="alert__title">Erro</div><div class="alert__text">A importação falhou. Tente novamente.</div><div class="alert__action"><button class="btn btn--primary btn--sm">Tentar novamente</button></div></div></div>
+        </div>
+      </div>`
+  }
+],
+
+forms: [
+  {
+    code:'10.1',
+    title:'Forms com foco visível no canal de seleção, ajuda/erro e estados consistentes',
+    origins:[
+      {relation:'Inspirado em', source:'Radix UI (select, switch, checkbox) — especificação', docUrl:'https://www.radix-ui.com/primitives/docs/overview/'},
+      {relation:'Design autoral', source:'Foco no canal de seleção e estados de validação (EstudoPro)'}
+    ],
+    baselineIssue:'No catálogo, o foco dos campos é genérico, a ajuda e o erro não são visualmente diferenciados, e o switch/checkbox usam a cor da marca (#C15F3C) com branco, entregando contraste insuficiente no estado ativo.',
+    whatChanged:'O foco dos campos passa a usar o canal de seleção (violeta) com anel de 3px, distinto da marca. Ajuda e erro são explicitados (hint em terciário, erro em vermelho com borda). O switch e o checkbox usam o canal de seleção no ativo, com contraste AA e foco visível.',
+    whenItShines:'No preenchimento: o foco é claramente visível sem confundir com a marca; na validação: erro e ajuda são distinguíveis; no teclado: switch e checkbox têm foco visível e estado ativo legível.',
+    tags:['Foco visível','Ajuda e erro','Switch/Checkbox AA','Canal de seleção'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — foco genérico, marca no ativo</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:12px">
+          <div class="cur-field">
+            <label class="cur-field__label" for="cur-in">DsInput</label>
+            <input class="cur-input" id="cur-in" placeholder="Digite algo…">
+            <span class="cur-field__hint">Campo de texto padrão</span>
+          </div>
+          <label class="cur-switch"><input type="checkbox" checked><span class="cur-switch__track"><span class="cur-switch__thumb"></span></span><span class="cur-switch__label">Notificações</span></label>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — foco no canal de seleção, estados claros</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:12px">
+          <div class="field">
+            <label class="field__label" for="new-in">DsInput</label>
+            <input class="input" id="new-in" placeholder="Digite algo…">
+            <span class="field__hint">Campo de texto padrão</span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="new-in2">DsInput com erro<span class="req">*</span></label>
+            <input class="input input--error" id="new-in2" value="valor inválido">
+            <span class="field__error">Informe um valor válido.</span>
+          </div>
+          <label class="switch"><input type="checkbox" checked><span class="switch__track"><span class="switch__thumb"></span></span><span class="switch__label">Notificações</span></label>
+          <label class="check"><input type="checkbox" checked>${svg('check',14)} Concordo com os termos</label>
+        </div>
+      </div>`
+  }
+],
+
+nav: [
+  {
+    code:'11.1',
+    title:'TabNavBar com indicador, subabas e segmented — composição de 4 níveis sem colisão',
+    origins:[
+      {relation:'Inspirado em', source:'ACG de abas (WAI-ARIA) e controle segmentado', docUrl:'https://www.w3.org/WAI/ARIA/apg/patterns/tabs/'},
+      {relation:'Design autoral', source:'Indicador de marca e subabas em pílula (EstudoPro)'}
+    ],
+    baselineIssue:'As abas, subabas e o controle segmentado do catálogo não têm indicador de marca claro para a aba ativa, e ao combiná-los em uma mesma tela os níveis de navegação colidem, confundindo aba principal com subaba.',
+    whatChanged:'A aba ativa ganha um indicador de marca na base (linha) e subabas em pílula de tom suave, separando os níveis. O controle segmentado usa superfície elevada no ativo, distinto das abas. A composição de 4 níveis (aba principal → subaba → segmented → conteúdo) mantém cada nível visualmente isolado.',
+    whenItShines:'Na navegação aninhada: cada nível é identificado sem confusão; no teclado: as abas seguem o padrão ARIA com foco visível; em celular: os níveis se empilham sem sobreposição.',
+    tags:['Indicador de marca','Subabas em pílula','Segmented','4 níveis'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — abas sem indicador claro</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="cur-tabnav" role="tablist">
+            <button class="cur-tabnav__btn" role="tab" aria-selected="true">Visão geral</button>
+            <button class="cur-tabnav__btn" role="tab">Evolução</button>
+            <button class="cur-tabnav__btn" role="tab">Matérias</button>
+          </div>
+          <div class="cur-segmented">
+            <button class="cur-segmented__btn" aria-pressed="true">Semana</button>
+            <button class="cur-segmented__btn">Mês</button>
+            <button class="cur-segmented__btn">Ano</button>
+          </div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — indicador, subabas e segmented</span>
+        <div class="atlas-stage atlas-stage--plain">
+          <div class="tabnav" role="tablist">
+            <button class="tabnav__btn" role="tab" aria-selected="true">Visão geral</button>
+            <button class="tabnav__btn" role="tab">Evolução</button>
+            <button class="tabnav__btn" role="tab">Matérias</button>
+          </div>
+          <div class="tabpanel">
+            <div class="subtabs" role="tablist">
+              <button class="subtab" role="tab" aria-selected="true">Geral</button>
+              <button class="subtab" role="tab">Gráficos</button>
+              <button class="subtab" role="tab">Detalhes</button>
+            </div>
+          </div>
+          <div class="atlas-demo-row" style="margin-top:6px">
+            <span class="field__hint">Controle segmentado de período:</span>
+            <div class="segmented">
+              <button class="segmented__btn" aria-pressed="true">Semana</button>
+              <button class="segmented__btn">Mês</button>
+              <button class="segmented__btn">Ano</button>
+            </div>
+          </div>
+        </div>
+      </div>`
+  }
+],
+
+stats: [
+  {
+    code:'12.1',
+    title:'DsStatCard com indicador de tendência e DsStatCardGrid de agrupamento',
+    origins:[
+      {relation:'Design autoral', source:'Indicador de tendência e agrupamento (EstudoPro)'}
+    ],
+    baselineIssue:'Os cartões de métrica do catálogo mostram label, valor e hint, mas não comunicam a direção da tendência (crescimento/queda) nem agrupam as métricas com hierarquia visual clara entre os cartões.',
+    whatChanged:'Cada cartão ganha um indicador de tendência (delta com seta, em canal de estado) e ícone por categoria. O grid de agrupamento usa superfície de cartão com sombra leve, separando os cartões sem sobrecarregar a tela.',
+    whenItShines:'Na leitura de métricas: a tendência é lida em um só glance, sem abrir detalhe; no agrupamento: os cartões formam um conjunto coeso, com hierarquia clara entre métricas.',
+    tags:['Tendência com delta','Ícone por categoria','Grid coeso','Hierarquia'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — label, valor e hint</span>
+        <div class="cur-stat-grid">
+          ${[['Ofensiva','12','dias'],['Aprendidos','248','cards'],['Horas','36,5','esta semana'],['Maestria','68%','42 temas fracos']].map(([l,v,h])=>`<div class="cur-stat-card"><span class="cur-stat-card__label">${l}</span><span class="cur-stat-card__value">${v}</span><span class="cur-stat-card__hint">${h}</span></div>`).join('')}
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — tendência e grid</span>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-card__head"><span class="stat-card__label">Ofensiva</span><span class="stat-card__icon stat-card__icon--amber">${svg('flame',16)}</span></div><span class="stat-card__value">12</span><span class="stat-card__hint">dias</span><span class="stat-card__delta stat-card__delta--up">${svg('trendingup',12)} +2 esta semana</span></div>
+          <div class="stat-card"><div class="stat-card__head"><span class="stat-card__label">Aprendidos</span><span class="stat-card__icon stat-card__icon--emerald">${svg('booktext',16)}</span></div><span class="stat-card__value">248</span><span class="stat-card__hint">cards</span><span class="stat-card__delta stat-card__delta--up">${svg('trendingup',12)} +18</span></div>
+          <div class="stat-card"><div class="stat-card__head"><span class="stat-card__label">Horas</span><span class="stat-card__icon stat-card__icon--sky">${svg('clock',16)}</span></div><span class="stat-card__value">36,5</span><span class="stat-card__hint">esta semana</span><span class="stat-card__delta stat-card__delta--down">${svg('trendingdown',12)} -3,2</span></div>
+          <div class="stat-card"><div class="stat-card__head"><span class="stat-card__label">Maestria</span><span class="stat-card__icon stat-card__icon--violet">${svg('target',16)}</span></div><span class="stat-card__value">68%</span><span class="stat-card__hint">42 temas fracos</span><span class="stat-card__delta stat-card__delta--up">${svg('trendingup',12)} +4 p.p.</span></div>
+        </div>
+      </div>`
+  }
+],
+
+feedback: [
+  {
+    code:'13.1',
+    title:'Spinner com label e EmptyState com título, descrição e ação',
+    origins:[
+      {relation:'Design autoral', source:'Label de carregamento e EmptyState com ação (EstudoPro)'}
+    ],
+    baselineIssue:'No catálogo, o spinner é apenas o ícone sem contexto de onde está carregando, e o EmptyState mostra só uma mensagem, sem título nem ação para o usuário iniciar o fluxo.',
+    whatChanged:'O spinner ganha um label ao lado (ou abaixo, no celular) indicando o que está carregando, e o EmptyState ganha título, descrição e ação opcional (por exemplo, “Registrar sessão”), guiando o usuário a começar.',
+    whenItShines:'No carregamento: o usuário sabe o que está pending; no estado vazio: a ação引导 o início do fluxo, transformando um estado morto em um próximo passo.',
+    tags:['Spinner com label','EmptyState com ação','Celular empilhado','Contexto'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — spinner sem contexto, empty sem ação</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:12px">
+          <div class="atlas-demo-row"><span class="spinner" style="width:20px;height:20px"></span></div>
+          <div class="cur-empty">Nenhum dado ainda — registre sessões para ver o gráfico.</div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — label e EmptyState com ação</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:12px">
+          <div class="spinner-wrap"><span class="spinner spinner--brand" style="width:22px;height:22px"></span><span class="spinner-label">Carregando sessões…</span></div>
+          <div class="empty">
+            <span class="empty__icon">${svg('inbox',24)}</span>
+            <div class="empty__title">Nenhum dado ainda</div>
+            <p class="empty__text">Registre sessões de estudo para ver o gráfico de atividade.</p>
+            <button class="btn btn--primary btn--sm">${svg('plus',14)} Registrar sessão</button>
+          </div>
+        </div>
+      </div>`
+  }
+],
+
+modal: [
+  {
+    code:'14.1',
+    title:'ModalFooter com hierarquia de ação, estado de carregamento e foco no confirmar',
+    origins:[
+      {relation:'Design autoral', source:'Hierarquia de ação no rodapé e carregamento (EstudoPro)'},
+      {relation:'Inspirado em', source:'dialog / alert-dialog (Radix UI) — especificação', docUrl:'https://www.radix-ui.com/primitives/docs/components/dialog'}
+    ],
+    baselineIssue:'O rodapé de modal do catálogo coloca Cancelar e Salvar lado a lado com o mesmo peso, e não há estado de carregamento para a ação confirmar — durante uma operação assíncrona, o usuário não sabe se o clique foi registrado.',
+    whatChanged:'O rodapé estabelece hierarquia clara: Cancelar (subtil) à esquerda e Salvar (primário, foco por padrão) à direita. A ação confirmar pode entrar em estado de carregamento com spinner e largura travada, comunicando a operação em curso.',
+    whenItShines:'No fluxo de confirmação: a hierarquia guia o olhar para a ação principal; durante a operação: o carregamento trava o botão e mostra progresso, evitando cliques duplicados.',
+    tags:['Hierarquia de ação','Foco no confirmar','Carregamento travado','Rodapé'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — ações com peso igual</span>
+        <div class="cur-modal">
+          <div class="cur-modal__body"><div class="cur-modal__title">Exemplo de rodapé de modal</div></div>
+          <div class="cur-modal__footer">
+            <button class="cur-btn cur-btn--ghost cur-btn--sm">Cancelar</button>
+            <button class="cur-btn cur-btn--primary cur-btn--sm">Salvar</button>
+          </div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — hierarquia e carregamento</span>
+        <div class="modal">
+          <div class="modal__body"><div class="modal__title">Salvar configuração?</div><p class="modal__text">As mudanças serão aplicadas imediatamente.</p></div>
+          <div class="modal__footer">
+            <button class="btn btn--ghost btn--sm">Cancelar</button>
+            <button class="btn btn--primary btn--sm" data-loading="true"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Salvar</span></button>
+          </div>
+        </div>
+        <p class="field__hint">O confirmar é o foco por padrão e trava durante o carregamento.</p>
+      </div>`
+  }
+],
+
+pills: [
+  {
+    code:'15.1',
+    title:'StudyStatusPill com símbolo por estado e StudyActionPill com verbo no infinitivo',
+    origins:[
+      {relation:'Design autoral', source:'Símbolo por estado e verbo de ação (EstudoPro)'}
+    ],
+    baselineIssue:'As pills de estado do catálogo comunicam o estado só por cor; já as pills de ação usam a cor da marca com branco (contraste insuficiente) e não seguem uma convenção de verbo.',
+    whatChanged:'Cada pill de estado ganha um ponto/símbolo por estado, garantindo legibilidade sem depender só da cor. As pills de ação usam o sólido da marca com tinta (contraste AA) e verbo no infinitivo (Iniciar, Confirmar, Próxima, Remover), com estados de ação (primária, fantasma, perigo).',
+    whenItShines:'No estado: o símbolo mantém o significado sem cor; na ação: o verbo no infinitivo padroniza as chamadas e o contraste AA garante legibilidade em todos os tamanhos.',
+    tags:['Símbolo por estado','Verbo no infinitivo','Contraste AA','Estados de ação'],
+    demo:`
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Atual — estado por cor, ação com branco</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:10px">
+          <div class="atlas-demo-row">
+            <span class="cur-pill cur-pill--maestria">Maestria</span>
+            <span class="cur-pill cur-pill--cobertura">Cobertura</span>
+            <span class="cur-pill cur-pill--ok">Ok</span>
+            <span class="cur-pill cur-pill--atencao">Atenção</span>
+            <span class="cur-pill cur-pill--critico">Crítico</span>
+            <span class="cur-pill cur-pill--neutro">Neutro</span>
+          </div>
+          <div class="atlas-demo-row">
+            <button class="cur-action-pill cur-action-pill--primary">Iniciar</button>
+            <button class="cur-action-pill">Confirmar</button>
+            <button class="cur-action-pill">Remover</button>
+          </div>
+        </div>
+      </div>
+      <div class="atlas-demo-col">
+        <span class="atlas-demo-cap">Proposta — símbolo por estado + verbo no infinitivo</span>
+        <div class="atlas-stage atlas-stage--plain" style="gap:10px">
+          <div class="atlas-demo-row">
+            <span class="pill pill--maestria">${svg('target',12)} Maestria</span>
+            <span class="pill pill--cobertura">${svg('piechart',12)} Cobertura</span>
+            <span class="pill pill--ok">${svg('checkcircle2',12)} Ok</span>
+            <span class="pill pill--atencao">${svg('alerttriangle',12)} Atenção</span>
+            <span class="pill pill--critico">${svg('circlex',12)} Crítico</span>
+            <span class="pill pill--neutro">${svg('circledot',12)} Neutro</span>
+          </div>
+          <div class="atlas-demo-row">
+            <button class="action-pill action-pill--primary">Iniciar</button>
+            <button class="action-pill">Confirmar</button>
+            <button class="action-pill">Próxima</button>
+            <button class="action-pill action-pill--danger">Remover</button>
+          </div>
+        </div>
+      </div>`
+  }
+],
+
+alternatives: [
+  {
+    code:'16.1',
+    title:'Referências das propostas — stack atual do EstudoPro e alternativas consultadas',
+    origins:[
+      {relation:'Implementado com', source:'CSS Variables + HTML/CSS nativo — executando offline na amostra'},
+      {relation:'Inspirado em', source:'Radix Colors, Radix UI, Recharts, lucide-react, Tailwind — documentação consultada'}
+    ],
+    baselineIssue:'O catálogo principal já consolida a stack do EstudoPro (Tailwind, CSS Variables, lucide-react, Radix UI, Recharts, Motion). As propostas da IA fundamentam-se em essas bibliotecas e em alternativas consultadas para fundamentar decisões.',
+    whatChanged:'A seção consolida, em um só bloco, a stack visual atual do EstudoPro e as alternativas consultadas para fundamentar as propostas, com links de documentação. Cada proposta das demais seções referencia a biblioteca ou o design que embasa sua decisão.',
+    whenItShines:'Na governança do design system: o origem de cada decisão é trazido à tona, facilitando a avaliação do Conselho e a adoção das propostas.',
+    tags:['Stack atual','Alternativas consultadas','Documentação','Origem das propostas'],
+    demo:`
+      <div class="alt-grid">
+        ${[
+          ['Tailwind CSS','stack','Estrutura de classes utilitárias e tokens do catálogo atual.','https://tailwindcss.com/docs'],
+          ['CSS Variables','stack','Variáveis semânticas de cor (--color-*) dos temas claro/escuro.','https://developer.mozilla.org/pt-BR/docs/Web/CSS/CSS_custom_properties'],
+          ['lucide-react','ícones','Conjunto de ícones do catálogo, usado nas propostas de ícones e botões.','https://lucide.dev/guide/packages/lucide-react'],
+          ['Radix UI','primitivos','Primitivos acessíveis (select, switch, checkbox, dialog) da stack atual.','https://www.radix-ui.com/primitives/docs/overview/'],
+          ['Recharts','gráficos','Libreria de gráficos do catálogo, base das propostas de gráficos.','https://recharts.org/en-US/'],
+          ['Radix Colors','consultada','Escala funcional que inspirou a separação Marca × Seleção.','https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale'],
+          ['WAI-ARIA APG','consultada','Padrões de botão, aba e modal que fundamentam estados e foco.','https://www.w3.org/WAI/ARIA/apg/'],
+          ['Material elevation','consultada','Referência para escala de elevação de superfícies dos painéis.','https://m3.material.io/styles/elevation/overview']
+        ].map(([n,r,d,u])=>`<div class="alt-card"><div class="alt-card__head"><span class="alt-card__name">${n}</span><span class="alt-card__role">${r}</span></div><p class="alt-card__desc">${d}</p><a href="${u}" target="_blank" rel="noreferrer">Documentação ${svg('arrowright',12)}</a></div>`).join('')}
+      </div>`
+  }
+]
+};
+
+/* ============================================================
+   Renderização
+   ============================================================ */
+const sectionsEl = document.getElementById('atlas-sections');
+const navList = document.getElementById('atlas-nav-list');
+
+function originBadge(o){
+  const cls = o.relation==='Implementado com'?'atlas-origin--impl':o.relation==='Inspirado em'?'atlas-origin--insp':'atlas-origin--auto';
+  const link = o.docUrl ? `<a class="atlas-origin ${cls}" href="${o.docUrl}" target="_blank" rel="noreferrer"><strong>${o.relation}:</strong> ${o.source} ${svg('arrowright',12)}</a>` : `<span class="atlas-origin ${cls}"><strong>${o.relation}:</strong> ${o.source}</span>`;
+  return link;
+}
+function proposalCard(p){
+  const origins = p.origins.map(originBadge).join('');
+  return `
+  <article class="atlas-proposal" id="${p.code.replace('.','-')}">
+    <div class="atlas-proposal-head">
+      <div class="atlas-proposal-title-wrap">
+        <span class="atlas-proposal-code">${p.code}</span>
+        <h3 class="atlas-proposal-title">${p.title}</h3>
+      </div>
+      <div class="atlas-origins">${origins}</div>
+    </div>
+    <div class="atlas-proposal-body">
+      <div class="atlas-demo">${p.demo}</div>
+      <aside class="atlas-just">
+        <div class="atlas-just-block">
+          <span class="atlas-just-label atlas-just-label--limit">Limitação no catálogo atual</span>
+          <p class="atlas-just-text">${p.baselineIssue}</p>
+        </div>
+        <div class="atlas-just-block">
+          <span class="atlas-just-label atlas-just-label--change">O que mudou</span>
+          <p class="atlas-just-text">${p.whatChanged}</p>
+        </div>
+        <div class="atlas-just-block">
+          <span class="atlas-just-label atlas-just-label--shine">Quando a melhoria aparece</span>
+          <p class="atlas-just-text">${p.whenItShines}</p>
+          <div class="atlas-tags">${p.tags.map(t=>`<span class="atlas-tag">${t}</span>`).join('')}</div>
+        </div>
+      </aside>
+    </div>
+  </article>`;
+}
+function sectionHTML(s){
+  const proposals = (PROPOSALS[s.id]||[]).map(proposalCard).join('');
+  const emptyNote = !proposals ? `<div class="note-panel"><div class="note-panel__title">Esta IA não apresentou uma proposta para esta família.</div><p class="note-panel__text">A seção foi mantida conforme a estrutura obrigatória, mas a IA Atlas 1.0 não identificou uma melhoria clara para os componentes desta família no catálogo principal.</p></div>` : '';
+  return `
+  <section class="atlas-section" id="${s.id}" aria-labelledby="${s.id}-h">
+    <div class="atlas-section-head">
+      <div class="atlas-section-head-top">
+        <span class="atlas-fam-tag">Família</span>
+      </div>
+      <h2 class="atlas-section-title" id="${s.id}-h">${s.title}</h2>
+      <p class="atlas-section-baseline">${s.baseline}</p>
+      <p class="atlas-section-sub">${s.sub}</p>
+    </div>
+    ${proposals || emptyNote}
+  </section>`;
+}
+
+SECTIONS.forEach(s=>{
+  navList.insertAdjacentHTML('beforeend', `<li><a href="#${s.id}" data-target="${s.id}">${s.menu}</a></li>`);
+  sectionsEl.insertAdjacentHTML('beforeend', sectionHTML(s));
+});
+
+/* ============================================================
+   Cores — amostras e HEX em tempo real
+   ============================================================ */
+const COLOR_TOKENS = [
+  {name:'Marca',            token:'--atlas-brand'},
+  {name:'Marca (hover)',    token:'--atlas-brand-hover'},
+  {name:'Fundo base',       token:'--atlas-bg-canvas'},
+  {name:'Painel',           token:'--atlas-bg-panel'},
+  {name:'Cartão',           token:'--atlas-bg-card'},
+  {name:'Elevado',          token:'--atlas-bg-elevated'},
+  {name:'Rebaixado',        token:'--atlas-bg-sunken'},
+  {name:'Passar ponteiro',  token:'--atlas-bg-hover'},
+  {name:'Ativo',            token:'--atlas-bg-active'},
+  {name:'Texto principal',  token:'--atlas-text-primary'},
+  {name:'Texto secundário', token:'--atlas-text-secondary'},
+  {name:'Texto terciário',  token:'--atlas-text-tertiary'},
+  {name:'Borda',            token:'--atlas-border-default'},
+  {name:'Borda forte',      token:'--atlas-border-strong'},
+  {name:'Seleção/Foco',     token:'--atlas-select'},
+  {name:'Seleção suave',    token:'--atlas-select-soft-bg'},
+  {name:'Sucesso',          token:'--atlas-success'},
+  {name:'Atenção',          token:'--atlas-warning'},
+  {name:'Erro',             token:'--atlas-danger'},
+  {name:'Informação',       token:'--atlas-info'}
+];
+function rgbToHex(str){
+  const m = str.trim().match(/^(\d+)\s+(\d+)\s+(\d+)$/);
+  if(!m) return str.trim();
+  return '#' + m.slice(1).map(v=>Number(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function luminance(hex){
+  const r=parseInt(hex.slice(1,3),16)/255, g=parseInt(hex.slice(3,5),16)/255, b=parseInt(hex.slice(5,7),16)/255;
+  const f=c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);
+  return .2126*f(r)+.7152*f(g)+.0722*f(b);
+}
+function contrast(a,b){const l1=luminance(a),l2=luminance(b);const hi=Math.max(l1,l2),lo=Math.min(l1,l2);return ((hi+.05)/(lo+.05));}
+function renderColors(){
+  const grid = document.getElementById('atlas-color-grid');
+  if(!grid) return;
+  const rootStyle = getComputedStyle(document.documentElement);
+  const canvasHex = rgbToHex(rootStyle.getPropertyValue('--atlas-bg-canvas'));
+  grid.innerHTML = COLOR_TOKENS.map(c=>{
+    const raw = rootStyle.getPropertyValue(c.token).trim();
+    const hex = rgbToHex(raw);
+    const cr = contrast(hex, canvasHex);
+    const pass = cr>=4.5;
+    const crLabel = cr>=7?'AAA':cr>=4.5?'AA':cr>=3?'AA18+':'Falha';
+    return `<div class="color-card">
+      <span class="color-swatch" style="background:${hex}"></span>
+      <div class="color-meta">
+        <span class="color-name">${c.name}</span>
+        <code class="color-token">${c.token}</code>
+        <code class="color-hex">${hex}</code>
+        <span class="contrast-pill ${pass?'contrast-pill--pass':'contrast-pill--fail'}">${cr.toFixed(2).replace('.',',')}:1 · ${crLabel}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   Mapa de atividade (gráficos) — dados fixos, 53 semanas × 7 dias
+   ============================================================ */
+function renderHeatmap(){
+  const el = document.getElementById('atlas-heatmap');
+  if(!el) return;
+  // deterministic pseudo-random intensities 0..4
+  let seed = 7;
+  const rnd = ()=>{ seed = (seed*1103515245 + 12345) & 0x7fffffff; return (seed>>>16)%100; };
+  const weeks = 53, days = 7;
+  let html = '';
+  for(let w=0; w<weeks; w++){
+    for(let d=0; d<days; d++){
+      let lvl = 0;
+      const r = rnd();
+      if(r>70) lvl = 4; else if(r>45) lvl = 3; else if(r>25) lvl = 2; else if(r>12) lvl = 1;
+      html += `<div class="heatmap__cell" data-lvl="${lvl}" title="Semana ${w+1} · ${['Seg','Qua','Qui','Sex','Sáb','Dom'][d]} · ${lvl}"></div>`;
+    }
+  }
+  el.innerHTML = html;
+}
+
+/* ============================================================
+   Tema Claro / Escuro
+   ============================================================ */
+const themeToggle = document.getElementById('atlas-theme-toggle');
+const themeLabel = document.getElementById('atlas-theme-label');
+const themeIcon = document.getElementById('atlas-theme-icon');
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.classList.toggle('dark', theme==='dark');
+  themeLabel.textContent = theme==='dark' ? 'Claro' : 'Escuro';
+  themeToggle.setAttribute('aria-label', theme==='dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro');
+  themeIcon.innerHTML = theme==='dark' ? svg('sun',15) : svg('moon',15);
+  renderColors();
+}
+themeToggle.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur==='dark' ? 'light' : 'dark');
+});
+
+/* ============================================================
+   Mobile (360px) — acomodar todas as demonstrações
+   ============================================================ */
+const mobileToggle = document.getElementById('atlas-mobile-toggle');
+const mobileLabel = mobileToggle.querySelector('.atlas-mobile-toggle-label');
+mobileToggle.addEventListener('click', ()=>{
+  const on = document.body.classList.toggle('atlas-mobile');
+  mobileToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+  mobileLabel.textContent = on ? 'Largura total' : 'Acomodar no celular';
+});
+
+/* ============================================================
+   Interações dos demos (clique + teclado)
+   ============================================================ */
+function wireInteractions(){
+  // chips (filtro) — alternar selecionado
+  document.querySelectorAll('.chip[aria-pressed]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const on = btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+  });
+  // tabs principais e subabas
+  document.querySelectorAll('.tabnav').forEach(tabnav=>{
+    const btns = tabnav.querySelectorAll('.tabnav__btn');
+    btns.forEach(b=>b.addEventListener('click', ()=>{
+      btns.forEach(x=>x.setAttribute('aria-selected', x===b ? 'true' : 'false'));
+    }));
+  });
+  document.querySelectorAll('.subtabs').forEach(group=>{
+    const btns = group.querySelectorAll('.subtab');
+    btns.forEach(b=>b.addEventListener('click', ()=>{
+      btns.forEach(x=>x.setAttribute('aria-selected', x===b ? 'true' : 'false'));
+    }));
+  });
+  // segmented
+  document.querySelectorAll('.segmented').forEach(seg=>{
+    const btns = seg.querySelectorAll('.segmented__btn');
+    btns.forEach(b=>b.addEventListener('click', ()=>{
+      btns.forEach(x=>x.setAttribute('aria-pressed', x===b ? 'true' : 'false'));
+    }));
+  });
+  // switch e checkbox — nativa, só garante foco visível (CSS)
+}
+
+/* ============================================================
+   Navegação — scroll suave + ativar item ativo
+   ============================================================ */
+const navLinks = Array.from(document.querySelectorAll('.atlas-nav a[data-target]'));
+navLinks.forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    const target = document.getElementById(a.dataset.target);
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    history.replaceState(null, '', '#'+a.dataset.target);
+  });
+});
+const sectionEls = SECTIONS.map(s=>document.getElementById(s.id));
+if('IntersectionObserver' in window){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const id = en.target.id;
+        navLinks.forEach(a=>a.classList.toggle('is-active', a.dataset.target===id));
+      }
+    });
+  }, {rootMargin:'-120px 0px -65% 0px', threshold:0});
+  sectionEls.forEach(el=>el && obs.observe(el));
+}
+
+/* ============================================================
+   Init
+   ============================================================ */
+(function init(){
+  // tema inicial: segue preferência do sistema
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? 'dark' : 'light');
+  renderColors();
+  renderHeatmap();
+  wireInteractions();
+})();
+</script>
+</body>
+</html>
