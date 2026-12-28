@@ -1,33 +1,52 @@
-# Prompt para criar um kit de Design System alternativo
+# Prompt para criar um catálogo de propostas para o Design System do EstudoPro
 
-Não era pra criar sites, não era pra criar um ambiente, não era pra criar nada desse tipo. Quero comparar novos designs de componentes, cores e gráficos numa galeria HTML de amostras isoladas.
+Crie **um catálogo HTML de amostras interativas por IA**. Proponha novos designs e novas implementações visuais para **componentes que já existem** em `design-system-catalog.html`. Esse arquivo é a referência obrigatória para identificar o que existe e avaliar o que cada proposta melhora.
 
-Abra e examine o arquivo `design-system-catalog.html` que acompanha este pedido. Ele é a referência para o formato, a organização e as famílias de componentes. Crie seu próprio kit com exemplos visualmente distintos. O catálogo anexado é o ponto de comparação para avaliar o que uma nova proposta melhora.
+Para cada proposta, localize primeiro o componente correspondente no catálogo principal. Preserve a finalidade, o contexto de uso e os dados necessários à comparação. Explore, por exemplo, novas hierarquias, formas, cores, superfícies, densidades e tratamentos de estados. **Uma proposta é uma nova versão de um componente existente.** Não invente componentes, famílias, telas de produto, funcionalidades ou fluxos que o catálogo principal não apresente. Se uma família não tiver uma melhoria clara, mantenha a seção com a nota “Esta IA não apresentou uma proposta para esta família.”
 
-## Como organizar a galeria
+## Estrutura obrigatória
 
-Use uma seção por família, com um menu no topo que leve diretamente às seções. Mostre cada componente em um bloco próprio. Quando houver mais de uma alternativa válida, coloque as opções lado a lado, com os mesmos rótulos e dados para facilitar a comparação. Empilhe as opções no celular quando faltar espaço. Limite as interações a cada amostra. Use composições pequenas somente quando for necessário explicar a relação entre componentes, como duas barras de abas aninhadas.
+Abra `design-system-catalog.html` no navegador e examine um dos catálogos reorganizados em `catalogos/`, como `catalogos/design-system-catalog-carbon-high.html`. Use o principal como referência dos componentes e use a versão reorganizada como modelo de entrega. Reproduza o cabeçalho compacto com título, identificação da IA e controle Claro/Escuro, os atalhos de navegação, a ordem das seções e o formato dos blocos de amostra. Aplique a identidade visual proposta dentro das demonstrações.
 
-Inclua uma proposta somente se ela trouxer uma vantagem concreta, como legibilidade, contraste, hierarquia, clareza dos estados, densidade útil ou facilidade de uso por toque e teclado. Em cada amostra, explique brevemente o que mudou, qual problema resolveu e em que situação a proposta funciona melhor. Uma alternativa boa por família basta. Se nenhuma alternativa trouxer uma melhoria clara, mantenha a seção com uma nota curta indicando que não há proposta para ela e siga para a próxima.
+**Use as 16 seções abaixo, nesta ordem, com os mesmos rótulos de menu, títulos e identificadores.** Os atalhos do menu devem levar às seções correspondentes. Mantenha todas as seções, mesmo quando estiverem vazias.
 
-## O que mostrar
+| Menu | ID da seção | Título da seção | Conteúdo |
+| --- | --- | --- | --- |
+| Cores | `colors` | Cores | Variações de tokens existentes. Mostre nome, amostra e valor HEX do tema ativo. |
+| Ícones | `icons` | Ícones | Variações de ícones para as mesmas ações, identificadas pelo conjunto e pelo nome do ícone. |
+| Gráficos | `charts` | Gráficos | Variações dos gráficos já presentes. Use os mesmos dados em cada comparação. |
+| Aprovados | `approved` | Componentes aprovados pelo Conselho | Reserve para aprovações registradas no catálogo principal. Indique que as propostas da IA aguardam avaliação. |
+| Botões | `buttons` | DsButton / DsIconButton | Hierarquia, ações e estados dos botões existentes. |
+| Chips | `chips` | Chips / Toolbar | Chips de filtro e ação. Inclua aqui as variações das toolbars existentes. |
+| Badges | `badges` | DsBadge / SectionLabel | Badges e rótulos de seção já presentes no catálogo. |
+| Painéis | `panels` | DsPanel | Variações de superfície e densidade para painéis existentes. |
+| Alertas | `alerts` | DsAlert | Variações dos alertas existentes e de seus estados. |
+| Forms | `forms` | Forms (Field, Input, Switch, Checkbox) | Campos de texto, textarea, dropdown, switches e checkboxes existentes. |
+| Nav / Tabs | `nav` | TabNavBar / TabNavButton | Navegação, abas, subabas e controles segmentados presentes no catálogo. |
+| Stats | `stats` | DsStatCard / DsStatCardGrid | Variações dos cartões de métricas e de seu agrupamento. |
+| Feedback | `feedback` | Spinner / EmptyState | Variações dos indicadores de carregamento e estados vazios existentes. |
+| Modal footer | `modal` | ModalFooter | Variações do rodapé de modal com as ações do componente correspondente. |
+| Pills | `pills` | StudyStatusPill / StudyActionPill | Pills de estado e de ação do EstudoPro. |
+| Alternativas | `alternatives` | Bibliotecas e alternativas | Referências das propostas e documentação das bibliotecas utilizadas ou consultadas. |
 
-1. **Cores.** Compare paletas para marca, fundos, superfícies, texto, bordas, seleção e estados de sucesso, aviso e erro. Mostre cada amostra com seu nome e código HEX nos temas claro e escuro.
-2. **Ícones.** Compare conjuntos usando as mesmas ações, como Buscar, Editar, Salvar e Excluir. Identifique o conjunto e o nome do ícone. Mostre como fica dentro de um botão só de ícone quando fizer sentido.
-3. **Botões.** Mostre alternativas para ações principais, secundárias e destrutivas, com exemplos como Salvar, Cancelar e Excluir. Demonstre estados normal, hover, foco, pressionado, desativado e carregando quando aplicável.
-4. **Chips, badges e pills.** Um chip de filtro seleciona ou remove um critério, como Matéria ou Banca. Um chip de ação executa um comando, como Importar. Um badge ou pill informa um estado, como Pendente, Em revisão ou Concluído. Mostre como distinguir essas funções. Inclua seleção múltipla, remoção individual e limpar filtros.
-5. **Toolbars.** Uma toolbar agrupa ações sobre o conteúdo atual. Demonstre busca, filtros, ordenação, alternância entre lista e cartões e ações em lote em um bloco pequeno. Mostre como aparecem a contagem e as ações quando há itens selecionados. Inclua a adaptação para celular.
-6. **Navbars, abas e controles segmentados.** Mostre esses níveis em amostras separadas. Uma navbar global troca a área, como Painel, Questões ou Configurações. As abas de página trocam a seção, como Geral e Gráficos. As subabas trocam a visão dentro de Gráficos, como Evolução, Matérias, Horas e Consistência. Um controle segmentado altera um parâmetro da visão atual, como o período Semana, Mês ou Ano. Para demonstrar abas aninhadas, faça um único bloco pequeno com a barra Geral/Gráficos, as subabas de Gráficos e um painel curto que muda ao selecionar uma opção.
-7. **Painéis e formulários.** Um painel agrupa conteúdo relacionado. Compare superfícies e densidade com exemplos pequenos. Mostre também campos de texto, textarea, dropdown, checkbox e switch, incluindo estados relevantes de foco, erro e desativado.
-8. **Alertas e feedback.** Demonstre alertas informativos, de sucesso, aviso e erro. Inclua alternativas para spinner, estado vazio e rodapé de modal, com ações como Cancelar e Confirmar.
-9. **Métricas e gráficos.** Mostre cartões de métricas e amostras de gráficos de linha, barras, rosca e mapa de atividade. Use dados fictícios e, ao comparar o mesmo tipo de gráfico, use os mesmos dados. Demonstre como cores, legendas, rótulos ou tooltips melhoram a leitura.
+Mantenha **Chips, Badges e Pills** em seções distintas. A mesma regra vale para **Painéis, Alertas, Forms, Feedback e Modal footer**, assim como para **Gráficos e Stats**. Quando uma demonstração precisar combinar famílias, coloque o bloco na seção principal e use um link direto para ele nas demais seções pertinentes.
 
-## Identifique a origem de cada amostra
+## Como apresentar cada proposta
 
-Mostre no próprio bloco o nome exato da biblioteca ou sistema de design e o nome do componente, como **Radix UI Primitives · Tabs**, **Radix Themes · Button** ou **Material Design 3 · Filter Chip**. Inclua o link da documentação quando houver. Use **Implementado com** se usou a biblioteca, **Inspirado em** se criou a implementação com base na referência, ou **Design autoral** se a proposta for própria. Identifique também a origem dos ícones, das paletas e dos gráficos. Se houver várias referências num bloco, indique qual parte veio de cada uma.
+Use um bloco por componente, nesta ordem:
 
-## Entrega e revisão
+1. **Título e origem.** Identifique o componente correspondente no catálogo principal e nomeie a proposta. Informe o sistema, a biblioteca ou o conjunto de ícones e inclua o link da documentação, quando houver. Use **Implementado com** para uma biblioteca efetivamente usada, **Inspirado em** para uma referência de design e **Design autoral** para uma solução própria.
+2. **Demonstração.** Mostre o componente atual e a proposta lado a lado quando isso ajudar a avaliar a diferença, usando os mesmos rótulos, estados e dados. Empilhe as amostras no celular. Mantenha cada interação dentro do seu bloco.
+3. **Justificativa.** Explique o que mudou, qual limitação do componente atual a proposta resolve e onde a melhoria aparece. Priorize diferenças demonstráveis, como leitura, contraste, hierarquia, clareza de estado ou facilidade de uso com toque e teclado.
 
-Entregue um único arquivo HTML autocontido, com CSS e JavaScript incorporados, pronto para abrir no navegador sem internet. Faça as demonstrações relevantes funcionarem com clique e teclado, com foco visível e áreas de toque confortáveis. Inclua alternância entre claro e escuro. Ao alternar o tema, a cor de cada amostra e seu código HEX devem mudar juntos quando o valor do token mudar.
+Uma alternativa sólida por componente basta. Inclua composições pequenas somente quando elas explicarem a relação entre componentes existentes, como abas e subabas. Garanta que os controles de demonstração funcionem com clique e teclado, tenham foco visível e respondam à troca de tema. Nas amostras de cores, atualize a cor e o código HEX juntos.
 
-Antes de entregar, confira se consigo abrir o HTML e comparar as propostas pela galeria. Cada amostra precisa indicar sua origem e explicar a melhoria em relação ao anexo. Retire propostas que apenas repitam o catálogo atual ou tenham uma vantagem vaga.
+## Entrega e envio para o Git
+
+Salve **um único HTML autocontido por IA**, com CSS, JavaScript e recursos necessários incorporados. O arquivo deve abrir diretamente no navegador, inclusive sem internet.
+
+- **Pasta:** `catalogos/` na raiz do repositório. Use esse caminho também no GitHub.
+- **Nome:** `design-system-catalog-<nome-da-ia>.html`. Use minúsculas e hífens no identificador da IA. Inclua a versão ou variante quando conhecida, como em `catalogos/design-system-catalog-muse-spark-1.3.html` e `catalogos/design-system-catalog-carbon-high.html`.
+- **Git:** quando o envio for solicitado, adicione ao commit o HTML da sua IA nesse caminho e publique-o no repositório indicado. Mantenha `design-system-catalog.html` como referência na raiz e preserve os arquivos das outras IAs.
+
+Antes de entregar, abra o HTML salvo e confirme que os 16 atalhos funcionam, as seções seguem a ordem da tabela e as amostras cabem em desktop e celular. Teste a troca Claro/Escuro e confira se cada proposta aponta para um componente real do catálogo principal e explica uma melhoria concreta. Informe na entrega o caminho exato do HTML.
