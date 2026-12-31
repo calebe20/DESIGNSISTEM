@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Três propostas de pílulas de status e ações de estudo para o EstudoPro.">
+  <title>EstudoPro — Pílulas de status e ação de estudo</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+      --page: #f3f4f1;
+      --surface: #fbfcfa;
+      --surface-soft: #f0f2ee;
+      --ink: #202522;
+      --muted: #626c65;
+      --faint: #737d75;
+      --line: #e1e5df;
+      --line-strong: #cbd2ca;
+      --accent: #326b4f;
+      --accent-ink: #ffffff;
+      --accent-soft: #e7efe8;
+      --shadow: 0 16px 40px rgba(31, 42, 34, .06);
+      --status-progress-bg: #e8efe9;
+      --status-progress-ink: #2f6247;
+      --status-review-bg: #f5e9dc;
+      --status-review-ink: #8a4d2d;
+      --status-done-bg: #e4efe7;
+      --status-done-ink: #2e6547;
+      --status-neutral-bg: #eeeeea;
+      --status-neutral-ink: #5f6761;
+      --danger: #a65338;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #171a18;
+      --surface: #1d211e;
+      --surface-soft: #252a26;
+      --ink: #edf0eb;
+      --muted: #a7b0a8;
+      --faint: #98a299;
+      --line: #2d342e;
+      --line-strong: #445047;
+      --accent: #a4c9ac;
+      --accent-ink: #17251b;
+      --accent-soft: #293a2e;
+      --shadow: 0 16px 40px rgba(0, 0, 0, .18);
+      --status-progress-bg: #293a2e;
+      --status-progress-ink: #b4d4b9;
+      --status-review-bg: #3b2d24;
+      --status-review-ink: #e2aa89;
+      --status-done-bg: #293a2e;
+      --status-done-ink: #b4d4b9;
+      --status-neutral-bg: #2b302c;
+      --status-neutral-ink: #b0b8b1;
+      --danger: #e1a084;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); }
+    button { font: inherit; -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    svg { display: block; }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    .showcase-header { max-width: 1280px; margin: 0 auto; padding: 25px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .showcase-brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--accent); background: var(--accent-soft); }
+    .brand-mark .icon { width: 19px; height: 19px; }
+    .showcase-brand strong { display: block; font-size: 15px; letter-spacing: -.02em; }
+    .showcase-brand div > span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .proposal-count { color: var(--muted); font-size: 12px; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 8px 12px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .theme-toggle:hover { background: var(--surface-soft); }
+    .theme-toggle .icon { width: 16px; height: 16px; }
+    .theme-toggle .moon-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .sun-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .moon-icon { display: block; }
+
+    .showcase-main { max-width: 1280px; margin: 0 auto; padding: 0 32px 64px; }
+    .intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; padding: 22px 0 18px; }
+    .intro h1 { margin: 5px 0 7px; font-size: 28px; line-height: 1.15; letter-spacing: -.045em; }
+    .intro p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .intro .eyebrow { color: var(--faint); font-size: 12px; }
+    .concept-switcher { display: flex; gap: 4px; padding: 5px; background: var(--surface-soft); border-radius: 12px; flex-shrink: 0; }
+    .concept-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .concept-tab span { color: var(--faint); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .concept-tab:hover { color: var(--ink); }
+    .concept-tab.active { color: var(--ink); background: var(--surface); box-shadow: 0 1px 3px rgba(31, 42, 34, .07); }
+    .concept-tab.active span { color: var(--accent); }
+    .test-hint { margin: 0 0 25px; color: var(--muted); font-size: 12px; }
+
+    .concept { display: none; }
+    .concept.active { display: block; animation: appear .22s ease-out; }
+    #concept-pulso { --accent: #326b4f; --accent-ink: #ffffff; --accent-soft: #e7efe8; }
+    #concept-nexo { --accent: #a65338; --accent-ink: #ffffff; --accent-soft: #f3e8e1; }
+    #concept-rota { --accent: #7b682d; --accent-ink: #ffffff; --accent-soft: #f0ecdf; }
+    html[data-theme="dark"] #concept-pulso { --accent: #a4c9ac; --accent-ink: #17251b; --accent-soft: #293a2e; }
+    html[data-theme="dark"] #concept-nexo { --accent: #e1a084; --accent-ink: #2b1a13; --accent-soft: #3b2b24; }
+    html[data-theme="dark"] #concept-rota { --accent: #d0b974; --accent-ink: #292313; --accent-soft: #383323; }
+
+    .concept-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+    .concept-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .concept-number { color: var(--accent); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .concept-title h2 { margin: 0; font-size: 21px; letter-spacing: -.035em; }
+    .concept-title p { margin: 0; color: var(--muted); font-size: 12px; }
+    .concept-footer { display: flex; align-items: center; gap: 8px; padding: 12px 4px 0; color: var(--muted); font-size: 11px; }
+    .concept-footer .text-button { margin-left: auto; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .text-button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; border: 0; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+    .text-button:hover { color: var(--ink); }
+    .text-button .icon { width: 14px; height: 14px; }
+
+    .app-shell { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+    .app-topbar { min-height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+    .app-brand { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+    .mini-logo { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--accent); background: var(--accent-soft); }
+    .mini-logo .icon { width: 15px; height: 15px; }
+    .app-nav { display: flex; align-items: center; gap: 20px; margin-left: 18px; }
+    .nav-link { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .nav-link.active { color: var(--ink); font-weight: 650; }
+    .avatar { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--surface-soft); color: var(--muted); font-size: 10px; font-weight: 700; }
+    .app-content { min-width: 0; padding: 26px 28px 30px; }
+    .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .page-kicker { margin: 0 0 5px; color: var(--muted); font-size: 12px; }
+    .page-heading h3 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: -.03em; }
+    .count-label { color: var(--muted); font-size: 11px; white-space: nowrap; }
+
+    .study-list { display: flex; flex-direction: column; min-width: 0; }
+    .study-row { display: grid; grid-template-columns: minmax(180px, 1fr) auto auto; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .study-row:first-child { border-top: 0; padding-top: 2px; }
+    .study-row[hidden] { display: none; }
+    .study-info { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .subject-mark { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: var(--surface-soft); color: var(--muted); font-size: 10px; font-weight: 700; }
+    .study-copy { min-width: 0; }
+    .study-copy h4 { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: -.015em; }
+    .study-copy p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.35; }
+
+    .status-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; padding: 5px 10px; border: 1px solid transparent; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.2; white-space: nowrap; }
+    .status-pill .status-dot { width: 6px; height: 6px; background: currentColor; }
+    .status-progress { color: var(--status-progress-ink); background: var(--status-progress-bg); }
+    .status-review { color: var(--status-review-ink); background: var(--status-review-bg); }
+    .status-done { color: var(--status-done-ink); background: var(--status-done-bg); }
+    .status-neutral { color: var(--status-neutral-ink); background: var(--status-neutral-bg); }
+    .status-icon { width: 13px; height: 13px; }
+
+    .action-pill { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; padding: 7px 12px; border: 1px solid transparent; border-radius: 999px; font-size: 11px; font-weight: 650; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .action-pill:hover { transform: translateY(-1px); }
+    .action-pill:active { transform: translateY(0); }
+    .action-pill .icon { width: 14px; height: 14px; }
+    .action-primary { color: var(--accent-ink); background: var(--accent); }
+    .action-primary:hover { filter: brightness(.94); }
+    .action-secondary { color: var(--ink); background: var(--surface); border-color: var(--line-strong); }
+    .action-secondary:hover { background: var(--surface-soft); }
+    .action-dark { color: var(--surface); background: var(--ink); }
+    .action-dark:hover { filter: brightness(.92); }
+    .action-danger { color: var(--danger); background: var(--surface); border-color: var(--line-strong); }
+    .action-danger:hover { background: var(--accent-soft); }
+
+    .flow-label { color: var(--faint); font-size: 11px; }
+    .extra-action { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: var(--ink); font-size: 11px; font-weight: 650; cursor: pointer; }
+    .extra-action:hover { border-color: var(--line-strong); background: var(--surface); }
+    .extra-action[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--line-strong); }
+    .extra-action .icon { width: 15px; height: 15px; }
+    .flow-feedback { min-height: 32px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+
+    /* Pulso: lista ampla e fluxo extra lateral */
+    .pulso-layout { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 26px; }
+    .flow-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-left: 26px; border-left: 1px solid var(--line); }
+    .flow-panel .extra-action { width: 100%; justify-content: flex-start; }
+    .flow-panel .flow-feedback { width: 100%; }
+
+    /* Nexo: fila estruturada e ações diretas */
+    #concept-nexo .app-content { padding-right: 30px; padding-left: 30px; }
+    .nexo-heading { display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(140px, .8fr) minmax(110px, .6fr); gap: 16px; padding: 0 0 9px; color: var(--faint); font-size: 11px; }
+    .nexo-row { grid-template-columns: minmax(200px, 1.4fr) minmax(140px, .8fr) minmax(110px, .6fr); }
+    .nexo-row .status-pill, .nexo-row .action-pill { justify-self: start; }
+    .extra-flow { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .extra-flow .flow-feedback { margin-left: auto; text-align: right; }
+
+    /* Rota: linha do tempo e resumo lateral */
+    #concept-rota .app-content { max-width: 940px; margin: 0 auto; padding: 30px 28px 34px; }
+    .rota-layout { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 26px; }
+    .rota-rail { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding-right: 22px; border-right: 1px solid var(--line); }
+    .rail-label { color: var(--muted); font-size: 11px; }
+    .rail-number { margin-top: 8px; font-size: 32px; line-height: 1; letter-spacing: -.05em; }
+    .rail-caption { color: var(--muted); font-size: 11px; }
+    .rail-note { margin-top: 24px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--faint); font-size: 11px; line-height: 1.45; }
+    .rota-row { grid-template-columns: 42px minmax(160px, 1fr) auto auto; gap: 12px; }
+    .timeline-time { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .rota-row .status-pill, .rota-row .action-pill { justify-self: end; }
+    .rota-extra { margin-left: 166px; }
+
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 10; max-width: min(340px, calc(100vw - 32px)); padding: 12px 15px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); box-shadow: 0 10px 30px rgba(0, 0, 0, .12); font-size: 12px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .intro { align-items: flex-start; flex-direction: column; }
+      .app-content { padding: 22px; }
+      .pulso-layout { grid-template-columns: 1fr; gap: 22px; }
+      .flow-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 16px; padding: 20px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+      .flow-panel .flow-label { grid-column: 1; }
+      .flow-panel .extra-action { grid-column: 2; grid-row: 1 / 3; width: auto; }
+      .flow-panel .flow-feedback { grid-column: 1; min-height: 0; }
+      .rota-layout { grid-template-columns: 110px minmax(0, 1fr); gap: 20px; }
+      .rota-rail { padding-right: 16px; }
+      .rota-row { grid-template-columns: 36px minmax(140px, 1fr) auto auto; gap: 10px; }
+      .rota-extra { margin-left: 126px; }
+    }
+    @media (max-width: 680px) {
+      .showcase-header, .showcase-main { padding-left: 16px; padding-right: 16px; }
+      .showcase-header { padding-top: 18px; padding-bottom: 18px; }
+      .showcase-brand div > span { max-width: 170px; }
+      .proposal-count { display: none; }
+      .theme-toggle { padding: 8px 10px; }
+      .intro { padding-top: 18px; gap: 18px; }
+      .intro h1 { font-size: 25px; }
+      .concept-switcher { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .concept-tab { justify-content: center; padding: 9px 5px; }
+      .concept-tab span { display: none; }
+      .test-hint { margin-bottom: 20px; line-height: 1.5; }
+      .concept-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .concept-title { display: block; }
+      .concept-number { display: block; margin-bottom: 3px; }
+      .concept-title p { margin-top: 5px; line-height: 1.45; }
+      .app-topbar { min-height: 58px; padding: 0 16px; gap: 12px; }
+      .app-nav { display: none; }
+      .app-content, #concept-nexo .app-content, #concept-rota .app-content { padding: 20px 16px 24px; }
+      .page-heading { align-items: flex-start; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+      .study-row, .nexo-row, .rota-row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 15px 0; }
+      .study-row:first-child { padding-top: 2px; }
+      .study-info { grid-column: 1 / -1; }
+      .study-row .status-pill { grid-column: 1; grid-row: 2; justify-self: start; }
+      .study-row .action-pill { grid-column: 2; grid-row: 2; justify-self: end; }
+      .nexo-heading { display: none; }
+      .flow-panel { display: flex; align-items: flex-start; }
+      .flow-panel .extra-action { width: 100%; }
+      .extra-flow { align-items: flex-start; flex-wrap: wrap; }
+      .extra-flow .flow-feedback { width: 100%; margin-left: 0; text-align: left; }
+      .rota-layout { grid-template-columns: 1fr; }
+      .rota-rail { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 8px; padding: 0 0 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .rail-number { margin-top: 0; font-size: 25px; }
+      .rail-caption { grid-column: 3; }
+      .rail-note { display: none; }
+      .rota-row { grid-template-columns: 36px minmax(0, 1fr) auto; }
+      .rota-row .timeline-time { grid-column: 1; grid-row: 1; }
+      .rota-row .study-info { grid-column: 2 / -1; grid-row: 1; }
+      .rota-row .status-pill { grid-column: 2; grid-row: 2; justify-self: start; }
+      .rota-row .action-pill { grid-column: 3; grid-row: 2; justify-self: end; }
+      .rota-extra { margin-left: 0; }
+      .concept-footer { flex-wrap: wrap; }
+      .concept-footer .text-button { width: 100%; margin-left: 0; }
+      .toast { right: 16px; bottom: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.9.4-1.4 1-1.4 2.2M12 17h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"/></symbol>
+  </svg>
+
+  <header class="showcase-header">
+    <div class="showcase-brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-book"/></svg></span>
+      <div><strong>EstudoPro</strong><span>Pílulas de status e ação de estudo</span></div>
+    </div>
+    <div class="header-actions">
+      <span class="proposal-count">3 propostas</span>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">
+        <svg class="icon sun-icon"><use href="#i-sun"/></svg>
+        <svg class="icon moon-icon"><use href="#i-moon"/></svg>
+        <span id="theme-label">Modo escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="showcase-main">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Exploração de interface</p>
+        <h1>Pílulas que seguem o estudo.</h1>
+        <p>Três propostas para status, ações e próximos passos.</p>
+      </div>
+      <nav class="concept-switcher" aria-label="Propostas de design">
+        <button class="concept-tab active" type="button" data-target="pulso" aria-pressed="true"><span>01</span>Pulso</button>
+        <button class="concept-tab" type="button" data-target="nexo" aria-pressed="false"><span>02</span>Nexo</button>
+        <button class="concept-tab" type="button" data-target="rota" aria-pressed="false"><span>03</span>Rota</button>
+      </nav>
+    </div>
+    <p class="test-hint">Clique nas pílulas de ação e nas opções extras para testar os fluxos de estudo.</p>
+
+    <!-- Proposta de design 01: Pulso -->
+    <section class="concept active" id="concept-pulso" data-concept="pulso" aria-labelledby="pulso-title">
+      <div class="concept-heading">
+        <div class="concept-title"><span class="concept-number">01</span><h2 id="pulso-title">Pulso</h2><p>Pílulas suaves e ações primárias para uma rotina leve.</p></div>
+      </div>
+      <div class="app-shell">
+        <header class="app-topbar">
+          <div class="app-brand"><span class="mini-logo"><svg class="icon"><use href="#i-book"/></svg></span>EstudoPro</div>
+          <nav class="app-nav" aria-label="Navegação da proposta Pulso"><span class="nav-link active">Hoje</span><span class="nav-link">Matérias</span><span class="nav-link">Revisões</span></nav>
+          <span class="avatar" aria-label="Perfil de Marina">MC</span>
+        </header>
+        <div class="app-content">
+          <div class="page-heading"><div><p class="page-kicker">Rotina de hoje</p><h3>Sessões de estudo</h3></div><span class="count-label" data-session-count>Progresso: 0 de 2</span></div>
+          <div class="pulso-layout">
+            <div class="study-list">
+              <article class="study-row" data-row="matematica">
+                <div class="study-info"><span class="subject-mark">MA</span><div class="study-copy"><h4>Matemática</h4><p>Álgebra · 12 questões</p></div></div>
+                <span class="status-pill status-progress" data-status><span class="status-dot"></span><span data-status-text>Em andamento</span></span>
+                <button class="action-pill action-primary" type="button" data-study-action="start"><svg class="icon"><use href="#i-play"/></svg><span data-action-text>Iniciar</span></button>
+              </article>
+              <article class="study-row" data-row="fisica">
+                <div class="study-info"><span class="subject-mark">FI</span><div class="study-copy"><h4>Física</h4><p>Movimento · flashcards</p></div></div>
+                <span class="status-pill status-review" data-status><span class="status-dot"></span><span data-status-text>Revisão pendente</span></span>
+                <button class="action-pill action-primary" type="button" data-study-action="review"><svg class="icon"><use href="#i-refresh"/></svg><span data-action-text>Revisar</span></button>
+              </article>
+            </div>
+            <aside class="flow-panel" aria-label="Fluxo extra da proposta Pulso">
+              <span class="flow-label">Fluxo extra</span>
+              <button class="extra-action" type="button" data-extra="flashcards" data-extra-label="Flashcards" aria-pressed="false"><svg class="icon"><use href="#i-cards"/></svg>Flashcards</button>
+              <p class="flow-feedback" data-flow-feedback aria-live="polite"></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="concept-footer"><span class="status-dot"></span><span>Experimente iniciar, pausar e revisar.</span><button class="text-button" type="button" data-reset><svg class="icon"><use href="#i-reset"/></svg>Reiniciar demonstração</button></div>
+    </section>
+
+    <!-- Proposta de design 02: Nexo -->
+    <section class="concept" id="concept-nexo" data-concept="nexo" aria-labelledby="nexo-title">
+      <div class="concept-heading">
+        <div class="concept-title"><span class="concept-number">02</span><h2 id="nexo-title">Nexo</h2><p>Status objetivo e ações diretas em uma fila de estudos.</p></div>
+      </div>
+      <div class="app-shell">
+        <header class="app-topbar">
+          <div class="app-brand"><span class="mini-logo"><svg class="icon"><use href="#i-question"/></svg></span>estudopro</div>
+          <nav class="app-nav" aria-label="Navegação da proposta Nexo"><span class="nav-link active">Painel</span><span class="nav-link">Matérias</span><span class="nav-link">Questões</span></nav>
+          <span class="avatar" aria-label="Perfil de Marina">MC</span>
+        </header>
+        <div class="app-content">
+          <div class="page-heading"><div><p class="page-kicker">Fila de estudos</p><h3>Próximos passos</h3></div><span class="count-label" data-session-count>Progresso: 0 de 2</span></div>
+          <div class="nexo-heading" aria-hidden="true"><span>Matéria</span><span>Status</span><span>Ação</span></div>
+          <div class="study-list">
+            <article class="study-row nexo-row" data-row="portugues">
+              <div class="study-info"><span class="subject-mark">PO</span><div class="study-copy"><h4>Português</h4><p>Interpretação · 8 questões</p></div></div>
+              <span class="status-pill status-neutral" data-status><span class="status-dot"></span><span data-status-text>Para confirmar</span></span>
+              <button class="action-pill action-dark" type="button" data-study-action="confirm"><svg class="icon"><use href="#i-check"/></svg><span data-action-text>Confirmar</span></button>
+            </article>
+            <article class="study-row nexo-row" data-row="historia">
+              <div class="study-info"><span class="subject-mark">HI</span><div class="study-copy"><h4>História</h4><p>Revisão duplicada</p></div></div>
+              <span class="status-pill status-neutral" data-status><span class="status-dot"></span><span data-status-text>Pendente</span></span>
+              <button class="action-pill action-danger" type="button" data-study-action="remove"><svg class="icon"><use href="#i-trash"/></svg><span data-action-text>Remover</span></button>
+            </article>
+          </div>
+          <div class="extra-flow">
+            <span class="flow-label">Fluxo extra</span>
+            <button class="extra-action" type="button" data-extra="questoes" data-extra-label="Questões" aria-pressed="false"><svg class="icon"><use href="#i-question"/></svg>Questões</button>
+            <p class="flow-feedback" data-flow-feedback aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="concept-footer"><span class="status-dot"></span><span>Confirme uma sessão ou remova uma revisão.</span><button class="text-button" type="button" data-reset><svg class="icon"><use href="#i-reset"/></svg>Reiniciar demonstração</button></div>
+    </section>
+
+    <!-- Proposta de design 03: Rota -->
+    <section class="concept" id="concept-rota" data-concept="rota" aria-labelledby="rota-title">
+      <div class="concept-heading">
+        <div class="concept-title"><span class="concept-number">03</span><h2 id="rota-title">Rota</h2><p>Linha do tempo com ações e um fluxo extra.</p></div>
+      </div>
+      <div class="app-shell">
+        <header class="app-topbar">
+          <div class="app-brand"><span class="mini-logo"><svg class="icon"><use href="#i-target"/></svg></span>EstudoPro</div>
+          <nav class="app-nav" aria-label="Navegação da proposta Rota"><span class="nav-link active">Rotina</span><span class="nav-link">Revisões</span><span class="nav-link">Questões</span></nav>
+          <span class="avatar" aria-label="Perfil de Marina">MC</span>
+        </header>
+        <div class="app-content">
+          <div class="page-heading"><div><p class="page-kicker">Seu ritmo</p><h3>Revisões de hoje</h3></div><span class="count-label" data-session-count>Progresso: 1 de 2</span></div>
+          <div class="rota-layout">
+            <aside class="rota-rail" aria-label="Resumo da rotina"><span class="rail-label">Hoje</span><strong class="rail-number">02</strong><span class="rail-caption">sessões planejadas</span><span class="rail-note">Revisões e questões em um só lugar.</span></aside>
+            <div class="study-list">
+              <article class="study-row rota-row" data-row="fisica">
+                <span class="timeline-time">08:30</span>
+                <div class="study-info"><span class="subject-mark">FI</span><div class="study-copy"><h4>Física</h4><p>Revisão de movimento</p></div></div>
+                <span class="status-pill status-done" data-status><span class="status-dot"></span><span data-status-text>Concluída</span></span>
+                <button class="action-pill action-secondary" type="button" data-study-action="review"><svg class="icon"><use href="#i-refresh"/></svg><span data-action-text>Revisar</span></button>
+              </article>
+              <article class="study-row rota-row" data-row="portugues">
+                <span class="timeline-time">18:00</span>
+                <div class="study-info"><span class="subject-mark">PO</span><div class="study-copy"><h4>Português</h4><p>Interpretação de texto</p></div></div>
+                <span class="status-pill status-neutral" data-status><span class="status-dot"></span><span data-status-text>Não iniciada</span></span>
+                <button class="action-pill action-primary" type="button" data-study-action="start"><svg class="icon"><use href="#i-play"/></svg><span data-action-text>Iniciar</span></button>
+              </article>
+            </div>
+          </div>
+          <div class="extra-flow rota-extra">
+            <span class="flow-label">Fluxo extra</span>
+            <button class="extra-action" type="button" data-extra="simulado" data-extra-label="Simulado" aria-pressed="false"><svg class="icon"><use href="#i-target"/></svg>Simulado</button>
+            <p class="flow-feedback" data-flow-feedback aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="concept-footer"><span class="status-dot"></span><span>Acompanhe o progresso pela linha do tempo.</span><button class="text-button" type="button" data-reset><svg class="icon"><use href="#i-reset"/></svg>Reiniciar demonstração</button></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const toast = document.getElementById('toast');
+      let toastTimer;
+
+      function setTheme(theme) {
+        const isDark = theme === 'dark';
+        root.dataset.theme = isDark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Ativar modo claro' : 'Ativar modo escuro');
+        themeLabel.textContent = isDark ? 'Modo claro' : 'Modo escuro';
+        try { localStorage.setItem('estudopro-pills-theme', isDark ? 'dark' : 'light'); } catch (error) { /* O arquivo continua funcional sem armazenamento. */ }
+      }
+
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('estudopro-pills-theme') || 'light'; } catch (error) { /* Usa o tema claro. */ }
+      setTheme(savedTheme);
+      themeToggle.addEventListener('click', function () {
+        setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add('visible');
+        toastTimer = setTimeout(function () { toast.classList.remove('visible'); }, 2600);
+      }
+
+      const conceptTabs = Array.from(document.querySelectorAll('.concept-tab'));
+      conceptTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          conceptTabs.forEach(function (item) {
+            const selected = item === tab;
+            item.classList.toggle('active', selected);
+            item.setAttribute('aria-pressed', String(selected));
+          });
+          document.querySelectorAll('.concept').forEach(function (concept) {
+            concept.classList.toggle('active', concept.id === 'concept-' + tab.dataset.target);
+          });
+        });
+      });
+
+      const transitions = {
+        start: { status: 'progress', statusText: 'Em andamento', action: 'pause', actionText: 'Pausar', icon: 'i-pause', message: 'Sessão iniciada.' },
+        pause: { status: 'neutral', statusText: 'Pausada', action: 'start', actionText: 'Continuar', icon: 'i-play', message: 'Sessão pausada.' },
+        review: { status: 'review', statusText: 'Em revisão', action: 'confirm', actionText: 'Confirmar', icon: 'i-check', message: 'Revisão iniciada.' },
+        confirm: { status: 'done', statusText: 'Concluída', action: 'review', actionText: 'Revisar', icon: 'i-refresh', message: 'Sessão confirmada.' }
+      };
+
+      function updateCount(concept) {
+        const rows = Array.from(concept.querySelectorAll('.study-row')).filter(function (row) { return !row.hidden; });
+        const done = rows.filter(function (row) {
+          const status = row.querySelector('[data-status]');
+          return status && status.classList.contains('status-done');
+        }).length;
+        const label = concept.querySelector('[data-session-count]');
+        if (label) label.textContent = 'Progresso: ' + done + ' de ' + rows.length;
+      }
+
+      function updateRow(row, next) {
+        const status = row.querySelector('[data-status]');
+        status.className = 'status-pill status-' + next.status;
+        status.querySelector('[data-status-text]').textContent = next.statusText;
+        const button = row.querySelector('[data-study-action]');
+        button.dataset.studyAction = next.action;
+        button.querySelector('[data-action-text]').textContent = next.actionText;
+        button.querySelector('use').setAttribute('href', '#' + next.icon);
+      }
+
+      document.querySelectorAll('.concept').forEach(function (concept) {
+        const list = concept.querySelector('.study-list');
+        concept.initialList = list.innerHTML;
+        updateCount(concept);
+      });
+
+      document.addEventListener('click', function (event) {
+        const actionButton = event.target.closest('[data-study-action]');
+        if (actionButton) {
+          const concept = actionButton.closest('.concept');
+          const row = actionButton.closest('.study-row');
+          const action = actionButton.dataset.studyAction;
+          if (action === 'remove') {
+            row.hidden = true;
+            showToast('Revisão removida da rotina.');
+          } else if (transitions[action]) {
+            const next = transitions[action];
+            updateRow(row, next);
+            showToast(next.message);
+          }
+          updateCount(concept);
+          return;
+        }
+
+        const extraButton = event.target.closest('[data-extra]');
+        if (extraButton) {
+          const concept = extraButton.closest('.concept');
+          const selected = extraButton.getAttribute('aria-pressed') !== 'true';
+          concept.querySelectorAll('[data-extra]').forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+          extraButton.setAttribute('aria-pressed', String(selected));
+          const label = extraButton.dataset.extraLabel;
+          const feedback = concept.querySelector('[data-flow-feedback]');
+          feedback.textContent = selected ? label + ' adicionado à rotina.' : label + ' removido da rotina.';
+          showToast(selected ? label + ' adicionado à rotina.' : label + ' removido da rotina.');
+          return;
+        }
+
+        const resetButton = event.target.closest('[data-reset]');
+        if (resetButton) {
+          const concept = resetButton.closest('.concept');
+          concept.querySelector('.study-list').innerHTML = concept.initialList;
+          concept.querySelectorAll('[data-extra]').forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+          concept.querySelector('[data-flow-feedback]').textContent = '';
+          updateCount(concept);
+          showToast('Demonstração reiniciada.');
+        }
+      });
+    }());
+  </script>
+</body>
+</html>

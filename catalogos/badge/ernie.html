@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>EstudoPro — Badges e rótulos de seção</title>
+<style>
+/* ============ tokens ============ */
+:root{
+  color-scheme:light;
+  --bg:#F7F7F5;
+  --surface:#FFFFFF;
+  --surface-2:#F1F1EE;
+  --surface-3:#E8E8E4;
+  --text:#1B1C1A;
+  --text-2:#5C5E5A;
+  --text-3:#74766F;
+  --line:rgba(24,26,22,.08);
+  --line-2:rgba(24,26,22,.13);
+  --focus:#2F6B4F;
+
+  --accent:#3F6B4F;   --accent-soft:rgba(63,107,79,.10);
+  --amber:#8A5D14;    --amber-soft:rgba(138,93,20,.10);
+  --clay:#9A4A3A;     --clay-soft:rgba(154,74,58,.10);
+  --slate:#47596A;    --slate-soft:rgba(71,89,106,.10);
+
+  --sh-1:0 1px 2px rgba(20,22,18,.05);
+  --sh-2:0 1px 2px rgba(20,22,18,.04), 0 14px 30px -20px rgba(20,22,18,.24);
+  --sh-3:0 10px 22px -18px rgba(20,22,18,.55);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#161719;
+  --surface:#1D1E21;
+  --surface-2:#24262A;
+  --surface-3:#2D3034;
+  --text:#E9E9E6;
+  --text-2:#A9ABA6;
+  --text-3:#8A8D87;
+  --line:rgba(255,255,255,.07);
+  --line-2:rgba(255,255,255,.13);
+  --focus:#9AC7AC;
+
+  --accent:#8FC0A0;   --accent-soft:rgba(143,192,160,.13);
+  --amber:#DDB173;    --amber-soft:rgba(221,177,115,.13);
+  --clay:#E09B8A;     --clay-soft:rgba(224,155,138,.13);
+  --slate:#A3B4C2;    --slate-soft:rgba(163,180,194,.13);
+
+  --sh-1:0 1px 2px rgba(0,0,0,.30);
+  --sh-2:0 1px 2px rgba(0,0,0,.22), 0 16px 32px -22px rgba(0,0,0,.70);
+  --sh-3:0 12px 24px -18px rgba(0,0,0,.85);
+}
+
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease,color .25s ease;
+}
+h1,h2,h3,p,ul{margin:0}
+ul{list-style:none;padding:0}
+b{font-weight:600;font-variant-numeric:tabular-nums}
+.ic{width:16px;height:16px;flex:none;display:block}
+.ic-sm{width:13px;height:13px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:8px;z-index:50;box-shadow:var(--sh-2)}
+.skip:focus{left:12px;top:12px}
+
+/* ============ topbar ============ */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(6px)){
+  .topbar{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px)}
+}
+.topbar-in{max-width:1060px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.brand-name{font-size:14.5px;font-weight:650;letter-spacing:-.01em;line-height:1.2}
+.brand-sub{font-size:12px;color:var(--text-3);line-height:1.3}
+
+.switch{position:relative;display:inline-flex;padding:2px;background:var(--surface-2);border-radius:9px;flex:none}
+.switch .thumb{position:absolute;top:2px;left:2px;width:78px;height:30px;border-radius:7px;background:var(--surface);box-shadow:var(--sh-1);transition:transform .26s cubic-bezier(.3,.8,.3,1)}
+[data-theme="dark"] .switch .thumb{transform:translateX(78px)}
+.switch button{position:relative;z-index:1;width:78px;height:30px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;color:var(--text-3);font:inherit;font-size:12.5px;font-weight:550;border-radius:7px;cursor:pointer;transition:color .2s}
+.switch button[aria-pressed="true"]{color:var(--text)}
+.switch button:hover{color:var(--text-2)}
+
+/* ============ intro + filtro ============ */
+h1{font-size:20px;font-weight:650;letter-spacing:-.02em;margin-top:34px}
+.lede{font-size:14px;color:var(--text-2);margin-top:6px;max-width:62ch}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:20px 0 4px}
+.filters .lbl{font-size:12.5px;color:var(--text-3);margin-right:8px}
+.filters button{border:0;background:none;font:inherit;font-size:13px;color:var(--text-2);padding:7px 11px;border-radius:7px;cursor:pointer;transition:background-color .18s,color .18s}
+.filters button:hover{background:var(--surface-2);color:var(--text)}
+.filters button[aria-pressed="true"]{background:var(--surface-2);color:var(--text);font-weight:600}
+
+/* ============ seção de design ============ */
+.design{margin-top:46px}
+.design-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.design-head .idx{font-size:11.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.design-head h2{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.design-head .note{font-size:13px;color:var(--text-3)}
+
+/* ============ estrutura compartilhada ============ */
+.sec-label{display:flex;align-items:center;gap:10px}
+.sec-label h3{font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--text)}
+.sec-meta{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+
+.row{display:grid;gap:10px 18px;align-items:center;padding:13px 16px;transition:background-color .18s}
+.r-main{min-width:0}
+.r-title{font-size:14px;font-weight:550;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-sub{font-size:12px;color:var(--text-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-prog{display:flex;align-items:center;gap:9px;min-width:0}
+.pct{font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+.icon-btn{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:7px;background:transparent;color:var(--text-3);cursor:pointer;transition:background-color .18s,color .18s}
+.icon-btn:hover{background:var(--surface-3);color:var(--text)}
+.icon-btn:active{transform:translateY(.5px)}
+.row[hidden],.group[hidden],.empty[hidden]{display:none!important}
+.empty{font-size:13px;color:var(--text-3);padding:18px 16px}
+.bump{animation:bump .42s cubic-bezier(.3,.9,.3,1)}
+@keyframes bump{0%{transform:translateY(0)}35%{transform:translateY(-2px);color:var(--accent)}100%{transform:translateY(0)}}
+
+/* estados -> cor */
+[data-state="dominado"],[data-status="dominado"]{--sc:var(--accent);--sc-soft:var(--accent-soft)}
+[data-state="em-andamento"],[data-status="em-andamento"]{--sc:var(--amber);--sc-soft:var(--amber-soft)}
+[data-state="revisar"],[data-status="revisar"]{--sc:var(--clay);--sc-soft:var(--clay-soft)}
+[data-state="a-iniciar"],[data-status="a-iniciar"]{--sc:var(--text-3);--sc-soft:var(--surface-3)}
+
+.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px}
+.legend-t{font-size:11.5px;color:var(--text-3);margin-right:2px}
+
+/* preenchimento animado */
+.fill{width:0}
+.in .fill{width:var(--v);transition:width .85s cubic-bezier(.2,.75,.2,1)}
+.ring-f{stroke-dasharray:0 100}
+.in .ring-f{stroke-dasharray:var(--v) 100;transition:stroke-dasharray .95s cubic-bezier(.2,.75,.2,1)}
+
+/* =========================================================
+   01 · GRAFITE — hairline + sombra difusa, badge com ponto
+   ========================================================= */
+.d-grafite .specimen{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh-2);overflow:hidden}
+.d-grafite .group + .group{border-top:1px solid var(--line)}
+.d-grafite .sec-label{padding:14px 16px 10px}
+.d-grafite .list .row + .row{border-top:1px solid var(--line)}
+.d-grafite .row:hover{background:var(--surface-2)}
+.d-grafite .row{grid-template-columns:minmax(0,1.5fr) auto minmax(110px,1fr) minmax(0,auto) 30px;grid-template-areas:"main status prog count act"}
+.d-grafite .r-main{grid-area:main}.d-grafite .r-status{grid-area:status}
+.d-grafite .r-prog{grid-area:prog}.d-grafite .r-count{grid-area:count}.d-grafite .icon-btn{grid-area:act}
+
+.badge{display:inline-flex;align-items:center;gap:6px;height:23px;padding:0 9px;border:0;border-radius:6px;
+  background:var(--sc-soft);color:var(--sc);font:inherit;font-size:12px;font-weight:600;letter-spacing:0;
+  white-space:nowrap;cursor:pointer;transition:filter .18s,transform .12s}
+.badge:hover{filter:brightness(.97)}
+[data-theme="dark"] .badge:hover{filter:brightness(1.12)}
+.badge:active{transform:translateY(.5px)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.badge-static{cursor:default}
+.badge-static:hover{filter:none}
+
+.bar{position:relative;flex:1;height:4px;border-radius:99px;background:var(--surface-3);overflow:hidden;min-width:60px}
+.bar .fill{display:block;height:100%;border-radius:99px;background:var(--sc)}
+.r-count{font-size:12.5px;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.r-count b{color:var(--text);font-weight:600}
+.r-count .sep{color:var(--text-3);margin:0 6px}
+.d-grafite .legend{border-top:1px solid var(--line);background:var(--surface-2)}
+
+/* =========================================================
+   02 · TRILHA — barra segmentada, marcador em anel, stats
+   ========================================================= */
+.d-trilha .specimen{background:var(--surface);border-radius:8px;box-shadow:var(--sh-2);overflow:hidden}
+.d-trilha .group + .group{border-top:1px solid var(--line)}
+.d-trilha .sec-label{padding:15px 16px 11px}
+.d-trilha .sec-label::before{content:"";width:2px;height:13px;border-radius:2px;background:var(--sc,var(--accent));flex:none}
+.d-trilha .list .row + .row{border-top:1px solid var(--line)}
+.d-trilha .row:hover{background:var(--surface-2)}
+.d-trilha .row{grid-template-columns:minmax(0,1.4fr) auto minmax(104px,.9fr) auto 30px;grid-template-areas:"main status prog stats act"}
+.d-trilha .r-main{grid-area:main}.d-trilha .r-status{grid-area:status}
+.d-trilha .r-prog{grid-area:prog}.d-trilha .stats{grid-area:stats}.d-trilha .icon-btn{grid-area:act}
+
+.mark{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:550;color:var(--sc);white-space:nowrap;background:none;border:0;padding:2px 0;font-family:inherit;cursor:pointer}
+.mark svg{width:13px;height:13px;flex:none;overflow:visible}
+.mark .ring-bg{fill:none;stroke:var(--line-2);stroke-width:2.4}
+.mark .ring-arc{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:var(--arc) 100;transform:rotate(-90deg);transform-origin:50% 50%}
+.mark[data-state="dominado"]{--arc:100}
+.mark[data-state="em-andamento"]{--arc:55}
+.mark[data-state="revisar"]{--arc:78}
+.mark[data-state="a-iniciar"]{--arc:14}
+
+.segs{position:relative;flex:1;height:6px;border-radius:2px;background:var(--surface-3);overflow:hidden;min-width:56px}
+.segs .fill{background-color:var(--sc);background-image:repeating-linear-gradient(90deg,transparent 0 6px,var(--surface) 6px 8px)}
+.stats{display:flex;align-items:stretch}
+.stat{display:flex;flex-direction:column;gap:1px;min-width:52px}
+.stat b{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--text)}
+.stat span{font-size:11px;color:var(--text-3);line-height:1.2}
+.stat + .stat{border-left:1px solid var(--line);padding-left:13px;margin-left:13px}
+.d-trilha .legend{border-top:1px solid var(--line);gap:14px}
+
+/* =========================================================
+   03 · PAPEL — sem bordas e sem sombra, só tom de fundo
+   ========================================================= */
+.d-papel .specimen{background:var(--surface);border-radius:6px;overflow:hidden}
+.d-papel .group + .group{margin-top:4px}
+.d-papel .sec-label{padding:16px 16px 8px}
+.d-papel .sec-label::before{content:"";width:6px;height:6px;border-radius:1.5px;background:var(--sc,var(--accent));flex:none}
+.d-papel .sec-label h3{color:var(--text-2);font-weight:600;font-size:12.5px}
+.d-papel .row{border-radius:5px}
+.d-papel .row:hover{background:var(--surface-2)}
+.d-papel .row{grid-template-columns:minmax(0,1.4fr) auto minmax(104px,.9fr) minmax(0,auto) 30px;grid-template-areas:"main status prog count act"}
+.d-papel .r-main{grid-area:main}.d-papel .r-status{grid-area:status}
+.d-papel .r-prog{grid-area:prog}.d-papel .r-count{grid-area:count}.d-papel .icon-btn{grid-area:act}
+
+.d-papel .badge{background:var(--sc-soft);color:var(--sc);border-radius:5px;gap:5px;padding:0 8px 0 7px}
+.d-papel .badge .ic{width:12px;height:12px}
+.d-papel .bar{height:3px;background:color-mix(in srgb,var(--text) 8%,transparent)}
+.d-papel .r-count{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.d-papel .ci{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.d-papel .ci .ic{color:var(--text-3)}
+.d-papel .ci b{color:var(--text);font-weight:600}
+.d-papel .legend{border-top:1px solid var(--line);margin-top:6px}
+.d-papel .icon-btn:hover{background:var(--surface-3)}
+
+/* =========================================================
+   04 · CAMADA — elevação por degraus de fundo, rótulo fixo
+   ========================================================= */
+.d-camada .specimen{background:var(--surface);border-radius:12px;box-shadow:var(--sh-2);overflow:hidden}
+.d-camada [data-scroller]{max-height:452px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.d-camada .sec-label{position:sticky;top:0;z-index:2;background:var(--surface-2);padding:13px 16px 11px;transition:box-shadow .2s}
+.d-camada [data-scroller].scrolled .sec-label{box-shadow:0 8px 14px -12px rgba(0,0,0,.6)}
+.d-camada .sec-label h3{font-size:12.5px}
+.d-camada .list .row + .row{border-top:1px solid var(--line)}
+.d-camada .row:hover{background:var(--surface-2)}
+.d-camada .row{grid-template-columns:minmax(0,1.4fr) auto auto auto 30px;grid-template-areas:"main status prog count act"}
+.d-camada .r-main{grid-area:main}.d-camada .r-status{grid-area:status}
+.d-camada .r-prog{grid-area:prog;justify-content:flex-end}.d-camada .stats{grid-area:count}.d-camada .icon-btn{grid-area:act}
+.d-camada .row:focus-within{background:var(--surface-2)}
+.d-camada .icon-btn:focus-visible,.d-camada .badge:focus-visible,.d-camada .mark:focus-visible{outline-offset:-2px}
+
+.d-camada .badge{background:var(--sc-soft);color:var(--sc);border-radius:4px;padding:0 9px 0 10px;box-shadow:inset 2px 0 0 var(--sc)}
+.ring{position:relative;width:34px;height:34px;flex:none;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:34px;height:34px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:3}
+.ring .ring-t{stroke:var(--surface-3)}
+.ring .ring-f{stroke:var(--sc);stroke-linecap:round}
+.ring-num{font-size:10.5px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.d-camada .stats{display:flex;gap:20px}
+.d-camada .stat{min-width:0}
+.d-camada .stat b{display:block;font-size:15px}
+.d-camada .legend{border-top:1px solid var(--line);background:var(--surface-2)}
+
+/* ============ responsivo ============ */
+@media (max-width:820px){
+  .d-grafite .row,.d-trilha .row,.d-papel .row,.d-camada .row{
+    grid-template-columns:minmax(0,1fr) auto 30px;
+    grid-template-areas:"main status act" "prog prog prog" "count count count";
+    row-gap:11px;padding:14px}
+  .r-prog{justify-content:flex-start}
+  .d-camada .r-prog{justify-content:flex-start}
+  .r-count{white-space:normal}
+  .d-camada .stats{gap:22px}
+  .pct{min-width:0}
+}
+@media (max-width:520px){
+  .brand-sub{display:none}
+  .switch button{width:44px;font-size:0;gap:0}
+  .switch .thumb{width:44px}
+  [data-theme="dark"] .switch .thumb{transform:translateX(44px)}
+  .switch .ic{width:17px;height:17px}
+  .stat b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .fill{width:var(--v)}
+  .ring-f{stroke-dasharray:var(--v) 100}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-half" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 4.2 2.9 18a1.6 1.6 0 0 0 1.4 2.4h15.4a1.6 1.6 0 0 0 1.4-2.4L13.4 4.2a1.6 1.6 0 0 0-2.8 0Z"/><path d="M12 9.5v4"/><path d="M12 16.8h.01"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3.2"/><path d="M8.5 12h7"/></symbol>
+  <symbol id="i-questions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="7.5" width="12.5" height="13" rx="2.2"/><path d="M7.5 4.2h11A2.3 2.3 0 0 1 20.8 6.5v10.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 12a8.4 8.4 0 1 1-2.6-6.1"/><path d="M20.6 3.6v5.2h-5.2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8.5 4.6L12 12.2 3.5 7.6 12 3Z"/><path d="m4 12.4 8 4.3 8-4.3"/><path d="m4 16.8 8 4.3 8-4.3"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
+      <div>
+        <p class="brand-name">EstudoPro</p>
+        <p class="brand-sub">Badges e rótulos de seção</p>
+      </div>
+    </div>
+    <div class="switch" role="group" aria-label="Tema de cores">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-theme-set="light" aria-pressed="true"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-sun"/></svg>Claro</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-moon"/></svg>Escuro</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="conteudo">
+  <h1>Quatro direções para status, contadores e rótulos</h1>
+  <p class="lede">Cada bloco abaixo é uma tela de estudos completa. Clique em um status para percorrer os estados e no ícone de revisão para incrementar contadores e progresso.</p>
+
+  <div class="filters" role="group" aria-label="Filtrar matérias por status">
+    <span class="lbl">Filtrar</span>
+    <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-filter="em-andamento" aria-pressed="false">Em andamento</button>
+    <button type="button" data-filter="revisar" aria-pressed="false">Precisa revisar</button>
+    <button type="button" data-filter="a-iniciar" aria-pressed="false">A iniciar</button>
+    <button type="button" data-filter="dominado" aria-pressed="false">Dominado</button>
+  </div>
+
+  <!-- ==================== 01 GRAFITE ==================== -->
+  <section class="design d-grafite" aria-labelledby="d1">
+    <div class="design-head">
+      <span class="idx">01</span>
+      <h2 id="d1">Grafite</h2>
+      <span class="note">Hairline de 1px, elevação por sombra difusa, badge com ponto de estado.</span>
+    </div>
+
+    <div class="specimen">
+      <div class="group">
+        <div class="sec-label">
+          <h3>Hoje</h3><span class="sec-rule"></span><span class="sec-meta">6 matérias · 2h40 planejadas</span>
+        </div>
+        <ul class="list">
+          <li class="row" data-status="dominado">
+            <div class="r-main"><p class="r-title">Biologia</p><p class="r-sub">Citologia · 24 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="dominado" data-cycle aria-label="Status: Dominado. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">Dominado</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="100" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Biologia"><span class="fill" style="--v:100%"></span></div><span class="pct" data-pct>100%</span></div>
+            <p class="r-count"><b data-out="questoes">214</b> questões<span class="sep">·</span><b data-out="cards">58</b> cards<span class="sep">·</span><b data-out="revisoes">31</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Biologia"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">História do Brasil</p><p class="r-sub">Brasil Império · 20 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="64" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de História do Brasil"><span class="fill" style="--v:64%"></span></div><span class="pct" data-pct>64%</span></div>
+            <p class="r-count"><b data-out="questoes">128</b> questões<span class="sep">·</span><b data-out="cards">34</b> cards<span class="sep">·</span><b data-out="revisoes">12</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de História do Brasil"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">Física</p><p class="r-sub">Cinemática · 16 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="38" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Física"><span class="fill" style="--v:38%"></span></div><span class="pct" data-pct>38%</span></div>
+            <p class="r-count"><b data-out="questoes">76</b> questões<span class="sep">·</span><b data-out="cards">22</b> cards<span class="sep">·</span><b data-out="revisoes">6</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Física"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="revisar">
+            <div class="r-main"><p class="r-title">Matemática</p><p class="r-sub">Funções · 18 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">Precisa revisar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="52" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Matemática"><span class="fill" style="--v:52%"></span></div><span class="pct" data-pct>52%</span></div>
+            <p class="r-count"><b data-out="questoes">163</b> questões<span class="sep">·</span><b data-out="cards">41</b> cards<span class="sep">·</span><b data-out="revisoes">9</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Matemática"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="a-iniciar">
+            <div class="r-main"><p class="r-title">Química</p><p class="r-sub">Ligações químicas · 14 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">A iniciar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="8" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Química"><span class="fill" style="--v:8%"></span></div><span class="pct" data-pct>8%</span></div>
+            <p class="r-count"><b data-out="questoes">12</b> questões<span class="sep">·</span><b data-out="cards">6</b> cards<span class="sep">·</span><b data-out="revisoes">0</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Química"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">Redação</p><p class="r-sub">Dissertação · 8 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="45" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Redação"><span class="fill" style="--v:45%"></span></div><span class="pct" data-pct>45%</span></div>
+            <p class="r-count"><b data-out="questoes">18</b> questões<span class="sep">·</span><b data-out="cards">9</b> cards<span class="sep">·</span><b data-out="revisoes">4</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Redação"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+        </ul>
+        <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+      </div>
+
+      <div class="group">
+        <div class="sec-label">
+          <h3>Revisão espaçada</h3><span class="sec-rule"></span><span class="sec-meta">2 matérias</span>
+        </div>
+        <ul class="list">
+          <li class="row" data-status="revisar">
+            <div class="r-main"><p class="r-title">Genética</p><p class="r-sub">Herança mendeliana · 12 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">Precisa revisar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="72" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Genética"><span class="fill" style="--v:72%"></span></div><span class="pct" data-pct>72%</span></div>
+            <p class="r-count"><b data-out="questoes">96</b> questões<span class="sep">·</span><b data-out="cards">27</b> cards<span class="sep">·</span><b data-out="revisoes">18</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Genética"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="a-iniciar">
+            <div class="r-main"><p class="r-title">Termodinâmica</p><p class="r-sub">Gases ideais · 9 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><span class="dot" aria-hidden="true"></span><span class="badge-txt">A iniciar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="15" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Termodinâmica"><span class="fill" style="--v:15%"></span></div><span class="pct" data-pct>15%</span></div>
+            <p class="r-count"><b data-out="questoes">24</b> questões<span class="sep">·</span><b data-out="cards">8</b> cards<span class="sep">·</span><b data-out="revisoes">2</b> revisões</p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Termodinâmica"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+        </ul>
+        <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+      </div>
+
+      <div class="legend">
+        <span class="legend-t">Estados</span>
+        <span class="badge badge-static" data-state="a-iniciar"><span class="dot" aria-hidden="true"></span>A iniciar</span>
+        <span class="badge badge-static" data-state="em-andamento"><span class="dot" aria-hidden="true"></span>Em andamento</span>
+        <span class="badge badge-static" data-state="revisar"><span class="dot" aria-hidden="true"></span>Precisa revisar</span>
+        <span class="badge badge-static" data-state="dominado"><span class="dot" aria-hidden="true"></span>Dominado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02 TRILHA ==================== -->
+  <section class="design d-trilha" aria-labelledby="d2">
+    <div class="design-head">
+      <span class="idx">02</span>
+      <h2 id="d2">Trilha</h2>
+      <span class="note">Progresso segmentado, marcador em anel e contadores em blocos numéricos.</span>
+    </div>
+
+    <div class="specimen">
+      <div class="group">
+        <div class="sec-label" style="--sc:var(--accent)">
+          <h3>Hoje</h3><span class="sec-rule"></span><span class="sec-meta">6 matérias · 2h40 planejadas</span>
+        </div>
+        <ul class="list">
+          <li class="row" data-status="dominado">
+            <div class="r-main"><p class="r-title">Biologia</p><p class="r-sub">Citologia · 24 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="dominado" data-cycle aria-label="Status: Dominado. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">Dominado</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="100" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Biologia"><span class="fill" style="--v:100%"></span></div><span class="pct" data-pct>100%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">214</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">58</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">31</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Biologia"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">História do Brasil</p><p class="r-sub">Brasil Império · 20 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="64" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de História do Brasil"><span class="fill" style="--v:64%"></span></div><span class="pct" data-pct>64%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">128</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">34</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">12</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de História do Brasil"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">Física</p><p class="r-sub">Cinemática · 16 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="38" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Física"><span class="fill" style="--v:38%"></span></div><span class="pct" data-pct>38%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">76</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">22</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">6</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Física"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="revisar">
+            <div class="r-main"><p class="r-title">Matemática</p><p class="r-sub">Funções · 18 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">Precisa revisar</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="52" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Matemática"><span class="fill" style="--v:52%"></span></div><span class="pct" data-pct>52%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">163</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">41</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">9</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Matemática"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="a-iniciar">
+            <div class="r-main"><p class="r-title">Química</p><p class="r-sub">Ligações químicas · 14 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">A iniciar</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="8" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Química"><span class="fill" style="--v:8%"></span></div><span class="pct" data-pct>8%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">12</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">6</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">0</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Química"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">Redação</p><p class="r-sub">Dissertação · 8 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="45" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Redação"><span class="fill" style="--v:45%"></span></div><span class="pct" data-pct>45%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">18</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">9</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">4</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Redação"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+        </ul>
+        <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+      </div>
+
+      <div class="group">
+        <div class="sec-label" style="--sc:var(--slate)">
+          <h3>Revisão espaçada</h3><span class="sec-rule"></span><span class="sec-meta">2 matérias</span>
+        </div>
+        <ul class="list">
+          <li class="row" data-status="revisar">
+            <div class="r-main"><p class="r-title">Genética</p><p class="r-sub">Herança mendeliana · 12 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">Precisa revisar</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="72" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Genética"><span class="fill" style="--v:72%"></span></div><span class="pct" data-pct>72%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">96</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">27</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">18</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Genética"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="a-iniciar">
+            <div class="r-main"><p class="r-title">Termodinâmica</p><p class="r-sub">Gases ideais · 9 assuntos</p></div>
+            <div class="r-status"><button type="button" class="mark" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg><span class="badge-txt">A iniciar</span></button></div>
+            <div class="r-prog"><div class="segs" data-prog data-v="15" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Termodinâmica"><span class="fill" style="--v:15%"></span></div><span class="pct" data-pct>15%</span></div>
+            <div class="stats">
+              <div class="stat"><b data-out="questoes">24</b><span>questões</span></div>
+              <div class="stat"><b data-out="cards">8</b><span>cards</span></div>
+              <div class="stat"><b data-out="revisoes">2</b><span>revisões</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Termodinâmica"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+        </ul>
+        <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+      </div>
+
+      <div class="legend">
+        <span class="legend-t">Estados</span>
+        <span class="mark" data-state="a-iniciar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg>A iniciar</span>
+        <span class="mark" data-state="em-andamento"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg>Em andamento</span>
+        <span class="mark" data-state="revisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg>Precisa revisar</span>
+        <span class="mark" data-state="dominado"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring-bg" cx="12" cy="12" r="9" pathLength="100"/><circle class="ring-arc" cx="12" cy="12" r="9" pathLength="100"/></svg>Dominado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03 PAPEL ==================== -->
+  <section class="design d-papel" aria-labelledby="d3">
+    <div class="design-head">
+      <span class="idx">03</span>
+      <h2 id="d3">Papel</h2>
+      <span class="note">Sem bordas e sem sombra: só diferença de tom, ícone no badge e contadores inline.</span>
+    </div>
+
+    <div class="specimen">
+      <div class="group">
+        <div class="sec-label" style="--sc:var(--accent)">
+          <h3>Hoje</h3><span class="sec-rule"></span><span class="sec-meta">6 matérias · 2h40 planejadas</span>
+        </div>
+        <ul class="list">
+          <li class="row" data-status="dominado">
+            <div class="r-main"><p class="r-title">Biologia</p><p class="r-sub">Citologia · 24 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="dominado" data-cycle aria-label="Status: Dominado. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span class="badge-txt">Dominado</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="100" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Biologia"><span class="fill" style="--v:100%"></span></div><span class="pct" data-pct>100%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">214</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">58</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">31</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Biologia"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">História do Brasil</p><p class="r-sub">Brasil Império · 20 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-half"/></svg><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="64" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de História do Brasil"><span class="fill" style="--v:64%"></span></div><span class="pct" data-pct>64%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">128</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">34</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">12</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de História do Brasil"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">Física</p><p class="r-sub">Cinemática · 16 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-half"/></svg><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="38" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Física"><span class="fill" style="--v:38%"></span></div><span class="pct" data-pct>38%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">76</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">22</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">6</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Física"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="revisar">
+            <div class="r-main"><p class="r-title">Matemática</p><p class="r-sub">Funções · 18 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span class="badge-txt">Precisa revisar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="52" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Matemática"><span class="fill" style="--v:52%"></span></div><span class="pct" data-pct>52%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">163</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">41</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">9</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Matemática"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="a-iniciar">
+            <div class="r-main"><p class="r-title">Química</p><p class="r-sub">Ligações químicas · 14 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-dash"/></svg><span class="badge-txt">A iniciar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="8" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Química"><span class="fill" style="--v:8%"></span></div><span class="pct" data-pct>8%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">12</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">6</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">0</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Química"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="em-andamento">
+            <div class="r-main"><p class="r-title">Redação</p><p class="r-sub">Dissertação · 8 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-half"/></svg><span class="badge-txt">Em andamento</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="45" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Redação"><span class="fill" style="--v:45%"></span></div><span class="pct" data-pct>45%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">18</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">9</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">4</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Redação"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+        </ul>
+        <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+      </div>
+
+      <div class="group">
+        <div class="sec-label" style="--sc:var(--slate)">
+          <h3>Revisão espaçada</h3><span class="sec-rule"></span><span class="sec-meta">2 matérias</span>
+        </div>
+        <ul class="list">
+          <li class="row" data-status="revisar">
+            <div class="r-main"><p class="r-title">Genética</p><p class="r-sub">Herança mendeliana · 12 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span class="badge-txt">Precisa revisar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="72" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Genética"><span class="fill" style="--v:72%"></span></div><span class="pct" data-pct>72%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">96</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">27</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">18</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Genética"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+          <li class="row" data-status="a-iniciar">
+            <div class="r-main"><p class="r-title">Termodinâmica</p><p class="r-sub">Gases ideais · 9 assuntos</p></div>
+            <div class="r-status"><button type="button" class="badge" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><svg class="ic" aria-hidden="true"><use href="#i-dash"/></svg><span class="badge-txt">A iniciar</span></button></div>
+            <div class="r-prog"><div class="bar" data-prog data-v="15" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Termodinâmica"><span class="fill" style="--v:15%"></span></div><span class="pct" data-pct>15%</span></div>
+            <p class="r-count">
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-questions"/></svg><b data-out="questoes">24</b> questões</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-cards"/></svg><b data-out="cards">8</b> cards</span>
+              <span class="ci"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg><b data-out="revisoes">2</b> revisões</span>
+            </p>
+            <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Termodinâmica"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          </li>
+        </ul>
+        <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+      </div>
+
+      <div class="legend">
+        <span class="legend-t">Estados</span>
+        <span class="badge badge-static" data-state="a-iniciar"><svg class="ic" aria-hidden="true"><use href="#i-dash"/></svg>A iniciar</span>
+        <span class="badge badge-static" data-state="em-andamento"><svg class="ic" aria-hidden="true"><use href="#i-half"/></svg>Em andamento</span>
+        <span class="badge badge-static" data-state="revisar"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Precisa revisar</span>
+        <span class="badge badge-static" data-state="dominado"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Dominado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04 CAMADA ==================== -->
+  <section class="design d-camada" aria-labelledby="d4">
+    <div class="design-head">
+      <span class="idx">04</span>
+      <h2 id="d4">Camada</h2>
+      <span class="note">Degraus de fundo, anel de progresso, rótulo de seção fixo ao rolar a lista.</span>
+    </div>
+
+    <div class="specimen">
+      <div data-scroller>
+        <div class="group">
+          <div class="sec-label">
+            <h3>Hoje</h3><span class="sec-rule"></span><span class="sec-meta">6 matérias · 2h40 planejadas</span>
+          </div>
+          <ul class="list">
+            <li class="row" data-status="dominado">
+              <div class="r-main"><p class="r-title">Biologia</p><p class="r-sub">Citologia · 24 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="dominado" data-cycle aria-label="Status: Dominado. Alterar status"><span class="badge-txt">Dominado</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="100" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Biologia"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:100"/></svg><span class="ring-num" data-ring-num>100</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">214</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">58</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">31</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Biologia"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+            <li class="row" data-status="em-andamento">
+              <div class="r-main"><p class="r-title">História do Brasil</p><p class="r-sub">Brasil Império · 20 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><span class="badge-txt">Em andamento</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="64" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de História do Brasil"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:64"/></svg><span class="ring-num" data-ring-num>64</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">128</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">34</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">12</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de História do Brasil"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+            <li class="row" data-status="em-andamento">
+              <div class="r-main"><p class="r-title">Física</p><p class="r-sub">Cinemática · 16 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><span class="badge-txt">Em andamento</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="38" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Física"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:38"/></svg><span class="ring-num" data-ring-num>38</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">76</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">22</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">6</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Física"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+            <li class="row" data-status="revisar">
+              <div class="r-main"><p class="r-title">Matemática</p><p class="r-sub">Funções · 18 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><span class="badge-txt">Precisa revisar</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="52" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Matemática"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:52"/></svg><span class="ring-num" data-ring-num>52</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">163</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">41</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">9</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Matemática"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+            <li class="row" data-status="a-iniciar">
+              <div class="r-main"><p class="r-title">Química</p><p class="r-sub">Ligações químicas · 14 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><span class="badge-txt">A iniciar</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="8" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Química"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:8"/></svg><span class="ring-num" data-ring-num>8</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">12</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">6</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">0</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Química"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+            <li class="row" data-status="em-andamento">
+              <div class="r-main"><p class="r-title">Redação</p><p class="r-sub">Dissertação · 8 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="em-andamento" data-cycle aria-label="Status: Em andamento. Alterar status"><span class="badge-txt">Em andamento</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="45" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Redação"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:45"/></svg><span class="ring-num" data-ring-num>45</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">18</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">9</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">4</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Redação"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+          </ul>
+          <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+        </div>
+
+        <div class="group">
+          <div class="sec-label">
+            <h3>Revisão espaçada</h3><span class="sec-rule"></span><span class="sec-meta">2 matérias</span>
+          </div>
+          <ul class="list">
+            <li class="row" data-status="revisar">
+              <div class="r-main"><p class="r-title">Genética</p><p class="r-sub">Herança mendeliana · 12 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="revisar" data-cycle aria-label="Status: Precisa revisar. Alterar status"><span class="badge-txt">Precisa revisar</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="72" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Genética"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:72"/></svg><span class="ring-num" data-ring-num>72</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">96</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">27</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">18</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Genética"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+            <li class="row" data-status="a-iniciar">
+              <div class="r-main"><p class="r-title">Termodinâmica</p><p class="r-sub">Gases ideais · 9 assuntos</p></div>
+              <div class="r-status"><button type="button" class="badge" data-state="a-iniciar" data-cycle aria-label="Status: A iniciar. Alterar status"><span class="badge-txt">A iniciar</span></button></div>
+              <div class="r-prog"><div class="ring" data-prog data-v="15" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de Termodinâmica"><svg viewBox="0 0 34 34" aria-hidden="true"><circle class="ring-t" cx="17" cy="17" r="14.5" pathLength="100"/><circle class="ring-f" cx="17" cy="17" r="14.5" pathLength="100" style="--v:15"/></svg><span class="ring-num" data-ring-num>15</span></div></div>
+              <div class="stats">
+                <div class="stat"><b data-out="questoes">24</b><span>questões</span></div>
+                <div class="stat"><b data-out="cards">8</b><span>cards</span></div>
+                <div class="stat"><b data-out="revisoes">2</b><span>revisões</span></div>
+              </div>
+              <button type="button" class="icon-btn" data-review aria-label="Registrar revisão de Termodinâmica"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </li>
+          </ul>
+          <p class="empty" hidden>Nenhuma matéria neste filtro.</p>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-t">Estados</span>
+        <span class="badge badge-static" data-state="a-iniciar">A iniciar</span>
+        <span class="badge badge-static" data-state="em-andamento">Em andamento</span>
+        <span class="badge badge-static" data-state="revisar">Precisa revisar</span>
+        <span class="badge badge-static" data-state="dominado">Dominado</span>
+      </div>
+    </div>
+  </section>
+
+  <p style="font-size:12px;color:var(--text-3);margin-top:40px">Protótipo estático com dados fictícios. Role a lista do bloco 04 para ver o rótulo de seção fixar.</p>
+</main>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var KEY = 'estudopro:tema';
+
+  /* ---------- tema ---------- */
+  function setTheme(t){
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY, t); } catch(e){}
+    document.querySelectorAll('[data-theme-set]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === t));
+    });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch(e){}
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+  document.querySelectorAll('[data-theme-set]').forEach(function(b){
+    b.addEventListener('click', function(){ setTheme(b.getAttribute('data-theme-set')); });
+  });
+
+  /* ---------- estados ---------- */
+  var STATES = [
+    { k:'a-iniciar',     t:'A iniciar' },
+    { k:'em-andamento',  t:'Em andamento' },
+    { k:'revisar',       t:'Precisa revisar' },
+    { k:'dominado',      t:'Dominado' }
+  ];
+
+  /* ---------- filtro ---------- */
+  var filter = 'todas';
+  function applyFilter(){
+    document.querySelectorAll('.group').forEach(function(g){
+      var shown = 0;
+      g.querySelectorAll('.row').forEach(function(r){
+        var ok = filter === 'todas' || r.getAttribute('data-status') === filter;
+        r.hidden = !ok;
+        if (ok) shown++;
+      });
+      g.hidden = shown === 0;
+      var empty = g.querySelector('.empty');
+      if (empty) empty.hidden = shown !== 0;
+    });
+  }
+  document.querySelectorAll('[data-filter]').forEach(function(b){
+    b.addEventListener('click', function(){
+      filter = b.getAttribute('data-filter');
+      document.querySelectorAll('[data-filter]').forEach(function(o){
+        o.setAttribute('aria-pressed', String(o === b));
+      });
+      applyFilter();
+    });
+  });
+
+  /* ---------- clique em status ---------- */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-cycle]');
+    if (!btn) return;
+    var cur = btn.getAttribute('data-state');
+    var i = STATES.findIndex(function(s){ return s.k === cur; });
+    var next = STATES[(i + 1) % STATES.length];
+    btn.setAttribute('data-state', next.k);
+    var txt = btn.querySelector('.badge-txt');
+    if (txt) txt.textContent = next.t;
+    btn.setAttribute('aria-label', 'Status: ' + next.t + '. Alterar status.');
+    var row = btn.closest('.row');
+    if (row){
+      row.setAttribute('data-status', next.k);
+      applyFilter();
+    }
+  });
+
+  /* ---------- registrar revisão ---------- */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-review]');
+    if (!btn) return;
+    var row = btn.closest('.row');
+    if (!row) return;
+
+    var out = row.querySelector('[data-out="revisoes"]');
+    if (out){
+      out.textContent = String(Number(out.textContent) + 1);
+      out.classList.remove('bump');
+      void out.offsetWidth;
+      out.classList.add('bump');
+    }
+
+    var prog = row.querySelector('[data-prog]');
+    if (prog){
+      var v = Math.min(100, Number(prog.getAttribute('data-v')) + 2);
+      prog.setAttribute('data-v', v);
+      prog.setAttribute('aria-valuenow', v);
+      var fill = prog.querySelector('.fill');
+      if (fill) fill.style.setProperty('--v', v + '%');
+      var arc = prog.querySelector('.ring-f');
+      if (arc) arc.style.setProperty('--v', v);
+      var pct = row.querySelector('[data-pct]');
+      if (pct) pct.textContent = v + '%';
+      var rn = row.querySelector('[data-ring-num]');
+      if (rn) rn.textContent = String(v);
+    }
+  });
+
+  /* ---------- revelar barras ao entrar na viewport ---------- */
+  var bars = document.querySelectorAll('[data-prog]');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    bars.forEach(function(b){ io.observe(b); });
+  } else {
+    bars.forEach(function(b){ b.classList.add('in'); });
+  }
+
+  /* ---------- sombra no rótulo fixo ---------- */
+  var scroller = document.querySelector('[data-scroller]');
+  if (scroller){
+    var onScroll = function(){ scroller.classList.toggle('scrolled', scroller.scrollTop > 4); };
+    scroller.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+  }
+})();
+</script>
+</body>
+</html>

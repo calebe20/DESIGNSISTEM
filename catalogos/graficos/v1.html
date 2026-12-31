@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F2EC" id="themeColor">
+<title>Galeria de Estudos · Painel de Progresso</title>
+<script>
+try {
+  const saved = localStorage.getItem('galeria-estudos-tema');
+  document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+    ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+} catch (_) {}
+</script>
+<style>
+:root {
+  color-scheme:light;
+  --bg:#f5f2ec; --paper:#fff; --wash:#faf8f4; --ink:#14161a; --secondary:#454b55; --muted:#626975;
+  --line:#e2ddd2; --rule:#eeeae3; --accent:#1f5fd6; --blue-tint:#eef4ff; --blue-line:#dbe6fc;
+  --c1:#2f6fed; --c2:#de5b32; --c3:#0e9468; --c4:#8a5cf0; --c5:#d28b0b; --c6:#0b8db5;
+  --h0:#ece8df; --h1:#dbe7ff; --h2:#a8c4fa; --h3:#638fe6; --h4:#2455b1;
+  --shadow:0 1px 2px #29241b08,0 12px 28px -18px #29241b35;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#0f1114; --paper:#16191e; --wash:#1c2128; --ink:#f2f0eb; --secondary:#c4c9d1; --muted:#a0a8b3;
+  --line:#343a43; --rule:#292e36; --accent:#9abaff; --blue-tint:#1b2940; --blue-line:#304566;
+  --c1:#739dff; --c2:#ff8155; --c3:#2fc996; --c4:#b195ff; --c5:#f0b429; --c6:#3ab9da;
+  --h0:#272d37; --h1:#253c64; --h2:#365da6; --h3:#5689e7; --h4:#93b6ff;
+  --shadow:0 1px 2px #0005,0 14px 32px -20px #000b;
+}
+* {box-sizing:border-box}
+html {scroll-padding-top:92px}
+body {margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,select {font:inherit;color:inherit}
+button {cursor:pointer}
+button:disabled {cursor:default;opacity:.4}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+[hidden] {display:none!important}
+.sr {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.num {font-variant-numeric:tabular-nums}
+.icon {width:17px;height:17px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.c0 {--series:var(--c1)} .c1 {--series:var(--c2)} .c2 {--series:var(--c3)}
+.c3 {--series:var(--c4)} .c4 {--series:var(--c5)} .c5 {--series:var(--c6)}
+
+.topbar {position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.topbar-in {width:min(100% - 48px,1180px);margin:auto;min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:14px 24px;padding:13px 0}
+.brand {display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark {display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--ink);color:var(--bg);font:27px/1 var(--serif);flex:none;padding-bottom:2px}
+.brand h1 {font:700 22px/1.1 var(--serif);letter-spacing:-.025em;margin:0}
+.brand p {color:var(--muted);font-size:11.5px;margin:4px 0 0}
+.filters {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.chip,.theme {border:1px solid var(--line);border-radius:999px;background:var(--paper);min-height:36px;padding:6px 12px;font-size:12px;font-weight:650;white-space:nowrap;color:var(--secondary);transition:border-color .16s,background .16s}
+.chip:hover,.theme:hover {border-color:var(--muted)}
+.chip[aria-pressed="true"] {color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.chip-count {margin-left:5px;opacity:.75;font-variant-numeric:tabular-nums}
+.theme {display:flex;align-items:center;gap:7px;color:var(--ink);margin-left:6px}
+.theme .icon {width:15px;height:15px}
+
+.gallery {width:min(100% - 48px,1180px);margin:0 auto;padding:24px 0 52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.card {min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:23px 26px;box-shadow:var(--shadow)}
+.wide {grid-column:1/-1}
+.gallery.single .compact {grid-column:1/-1;width:min(100%,680px);justify-self:center}
+.card-head {margin-bottom:16px}
+.ref {margin:0 0 6px;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10.5px;font-weight:750;letter-spacing:.105em;text-transform:uppercase}
+.ref-no {color:var(--accent);font-variant-numeric:tabular-nums}
+.ref-no::after {content:"";display:inline-block;width:13px;height:1px;vertical-align:middle;background:var(--line);margin-left:9px}
+.card h2 {font:600 clamp(26px,3vw,33px)/1.07 var(--serif);letter-spacing:-.035em;margin:0;text-wrap:balance}
+.lede {margin:6px 0 0;color:var(--secondary);font-size:13px}
+.controls-line {display:flex;align-items:center;justify-content:space-between;gap:9px 14px;flex-wrap:wrap}
+.segmented {display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--wash)}
+.segmented button {background:transparent;border:0;border-radius:6px;min-height:29px;padding:3px 10px;font-size:12px;font-weight:650;color:var(--secondary)}
+.segmented button:hover {color:var(--ink)}
+.segmented button[aria-pressed="true"] {color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--line),0 1px 3px #0001}
+.legend-inline {display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.legend-inline span {display:inline-flex;align-items:center;gap:6px}
+.key-fill {display:inline-block;width:15px;height:6px;border-radius:3px;background:var(--accent)}
+.key-goal {display:inline-block;width:0;height:12px;border-left:2px dashed var(--secondary)}
+
+.ranking {padding:25px 26px 16px}
+.rank-hero {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;margin-bottom:16px}
+.rank-hero h2 {font-size:clamp(34px,4vw,47px);line-height:1}
+.rank-hero .lede {margin-top:9px}
+.rank-kpi {min-width:190px;border:1px solid var(--blue-line);border-radius:12px;padding:10px 15px;background:linear-gradient(125deg,var(--blue-tint),var(--paper))}
+.rank-kpi-label {display:block;font-size:10px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.rank-kpi-value {display:block;font:600 33px/1.08 var(--serif);letter-spacing:-.045em;margin:2px 0}
+.rank-kpi-value small {font:600 14px/1 system-ui,sans-serif;letter-spacing:0;color:var(--secondary)}
+.rank-kpi-note {display:block;font-size:11px;color:var(--muted)}
+.rank-tools {margin-bottom:9px}
+.rank-grid {display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.2fr) 65px 16px;column-gap:14px;align-items:center}
+.rank-axis {min-height:25px;padding:0 2px;color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
+.axis-title {grid-column:2}
+.axis-ticks {grid-column:3;position:relative;height:18px}
+.axis-ticks span {position:absolute;left:var(--at);transform:translateX(-50%);white-space:nowrap}
+.axis-ticks span:first-child {transform:none}
+.axis-ticks span:last-child {transform:translateX(-100%)}
+.axis-total {grid-column:4;text-align:right}
+.rank-list {list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.rank-row {border-bottom:1px solid var(--rule)}
+.rank-row:last-child {border-bottom:0}
+.rank-button {width:100%;text-align:left;border:0;border-radius:6px;background:transparent;padding:8px 2px;min-height:52px}
+.rank-button:hover,.rank-button[aria-expanded="true"] {background:var(--wash)}
+.rank-index {font-size:11px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}
+.rank-name {display:block;font-size:13px;line-height:1.22;font-weight:720;overflow-wrap:anywhere}
+.rank-topic {display:block;margin-top:3px;color:var(--muted);font-size:11.5px;line-height:1.3;overflow-wrap:anywhere}
+.rank-track {position:relative;min-width:0;height:21px;border-right:1px solid var(--rule);background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:var(--grid-step) 100%}
+.rank-fill {position:absolute;left:0;top:5px;height:11px;width:var(--value);border-radius:0 3px 3px 0;background:var(--series);animation:grow .55s cubic-bezier(.2,.7,.3,1) both;transform-origin:left}
+@keyframes grow {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rank-goal {position:absolute;left:var(--goal);top:1px;bottom:1px;width:0;border-left:2px dashed var(--secondary)}
+.rank-goal::after {content:"";position:absolute;top:-1px;left:-4px;width:6px;height:2px;border-radius:2px;background:var(--secondary)}
+.rank-value {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2}
+.rank-value b {display:block;font-size:13px}
+.rank-value small {color:var(--muted);font-size:10.5px}
+.rank-chevron {color:var(--muted);width:15px;height:15px;transition:transform .16s}
+.rank-button[aria-expanded="true"] .rank-chevron {transform:rotate(180deg)}
+.rank-detail {padding:11px 12px 13px;margin:0 0 8px 38px;background:var(--wash);border-radius:8px}
+.rank-note {display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px;color:var(--secondary);font-size:12px}
+.topic-list {margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.topic-list li,.day-row {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(22px,1fr) auto;gap:9px;align-items:center;font-size:12px}
+.mini-track {height:6px;border-radius:4px;background:var(--line);overflow:hidden}
+.mini-track i {display:block;height:100%;width:var(--value);border-radius:inherit;background:var(--series)}
+
+.heat-card {background:linear-gradient(145deg,var(--paper) 65%,var(--wash))}
+.kpis {margin:0 0 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.kpi {padding:8px 12px 9px;min-width:0}
+.kpi:first-child {padding-left:0}
+.kpi + .kpi {border-left:1px solid var(--rule)}
+.kpi dt {color:var(--muted);font-size:10.5px;font-weight:650}
+.kpi dd {margin:2px 0 0;font-size:19px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi dd small {color:var(--muted);font-size:11px;font-weight:500}
+.heat-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);gap:19px;align-items:start}
+.heat-scroll {overflow-x:auto;padding:4px 4px 6px;scrollbar-color:var(--line) transparent}
+.heat-calendar {display:grid;grid-template-columns:32px repeat(18,minmax(25px,1fr));gap:4px;min-width:554px}
+.week,.weekdays {display:grid;grid-template-rows:18px repeat(7,25px);gap:4px;min-width:0}
+.month {font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;align-self:center}
+.weekdays span {font-size:10.5px;color:var(--muted);align-self:center}
+.heat-cell {position:relative;display:grid;place-items:center;min-width:0;padding:0;border:1px solid transparent;border-radius:4px;background:var(--level);color:var(--ink)}
+.heat-cell:hover {border-color:var(--ink)}
+.heat-cell:focus-visible {z-index:2;outline-offset:1px}
+.heat-cell[aria-pressed="true"] {box-shadow:inset 0 0 0 2px var(--ink)}
+.l0 {--level:var(--h0);background-image:repeating-linear-gradient(135deg,transparent 0 4px,var(--paper) 4px 5px)}
+.l1 {--level:var(--h1)} .l2 {--level:var(--h2)} .l3 {--level:var(--h3)} .l4 {--level:var(--h4)}
+.goal-dot {display:block;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);pointer-events:none}
+.heat-key {padding:3px 4px 0;justify-content:flex-end;gap:5px}
+.heat-key .legend-goal {margin-left:8px}
+.swatch {width:12px;height:12px;border-radius:3px;background-color:var(--level)}
+.day-detail {min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:var(--wash)}
+.day-date,.line-selection-title {margin:0;font-size:11px;font-weight:700;color:var(--muted)}
+.day-value {margin:2px 0 5px;font:600 28px/1.12 var(--serif);font-variant-numeric:tabular-nums}
+.day-status {display:inline-block;border:1px solid var(--line);border-radius:999px;color:var(--secondary);padding:2px 7px;font-size:10.5px;font-weight:650}
+.day-status.met {background:var(--blue-tint);border-color:var(--blue-line);color:var(--accent)}
+.day-list {display:grid;gap:5px;padding:8px 0 0;margin:9px 0 0;border-top:1px solid var(--line);list-style:none}
+.day-row {grid-template-columns:minmax(72px,1fr) minmax(19px,.7fr) auto;font-size:11px}
+.day-empty {color:var(--muted);font-size:12px;margin:9px 0 0}
+
+.distribution .controls-line {margin-bottom:11px}
+.select-wrap {display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.select-wrap select {max-width:130px;border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-height:36px;background:var(--paper);color:var(--ink)}
+.donut-stage {position:relative;width:min(100%,209px);aspect-ratio:1;margin:3px auto 8px}
+.donut-stage svg {width:100%;height:100%;display:block;overflow:visible}
+.ring-base {fill:none;stroke:var(--rule);stroke-width:25}
+.ring-segment {fill:none;stroke:var(--series);stroke-width:25;cursor:pointer;transition:stroke-width .16s,opacity .16s}
+.ring-segment.active {stroke-width:31}
+.ring-segment.quiet,.stack-part.quiet {opacity:.25}
+.ring-readout {position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:4px;text-align:center;pointer-events:none}
+.ring-value {font:600 30px/1 var(--serif);letter-spacing:-.04em}
+.ring-label {max-width:112px;font-size:10.5px;font-weight:650;color:var(--muted);line-height:1.2}
+.stack-stage {min-height:160px;display:grid;align-content:center;gap:8px;padding:10px 0}
+.stack-summary {font:600 27px/1.15 var(--serif);margin:0}
+.stack-bar {display:flex;align-items:stretch;height:42px;border-radius:8px;overflow:hidden;background:var(--rule)}
+.stack-part {flex:var(--weight) 1 0;min-width:0;border:0;border-right:2px solid var(--paper);background:var(--series);padding:0;transition:opacity .16s}
+.stack-part:last-child {border-right:0}
+.stack-cap {display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.task-legend {list-style:none;margin:0;padding:0}
+.task-legend li + li {border-top:1px solid var(--rule)}
+.task-button {display:grid;grid-template-columns:10px minmax(0,1fr) auto 49px;gap:9px;align-items:center;width:100%;min-height:36px;padding:5px 7px;text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;font-size:12px}
+.task-button:hover,.task-button[aria-pressed="true"] {background:var(--wash)}
+.task-button[aria-pressed="true"] {border-color:var(--line)}
+.task-button[aria-pressed="true"] .task-name {font-weight:750}
+.task-swatch {width:10px;height:10px;border-radius:3px;background:var(--series)}
+.task-hours {color:var(--muted);white-space:nowrap}
+.task-percent {text-align:right}
+
+.line-kpis {grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}
+.line-kpis .kpi {padding-right:5px}
+.line-kpis .kpi dd {font-size:17px}
+.line-wrap svg {display:block;width:100%;height:auto;overflow:visible}
+.line-grid {stroke:var(--rule);stroke-width:1}
+.line-axis {fill:var(--muted);font:11px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.line-goal {stroke:var(--secondary);stroke-width:1.25;stroke-dasharray:5 4}
+.line-series {fill:none;stroke:var(--c1);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.line-point {cursor:pointer;outline:none}
+.line-point .hit {fill:transparent;stroke:transparent;stroke-width:1.5}
+.line-point:focus-visible .hit {stroke:var(--accent)}
+.line-dot {fill:var(--paper);stroke:var(--c1);stroke-width:1.8;pointer-events:none}
+.line-point:hover .line-dot,.line-point[aria-pressed="true"] .line-dot {fill:var(--c1)}
+.line-halo {fill:none;stroke:var(--c1);stroke-width:1;opacity:0}
+.line-point[aria-pressed="true"] .line-halo {opacity:1}
+.key-line {width:16px;height:0;border-top:2px solid var(--c1)}
+.key-dash {width:16px;height:0;border-top:2px dashed var(--secondary)}
+.line-detail {margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--wash);padding:10px 11px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.line-selection {min-width:0}
+.line-selection-main {margin:2px 0;font-size:13px}
+.line-selection-main strong {font-size:17px}
+.line-selection-note {margin:0;font-size:11px;color:var(--muted)}
+.stepper {display:flex;gap:4px;flex:none}
+.stepper button {display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);width:34px;height:36px;padding:0}
+.stepper button:not(:disabled):hover {border-color:var(--muted)}
+
+.tooltip {position:fixed;z-index:30;pointer-events:none;max-width:min(260px,calc(100vw - 16px));padding:7px 10px;border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:0 8px 22px -9px #0008;font-size:11.5px;line-height:1.45}
+.tooltip strong {font-size:12px}
+.noscript {width:min(100% - 32px,1180px);margin:20px auto;color:var(--secondary)}
+
+@media(max-width:1020px) {
+  .topbar-in {flex-wrap:wrap;gap:10px 16px}
+  .theme {margin-left:auto}
+  .filters {order:3;width:100%}
+}
+@media(max-width:850px) {
+  .gallery {grid-template-columns:1fr}
+  .heat-layout {grid-template-columns:1fr}
+  .day-list {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .topbar {position:static}
+  html {scroll-padding-top:10px}
+}
+@media(max-width:620px) {
+  .topbar-in,.gallery {width:calc(100% - 28px)}
+  .topbar-in {padding:11px 0;column-gap:8px}
+  .brand {gap:9px}
+  .brand-mark {width:36px;height:36px;font-size:23px;border-radius:9px}
+  .brand h1 {font-size:19px}
+  .brand p {font-size:10px;margin-top:2px}
+  .theme {padding-inline:9px;font-size:11px}
+  .filters {gap:4px}
+  .chip {padding-inline:8px;font-size:11px;min-height:34px}
+  .gallery {padding-top:14px;gap:14px}
+  .card {padding:16px;border-radius:14px}
+  .rank-hero {grid-template-columns:1fr;gap:10px;margin-bottom:11px}
+  .rank-hero .lede {margin-top:6px}
+  .rank-kpi {min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:8px 11px}
+  .rank-kpi-value {grid-column:2;grid-row:1/3;font-size:28px}
+  .rank-kpi-note {grid-column:1}
+  .rank-grid {grid-template-columns:19px minmax(0,1fr) 56px 13px;column-gap:8px}
+  .rank-axis {min-height:20px}
+  .axis-ticks {grid-column:1/-1}
+  .axis-title,.axis-total {display:none}
+  .rank-button {padding:8px 2px;row-gap:4px}
+  .rank-index {grid-column:1;grid-row:1}
+  .rank-label {grid-column:2;grid-row:1}
+  .rank-value {grid-column:3;grid-row:1}
+  .rank-chevron {grid-column:4;grid-row:1;width:13px;height:13px}
+  .rank-track {grid-column:1/-1;grid-row:2;height:17px;margin-top:1px}
+  .rank-fill {top:4px;height:9px}
+  .rank-detail {margin-left:0}
+  .heat-key {justify-content:flex-start}
+  .day-list {grid-template-columns:1fr}
+  .heat-calendar {min-width:554px}
+  .kpi {padding-inline:6px}
+  .kpi dt {font-size:10px}
+  .kpi dd {font-size:16px}
+  .kpi dd small {font-size:10px}
+}
+@media(max-width:365px) {
+  .topbar-in,.gallery {width:calc(100% - 20px)}
+  .card {padding:13px}
+  .chip {padding-inline:7px}
+  .chip-count {display:none}
+  .rank-tools .legend-inline {gap:7px;font-size:10px}
+  .line-kpis .kpi dd {font-size:15px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">§</span>
+      <div>
+        <h1>Galeria de Estudos</h1>
+        <p>03 jun – 06 out 2024 · 18 semanas</p>
+      </div>
+    </div>
+    <nav class="filters" aria-label="Filtrar visualizações">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Todos<span class="chip-count" aria-hidden="true">4</span></button>
+      <button type="button" class="chip" data-filter="comparacao" aria-pressed="false">Comparação</button>
+      <button type="button" class="chip" data-filter="consistencia" aria-pressed="false">Consistência</button>
+      <button type="button" class="chip" data-filter="distribuicao" aria-pressed="false">Distribuição</button>
+      <button type="button" class="chip" data-filter="tendencia" aria-pressed="false">Tendência</button>
+    </nav>
+    <button type="button" class="theme" id="themeBtn">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path id="moon" d="M20.7 15.2A8.9 8.9 0 0 1 8.8 3.3a9 9 0 1 0 11.9 11.9Z"/>
+        <g id="sun" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g>
+      </svg>
+      <span id="themeText">Escuro</span>
+    </button>
+  </div>
+</header>
+
+<noscript><p class="noscript">Ative o JavaScript para explorar os gráficos. O painel funciona sem conexão à internet.</p></noscript>
+<div class="sr" id="filterStatus" role="status"></div>
+<main class="gallery" id="gallery" aria-label="Galeria de visualizações de estudos">
+  <article class="card wide ranking" data-type="comparacao" aria-labelledby="rankTitle">
+    <div class="rank-hero">
+      <div>
+        <p class="ref"><span class="ref-no">01</span> Comparação · barras horizontais</p>
+        <h2 id="rankTitle">Ranking de Carga</h2>
+        <p class="lede">Horas estudadas por matéria. Abra uma linha para ver os assuntos.</p>
+      </div>
+      <div class="rank-kpi">
+        <span class="rank-kpi-label">Total estudado</span>
+        <strong class="rank-kpi-value" id="rankTotal"></strong>
+        <span class="rank-kpi-note" id="rankTotalNote">6 matérias · dados simulados</span>
+      </div>
+    </div>
+    <div class="controls-line rank-tools">
+      <div class="segmented" role="group" aria-label="Ordenar matérias">
+        <button type="button" data-sort="volume" aria-pressed="true">Volume</button>
+        <button type="button" data-sort="nome" aria-pressed="false">A–Z</button>
+      </div>
+      <div class="legend-inline" aria-label="Legenda do ranking">
+        <span><i class="key-fill" aria-hidden="true"></i>Estudado</span>
+        <span><i class="key-goal" aria-hidden="true"></i>Meta da matéria</span>
+      </div>
+    </div>
+    <div class="rank-grid rank-axis" aria-hidden="true">
+      <span class="axis-title">Matéria / recorte</span>
+      <div class="axis-ticks" id="rankAxis"></div>
+      <span class="axis-total">Total</span>
+    </div>
+    <ol class="rank-list" id="rankList"></ol>
+  </article>
+
+  <article class="card wide heat-card" data-type="consistencia" aria-labelledby="heatTitle">
+    <header class="card-head">
+      <p class="ref"><span class="ref-no">02</span> Consistência · mapa de atividade</p>
+      <h2 id="heatTitle">Mapa de Constância</h2>
+      <p class="lede">Cada quadrado é um dia. O ponto marca a meta de 100 min atingida.</p>
+    </header>
+    <dl class="kpis" id="heatKpis"></dl>
+    <div class="heat-layout">
+      <div>
+        <p class="sr" id="heatInstructions">Use as setas para navegar pelos dias. Na horizontal, avance ou volte uma semana.</p>
+        <div class="heat-scroll" id="heatScroll">
+          <div class="heat-calendar" id="heatCalendar" role="group" aria-label="Minutos estudados por dia" aria-describedby="heatInstructions"></div>
+        </div>
+        <div class="legend-inline heat-key" aria-label="Escala de minutos: zero, 1 a 44, 45 a 89, 90 a 134, 135 ou mais">
+          <span aria-hidden="true">0</span>
+          <i class="swatch l0" aria-hidden="true"></i><i class="swatch l1" aria-hidden="true"></i><i class="swatch l2" aria-hidden="true"></i><i class="swatch l3" aria-hidden="true"></i><i class="swatch l4" aria-hidden="true"></i>
+          <span aria-hidden="true">135+ min</span>
+          <span class="legend-goal"><i class="goal-dot" aria-hidden="true"></i>Meta atingida</span>
+        </div>
+      </div>
+      <div class="day-detail" id="dayDetail" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </article>
+
+  <article class="card compact distribution" data-type="distribuicao" aria-labelledby="donutTitle">
+    <header class="card-head">
+      <p class="ref"><span class="ref-no">03</span> Distribuição · participação no total</p>
+      <h2 id="donutTitle">Órbita do Estudo</h2>
+      <p class="lede">Veja como as horas se dividem entre tarefas ou matérias.</p>
+    </header>
+    <div class="controls-line">
+      <label class="select-wrap" for="groupSelect">Agrupar por
+        <select id="groupSelect"><option value="tasks">Tarefas</option><option value="subjects">Matérias</option></select>
+      </label>
+      <div class="segmented" role="group" aria-label="Formato da distribuição">
+        <button type="button" data-view="donut" aria-pressed="true">Rosca</button>
+        <button type="button" data-view="stack" aria-pressed="false">Barra 100%</button>
+      </div>
+    </div>
+    <div id="donutStage" class="donut-stage" aria-hidden="true">
+      <svg id="donutSvg" viewBox="0 0 208 208" focusable="false">
+        <circle class="ring-base" cx="104" cy="104" r="78"></circle>
+        <g id="donutSegments" transform="rotate(-90 104 104)"></g>
+      </svg>
+      <div class="ring-readout"><strong class="ring-value num" id="ringValue"></strong><span class="ring-label" id="ringLabel"></span></div>
+    </div>
+    <div class="stack-stage" id="stackStage" aria-hidden="true" hidden>
+      <p class="stack-summary num" id="stackSummary"></p>
+      <div class="stack-bar" id="stackBar"></div>
+      <div class="stack-cap"><span>0%</span><span>100%</span></div>
+    </div>
+    <ul class="task-legend" id="taskLegend" aria-label="Valores da distribuição; selecione para destacar"></ul>
+  </article>
+
+  <article class="card compact trend" data-type="tendencia" aria-labelledby="lineTitle">
+    <header class="card-head">
+      <p class="ref"><span class="ref-no">04</span> Tendência · linha com meta</p>
+      <h2 id="lineTitle">Ritmo Semanal</h2>
+      <p class="lede">Tempo estudado por semana, em minutos.</p>
+    </header>
+    <dl class="kpis line-kpis" id="lineKpis"></dl>
+    <div class="legend-inline">
+      <span><i class="key-line" aria-hidden="true"></i>Estudado</span>
+      <span><i class="key-dash" aria-hidden="true"></i>Meta: 700 min</span>
+    </div>
+    <p class="sr" id="lineInstructions">Use as setas para navegar entre semanas.</p>
+    <div class="line-wrap" id="lineWrap"><svg id="lineSvg" role="group" aria-label="Tempo estudado nas 18 semanas" aria-describedby="lineInstructions"></svg></div>
+    <div class="line-detail">
+      <div class="line-selection" id="lineSelection" aria-live="polite" aria-atomic="true"></div>
+      <div class="stepper" role="group" aria-label="Navegar por semana">
+        <button type="button" id="prevWeek" aria-label="Semana anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" id="nextWeek" aria-label="Próxima semana"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </article>
+</main>
+<div class="tooltip" id="tip" aria-hidden="true" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => Array.from(document.querySelectorAll(selector));
+  const nf = new Intl.NumberFormat('pt-BR');
+  const dec = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const hours = value => `${dec.format(value / 60)} h`;
+  const minutes = value => `${nf.format(value)} min`;
+  const percent = (value,total) => `${dec.format(total ? value / total * 100 : 0)}%`;
+  const sum = values => values.reduce((a,b) => a + b,0);
+  const at = (value,total) => `${total ? value / total * 100 : 0}%`;
+  const pad = value => String(value).padStart(2,'0');
+  const bestIndex = values => values.indexOf(Math.max(...values));
+  const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const dowNames = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  const dowShort = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  const WEEKS = 18, DAY_GOAL = 100, WEEK_GOAL = 700;
+  const DAYS = WEEKS * 7;
+  const subjects = [
+    {name:'Direito Constitucional',short:'Constitucional',scope:'Controle de Constitucionalidade e Direitos Fundamentais',weight:.26,drift:.40,topics:[['Controle difuso e concentrado',.44],['Direitos fundamentais',.33],['Organização do Estado',.23]]},
+    {name:'Direito Administrativo',short:'Administrativo',scope:'Improbidade, Licitações e Processo Administrativo',weight:.21,drift:.20,topics:[['Improbidade administrativa',.38],['Licitações e contratos',.35],['Processo administrativo',.27]]},
+    {name:'Processo Civil',short:'Processo Civil',scope:'Recursos, Tutelas de Urgência e Execução',weight:.17,drift:-.15,topics:[['Recursos e preclusão',.42],['Tutelas de urgência',.32],['Execução e cumprimento',.26]]},
+    {name:'Direito Penal',short:'Penal',scope:'Teoria do Crime, Concurso e Extinção da Punibilidade',weight:.18,drift:.05,topics:[['Teoria do crime',.40],['Concurso de crimes',.30],['Extinção da punibilidade',.30]]},
+    {name:'Direito Tributário',short:'Tributário',scope:'Crédito Tributário, Lançamento e Responsabilidade',weight:.11,drift:.10,topics:[['Lançamento e crédito',.48],['Responsabilidade tributária',.32],['Prescrição e decadência',.20]]},
+    {name:'Direito do Trabalho',short:'Trabalho',scope:'Contrato, Jornada e Rescisão Contratual',weight:.07,drift:-.10,topics:[['Contrato de trabalho',.45],['Jornada e intervalos',.30],['Rescisão contratual',.25]]}
+  ].map((subject,id) => ({...subject,id}));
+  const tasks = ['Leitura e doutrina','Resumo e fichamento','Questões e simulados','Redação e peças','Revisão espaçada'];
+  let seed = 20240603;
+  function random() {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15),1 | seed);
+    t ^= t + Math.imul(t ^ (t >>> 7),61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function allocate(total,weights,unit = 1) {
+    const weightTotal = sum(weights);
+    const n = total / unit;
+    const shares = weights.map(w => n * w / weightTotal);
+    const values = shares.map(Math.floor);
+    const order = values.map((v,i) => i).sort((a,b) => (shares[b] - values[b]) - (shares[a] - values[a]));
+    const remainder = n - sum(values);
+    for (let i = 0; i < remainder; i++) values[order[i]]++;
+    return values.map(v => v * unit);
+  }
+  const days = Array.from({length:DAYS},(_,i) => {
+    const dow = i % 7;
+    const weekend = dow >= 5;
+    let amount = (weekend ? 72 : 135) * (.45 + random() * 1.1) * (.82 + i / DAYS * .34);
+    if (random() < .09) amount *= .2;
+    const rounded = Math.round(amount / 5) * 5;
+    const total = rounded < 20 ? 0 : rounded;
+    const per = allocate(total,subjects.map(s => s.weight * (1 + s.drift * i / DAYS) * (.7 + random() * .6)),5);
+    const weights = weekend ? [.13,.10,.43,.15,.19] : [.31,.19,.26,.10,.14];
+    const byTask = allocate(total,weights.map(w => w * (.63 + random() * .74)),5);
+    return {i,dow,total,per,byTask,date:new Date(Date.UTC(2024,5,3 + i))};
+  });
+  const totalMin = sum(days.map(d => d.total));
+  const taskMin = tasks.map((_,i) => sum(days.map(d => d.byTask[i])));
+  const goals = allocate(WEEKS * WEEK_GOAL,subjects.map(s => s.weight),5);
+  subjects.forEach(s => {
+    s.total = sum(days.map(d => d.per[s.id]));
+    s.goal = goals[s.id];
+    s.topicMinutes = allocate(s.total,s.topics.map(topic => topic[1]),5);
+  });
+  const weeks = Array.from({length:WEEKS},(_,i) => {
+    const span = days.slice(i * 7,(i + 1) * 7);
+    return {
+      total:sum(span.map(d => d.total)),
+      subject:bestIndex(subjects.map(s => sum(span.map(d => d.per[s.id])))),
+      task:bestIndex(tasks.map((_,k) => sum(span.map(d => d.byTask[k])))),
+      start:span[0],end:span[6]
+    };
+  });
+  const dateShort = d => `${pad(d.date.getUTCDate())} ${months[d.date.getUTCMonth()]}`;
+  const dayName = d => `${dowNames[d.dow]}, ${dateShort(d)}`;
+  const signedMin = n => `${n < 0 ? '−' : '+'}${minutes(Math.abs(n))}`;
+  const dayMessage = n => n >= DAY_GOAL ? 'Meta atingida' : n === 0 ? 'Sem estudo' : `Faltam ${minutes(DAY_GOAL - n)}`;
+
+  const tip = $('#tip');
+  let tipAnchor = null;
+  function hideTip() {tip.hidden = true; tipAnchor = null;}
+  function showTip(anchor,title,detail,event) {
+    if (anchor.closest('[hidden]')) return;
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    tip.replaceChildren(heading,document.createElement('br'),document.createTextNode(detail));
+    tip.hidden = false;
+    tipAnchor = anchor;
+    const box = anchor.getBoundingClientRect();
+    const center = event ? event.clientX : (box.left + box.right) / 2;
+    const top = event ? event.clientY : box.top;
+    const bottom = event ? event.clientY : box.bottom;
+    let y = top - tip.offsetHeight - 10;
+    if (y < 8) y = bottom + 10;
+    tip.style.left = `${Math.max(8,Math.min(center - tip.offsetWidth / 2,innerWidth - tip.offsetWidth - 8))}px`;
+    tip.style.top = `${Math.max(8,Math.min(y,innerHeight - tip.offsetHeight - 8))}px`;
+  }
+  function attachTip(el,title,detail) {
+    el.addEventListener('pointerenter',event => {if (event.pointerType !== 'touch') showTip(el,title,detail,event);});
+    el.addEventListener('focus',() => showTip(el,title,detail));
+    const clear = () => {if (tipAnchor === el) hideTip();};
+    el.addEventListener('pointerleave',clear);
+    el.addEventListener('blur',clear);
+  }
+  window.addEventListener('scroll',hideTip,{capture:true,passive:true});
+  window.addEventListener('resize',hideTip,{passive:true});
+  document.addEventListener('keydown',e => {if (e.key === 'Escape') hideTip();});
+
+  /* Ranking: a single scale for volume and target, with expandable subjects. */
+  const rankList = $('#rankList');
+  const opened = new Set();
+  let rankSort = 'volume';
+  const rankStep = 20 * 60;
+  const rankMax = Math.ceil(Math.max(...subjects.map(s => Math.max(s.total,s.goal))) / rankStep) * rankStep;
+  rankList.style.setProperty('--grid-step',at(rankStep,rankMax));
+  $('#rankAxis').innerHTML = Array.from({length:rankMax / rankStep + 1},(_,i) =>
+    `<span style="--at:${at(i * rankStep,rankMax)}">${i * rankStep / 60}${i * rankStep === rankMax ? ' h' : ''}</span>`).join('');
+  $('#rankTotal').innerHTML = `${dec.format(totalMin / 60)} <small>h</small>`;
+
+  function renderRank() {
+    const order = [...subjects].sort((a,b) => rankSort === 'nome' ? a.name.localeCompare(b.name,'pt-BR') : b.total - a.total);
+    rankList.innerHTML = order.map((s,i) => {
+      const delta = s.total - s.goal;
+      return `<li class="rank-row">
+        <button class="rank-button rank-grid c${s.id}" type="button" data-subject="${s.id}" aria-controls="topics-${s.id}" aria-expanded="${opened.has(s.id)}" aria-label="${s.name} — ${s.scope}. ${hours(s.total)}, ${percent(s.total,totalMin)} do total. Meta: ${hours(s.goal)}.">
+          <span class="rank-index" aria-hidden="true">${pad(i + 1)}</span>
+          <span class="rank-label"><span class="rank-name">${s.name}</span><span class="rank-topic">${s.scope}</span></span>
+          <span class="rank-track" aria-hidden="true"><span class="rank-fill" style="--value:${at(s.total,rankMax)}"></span><span class="rank-goal" style="--goal:${at(s.goal,rankMax)}"></span></span>
+          <span class="rank-value"><b>${hours(s.total)}</b><small>${percent(s.total,totalMin)}</small></span>
+          <svg class="icon rank-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="rank-detail c${s.id}" id="topics-${s.id}" ${opened.has(s.id) ? '' : 'hidden'}>
+          <p class="rank-note"><strong>Assuntos</strong><span>${minutes(s.total)} estudados</span><span>Meta: ${hours(s.goal)} · ${delta === 0 ? 'atingida' : `${hours(Math.abs(delta))} ${delta > 0 ? 'acima' : 'abaixo'}`}</span></p>
+          <ul class="topic-list">${s.topics.map((topic,k) => `<li><span>${topic[0]}</span><span class="mini-track" aria-hidden="true"><i style="--value:${at(s.topicMinutes[k],s.total)}"></i></span><strong class="num">${hours(s.topicMinutes[k])}</strong></li>`).join('')}</ul>
+        </div>
+      </li>`;
+    }).join('');
+  }
+  rankList.addEventListener('click',e => {
+    const button = e.target.closest('.rank-button');
+    if (!button) return;
+    const id = Number(button.dataset.subject);
+    if (opened.has(id)) opened.delete(id); else opened.add(id);
+    button.setAttribute('aria-expanded',String(opened.has(id)));
+    document.getElementById(`topics-${id}`).hidden = !opened.has(id);
+  });
+  $$('[data-sort]').forEach(button => button.addEventListener('click',() => {
+    if (rankSort === button.dataset.sort) return;
+    rankSort = button.dataset.sort;
+    $$('[data-sort]').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    renderRank();
+  }));
+
+  /* Heatmap: roving focus, keyboard motion and a persistent daily breakdown. */
+  const heatCalendar = $('#heatCalendar');
+  let selectedDay = DAYS - 5;
+  const heatCells = [];
+  function buildHeat() {
+    const levels = value => value === 0 ? 0 : value < 45 ? 1 : value < 90 ? 2 : value < 135 ? 3 : 4;
+    let previousMonth = -1;
+    let markup = `<div class="weekdays" aria-hidden="true"><span></span>${dowShort.map(s => `<span>${s}</span>`).join('')}</div>`;
+    for (let w = 0; w < WEEKS; w++) {
+      const week = days.slice(w * 7,w * 7 + 7);
+      const month = week[0].date.getUTCMonth();
+      markup += `<div class="week"><span class="month" aria-hidden="true">${month === previousMonth ? '' : months[month]}</span>`;
+      previousMonth = month;
+      markup += week.map(d => `<button type="button" class="heat-cell l${levels(d.total)}" data-day="${d.i}" tabindex="-1" aria-pressed="false" aria-label="${dayName(d)}: ${minutes(d.total)}. ${dayMessage(d.total)}.">${d.total >= DAY_GOAL ? '<i class="goal-dot" aria-hidden="true"></i>' : ''}</button>`).join('') + '</div>';
+    }
+    heatCalendar.innerHTML = markup;
+    heatCells.push(...heatCalendar.querySelectorAll('[data-day]'));
+    heatCells.forEach((cell,i) => attachTip(cell,dayName(days[i]),`${minutes(days[i].total)} · ${dayMessage(days[i].total)}`));
+  }
+  function selectDay(i,focus = false) {
+    selectedDay = i;
+    const d = days[i];
+    heatCells.forEach((cell,index) => {
+      cell.tabIndex = index === i ? 0 : -1;
+      cell.setAttribute('aria-pressed',String(index === i));
+    });
+    const list = subjects.map(s => ({s,v:d.per[s.id]})).filter(item => item.v > 0).sort((a,b) => b.v - a.v);
+    $('#dayDetail').innerHTML = `<p class="day-date">${dayName(d)}</p>
+      <p class="day-value">${minutes(d.total)}</p>
+      <span class="day-status ${d.total >= DAY_GOAL ? 'met' : ''}">${d.total >= DAY_GOAL ? '✓ ' : ''}${dayMessage(d.total)}</span>
+      ${list.length ? `<ul class="day-list" aria-label="Minutos por matéria">${list.map(({s,v}) => `<li class="day-row c${s.id}"><span>${s.short}</span><span class="mini-track" aria-hidden="true"><i style="--value:${at(v,d.total)}"></i></span><strong class="num">${minutes(v)}</strong></li>`).join('')}</ul>` : '<p class="day-empty">Nenhum registro neste dia.</p>'}`;
+    if (focus) heatCells[i].focus();
+  }
+  heatCalendar.addEventListener('click',e => {
+    const cell = e.target.closest('[data-day]');
+    if (cell) {hideTip(); selectDay(Number(cell.dataset.day));}
+  });
+  heatCalendar.addEventListener('keydown',e => {
+    const cell = e.target.closest('[data-day]');
+    if (!cell) return;
+    const i = Number(cell.dataset.day);
+    let next = i;
+    switch (e.key) {
+      case 'ArrowRight': if (i + 7 < DAYS) next = i + 7; break;
+      case 'ArrowLeft': if (i >= 7) next = i - 7; break;
+      case 'ArrowDown': if (i % 7 < 6) next = i + 1; break;
+      case 'ArrowUp': if (i % 7 > 0) next = i - 1; break;
+      case 'Home': next = i % 7; break;
+      case 'End': next = DAYS - 7 + i % 7; break;
+      default: return;
+    }
+    e.preventDefault();
+    if (next !== i) selectDay(next,true);
+  });
+  function kpi(label,value,note = '') {
+    return `<div class="kpi"><dt>${label}</dt><dd>${value}${note ? ` <small>${note}</small>` : ''}</dd></div>`;
+  }
+  let streak = 0;
+  for (let i = DAYS - 1; i >= 0 && days[i].total >= DAY_GOAL; i--) streak++;
+  const active = days.filter(d => d.total > 0).length;
+  const met = days.filter(d => d.total >= DAY_GOAL).length;
+  $('#heatKpis').innerHTML = kpi('Total no período',dec.format(totalMin / 60),'h') + kpi('Dias ativos',active,`/ ${DAYS}`) + kpi('Dias na meta',met,`/ ${DAYS}`) + kpi('Sequência final',streak,streak === 1 ? 'dia' : 'dias');
+
+  /* Distribution: both shapes use the same values and highlight state. */
+  const taskLegend = $('#taskLegend');
+  const segments = $('#donutSegments');
+  const stack = $('#stackBar');
+  let distribution = [];
+  let pinned = null, hovered = null, view = 'donut';
+
+  function applyDistribution() {
+    const activeIndex = hovered ?? pinned;
+    const item = distribution[activeIndex];
+    $('#ringValue').textContent = hours(item ? item.total : totalMin);
+    $('#ringLabel').textContent = item ? `${item.short} · ${percent(item.total,totalMin)}` : 'Tempo estudado';
+    $('#stackSummary').textContent = item ? `${hours(item.total)} · ${percent(item.total,totalMin)}` : `${hours(totalMin)} no total`;
+    [segments,stack].forEach(group => Array.from(group.children).forEach(el => {
+      const i = Number(el.dataset.part);
+      el.classList.toggle('active',activeIndex === i);
+      el.classList.toggle('quiet',activeIndex !== null && activeIndex !== i);
+    }));
+    taskLegend.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(Number(button.dataset.part) === pinned)));
+  }
+  function renderDistribution() {
+    hideTip();
+    pinned = null;
+    hovered = null;
+    distribution = $('#groupSelect').value === 'tasks'
+      ? tasks.map((name,id) => ({name,short:name,id,total:taskMin[id]}))
+      : subjects.map(s => ({name:s.name,short:s.short,id:s.id,total:s.total}));
+    let offset = 0;
+    const length = 2 * Math.PI * 78;
+    segments.innerHTML = distribution.map((item,i) => {
+      const portion = item.total / totalMin * length;
+      const dash = Math.max(0,portion - 3);
+      const markup = portion ? `<circle class="ring-segment c${item.id}" data-part="${i}" cx="104" cy="104" r="78" stroke-dasharray="${dash} ${length - dash}" stroke-dashoffset="${-offset}"></circle>` : '';
+      offset += portion;
+      return markup;
+    }).join('');
+    stack.innerHTML = distribution.map((item,i) => item.total ? `<span class="stack-part c${item.id}" data-part="${i}" style="--weight:${item.total}"></span>` : '').join('');
+    taskLegend.innerHTML = distribution.map((item,i) => `<li><button type="button" class="task-button c${item.id}" data-part="${i}" aria-pressed="false">
+      <i class="task-swatch" aria-hidden="true"></i><span class="task-name">${item.name}</span><span class="task-hours num">${hours(item.total)}</span><strong class="task-percent num">${percent(item.total,totalMin)}</strong></button></li>`).join('');
+    [segments,stack,taskLegend].forEach(group => group.querySelectorAll('[data-part]').forEach(el => {
+      const i = Number(el.dataset.part);
+      const item = distribution[i];
+      attachTip(el,item.name,`${minutes(item.total)} · ${percent(item.total,totalMin)} do total`);
+      el.addEventListener('pointerenter',e => {
+        if (e.pointerType === 'touch') return;
+        hovered = i;
+        applyDistribution();
+      });
+      el.addEventListener('pointerleave',() => {
+        if (hovered === i) {hovered = null; applyDistribution();}
+      });
+      el.addEventListener('click',() => {
+        pinned = pinned === i ? null : i;
+        hovered = null;
+        hideTip();
+        applyDistribution();
+      });
+    }));
+    applyDistribution();
+  }
+  $('#groupSelect').addEventListener('change',renderDistribution);
+  $$('[data-view]').forEach(button => button.addEventListener('click',() => {
+    view = button.dataset.view;
+    hovered = null;
+    hideTip();
+    $('#donutStage').hidden = view !== 'donut';
+    $('#stackStage').hidden = view !== 'stack';
+    $$('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    applyDistribution();
+  }));
+
+  /* Weekly trend: numeric axes, persistent selection and a dashed target. */
+  const lineSvg = $('#lineSvg'), lineWrap = $('#lineWrap');
+  const bestWeek = bestIndex(weeks.map(w => w.total));
+  let selectedWeek = WEEKS - 1, lastWidth = 0;
+  const prev = $('#prevWeek'), next = $('#nextWeek');
+  $('#lineKpis').innerHTML = kpi('Média semanal',nf.format(Math.round(totalMin / WEEKS)),'min') +
+    kpi('Semanas na meta',weeks.filter(w => w.total >= WEEK_GOAL).length,`/ ${WEEKS}`) +
+    kpi('Melhor semana',`S${bestWeek + 1}`,minutes(weeks[bestWeek].total));
+  function syncLinePoints() {
+    lineSvg.querySelectorAll('[data-week]').forEach(point => {
+      const on = Number(point.dataset.week) === selectedWeek;
+      point.setAttribute('tabindex',on ? '0' : '-1');
+      point.setAttribute('aria-pressed',String(on));
+    });
+  }
+  function selectWeek(i,focus = false) {
+    selectedWeek = i;
+    const week = weeks[i];
+    const delta = week.total - WEEK_GOAL;
+    syncLinePoints();
+    $('#lineSelection').innerHTML = `<p class="line-selection-title">Semana ${i + 1} · ${dateShort(week.start)} – ${dateShort(week.end)}</p>
+      <p class="line-selection-main num"><strong>${minutes(week.total)}</strong> · ${delta === 0 ? 'na meta' : `${signedMin(delta)} da meta`}</p>
+      <p class="line-selection-note">Mais tempo em ${subjects[week.subject].short} · ${tasks[week.task]}</p>`;
+    prev.disabled = i === 0;
+    next.disabled = i === WEEKS - 1;
+    if (focus) lineSvg.querySelector(`[data-week="${i}"]`)?.focus();
+  }
+  function renderLine() {
+    const width = Math.round(lineWrap.clientWidth);
+    if (!width || width === lastWidth) return;
+    lastWidth = width;
+    const focusWeek = lineSvg.contains(document.activeElement);
+    hideTip();
+    const w = Math.max(240,width), h = 196, left = 35, right = 15, top = 13, bottom = 26;
+    const xStep = (w - left - right) / (WEEKS - 1);
+    const tick = 250;
+    const max = Math.ceil(Math.max(WEEK_GOAL,...weeks.map(week => week.total)) / tick) * tick;
+    const base = h - bottom;
+    const x = i => left + i * xStep;
+    const y = value => base - value / max * (base - top);
+    const series = weeks.map((week,i) => `${i ? 'L' : 'M'}${x(i)} ${y(week.total)}`).join(' ');
+    lineSvg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    let svg = `<defs><linearGradient id="weeklyFill" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="var(--c1)" stop-opacity=".22"/><stop offset="100%" stop-color="var(--c1)" stop-opacity="0"/></linearGradient></defs><g aria-hidden="true">`;
+    for (let value = 0; value <= max; value += tick) {
+      svg += `<path class="line-grid" d="M${left} ${y(value)}H${w - right}"/><text class="line-axis" x="${left - 5}" y="${y(value) + 4}" text-anchor="end">${nf.format(value)}</text>`;
+    }
+    svg += `<path d="${series} L${x(WEEKS - 1)} ${base} H${left} Z" fill="url(#weeklyFill)"/>
+      <path class="line-goal" d="M${left} ${y(WEEK_GOAL)}H${w - right}"/><path class="line-series" d="${series}"/>`;
+    [0,3,6,9,12,15,17].forEach(i => {
+      svg += `<text class="line-axis" x="${x(i)}" y="${h - 6}" text-anchor="middle">S${i + 1}</text>`;
+    });
+    svg += '</g>';
+    weeks.forEach((week,i) => {
+      const delta = week.total - WEEK_GOAL;
+      const comparison = delta === 0 ? 'na meta' : `${minutes(Math.abs(delta))} ${delta > 0 ? 'acima' : 'abaixo'} da meta`;
+      svg += `<g class="line-point" data-week="${i}" role="button" tabindex="-1" aria-pressed="false" aria-label="Semana ${i + 1}: ${minutes(week.total)}, ${comparison}.">
+        <rect class="hit" x="${x(i) - xStep / 2 + .6}" y="${top - 2}" width="${xStep - 1.2}" height="${base - top + 5}" rx="3"/>
+        <circle class="line-halo" cx="${x(i)}" cy="${y(week.total)}" r="6.4" aria-hidden="true"/>
+        <circle class="line-dot" cx="${x(i)}" cy="${y(week.total)}" r="3.3" aria-hidden="true"/>
+      </g>`;
+    });
+    lineSvg.innerHTML = svg;
+    lineSvg.querySelectorAll('[data-week]').forEach(point => {
+      const i = Number(point.dataset.week);
+      attachTip(point,`Semana ${i + 1}`,`${minutes(weeks[i].total)} · ${subjects[weeks[i].subject].short}`);
+    });
+    syncLinePoints();
+    if (focusWeek) lineSvg.querySelector(`[data-week="${selectedWeek}"]`)?.focus({preventScroll:true});
+  }
+  lineSvg.addEventListener('click',e => {
+    const point = e.target.closest('[data-week]');
+    if (point) {hideTip(); selectWeek(Number(point.dataset.week));}
+  });
+  lineSvg.addEventListener('keydown',e => {
+    const point = e.target.closest('[data-week]');
+    if (!point) return;
+    const i = Number(point.dataset.week);
+    let target = i;
+    switch (e.key) {
+      case 'ArrowRight': target = Math.min(WEEKS - 1,i + 1); break;
+      case 'ArrowLeft': target = Math.max(0,i - 1); break;
+      case 'Home': target = 0; break;
+      case 'End': target = WEEKS - 1; break;
+      case 'Enter': case ' ': break;
+      default:return;
+    }
+    e.preventDefault();
+    selectWeek(target,true);
+  });
+  function stepWeek(delta,control) {
+    const i = selectedWeek + delta;
+    if (i < 0 || i >= WEEKS) return;
+    selectWeek(i);
+    if (control.disabled) (delta < 0 ? next : prev).focus();
+  }
+  prev.addEventListener('click',() => stepWeek(-1,prev));
+  next.addEventListener('click',() => stepWeek(1,next));
+
+  /* Gallery and theme. */
+  const themeButton = $('#themeBtn');
+  function setTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = theme;
+    $('#themeText').textContent = dark ? 'Claro' : 'Escuro';
+    $('#moon').toggleAttribute('hidden',dark);
+    $('#sun').toggleAttribute('hidden',!dark);
+    $('#themeColor').setAttribute('content',dark ? '#0F1114' : '#F5F2EC');
+    themeButton.setAttribute('aria-label',dark ? 'Ativar tema claro' : 'Ativar tema escuro');
+  }
+  themeButton.addEventListener('click',() => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(theme);
+    try {localStorage.setItem('galeria-estudos-tema',theme);} catch (_) {}
+  });
+  $$('.chip').forEach(button => button.addEventListener('click',() => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const filter = button.dataset.filter;
+    hideTip();
+    $$('.chip').forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    $$('.card').forEach(card => {card.hidden = filter !== 'all' && card.dataset.type !== filter;});
+    $('#gallery').classList.toggle('single',filter !== 'all');
+    $('#filterStatus').textContent = filter === 'all' ? 'Quatro visualizações exibidas.' : `Exibindo uma visualização: ${button.textContent.trim()}.`;
+    if (window.scrollY > 0) window.scrollTo(0,0);
+    renderLine();
+  }));
+
+  setTheme(document.documentElement.dataset.theme);
+  renderRank();
+  buildHeat();
+  selectDay(selectedDay);
+  const heatScroll = $('#heatScroll');
+  if (heatScroll.scrollWidth > heatScroll.clientWidth) heatScroll.scrollLeft = heatScroll.scrollWidth;
+  renderDistribution();
+  selectWeek(selectedWeek);
+  renderLine();
+  if (typeof ResizeObserver === 'function') {
+    const lineObserver = new ResizeObserver(renderLine);
+    lineObserver.observe(lineWrap);
+  } else window.addEventListener('resize',renderLine,{passive:true});
+})();
+</script>
+</body>
+</html>

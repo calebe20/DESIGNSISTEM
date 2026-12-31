@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EstudoPro · Rodapé de Modal</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f3f4f2;
+  --stage:#e8ebe7;
+  --surface:#ffffff;
+  --surface-2:#f6f7f5;
+  --field:#ffffff;
+  --text:#1c2220;
+  --text-2:#56605b;
+  --line:rgba(20,30,25,.08);
+  --line-strong:rgba(20,30,25,.28);
+  --hover:rgba(20,30,25,.06);
+  --primary:#0f7a5c;
+  --primary-hover:#0c6a4f;
+  --primary-text:#ffffff;
+  --danger:#b42318;
+  --danger-text:#ffffff;
+  --danger-soft:rgba(180,35,24,.08);
+  --ok:#0f7a5c;
+  --focus:#0f7a5c;
+  --shadow:0 10px 28px rgba(20,30,25,.10);
+  --toast-bg:#1c2220;
+  --toast-text:#f3f4f2;
+}
+[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#161718;
+  --stage:#111213;
+  --surface:#212325;
+  --surface-2:#1b1d1f;
+  --field:#161819;
+  --text:#eceeed;
+  --text-2:#a3aba7;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.26);
+  --hover:rgba(255,255,255,.07);
+  --primary:#3cb48a;
+  --primary-hover:#55c398;
+  --primary-text:#0c1512;
+  --danger:#ef4444;
+  --danger-text:#1a0808;
+  --danger-soft:rgba(239,68,68,.12);
+  --ok:#6fd3a8;
+  --focus:#6fd3a8;
+  --shadow:0 12px 30px rgba(0,0,0,.42);
+  --toast-bg:#eceeed;
+  --toast-text:#161718;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font:400 15px/1.5 "Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .2s,color .2s;
+}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{flex:none}
+
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 72px}
+
+.top{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:1px solid var(--line);
+}
+h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.sub{margin:2px 0 0;color:var(--text-2);font-size:14px}
+
+.index{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.index a{color:var(--text-2);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+.index a:hover{background:var(--hover);color:var(--text)}
+
+.design{margin-top:44px;scroll-margin-top:24px}
+.design-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.num{width:24px;font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.design-head h2{margin:0;font-size:18px;font-weight:600}
+.design-head p{margin:0;color:var(--text-2);font-size:14px}
+
+.stage{
+  background:var(--stage);
+  border-radius:14px;
+  padding:36px 20px;
+  display:flex;justify-content:center;align-items:flex-start;
+  transition:background .2s;
+}
+
+/* Modal base */
+.modal{
+  width:min(480px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 0}
+.m-head h3{margin:0;font-size:16px;font-weight:600;display:flex;gap:8px;align-items:center}
+.m-body{padding:16px 20px;display:grid;gap:14px}
+.m-foot{
+  padding:14px 20px;
+  background:var(--surface-2);
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.end{display:flex;gap:8px;margin-left:auto;align-items:center}
+
+.field{display:grid;gap:6px}
+.field > span{font-size:13px;color:var(--text-2);font-weight:500}
+input,select{
+  height:40px;padding:0 12px;border-radius:8px;
+  border:1px solid var(--line-strong);
+  background:var(--field);
+  width:100%;
+}
+.summary{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--text-2)}
+.summary strong{color:var(--text);font-weight:600}
+
+.alert{display:flex;gap:10px;font-size:14px;color:var(--text-2);align-items:flex-start}
+.alert svg{color:var(--danger);margin-top:2px}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:40px;padding:0 16px;border-radius:8px;
+  border:1px solid transparent;background:none;
+  font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s,opacity .15s;
+}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--primary);color:var(--primary-text)}
+.btn-primary:hover:not(:disabled){background:var(--primary-hover)}
+.btn-ghost{color:var(--text-2)}
+.btn-ghost:hover:not(:disabled){background:var(--hover);color:var(--text)}
+.btn-danger{background:var(--danger);color:var(--danger-text)}
+.btn-danger:hover:not(:disabled){filter:brightness(.94)}
+.btn-danger-ghost{color:var(--danger)}
+.btn-danger-ghost:hover:not(:disabled){background:var(--danger-soft)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.icon-btn{
+  width:32px;height:32px;border-radius:8px;border:0;background:none;
+  color:var(--text-2);display:grid;place-items:center;cursor:pointer;
+}
+.icon-btn:hover{background:var(--hover);color:var(--text)}
+.icon-btn svg{width:18px;height:18px}
+
+.ok-text{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--text-2)}
+.ok-text svg{color:var(--ok);width:16px;height:16px}
+
+/* Progress */
+.bar{height:6px;border-radius:3px;background:var(--hover);overflow:hidden}
+.bar i{display:block;height:100%;width:40%;background:var(--primary);border-radius:3px;transition:width .3s}
+.row-meta{display:flex;justify-content:space-between;font-size:14px;color:var(--text-2)}
+.row-meta strong{color:var(--text);font-weight:600}
+
+/* Mobile list */
+.rows > div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rows > div:last-child{border-bottom:0}
+.rows span{color:var(--text-2)}
+.rows strong{font-weight:600}
+
+/* Phone */
+.phone{
+  width:360px;max-width:100%;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px 16px 12px 12px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.handle{width:40px;height:4px;border-radius:2px;background:var(--line-strong);margin:10px auto 0}
+.phone .m-head{padding-top:14px}
+.phone .m-foot{flex-direction:column;align-items:stretch;padding-bottom:20px;gap:6px}
+.phone .m-foot .btn{width:100%;height:48px}
+.phone .m-foot .btn-ghost{height:44px}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:20px;
+  transform:translate(-50%,16px);
+  opacity:0;pointer-events:none;
+  background:var(--toast-bg);color:var(--toast-text);
+  padding:10px 16px;border-radius:8px;font-size:14px;
+  box-shadow:var(--shadow);
+  transition:opacity .2s,transform .2s;
+  max-width:calc(100% - 32px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:560px){
+  .stage{padding:24px 12px}
+  .m-foot.stack{flex-direction:column-reverse;align-items:stretch}
+  .m-foot.stack .end{margin-left:0;flex-direction:column-reverse;align-items:stretch}
+  .m-foot.stack .btn{width:100%}
+  .m-foot.stack-col{flex-direction:column;align-items:stretch}
+  .m-foot.stack-col .btn{width:100%}
+  .m-foot.wrap-row{flex-wrap:wrap}
+  .m-foot.wrap-row .end{width:100%;margin-left:0}
+  .m-foot.wrap-row .end .btn-primary{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Rodapé de modal</h1>
+      <p class="sub">EstudoPro · 4 propostas</p>
+    </div>
+    <button class="btn btn-ghost" id="themeBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span>Modo escuro</span>
+    </button>
+  </header>
+
+  <nav class="index" aria-label="Propostas">
+    <a href="#d1">01 Faixa Discreta</a>
+    <a href="#d2">02 Zona de Perigo</a>
+    <a href="#d3">03 Folha Mobile</a>
+    <a href="#d4">04 Resumo de Revisão</a>
+  </nav>
+
+  <!-- 01 -->
+  <section id="d1" class="design">
+    <div class="design-head">
+      <span class="num">01</span>
+      <div>
+        <h2>Faixa Discreta</h2>
+        <p>Confirmação ao salvar uma sessão de estudo</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="modal" role="dialog" aria-label="Nova sessão de estudo">
+        <div class="m-head">
+          <h3>Nova sessão de estudo</h3>
+          <button class="icon-btn" aria-label="Fechar" data-act="discard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="m-body">
+          <label class="field">
+            <span>Matéria</span>
+            <select>
+              <option>Direito Civil</option>
+              <option>Anatomia</option>
+              <option>Matemática Financeira</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Assunto</span>
+            <input value="Obrigações">
+          </label>
+          <div class="summary">
+            <span>Duração <strong>45 min</strong></span>
+            <span>Questões <strong>12</strong></span>
+          </div>
+        </div>
+        <div class="m-foot stack">
+          <button class="btn btn-ghost" data-act="discard">Descartar</button>
+          <button class="btn btn-primary" data-act="save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Salvar sessão
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="d2" class="design">
+    <div class="design-head">
+      <span class="num">02</span>
+      <div>
+        <h2>Zona de Perigo</h2>
+        <p>Ação destrutiva ao excluir um baralho</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="modal" role="dialog" aria-label="Excluir baralho">
+        <div class="m-head">
+          <h3>Excluir baralho</h3>
+          <button class="icon-btn" aria-label="Fechar" data-act="cancel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="m-body">
+          <p class="alert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span>Isso remove 128 cards e o histórico de revisões. Não é possível desfazer.</span>
+          </p>
+          <label class="field">
+            <span>Digite <strong style="color:var(--text)">Direito Civil</strong> para confirmar</span>
+            <input id="delInput" autocomplete="off">
+          </label>
+        </div>
+        <div class="m-foot stack-col">
+          <button class="btn btn-danger" id="delBtn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            Excluir baralho
+          </button>
+          <div class="end" style="margin-left:0;justify-content:flex-end">
+            <button class="btn btn-ghost" data-act="cancel">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="d3" class="design">
+    <div class="design-head">
+      <span class="num">03</span>
+      <div>
+        <h2>Folha Mobile</h2>
+        <p>Versão para celular, em folha inferior</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="phone" role="dialog" aria-label="Salvar sessão no celular">
+        <div class="handle" aria-hidden="true"></div>
+        <div class="m-head">
+          <h3>Sessão de hoje</h3>
+          <button class="icon-btn" aria-label="Fechar" data-act="discard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="m-body">
+          <div class="rows">
+            <div><span>Matéria</span><strong>Direito Civil</strong></div>
+            <div><span>Assunto</span><strong>Obrigações</strong></div>
+            <div><span>Duração</span><strong>45 min</strong></div>
+            <div><span>Questões</span><strong>12</strong></div>
+          </div>
+        </div>
+        <div class="m-foot">
+          <button class="btn btn-primary" data-act="save">Salvar sessão</button>
+          <button class="btn btn-ghost" data-act="discard">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="d4" class="design">
+    <div class="design-head">
+      <span class="num">04</span>
+      <div>
+        <h2>Resumo de Revisão</h2>
+        <p>Confirmação com estado atual e opção de desfazer</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="modal" role="dialog" aria-label="Concluir revisão de flashcards">
+        <div class="m-head">
+          <h3>Revisão de flashcards</h3>
+          <button class="icon-btn" aria-label="Fechar" data-act="discard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="m-body">
+          <div class="row-meta"><span>Cards revisados</span><strong>8 de 20</strong></div>
+          <div class="bar" aria-hidden="true"><i style="width:40%"></i></div>
+          <div class="row-meta"><span>Acertos</span><strong>6</strong></div>
+        </div>
+        <div class="m-foot wrap-row">
+          <span class="ok-text" id="status">
+            <span id="statusDot" style="width:8px;height:8px;border-radius:50%;background:var(--text-2);display:inline-block"></span>
+            <span id="statusText">Alterações pendentes</span>
+          </span>
+          <div class="end">
+            <button class="icon-btn" id="undoBtn" aria-label="Desfazer" title="Desfazer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            </button>
+            <button class="btn btn-primary" id="finishBtn" data-act="finish">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Concluir revisão
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Tema
+  const themeBtn = $('#themeBtn');
+  function applyTheme(dark){
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+    themeBtn.querySelector('span').textContent = dark ? 'Modo claro' : 'Modo escuro';
+    try { localStorage.setItem('estudopro-tema', dark ? 'dark' : 'light'); } catch(e){}
+  }
+  themeBtn.addEventListener('click', () => applyTheme(root.dataset.theme !== 'dark'));
+  try {
+    if (localStorage.getItem('estudopro-tema') === 'dark') applyTheme(true);
+  } catch(e){}
+
+  // Toast
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  // Salvar (com estado de carregamento)
+  $$('[data-act="save"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Salvando…';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = original;
+        toast('Sessão salva na rotina de hoje');
+      }, 900);
+    });
+  });
+
+  // Descartar / cancelar
+  $$('[data-act="discard"]').forEach(btn => {
+    btn.addEventListener('click', () => toast('Alterações descartadas'));
+  });
+  $$('[data-act="cancel"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const input = $('#delInput');
+      const del = $('#delBtn');
+      if (input) input.value = '';
+      if (del) del.disabled = true;
+      toast('Exclusão cancelada');
+    });
+  });
+
+  // Exclusão com confirmação por nome
+  const delInput = $('#delInput');
+  const delBtn = $('#delBtn');
+  const alvo = 'Direito Civil';
+  delInput.addEventListener('input', () => {
+    delBtn.disabled = delInput.value.trim() !== alvo;
+  });
+  delBtn.addEventListener('click', () => {
+    if (delInput.value.trim() !== alvo) return;
+    delInput.value = '';
+    delBtn.disabled = true;
+    toast('Baralho excluído');
+  });
+
+  // Resumo de revisão: estado e desfazer
+  const statusText = $('#statusText');
+  const statusDot = $('#statusDot');
+  const statusIcon = $('#status');
+  const finishBtn = $('#finishBtn');
+  const undoBtn = $('#undoBtn');
+  let pending = true;
+
+  function setStatus(isPending){
+    pending = isPending;
+    if (isPending){
+      statusText.textContent = 'Alterações pendentes';
+      statusDot.style.background = 'var(--text-2)';
+      statusDot.style.display = 'inline-block';
+      statusIcon.style.color = 'var(--text-2)';
+      undoBtn.disabled = true;
+    } else {
+      statusText.textContent = 'Tudo salvo';
+      statusDot.style.display = 'none';
+      statusIcon.style.color = 'var(--ok)';
+      undoBtn.disabled = false;
+    }
+  }
+  setStatus(true);
+  undoBtn.disabled = true;
+
+  finishBtn.addEventListener('click', () => {
+    setStatus(false);
+    toast('Revisão concluída. Progresso salvo');
+  });
+  undoBtn.addEventListener('click', () => {
+    setStatus(true);
+    toast('Última alteração desfeita');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design System — Catálogo · EstudoPro · Claude</title>
+<style>
+:root{
+--color-primary:#E07A4D;--color-primary-hover:#EE8F64;
+--color-bg-base:#151210;--color-bg-hover:#2E2823;--color-bg-active:#3A322C;
+--color-panel-bg:#1D1916;--color-bg-elevated:#26211D;--color-surface-card:#211C19;--color-surface-input:#110F0D;
+--color-text-primary:#F3ECE2;--color-text-secondary:#C9BEB0;--color-text-tertiary:#A39686;--color-text-muted:#8F8273;--color-text-inverse:#1A1310;
+--color-border:#3A322B;--color-border-strong:#544A40;--color-input-border:#7A6E61;
+--color-selection-bg:#4A2A1B;--color-selection-text:#FFD9C4;
+--color-success:#5CC98B;--color-warning:#F0B649;--color-danger:#F0736A;--color-info:#6FB3F2;
+--focus:#FFD3BD;color-scheme:dark;
+--bg:var(--color-bg-base);--hov:var(--color-bg-hover);--act:var(--color-bg-active);--panel:var(--color-panel-bg);--elev:var(--color-bg-elevated);--card:var(--color-surface-card);--inp:var(--color-surface-input);
+--tx:var(--color-text-primary);--tx2:var(--color-text-secondary);--tx3:var(--color-text-tertiary);--mut:var(--color-text-muted);--inv:var(--color-text-inverse);
+--bd:var(--color-border);--bd2:var(--color-border-strong);--ibd:var(--color-input-border);--br:var(--color-primary);--brh:var(--color-primary-hover);
+--sel:var(--color-selection-bg);--selt:var(--color-selection-text);--ok:var(--color-success);--warn:var(--color-warning);--bad:var(--color-danger);--inf:var(--color-info);
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+--mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;--off:108px}
+:root[data-theme=light]{
+--color-primary:#A94A22;--color-primary-hover:#933D19;
+--color-bg-base:#F6F1E9;--color-bg-hover:#EDE6DA;--color-bg-active:#E2D9CA;
+--color-panel-bg:#FFFCF7;--color-bg-elevated:#FFFFFF;--color-surface-card:#FBF7F0;--color-surface-input:#FFFFFF;
+--color-text-primary:#221C17;--color-text-secondary:#4F453B;--color-text-tertiary:#6B5F53;--color-text-muted:#766A5D;--color-text-inverse:#FFFFFF;
+--color-border:#DDD3C4;--color-border-strong:#B9AC9A;--color-input-border:#8C7F70;
+--color-selection-bg:#F6DCCB;--color-selection-text:#6E2C10;
+--color-success:#1F7A4A;--color-warning:#8A5A00;--color-danger:#B93A30;--color-info:#1F63A8;
+--focus:#7A2F10;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:var(--br);text-underline-offset:2px}
+button{font:inherit;color:inherit}
+code{font:12px var(--mono)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+::selection{background:var(--sel);color:var(--selt)}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+@media(min-width:760px){.wrap{padding:0 24px}}
+/* cabeçalho */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
+.top-row>div{min-width:0}
+h1{font:600 19px/1.2 var(--serif);letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--tx3)}
+.menu{position:relative;display:flex;gap:2px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;padding:5px 9px;border-radius:7px;font-size:12.5px;color:var(--tx2);text-decoration:none;white-space:nowrap;outline-offset:-2px}
+.menu a:hover{background:var(--hov);color:var(--tx)}
+.menu a[aria-current]{background:var(--sel);color:var(--selt);font-weight:600}
+@media(max-width:1060px){.menu{padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}}
+/* estrutura do catálogo */
+.note{padding-top:16px;font-size:13px;color:var(--tx3);max-width:95ch}
+section{padding:28px 0 4px;scroll-margin-top:var(--off)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:12px}
+.sec-h h2{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--br)}
+.sec-h p{font-size:13px;color:var(--tx3)}
+.stack{display:grid;gap:12px}
+@media(min-width:900px){.stack.two{grid-template-columns:1fr 1fr}}
+.sample{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0;scroll-margin-top:var(--off)}
+.s-head{display:grid;gap:2px}
+.s-comp{font:600 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sample h3{font-size:15px;font-weight:650;line-height:1.35}
+.s-origin{font-size:12.5px;color:var(--tx3)}
+.s-origin b{color:var(--tx2)}
+.demo{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.cmp{display:grid;gap:12px}
+@media(min-width:760px){.cmp{grid-template-columns:1fr 1fr}}
+.tag{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.s-why{font-size:13.5px;color:var(--tx2);max-width:88ch}
+.s-why b{color:var(--tx)}
+.xref{font-size:13px;color:var(--tx3)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hint{font-size:12.5px;color:var(--tx3)}
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.t-br{--t:var(--br)}.t-ok{--t:var(--ok)}.t-warn{--t:var(--warn)}.t-bad{--t:var(--bad)}.t-inf{--t:var(--inf)}.t-neu{--t:var(--tx2)}
+/* cores */
+.pal{display:grid;gap:14px}
+.pal h4{margin-bottom:6px;font:600 12px var(--sans);color:var(--tx3)}
+.sws{display:grid;gap:10px 8px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.swt{display:grid;gap:1px;min-width:0;font-size:12.5px}
+.swt i{display:grid;place-items:center;height:44px;margin-bottom:4px;border-radius:8px;border:1px solid var(--bd2);font:600 17px var(--serif)}
+.swt code{color:var(--tx3);overflow-wrap:anywhere}
+.swt .hex{font:600 12.5px var(--mono)}
+.swt .cr{color:var(--tx3);font-size:12px}
+/* ícones */
+.icg{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.icg div{display:grid;justify-items:center;gap:3px;padding:12px 6px;border:1px solid var(--bd);border-radius:10px;background:var(--panel);text-align:center}
+.icg .ic{width:22px;height:22px;margin-bottom:3px}
+.icg b{font-size:13px}.icg code{color:var(--mut);font-size:11.5px}
+.i16{width:16px;height:16px}.i20{width:20px;height:20px}.i24{width:24px;height:24px}.i32{width:32px;height:32px}
+.opt .i16{stroke-width:2.25}.opt .i20{stroke-width:1.8}.opt .i24{stroke-width:1.5}.opt .i32{stroke-width:1.125}
+.szr{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px}
+.szr span{display:grid;justify-items:center;gap:6px;font:12px var(--mono);color:var(--tx3)}
+/* gráficos */
+.ch svg{display:block;width:100%;max-width:440px;height:auto;margin:auto}
+.ch text{font:11px var(--sans);fill:var(--tx3)}
+.ch .vl{font-weight:700;fill:var(--tx)}
+.gr path{stroke:var(--bd);stroke-width:1}
+.ln{fill:none;stroke:var(--br);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ar{fill:color-mix(in srgb,var(--br) 14%,transparent)}
+.pt{fill:var(--br);stroke:var(--bg);stroke-width:2}
+.hbs{display:grid;grid-template-columns:minmax(0,10.5em) minmax(40px,1fr) auto;gap:8px 10px;align-items:center;font-size:12.5px}
+.hbs span{color:var(--tx2);line-height:1.3}
+.hbs u{display:block;height:10px;border-radius:5px;background:var(--act);text-decoration:none}
+.hbs u i{display:block;height:100%;border-radius:5px;background:var(--br)}
+.hbs b{text-align:right;font-variant-numeric:tabular-nums}
+.k1{--k:var(--br)}.k2{--k:var(--inf)}.k3{--k:var(--ok)}.k4{--k:var(--warn)}.k5{--k:var(--tx3)}
+.dn{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.dn svg{width:128px;flex:none;margin:0}
+.dn circle{fill:none;stroke:var(--k);stroke-width:6}
+.dn .tot{font:700 9px var(--serif);fill:var(--tx)}.dn .tol{font:3.4px var(--sans)}
+.leg{display:grid;gap:5px;flex:1;min-width:190px;font-size:12.5px}
+.leg li{display:grid;grid-template-columns:10px 1fr auto 2.8em;gap:8px;align-items:center}
+.leg i{width:10px;height:10px;border-radius:3px;background:var(--k)}
+.leg b,.leg em{font-variant-numeric:tabular-nums;text-align:right}.leg em{font-style:normal;color:var(--tx3)}
+.h0{fill:var(--act)}.h1{fill:color-mix(in srgb,var(--br) 28%,var(--act))}.h2{fill:color-mix(in srgb,var(--br) 52%,var(--act))}.h3{fill:color-mix(in srgb,var(--br) 76%,var(--act))}.h4{fill:var(--br)}
+.hl{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:12px;color:var(--tx3)}
+.hl span{display:inline-flex;align-items:center;gap:5px}
+.hl svg{width:11px;height:11px;max-width:none;margin:0}
+/* aprovados */
+.apl{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.apl li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--panel)}
+.apl a{display:grid;color:var(--tx);text-decoration:none;font-weight:600;font-size:13px}
+.apl a span{font:600 11px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.apl a:hover{color:var(--br)}
+/* botões */
+.btn{--h:36px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:var(--h);padding:0 calc(var(--h)*.38);border:1px solid transparent;border-radius:9px;background:var(--elev);color:var(--tx);font:600 13.5px/1 var(--sans);white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .05s}
+.btn:active,.is-a{transform:translateY(1px);filter:brightness(.92)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;filter:none}
+.b-pri{background:var(--br);color:var(--inv)}.b-pri:hover:not([disabled]),.b-pri.is-h{background:var(--brh)}
+.b-sec{background:transparent;border-color:var(--ibd)}.b-sec:hover{background:var(--hov)}
+.b-sub{background:var(--hov)}.b-sub:hover{background:var(--act)}
+.b-gho{background:transparent;color:var(--tx2)}.b-gho:hover{background:var(--hov);color:var(--tx)}
+.b-ton{background:color-mix(in srgb,var(--t) 16%,transparent);color:var(--t)}.b-ton:hover{background:color-mix(in srgb,var(--t) 27%,transparent)}
+.dg:hover,.dg:focus-visible{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.btn.xs{--h:24px;font-size:12px;border-radius:6px}.btn.sm{--h:28px;font-size:12.5px;border-radius:7px}.btn.lg{--h:44px;font-size:15px}.btn.xl{--h:52px;font-size:16px;border-radius:11px}
+.btn.ib{width:var(--h);padding:0}.ib .ic{width:1.25em;height:1.25em}
+.is-f{outline:2px solid var(--focus);outline-offset:2px}
+.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true] .lb,.btn[aria-busy=true] .ic{visibility:hidden}
+.btn[aria-busy=true]::after{content:"";position:absolute;width:1.15em;height:1.15em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.tip::after{content:attr(aria-label);position:absolute;z-index:3;bottom:calc(100% + 7px);left:50%;translate:-50% 0;padding:4px 8px;border-radius:6px;background:var(--tx);color:var(--bg);font:500 12px var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.tip:hover::after,.tip:focus-visible::after{opacity:1}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 10px}
+.states div{display:grid;justify-items:start;gap:6px}
+.rb{display:inline-flex;align-items:center;padding:5px 10px;border-radius:6px;background:var(--elev);color:var(--tx2);font:600 12px var(--sans)}
+.rb.s{background:var(--t);color:var(--bg)}.rb.t{background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t)}.rb.g{background:none}
+/* chips e toolbar */
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--ibd);background:transparent;color:var(--tx2);font:500 13px var(--sans);cursor:pointer;transition:background .15s}
+.chip:hover{background:var(--hov);color:var(--tx)}
+.chip .ic{display:none}
+.chip .n{font:500 12px var(--mono);color:var(--mut)}
+.chip[aria-pressed=true]{padding-left:8px;background:var(--sel);border-color:var(--br);color:var(--selt);font-weight:600}
+.chip[aria-pressed=true] .ic,.chip.act .ic{display:block}
+.chip[aria-pressed=true] .n{color:inherit}
+.chip.act{border-radius:8px;border-color:transparent;background:var(--elev);color:var(--tx);padding-left:9px}
+.chip.act:hover{background:var(--act)}
+.rc{display:inline-flex;padding:4px 10px;border-radius:999px;background:var(--elev);color:var(--tx2);font:600 12px var(--sans)}
+.rc.on{background:var(--br);color:var(--inv)}
+.tb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px;border:1px solid var(--bd);border-radius:11px;background:var(--panel);justify-self:start}
+.tb .sep{width:1px;align-self:stretch;margin:4px;background:var(--bd2)}
+/* badges e rótulos */
+.bdg{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;background:color-mix(in srgb,var(--t) 15%,transparent);color:var(--t);font:600 12px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bdg::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bdg.nd::before{display:none}
+.bdg.s{height:18px;padding:0 6px;font-size:11px}.bdg.l{height:26px;padding:0 10px;font-size:13px}
+.sl{display:flex;align-items:center;gap:8px;font:650 11.5px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--t,var(--tx2))}
+.sl::after{content:"";flex:1;height:1px;background:var(--bd)}
+.sl b{font:500 11.5px var(--mono);letter-spacing:0;color:var(--mut)}
+.rsl{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--t,var(--tx2))}
+/* painéis */
+.pns{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pn{display:grid;gap:3px;align-content:start;padding:14px;border-radius:12px;border:1px solid transparent}
+.pn code{color:var(--mut)}.pn b{font-size:13.5px}.pn span{font-size:13px;color:var(--tx2)}
+.pn.def{background:var(--panel);border-color:var(--bd)}
+.pn.soft{background:var(--elev)}
+.pn.sunk{background:color-mix(in srgb,var(--bg) 86%,#000);box-shadow:inset 0 1px 3px rgb(0 0 0/.22)}
+.pn.flat{border-color:var(--bd2)}
+.pn .pn{margin-top:8px}
+/* alertas */
+.al{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;padding:11px 14px 11px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--t) 35%,transparent);border-left:4px solid var(--t);background:color-mix(in srgb,var(--t) 9%,var(--panel));font-size:13.5px}
+.al>.ic{grid-row:span 2;width:18px;height:18px;margin-top:1px;color:var(--t)}
+.al>b{color:var(--tx)}.al>span{grid-column:2;color:var(--tx2)}
+.ral{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--t) 40%,transparent);background:color-mix(in srgb,var(--t) 12%,transparent);font-size:13px}
+.ral .ic{color:var(--t)}
+/* formulários */
+.fgrid{display:grid;gap:14px}
+@media(min-width:620px){.fgrid{grid-template-columns:1fr 1fr}}
+.fld{display:grid;gap:5px;align-content:start;min-width:0}
+.fld label,.lbl{font:600 12.5px var(--sans)}
+.in{width:100%;min-height:38px;padding:8px 11px;border-radius:9px;border:1px solid var(--ibd);background:var(--inp);color:var(--tx);font:inherit}
+textarea.in{min-height:76px;resize:vertical}
+.in::placeholder{color:var(--mut)}
+.in:hover{border-color:var(--tx3)}
+.in[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.err{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--bad)}
+.dd{position:relative}
+.dd-b{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer}
+.dd-b .ic{color:var(--tx3);transition:rotate .15s}.dd-b[aria-expanded=true] .ic{rotate:180deg}
+.dd-l{position:absolute;z-index:6;top:calc(100% + 4px);left:0;right:0;padding:4px;background:var(--elev);border:1px solid var(--bd2);border-radius:10px;box-shadow:0 12px 30px rgb(0 0 0/.35)}
+.dd-l li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:7px;font-size:13.5px;cursor:pointer}
+.dd-l li .ic{visibility:hidden;color:var(--br)}
+.dd-l li.cur{background:var(--hov)}
+.dd-l li[aria-selected=true]{font-weight:600}.dd-l li[aria-selected=true] .ic{visibility:visible}
+.sw{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--panel);text-align:left;cursor:pointer}
+.sw:hover{background:var(--hov)}
+.sw>span:first-child{flex:1;min-width:0;font-weight:600;font-size:13.5px}
+.sw small,.ck small{display:block;font-weight:400;font-size:12.5px;color:var(--tx3)}
+.sw .st{font:600 12px var(--mono);color:var(--tx3)}
+.trk{flex:none;position:relative;width:40px;height:24px;border-radius:99px;background:var(--act);border:1px solid var(--ibd);transition:background .15s}
+.trk::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--tx2);transition:left .15s}
+[aria-checked=true] .trk{background:var(--br);border-color:var(--br)}
+[aria-checked=true] .trk::after{left:19px;background:var(--inv)}
+.ck{display:flex;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--panel);font-weight:600;font-size:13.5px;cursor:pointer}
+.ck:hover{background:var(--hov)}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-content:center;width:18px;height:18px;margin:1px 0 0;border:1.5px solid var(--ibd);border-radius:5px;background:var(--inp);cursor:pointer}
+.ck input:checked{background:var(--br);border-color:var(--br)}
+.ck input:checked::after{content:"";width:9px;height:5px;border:2px solid var(--inv);border-top:0;border-right:0;rotate:-45deg;translate:0 -1px}
+/* navegação */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tab{flex:none;padding:9px 12px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:var(--tx3);font:600 13.5px var(--sans);white-space:nowrap;cursor:pointer;outline-offset:-2px}
+.tab:hover{color:var(--tx)}
+.tab[aria-selected=true]{color:var(--tx);border-bottom-color:var(--br)}
+.tabs.subt{gap:4px;border:0;padding:2px}
+.subt .tab{margin:0;padding:5px 11px;border:0;border-radius:99px;font-size:12.5px;outline-offset:2px}
+.subt .tab[aria-selected=true]{background:var(--sel);color:var(--selt)}
+.tabp{font-size:13.5px;color:var(--tx2)}
+.rtab{display:flex;gap:14px;border-bottom:1px solid var(--bd);font:600 13px var(--sans);color:var(--tx3)}
+.rtab span{padding:8px 2px}.rtab .on{color:var(--br);box-shadow:inset 0 -2px var(--br)}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;justify-self:start;padding:3px;border-radius:10px;border:1px solid var(--bd);background:var(--inp)}
+.seg button{min-height:30px;padding:0 12px;border:0;border-radius:7px;background:none;color:var(--tx3);font:600 13px var(--sans);cursor:pointer}
+.seg button:hover{color:var(--tx)}
+.seg button[aria-checked=true]{background:var(--elev);color:var(--tx);box-shadow:0 1px 2px rgb(0 0 0/.25),inset 0 0 0 1px var(--bd2)}
+/* stats */
+.sgw{container-type:inline-size}
+.sg{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (min-width:600px){.sg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sc{display:grid;gap:4px;align-content:start;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card)}
+.sc .k{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 12.5px var(--sans);color:var(--tx2)}
+.sc .k .ic{color:var(--mut)}
+.sc .v{font:600 28px/1.15 var(--serif);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.sc .v small{margin-left:4px;font:500 13px var(--sans);letter-spacing:0;color:var(--tx3)}
+.sc .d{font-size:12.5px;color:var(--tx3)}.sc .d b{color:var(--t)}
+.bar{height:6px;margin:2px 0;border-radius:9px;background:var(--act);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--br)}
+.rsc{display:grid;gap:2px;padding:12px;border-radius:10px;border:1px solid var(--bd);background:var(--card)}
+.rsc .k{font:700 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.rsc .v{font:700 18px var(--sans)}.rsc .d{font-size:11.5px;color:var(--tx3)}
+/* feedback */
+.spin{display:inline-block;width:var(--s,20px);height:var(--s,20px);border-radius:50%;border:max(2px,calc(var(--s,20px)/9)) solid color-mix(in srgb,var(--br) 25%,transparent);border-top-color:var(--br);animation:spin .8s linear infinite}
+.ldg{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--tx2)}
+.es{display:grid;justify-items:center;gap:5px;padding:24px 16px;border:1px dashed var(--bd2);border-radius:12px;text-align:center}
+.es .eic{display:grid;place-items:center;width:40px;height:40px;margin-bottom:4px;border-radius:50%;background:var(--hov);color:var(--tx2);font-size:18px}
+.es b{font-size:14.5px}.es span{max-width:32ch;font-size:13px;color:var(--tx3)}
+.res{display:grid;justify-items:center;gap:6px;padding:22px 12px;text-align:center;font-size:12.5px;color:var(--tx3)}
+/* modal footer */
+.md{container-type:inline-size;border-radius:14px;border:1px solid var(--bd2);background:var(--elev);box-shadow:0 12px 30px rgb(0 0 0/.28);overflow:hidden}
+.md-b{display:grid;gap:4px;padding:14px 16px}
+.md-b b{font-size:14.5px}.md-b span{font-size:13px;color:var(--tx2)}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--bd);background:var(--panel)}
+@container (max-width:340px){.mf{flex-direction:column}.mf .btn{--h:44px;width:100%}}
+/* pills */
+.sp{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:color-mix(in srgb,var(--t) 14%,transparent);color:var(--t);font:600 12.5px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.sp.live::before{animation:pulse 1.4s ease-in-out infinite}
+.ap{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 10px;border-radius:99px;border:1px solid var(--ibd);background:var(--panel);color:var(--tx);font:600 13px var(--sans);cursor:pointer;transition:background .15s}
+.ap:hover{background:var(--hov);border-color:var(--tx3)}
+.ap .ic{color:var(--br)}
+.ap.go{background:var(--br);border-color:var(--br);color:var(--inv)}.ap.go:hover{background:var(--brh)}.ap.go .ic{color:inherit}
+/* alternativas */
+.refs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.refs li{display:grid;gap:2px;align-content:start;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--panel);font-size:13px}
+.refs span{font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.refs a{font-weight:600;overflow-wrap:anywhere}.refs em{font-style:normal;color:var(--tx3)}
+footer{margin-top:36px;padding:18px 0 40px;border-top:1px solid var(--bd);font-size:13px;color:var(--tx3)}
+footer .row{justify-content:space-between;gap:12px}
+/* ajustes para telas estreitas e para o último atalho do menu */
+.sws{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.subt .tab{outline-offset:-2px}
+.seg{max-width:100%;grid-auto-columns:minmax(0,1fr)}
+#alternatives{min-height:calc(100vh - 200px)}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.spin,.btn[aria-busy=true]::after{animation:pulse 1.6s ease-in-out infinite}.sp.live::before{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4zM12 10v4M12 17v.01"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+<symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13 6.5 5h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5zM4 13h5l1 2h4l1-2h5"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<div class="top-row">
+<div><h1>Design System — Catálogo</h1><p class="sub">EstudoPro · propostas de Claude (Anthropic)</p></div>
+<button id="theme" class="btn b-sec sm" type="button" aria-label="Mudar para o tema claro"><svg class="ic"><use href="#i-sun"/></svg><span>Claro</span></button>
+</div>
+<nav class="menu" aria-label="Seções do catálogo">
+<a href="#colors">Cores</a><a href="#icons">Ícones</a><a href="#charts">Gráficos</a><a href="#approved">Aprovados</a><a href="#buttons">Botões</a><a href="#chips">Chips</a><a href="#badges">Badges</a><a href="#panels">Painéis</a><a href="#alerts">Alertas</a><a href="#forms">Forms</a><a href="#nav">Nav / Tabs</a><a href="#stats">Stats</a><a href="#feedback">Feedback</a><a href="#modal">Modal footer</a><a href="#pills">Pills</a><a href="#alternatives">Alternativas</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<p class="note">Cada bloco segue o mesmo formato: título e origem, demonstração e melhoria. As colunas “Referência · aprox.” são reconstruções aproximadas feitas a partir da captura de tela do catálogo principal; a resolução da imagem não permite conferir medidas, cores exatas nem estados, então as justificativas descrevem apenas o que a proposta faz. Todos os dados são fictícios.</p>
+
+<section id="colors"><div class="sec-h"><h2>Cores</h2><p>Marca, fundos, superfícies, texto, bordas, seleção e estados semânticos</p></div><div class="stack">
+<article class="sample" id="s-colors"><header class="s-head"><p class="s-comp">Amostras de cor · tokens --color-*</p><h3>Proposta: paleta por função com par de contraste</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">WCAG 2.2 · 1.4.3 Contraste (mínimo)</a> · os valores HEX são desta proposta; os nomes de seleção e de estados são sugeridos</p></header>
+<div class="demo"><div class="pal" id="swatches"></div></div>
+<p class="s-why"><b>Melhoria.</b> As amostras ficam agrupadas pela função do token, e as de texto aparecem sobre a superfície em que são usadas, com a razão de contraste calculada na hora. Ao trocar o tema, cor, HEX e contraste mudam juntos, o que ajuda a escolher o token de texto certo para cada fundo.</p></article>
+</div></section>
+
+<section id="icons"><div class="sec-h"><h2>Ícones</h2><p>Ações como buscar, editar, salvar e excluir</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">Ícones de ação</p><h3>Proposta: grade nomeada pela ação</h3><p class="s-origin"><b>Design autoral</b> (SVG embutido), <b>inspirado em</b> <a href="https://lucide.dev/icons/" target="_blank" rel="noopener">Lucide</a> — grade de 24 px e traço arredondado</p></header>
+<div class="demo"><div class="icg" id="icons"></div></div>
+<p class="s-why"><b>Melhoria.</b> O rótulo principal de cada ícone é a ação em português e o nome técnico fica em segundo plano. Quem procura “excluir” ou “buscar” encontra o ícone pela intenção, sem precisar conhecer o nome da biblioteca.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">Ícones · tamanhos</p><h3>Proposta: traço óptico constante</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Sem ajuste · traço escala com o ícone</span><div class="szr"><span><svg class="ic i16"><use href="#i-search"/></svg>16</span><span><svg class="ic i20"><use href="#i-pencil"/></svg>20</span><span><svg class="ic i24"><use href="#i-save"/></svg>24</span><span><svg class="ic i32"><use href="#i-trash"/></svg>32</span></div></div>
+<div class="demo"><span class="tag">Proposta · traço de 1,5 px em todos</span><div class="szr opt"><span><svg class="ic i16"><use href="#i-search"/></svg>16</span><span><svg class="ic i20"><use href="#i-pencil"/></svg>20</span><span><svg class="ic i24"><use href="#i-save"/></svg>24</span><span><svg class="ic i32"><use href="#i-trash"/></svg>32</span></div></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> A espessura do traço é compensada em cada tamanho para render sempre 1,5 px. Ícones de 16 px dentro de chips e de 32 px em estados vazios passam a ter o mesmo peso visual quando aparecem na mesma tela.</p></article>
+</div></section>
+
+<section id="charts"><div class="sec-h"><h2>Gráficos</h2><p>Linha, barras, rosca e mapa de atividade</p></div><div class="stack two">
+<article class="sample"><header class="s-head"><p class="s-comp">Gráfico de linha</p><h3>Proposta: valor atual rotulado no ponto</h3><p class="s-origin"><b>Design autoral</b> · SVG nativo</p></header>
+<div class="demo ch" id="c-line"></div>
+<p class="s-why"><b>Melhoria.</b> O último ponto traz o valor escrito ao lado e a grade se reduz a três linhas. A leitura de “quanto estudei nesta semana” não depende de passar o ponteiro, o que ajuda no celular.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">Gráfico de barras · por legislação</p><h3>Proposta: barras ordenadas com rótulo em coluna própria</h3><p class="s-origin"><b>Design autoral</b> · HTML e CSS</p></header>
+<div class="demo ch"><div class="hbs" id="c-bars"></div></div>
+<p class="s-why"><b>Melhoria.</b> Os nomes ficam em uma coluna de texto que quebra linha, as barras vêm ordenadas e o valor fica alinhado à direita. Nomes longos de leis continuam legíveis em telas estreitas.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">Gráfico de rosca · distribuição por matéria</p><h3>Proposta: até cinco fatias e legenda com valor e percentual</h3><p class="s-origin"><b>Design autoral</b> · SVG nativo</p></header>
+<div class="demo ch"><div class="dn" id="c-donut"></div></div>
+<p class="s-why"><b>Melhoria.</b> As matérias menores são agrupadas em “Outras” e a legenda mostra valor e percentual em colunas alinhadas. A comparação entre matérias é feita pelos números, sem depender de distinguir cores parecidas.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">Mapa de atividade de estudo</p><h3>Proposta: escala de um só matiz com faixas nomeadas</h3><p class="s-origin"><b>Design autoral</b> · SVG nativo</p></header>
+<div class="demo ch" id="c-heat"></div>
+<p class="s-why"><b>Melhoria.</b> Os cinco níveis usam o matiz da marca do mais claro ao mais intenso, e a legenda informa os minutos de cada faixa. O mapa responde “quanto” e não só “mais ou menos”, e um resumo em texto acompanha o desenho.</p></article>
+</div></section>
+
+<section id="approved"><div class="sec-h"><h2>Componentes aprovados pelo Conselho</h2><p>As propostas desta IA aguardam avaliação</p></div><div class="stack">
+<div class="al t-warn" role="note"><svg class="ic"><use href="#i-clock"/></svg><b>Nenhuma proposta deste arquivo foi aprovada.</b><span>As <span id="ap-n">—</span> propostas de Claude listadas abaixo aguardam avaliação do Conselho. Até a decisão, continuam valendo os componentes aprovados do catálogo principal.</span></div>
+<ul class="apl" id="ap-list"></ul>
+</div></section>
+
+<section id="buttons"><div class="sec-h"><h2>DsButton / DsIconButton</h2><p>Botões de ação e botões só com ícone</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">DsButton · variantes</p><h3>Proposta: um único nível sólido</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span><div class="row"><span class="rb s t-br">primary</span><span class="rb">secondary</span><span class="rb">subtle</span><span class="rb g">ghost</span><span class="rb t t-br">brand-soft</span><span class="rb s t-ok">success</span><span class="rb s t-warn">warning</span><span class="rb t t-bad">danger</span></div></div>
+<div class="demo"><span class="tag">Proposta</span><div class="row"><button class="btn b-pri" type="button">primary</button><button class="btn b-sec" type="button">secondary</button><button class="btn b-sub" type="button">subtle</button><button class="btn b-gho" type="button">ghost</button><button class="btn b-ton t-br" type="button">brand-soft</button><button class="btn b-ton t-ok" type="button">success</button><button class="btn b-ton t-warn" type="button">warning</button><button class="btn b-ton t-bad" type="button">danger</button></div></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> Só primary é sólido; secondary usa contorno, subtle e ghost recuam e os tons semânticos ficam em fundo tonal. Em telas com várias ações, a principal é encontrada primeiro e success, warning e danger não disputam atenção com ela.</p></article>
+<article class="sample" id="s-btn-states"><header class="s-head"><p class="s-comp">DsButton · estados</p><h3>Proposta: seis estados com sinais diferentes</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener">WAI-ARIA APG · Button</a></p></header>
+<div class="demo"><div class="states">
+<div><span class="btn b-pri" aria-hidden="true">Salvar</span><span class="tag">Padrão</span></div>
+<div><span class="btn b-pri is-h" aria-hidden="true">Salvar</span><span class="tag">Hover</span></div>
+<div><span class="btn b-pri is-f" aria-hidden="true">Salvar</span><span class="tag">Foco</span></div>
+<div><span class="btn b-pri is-a" aria-hidden="true">Salvar</span><span class="tag">Pressionado</span></div>
+<div><button class="btn b-pri" type="button" disabled>Salvar</button><span class="tag">Desabilitado</span></div>
+<div><span class="btn b-pri" aria-busy="true" aria-hidden="true"><span class="lb">Salvar</span></span><span class="tag">Carregando</span></div>
+</div>
+<div class="row"><button class="btn b-pri" type="button" id="save-btn"><svg class="ic"><use href="#i-save"/></svg><span class="lb">Salvar</span></button><span class="hint" id="save-out" role="status">Experimente: clique ou use Enter/Espaço.</span></div></div>
+<p class="s-why"><b>Melhoria.</b> Cada estado tem um sinal próprio: tom no hover, anel de 2 px afastado da borda no foco, deslocamento ao pressionar, opacidade no desabilitado e um spinner que preserva a largura. O botão não “pula” ao carregar e o foco do teclado fica visível sobre qualquer superfície.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">DsButton · tamanhos</p><h3>Proposta: escala a partir de 24 px</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener">WCAG 2.2 · 2.5.8 Tamanho do alvo (mínimo)</a></p></header>
+<div class="demo"><div class="row"><button class="btn b-sec xs" type="button">xs · 24</button><button class="btn b-sec sm" type="button">sm · 28</button><button class="btn b-sec" type="button">md · 36</button><button class="btn b-sec lg" type="button">lg · 44</button><button class="btn b-sec xl" type="button">xl · 52</button></div></div>
+<p class="s-why"><b>Melhoria.</b> O menor tamanho tem 24 px de altura e os dois maiores chegam a 44 e 52 px; fonte e raio crescem junto. Barras densas no desktop e ações principais no toque usam a mesma escala.</p></article>
+<article class="sample" id="s-iconbtn"><header class="s-head"><p class="s-comp">DsIconButton</p><h3>Proposta: nome acessível com dica no hover e no foco</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/" target="_blank" rel="noopener">WAI-ARIA APG · Tooltip</a></p></header>
+<div class="demo" style="padding-top:40px"><div class="row"><button class="btn b-gho ib tip" type="button" aria-label="Buscar"><svg class="ic"><use href="#i-search"/></svg></button><button class="btn b-gho ib tip" type="button" aria-label="Editar"><svg class="ic"><use href="#i-pencil"/></svg></button><button class="btn b-gho ib tip" type="button" aria-label="Salvar"><svg class="ic"><use href="#i-save"/></svg></button><button class="btn b-gho ib tip dg" type="button" aria-label="Excluir"><svg class="ic"><use href="#i-trash"/></svg></button></div></div>
+<p class="s-why"><b>Melhoria.</b> Todo botão só com ícone tem nome acessível, e o mesmo texto aparece como dica tanto no hover quanto no foco do teclado. Excluir só assume o vermelho ao receber hover ou foco, para não chamar atenção em repouso.</p>
+<p class="xref">Atalho: o DsIconButton agrupado em barra está em <a href="#s-toolbar">Chips / Toolbar → Toolbar com foco itinerante</a>.</p></article>
+</div></section>
+
+<section id="chips"><div class="sec-h"><h2>Chips / Toolbar</h2><p>Chips de filtro e de ação, além de barras de ferramentas</p></div><div class="stack">
+<article class="sample" id="s-filter"><header class="s-head"><p class="s-comp">DsFilterChip</p><h3>Proposta: seleção com marca de verificação</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank" rel="noopener">WCAG 2.2 · 1.4.1 Uso de cores</a></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span><div class="row"><span class="rc">Todos</span><span class="rc on">Pendentes</span><span class="rc">Favoritos</span><span class="rc on">Revisão</span></div></div>
+<div class="demo"><span class="tag">Proposta</span><div class="row" role="group" aria-label="Filtros de cards"><button class="chip" type="button" aria-pressed="false"><svg class="ic"><use href="#i-tick"/></svg>Todos</button><button class="chip" type="button" aria-pressed="true"><svg class="ic"><use href="#i-tick"/></svg>Pendentes</button><button class="chip" type="button" aria-pressed="false"><svg class="ic"><use href="#i-tick"/></svg>Favoritos</button><button class="chip" type="button" aria-pressed="true"><svg class="ic"><use href="#i-tick"/></svg>Revisão</button></div></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> O chip selecionado ganha uma marca de verificação e peso maior no texto, além da cor. Com vários filtros ativos, o estado continua claro para quem não distingue bem o tom da marca ou usa a tela sob luz forte.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">Chip de filtro × chip de ação</p><h3>Proposta: uma forma para alternar, outra para executar</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="demo"><span class="tag">Filtro · alterna e permanece</span><div class="row"><button class="chip" type="button" aria-pressed="true"><svg class="ic"><use href="#i-tick"/></svg>Constitucional</button><button class="chip" type="button" aria-pressed="false"><svg class="ic"><use href="#i-tick"/></svg>Tributário</button></div>
+<span class="tag">Ação · executa uma vez</span><div class="row"><button class="chip act" type="button" data-say="Importar"><svg class="ic"><use href="#i-upload"/></svg>Importar</button><button class="chip act" type="button" data-say="Novo"><svg class="ic"><use href="#i-plus"/></svg>Novo</button><span class="hint" id="chip-out" role="status"></span></div></div>
+<p class="s-why"><b>Melhoria.</b> Filtros são pílulas com contorno que mostram estado; ações são retângulos preenchidos com ícone à esquerda. Na mesma barra, dá para saber antes do clique o que vai alternar e o que vai disparar um comando.</p></article>
+<article class="sample" id="s-toolbar"><header class="s-head"><p class="s-comp">DsToolbar</p><h3>Proposta: toolbar com foco itinerante</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/" target="_blank" rel="noopener">WAI-ARIA APG · Toolbar</a></p></header>
+<div class="demo" style="padding-top:40px"><div class="tb" role="toolbar" aria-label="Ações do baralho"><button class="btn b-gho sm ib tip" type="button" aria-label="Buscar"><svg class="ic"><use href="#i-search"/></svg></button><button class="btn b-gho sm ib tip" type="button" aria-label="Editar"><svg class="ic"><use href="#i-pencil"/></svg></button><button class="btn b-gho sm ib tip" type="button" aria-label="Salvar"><svg class="ic"><use href="#i-save"/></svg></button><span class="sep" aria-hidden="true"></span><button class="btn b-gho sm ib tip dg" type="button" aria-label="Excluir"><svg class="ic"><use href="#i-trash"/></svg></button></div>
+<span class="hint">Tab entra na barra uma única vez; ← e → movem entre os botões; Home e End vão às pontas.</span></div>
+<p class="s-why"><b>Melhoria.</b> A barra ocupa uma só parada de Tab e as setas percorrem os botões, com um separador isolando a ação destrutiva. Quem navega pelo teclado atravessa a barra com uma tecla em vez de uma por botão.</p></article>
+</div></section>
+
+<section id="badges"><div class="sec-h"><h2>DsBadge / SectionLabel</h2><p>Badges e rótulos de seção</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">DsBadge · tons</p><h3>Proposta: tom com ponto indicador</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span><div class="row"><span class="rb">neutral</span><span class="rb t t-br">brand</span><span class="rb t t-ok">success</span><span class="rb t t-warn">warning</span><span class="rb t t-bad">danger</span><span class="rb t t-inf">info</span></div></div>
+<div class="demo"><span class="tag">Proposta</span><div class="row"><span class="bdg t-neu">neutral</span><span class="bdg t-br">brand</span><span class="bdg t-ok">success</span><span class="bdg t-warn">warning</span><span class="bdg t-bad">danger</span><span class="bdg t-inf">info</span></div></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> Cada badge leva um ponto na cor do tom sobre um fundo tonal discreto, com altura fixa de 22 px. Em tabelas e listas densas os badges alinham na mesma linha de base e o ponto reforça o estado sem aumentar o peso do bloco.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">DsBadge · tamanhos e contagem</p><h3>Proposta: três alturas e algarismos tabulares</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="demo"><div class="row"><span class="bdg s t-ok">Revisão</span><span class="bdg t-ok">Revisão</span><span class="bdg l t-ok">Revisão</span><span class="bdg nd s t-br">8</span><span class="bdg nd t-br">48</span><span class="bdg nd l t-br">248</span></div></div>
+<p class="s-why"><b>Melhoria.</b> As alturas de 18, 22 e 26 px acompanham textos de 11, 12 e 13 px, e os contadores usam algarismos de largura fixa sem o ponto. Números que mudam não fazem o badge oscilar de largura a cada dígito.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">SectionLabel</p><h3>Proposta: rótulo com régua</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span><span class="rsl">Default</span><span class="rsl" style="--t:var(--mut)">Muted</span><span class="rsl t-br">Brand</span><span class="rsl t-bad">Danger</span></div>
+<div class="demo"><span class="tag">Proposta</span><span class="sl">Default</span><span class="sl" style="--t:var(--mut)">Muted</span><span class="sl t-br">Brand</span><span class="sl t-bad">Danger</span></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> O rótulo ganha uma linha fina que se estende até a borda do contêiner. Em páginas longas, a régua marca onde cada grupo começa sem precisar de um painel a mais.</p></article>
+</div></section>
+
+<section id="panels"><div class="sec-h"><h2>DsPanel</h2><p>Superfícies que agrupam conteúdo</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">DsPanel · tons default, soft, sunken e flat</p><h3>Proposta: um sinal por tom</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="demo"><div class="pns">
+<div class="pn def"><code>tone="default"</code><b>Painel padrão da seção</b><span>Fundo de painel com borda fina.</span></div>
+<div class="pn soft"><code>tone="soft"</code><b>Bloco de conteúdo ou lista</b><span>Um degrau mais claro, sem borda.</span></div>
+<div class="pn sunk"><code>tone="sunken"</code><b>Áreas embutidas e forms internos</b><span>Mais escuro que o fundo, com sombra interna.</span></div>
+<div class="pn flat"><code>tone="flat"</code><b>Superfície plana</b><span>Só o contorno, sem preenchimento.</span></div>
+</div>
+<span class="tag">Aninhado</span>
+<div class="pn def"><code>tone="default"</code><b>Sessão de hoje</b><span>3 tópicos · 45 min</span><div class="pn sunk"><code>tone="sunken"</code><span>Anotações da sessão ficam nesta área embutida.</span></div></div></div>
+<p class="s-why"><b>Melhoria.</b> Cada tom se diferencia do vizinho por um único sinal: borda, degrau de luminosidade, sombra interna ou só contorno. A ordem entre eles continua legível quando um painel fica dentro de outro, nos dois temas.</p></article>
+</div></section>
+
+<section id="alerts"><div class="sec-h"><h2>DsAlert</h2><p>Alertas informativos, de sucesso, aviso e erro</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">DsAlert · info, success, warning e error</p><h3>Proposta: título, mensagem e faixa lateral</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span>
+<div class="ral t-inf"><svg class="ic"><use href="#i-info"/></svg>Informação: análise pronta para revisão.</div>
+<div class="ral t-ok"><svg class="ic"><use href="#i-check"/></svg>Sucesso: cards importados.</div>
+<div class="ral t-warn"><svg class="ic"><use href="#i-alert"/></svg>Atenção: há duplicatas possíveis.</div>
+<div class="ral t-bad"><svg class="ic"><use href="#i-error"/></svg>Erro: falha ao salvar o baralho.</div></div>
+<div class="demo"><span class="tag">Proposta</span>
+<div class="al t-inf"><svg class="ic"><use href="#i-info"/></svg><b>Informação</b><span>Análise pronta para revisão.</span></div>
+<div class="al t-ok"><svg class="ic"><use href="#i-check"/></svg><b>Sucesso</b><span>Cards importados.</span></div>
+<div class="al t-warn"><svg class="ic"><use href="#i-alert"/></svg><b>Atenção</b><span>Há duplicatas possíveis.</span></div>
+<div class="al t-bad"><svg class="ic"><use href="#i-error"/></svg><b>Erro</b><span>Falha ao salvar o baralho.</span></div></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> O tipo vira um título em destaque, a mensagem desce para a segunda linha e uma faixa lateral de 4 px repete a cor do estado. Com vários alertas empilhados, o tipo é reconhecido pela faixa e pelo ícone antes da leitura do texto.</p></article>
+</div></section>
+
+<section id="forms"><div class="sec-h"><h2>Forms (Field, Input, Switch, Checkbox)</h2><p>Campos, textarea, dropdown, switches e checkboxes</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">DsField · DsInput · DsTextarea</p><h3>Proposta: ajuda e erro ligados ao campo</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" target="_blank" rel="noopener">WCAG 2.2 · 1.4.11 Contraste não textual</a></p></header>
+<div class="demo"><div class="fgrid">
+<div class="fld"><label for="topic">Tópico em estudo</label><input class="in" id="topic" value="Direito Constitucional — Art. 5º" placeholder="Ex.: Direito Constitucional — Art. 5º" aria-describedby="topic-h topic-e"><span class="hint" id="topic-h">Apague o texto e saia do campo para ver o estado de erro.</span><span class="err" id="topic-e" hidden><svg class="ic"><use href="#i-error"/></svg>Informe o tópico para continuar.</span></div>
+<div class="fld"><label for="obs">Observações</label><textarea class="in" id="obs" placeholder="Observações…" aria-describedby="obs-h"></textarea><span class="hint" id="obs-h">Texto livre, opcional.</span></div>
+</div></div>
+<p class="s-why"><b>Melhoria.</b> A borda do campo usa um token próprio, mais contrastado que as bordas decorativas, e o erro combina borda reforçada, ícone e frase anunciada junto com o campo. O limite do campo fica visível nos dois temas e o erro não depende só do vermelho.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">DsDropdownSelect</p><h3>Proposta: lista com teclado e opção marcada</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/" target="_blank" rel="noopener">WAI-ARIA APG · Select-Only Combobox</a></p></header>
+<div class="demo"><div class="fld" style="max-width:340px"><span class="lbl" id="dd-lbl">Disciplina</span>
+<div class="dd"><button type="button" class="in dd-b" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dd-list" aria-labelledby="dd-lbl dd-val"><span class="dd-v" id="dd-val">Direito Constitucional</span><svg class="ic"><use href="#i-chev"/></svg></button>
+<ul class="dd-l" id="dd-list" role="listbox" aria-labelledby="dd-lbl" hidden>
+<li role="option" aria-selected="true"><span>Direito Constitucional</span><svg class="ic"><use href="#i-tick"/></svg></li>
+<li role="option" aria-selected="false"><span>Direito Administrativo</span><svg class="ic"><use href="#i-tick"/></svg></li>
+<li role="option" aria-selected="false"><span>Direito Tributário</span><svg class="ic"><use href="#i-tick"/></svg></li>
+<li role="option" aria-selected="false"><span>Português</span><svg class="ic"><use href="#i-tick"/></svg></li>
+<li role="option" aria-selected="false"><span>Raciocínio Lógico</span><svg class="ic"><use href="#i-tick"/></svg></li>
+</ul></div>
+<span class="hint">↓ ↑ abrem e percorrem; Enter ou Espaço escolhem; Esc fecha.</span></div></div>
+<p class="s-why"><b>Melhoria.</b> A opção atual aparece com uma marca à direita, a opção sob o cursor tem realce separado e a seta gira ao abrir. Em listas longas de disciplinas, fica claro o que está escolhido e o que está apenas em foco.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">DsSwitch · DsCheckbox</p><h3>Proposta: linha inteira clicável com estado escrito</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/" target="_blank" rel="noopener">WAI-ARIA APG · Switch</a></p></header>
+<div class="demo"><div class="fgrid">
+<button type="button" class="sw" role="switch" aria-checked="true"><span>Notificações por e-mail<small>Resumo semanal do progresso</small></span><span class="st" aria-hidden="true" style="min-width:5.6em;text-align:right">Ligado</span><span class="trk"></span></button>
+<button type="button" class="sw" role="switch" aria-checked="false"><span>Modo foco contínuo<small>Emenda uma sessão na outra</small></span><span class="st" aria-hidden="true" style="min-width:5.6em;text-align:right">Desligado</span><span class="trk"></span></button>
+<label class="ck"><input type="checkbox" checked><span>Incluir cards suspensos<small>Entram na contagem do baralho</small></span></label>
+<label class="ck"><input type="checkbox"><span>Embaralhar a ordem<small>Vale para a próxima sessão</small></span></label>
+</div></div>
+<p class="s-why"><b>Melhoria.</b> A linha toda é a área de clique, cada opção tem uma descrição de apoio e o switch mostra “Ligado” ou “Desligado” por escrito, além da cor e da posição. O alvo de toque aumenta e o estado continua legível sem depender do tom da marca.</p></article>
+</div></section>
+
+<section id="nav"><div class="sec-h"><h2>TabNavBar / TabNavButton</h2><p>Navegação, abas, subabas e controles segmentados</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">TabNavBar · TabNavButton</p><h3>Proposta: aba ativa por texto e indicador</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" target="_blank" rel="noopener">WAI-ARIA APG · Tabs</a></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span><div class="rtab"><span>Visão geral</span><span class="on">Dados</span><span>Config</span></div><p class="tabp">Conteúdo da aba ativa: dados.</p></div>
+<div class="demo"><span class="tag">Proposta</span>
+<div class="tabs" role="tablist" aria-label="Seções do painel"><button class="tab" type="button" role="tab" id="t1" aria-controls="tp1" aria-selected="false">Visão geral</button><button class="tab" type="button" role="tab" id="t2" aria-controls="tp2" aria-selected="true">Dados</button><button class="tab" type="button" role="tab" id="t3" aria-controls="tp3" aria-selected="false">Config</button></div>
+<p class="tabp" role="tabpanel" id="tp1" aria-labelledby="t1" hidden>Conteúdo da aba ativa: visão geral.</p><p class="tabp" role="tabpanel" id="tp2" aria-labelledby="t2">Conteúdo da aba ativa: dados.</p><p class="tabp" role="tabpanel" id="tp3" aria-labelledby="t3" hidden>Conteúdo da aba ativa: config.</p></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> A aba ativa usa o texto no tom principal com um indicador de 2 px na cor da marca, e as inativas recuam para o tom terciário. As setas ← → trocam de aba e a barra rola na horizontal quando não cabe na largura do celular.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">Subabas · DsSegmentedControl</p><h3>Proposta: um desenho para cada nível</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/" target="_blank" rel="noopener">WAI-ARIA APG · Radio Group</a></p></header>
+<div class="demo"><span class="tag">Subabas</span>
+<div class="tabs subt" role="tablist" aria-label="Modo de exibição"><button class="tab" type="button" role="tab" id="st1" aria-controls="stp1" aria-selected="true">Lista</button><button class="tab" type="button" role="tab" id="st2" aria-controls="stp2" aria-selected="false">Cartões</button></div>
+<p class="tabp" role="tabpanel" id="stp1" aria-labelledby="st1">Exibindo os tópicos em lista.</p><p class="tabp" role="tabpanel" id="stp2" aria-labelledby="st2" hidden>Exibindo os tópicos em cartões.</p>
+<span class="tag">DsSegmentedControl</span>
+<div class="seg" role="radiogroup" aria-label="Período"><button type="button" role="radio" aria-checked="false">Diária</button><button type="button" role="radio" aria-checked="true">Semanal</button><button type="button" role="radio" aria-checked="false">Mensal</button></div>
+<span class="hint" id="seg-out" role="status">Período selecionado: Semanal.</span></div>
+<p class="s-why"><b>Melhoria.</b> Abas usam sublinhado, subabas usam pílula e o controle segmentado usa um trilho com a opção elevada. Quando os três aparecem empilhados na mesma tela, o desenho indica qual nível cada um controla.</p></article>
+</div></section>
+
+<section id="stats"><div class="sec-h"><h2>DsStatCard / DsStatCardGrid</h2><p>Cartões de métricas</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">DsStatCard</p><h3>Proposta: número primeiro, variação com seta e texto</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span><div class="sg">
+<div class="rsc"><span class="k">Sequência</span><span class="v">12</span><span class="d">dias · +3 em relação à semana anterior</span></div>
+<div class="rsc"><span class="k">Maestria</span><span class="v">68%</span><span class="d">+4 p.p. na semana</span></div></div></div>
+<div class="demo"><span class="tag">Proposta</span><div class="sg">
+<div class="sc"><span class="k">Sequência<svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span><span class="v">12<small>dias</small></span><span class="d t-ok"><b>▲ 3</b> em relação à semana anterior</span></div>
+<div class="sc"><span class="k">Maestria<svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></span><span class="v">68<small>%</small></span><div class="bar" role="img" aria-label="68 por cento"><i style="width:68%"></i></div><span class="d t-ok"><b>▲ 4 p.p.</b> na semana</span></div></div></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> O valor fica em corpo grande com a unidade ao lado, o rótulo vai em frase e a variação combina seta, número e texto. Percentuais ganham uma barra de progresso, o que permite comparar cartões de relance sem ler cada legenda.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">DsStatCardGrid</p><h3>Proposta: grade que responde ao contêiner</h3><p class="s-origin"><b>Implementado com</b> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" target="_blank" rel="noopener">CSS Container Queries</a> (nativo do navegador)</p></header>
+<div class="demo"><div class="sgw"><div class="sg">
+<div class="sc"><span class="k">Sequência<svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span><span class="v">12<small>dias</small></span><span class="d t-ok"><b>▲ 3</b> na semana</span></div>
+<div class="sc"><span class="k">Aprovados<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span class="v">248<small>cards</small></span><span class="d t-ok"><b>▲ 18</b> na semana</span></div>
+<div class="sc"><span class="k">Horas<svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="v">36,5<small>h</small></span><span class="d t-neu"><b>▼ 2,5 h</b> na semana</span></div>
+<div class="sc"><span class="k">Maestria<svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></span><span class="v">68<small>%</small></span><div class="bar" role="img" aria-label="68 por cento"><i style="width:68%"></i></div><span class="d t-ok"><b>▲ 4 p.p.</b> na semana</span></div>
+</div></div></div>
+<p class="s-why"><b>Melhoria.</b> A grade mostra quatro colunas quando o contêiner tem espaço e duas quando não tem, sem deixar um cartão sozinho na última linha. O mesmo grupo serve para página cheia, painel lateral e celular.</p></article>
+</div></section>
+
+<section id="feedback"><div class="sec-h"><h2>Spinner / EmptyState</h2><p>Indicadores de carregamento e estados vazios</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">Spinner</p><h3>Proposta: spinner com rótulo e movimento reduzido</h3><p class="s-origin"><b>Inspirado em</b> <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">MDN · prefers-reduced-motion</a></p></header>
+<div class="demo"><div class="row" style="gap:16px"><span class="spin" style="--s:14px" aria-hidden="true"></span><span class="spin" aria-hidden="true"></span><span class="spin" style="--s:28px" aria-hidden="true"></span><span class="spin" style="--s:40px" aria-hidden="true"></span><span class="ldg" role="status"><span class="spin" aria-hidden="true"></span>Carregando sessões…</span></div></div>
+<p class="s-why"><b>Melhoria.</b> O anel engrossa conforme o tamanho e o spinner pode vir com um texto que diz o que está carregando. Com “reduzir movimento” ativado no sistema, a rotação dá lugar a uma pulsação lenta.</p>
+<p class="xref">Atalho: o spinner dentro do botão está em <a href="#s-btn-states">DsButton → seis estados com sinais diferentes</a>.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">EmptyState</p><h3>Proposta: título e orientação separados</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Referência · aprox.</span><div class="res"><svg class="ic i20" aria-hidden="true"><use href="#i-inbox"/></svg>Nenhum dado ainda — registre sessões para ver o gráfico.</div></div>
+<div class="demo"><span class="tag">Proposta</span><div class="es"><span class="eic"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg></span><b>Nenhum dado ainda</b><span>Registre sessões para ver o gráfico.</span></div></div>
+</div>
+<p class="s-why"><b>Melhoria.</b> A frase se divide em um título e uma orientação, o ícone ganha fundo circular e a área recebe contorno tracejado. O espaço reservado para o conteúdo fica delimitado e a instrução do que fazer é lida logo depois do título.</p></article>
+</div></section>
+
+<section id="modal"><div class="sec-h"><h2>ModalFooter</h2><p>Rodapé com ações de modal</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">ModalFooter</p><h3>Proposta: ação primária sempre por último</h3><p class="s-origin"><b>Design autoral</b>, implementado com <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" target="_blank" rel="noopener">CSS Container Queries</a></p></header>
+<div class="cmp">
+<div class="demo"><span class="tag">Proposta · modal largo</span><div class="md"><div class="md-b"><b>Exemplo de rodapé de modal</b><span>As alterações no baralho serão salvas.</span></div><div class="mf"><button class="btn b-sec" type="button" data-mf="Cancelar">Cancelar</button><button class="btn b-pri" type="button" data-mf="Salvar">Salvar</button></div></div></div>
+<div class="demo"><span class="tag">Proposta · modal estreito (até 340 px)</span><div class="md" style="max-width:300px"><div class="md-b"><b>Exemplo de rodapé de modal</b><span>As alterações no baralho serão salvas.</span></div><div class="mf"><button class="btn b-sec" type="button" data-mf="Cancelar">Cancelar</button><button class="btn b-pri" type="button" data-mf="Salvar">Salvar</button></div></div></div>
+</div>
+<span class="hint" id="mf-out" role="status">Acione um dos botões com clique, Enter ou Espaço.</span>
+<p class="s-why"><b>Melhoria.</b> A ação primária fica à direita no modal largo e embaixo, em largura total e com 44 px de altura, no estreito. A ordem de leitura e de foco é a mesma nos dois casos, e a troca depende da largura do modal, não da tela.</p></article>
+</div></section>
+
+<section id="pills"><div class="sec-h"><h2>StudyStatusPill / StudyActionPill</h2><p>Pílulas de estado e de ação</p></div><div class="stack">
+<article class="sample"><header class="s-head"><p class="s-comp">StudyStatusPill</p><h3>Proposta: estado com ponto, sem aparência de botão</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="demo"><div class="row"><span class="sp t-ok live">Em Flow · 24:08</span><span class="sp t-neu">Pausado</span><span class="sp t-warn">Pendente</span><span class="sp t-inf">Em revisão</span><span class="sp t-br">Concluído</span></div></div>
+<p class="s-why"><b>Melhoria.</b> A pílula de estado é plana e tonal, sem contorno nem resposta ao ponteiro, e o ponto pulsa apenas quando a sessão está em andamento. Ela informa a situação sem sugerir que pode ser clicada.</p></article>
+<article class="sample"><header class="s-head"><p class="s-comp">StudyActionPill</p><h3>Proposta: ação com contorno e ícone, principal preenchida</h3><p class="s-origin"><b>Design autoral</b></p></header>
+<div class="demo"><span class="tag">Estado e ação lado a lado</span><div class="row"><span class="sp t-ok live" id="flow">Em Flow · 24:08</span><button class="ap" type="button" id="flow-act"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar</span></button></div>
+<span class="tag">Ações</span><div class="row"><button class="ap go" type="button" data-say="Iniciar"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Iniciar</button><button class="ap" type="button" data-say="Cobertura"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg>Cobertura</button><button class="ap" type="button" data-say="Confirmar"><svg class="ic" aria-hidden="true"><use href="#i-tick"/></svg>Confirmar</button><button class="ap" type="button" data-say="Próxima"><svg class="ic" aria-hidden="true" style="rotate:-90deg"><use href="#i-chev"/></svg>Próxima</button><button class="ap" type="button" data-say="Aprovar"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Aprovar</button></div>
+<span class="hint" id="pill-out" role="status">Pause ou retome a sessão para ver o estado mudar.</span></div>
+<p class="s-why"><b>Melhoria.</b> A pílula de ação tem contorno, ícone e resposta a hover, foco e clique, e só a ação principal do momento é preenchida. Ao lado das pílulas de estado, fica claro o que informa e o que executa.</p></article>
+</div></section>
+
+<section id="alternatives"><div class="sec-h"><h2>Bibliotecas e alternativas</h2><p>Referências e documentação das propostas</p></div><div class="stack">
+<p class="note" style="padding:0">Nenhuma biblioteca externa foi incorporada a este arquivo: as demonstrações usam apenas HTML, CSS e JavaScript nativos, para abrir sem internet. Os links abaixo levam à documentação que orientou cada proposta e a bibliotecas que implementam os mesmos padrões.</p>
+<ul class="refs" id="refs"></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap row"><p>Arquivo: <code>design-system-catalog-claude.html</code> · versão do modelo não informada · HTML, CSS e JavaScript em um único arquivo, sem recursos externos.</p><button class="btn b-sec sm" type="button" id="dl">Baixar HTML</button></div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],R=document.documentElement;
+const ico=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* ---------- Cores: amostras, HEX e contraste ao vivo ---------- */
+const TOK=[
+['Marca',[['Marca','primary','bg-base'],['Marca ao passar o ponteiro','primary-hover','bg-base']]],
+['Fundos',[['Fundo','bg-base'],['Fundo ao passar o ponteiro','bg-hover'],['Fundo ativo','bg-active']]],
+['Superfícies',[['Painel','panel-bg'],['Superfície elevada','bg-elevated'],['Superfície do cartão','surface-card'],['Superfície do campo','surface-input']]],
+['Texto',[['Texto principal','text-primary','panel-bg'],['Texto secundário','text-secondary','panel-bg'],['Texto terciário','text-tertiary','panel-bg'],['Texto discreto','text-muted','panel-bg'],['Texto inverso','text-inverse','primary']]],
+['Bordas',[['Borda','border'],['Borda forte','border-strong'],['Borda do campo','input-border','surface-input']]],
+['Seleção',[['Fundo da seleção','selection-bg'],['Texto da seleção','selection-text','selection-bg']]],
+['Estados semânticos',[['Sucesso','success','panel-bg'],['Aviso','warning','panel-bg'],['Erro','danger','panel-bg'],['Informação','info','panel-bg']]]];
+const PAIR={'bg-base':'Fundo','panel-bg':'Painel','primary':'Marca','surface-input':'Campo','selection-bg':'Seleção'};
+$('#swatches').innerHTML=TOK.map(([g,l])=>`<div><h4>${g}</h4><div class="sws">${l.map(([n,t,p])=>{const tx=p&&/text/.test(t);return `<div class="swt" data-t="${t}" data-p="${p||''}"><i style="${tx?`background:var(--color-${p});color:var(--color-${t})`:`background:var(--color-${t})`}">${tx?'Aa':''}</i><b>${n}</b><code>--color-${t}</code><span class="hex"></span><span class="cr"></span></div>`}).join('')}</div></div>`).join('');
+const hex=t=>getComputedStyle(R).getPropertyValue('--color-'+t).trim().toUpperCase();
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function paint(){$$('.swt').forEach(s=>{const h=hex(s.dataset.t),p=s.dataset.p;$('.hex',s).textContent=h;if(p){const a=lum(h),b=lum(hex(p)),c=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);$('.cr',s).textContent=`${c.toFixed(1).replace('.',',')}:1 sobre ${PAIR[p]} · ${c>=4.5?'AA para texto':c>=3?'AA para texto grande e ícones':'abaixo de 3:1'}`}})}
+
+/* ---------- Ícones ---------- */
+$('#icons').innerHTML=[['search','Buscar'],['pencil','Editar'],['save','Salvar'],['trash','Excluir'],['plus','Adicionar'],['upload','Importar'],['book','Estudar'],['check','Concluído'],['alert','Atenção'],['info','Informação'],['sun','Tema claro'],['moon','Tema escuro']].map(([n,l])=>`<div>${ico(n)}<b>${l}</b><code>${n}</code></div>`).join('');
+
+/* ---------- Gráficos (dados fictícios) ---------- */
+(()=>{const d=[4.5,6,5.5,8,7,9.5,8.5,11],W=280,H=150,l=24,r=40,t=12,b=22,n=d.length-1,x=i=>l+i*(W-l-r)/n,y=v=>t+(1-v/12)*(H-t-b);
+const p=d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+$('#c-line').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horas de estudo por semana: de 4,5 horas na semana 1 a 11 horas na semana 8"><g class="gr">${[0,6,12].map(v=>`<path d="M${l} ${y(v)}H${W-r}"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}</g><path class="ar" d="${p}L${x(n)} ${y(0)}H${l}Z"/><path class="ln" d="${p}"/>${d.map((v,i)=>`<text x="${x(i)}" y="${H-5}" text-anchor="middle">S${i+1}</text>`).join('')}<circle class="pt" cx="${x(n)}" cy="${y(d[n])}" r="4"/><text class="vl" x="${x(n)+8}" y="${y(d[n])+4}">${d[n]} h</text></svg><p class="hint" style="text-align:center">Horas de estudo por semana (S1 a S8)</p>`})();
+(()=>{const d=[['Constituição Federal',46],['Código Tributário Nacional',31],['Lei 8.112/1990 — Regime jurídico dos servidores',24],['Lei 14.133/2021 — Licitações e contratos',17],['Estatuto da OAB',9]];
+$('#c-bars').innerHTML='<span class="tag" style="grid-column:1/-1">Questões resolvidas</span>'+d.map(([n,v])=>`<span>${n}</span><u><i style="width:${v/d[0][1]*100}%"></i></u><b>${v}</b>`).join('')})();
+(()=>{const d=[['Direito Constitucional',128],['Direito Administrativo',86],['Direito Tributário',57],['Português',32],['Outras',16]],T=d.reduce((a,x)=>a+x[1],0);let acc=0;
+$('#c-donut').innerHTML=`<svg viewBox="0 0 42 42" role="img" aria-label="Distribuição de ${T} questões por matéria">${d.map(([n,v],i)=>{const p=v/T*100,s=`<circle class="k${i+1}" cx="21" cy="21" r="15.915" stroke-dasharray="${(p-.8).toFixed(2)} ${(100-p+.8).toFixed(2)}" stroke-dashoffset="${(25-acc).toFixed(2)}"/>`;acc+=p;return s}).join('')}<text class="tot" x="21" y="22.5" text-anchor="middle">${T}</text><text class="tol" x="21" y="27.5" text-anchor="middle">questões</text></svg><ul class="leg">${d.map(([n,v],i)=>`<li class="k${i+1}"><i></i><span>${n}</span><b>${v}</b><em>${Math.round(v/T*100)}%</em></li>`).join('')}</ul>`})();
+(()=>{let s=7,act=0,best=0,run=0;const rnd=()=>(s=s*16807%2147483647)/2147483647,W=16,c=[],L=['sem estudo','1–15 min','16–30 min','31–60 min','mais de 60 min'];
+for(let i=0;i<W*7;i++){const r=rnd(),v=r<(i%7>4?.5:.22)?0:r<.5?1:r<.72?2:r<.9?3:4;c.push(v);if(v){act++;run++;best=Math.max(best,run)}else run=0}
+$('#c-heat').innerHTML=`<svg viewBox="0 0 268 110" role="img" aria-label="Mapa de atividade: ${act} dias ativos em ${W*7}; maior sequência de ${best} dias">${['Seg','Qua','Sex'].map((d,i)=>`<text x="0" y="${14+i*30}">${d}</text>`).join('')}${c.map((v,i)=>`<rect class="h${v}" x="${26+Math.floor(i/7)*15}" y="${4+i%7*15}" width="12" height="12" rx="3"><title>${L[v]}</title></rect>`).join('')}</svg><div class="hl">${L.map((t,v)=>`<span><svg viewBox="0 0 12 12"><rect class="h${v}" width="12" height="12" rx="3"/></svg>${t}</span>`).join('')}</div><p class="hint" style="text-align:center">${act} dias ativos em ${W*7} · maior sequência: ${best} dias</p>`})();
+
+/* ---------- Referências ---------- */
+(()=>{const W='https://www.w3.org/WAI/WCAG22/Understanding/',A='https://www.w3.org/WAI/ARIA/apg/patterns/',M='https://developer.mozilla.org/en-US/docs/Web/CSS/';
+$('#refs').innerHTML=[
+['Critério','WCAG 2.2 · 1.4.3 Contraste (mínimo)',W+'contrast-minimum.html','Cores','colors'],
+['Critério','WCAG 2.2 · 1.4.1 Uso de cores',W+'use-of-color.html','Chips / Toolbar','chips'],
+['Critério','WCAG 2.2 · 1.4.11 Contraste não textual',W+'non-text-contrast.html','Forms','forms'],
+['Critério','WCAG 2.2 · 2.5.8 Tamanho do alvo (mínimo)',W+'target-size-minimum.html','Botões','buttons'],
+['Padrão de interação','WAI-ARIA APG · Button',A+'button/','Botões','buttons'],
+['Padrão de interação','WAI-ARIA APG · Tooltip',A+'tooltip/','Botões','buttons'],
+['Padrão de interação','WAI-ARIA APG · Toolbar',A+'toolbar/','Chips / Toolbar','chips'],
+['Padrão de interação','WAI-ARIA APG · Select-Only Combobox',A+'combobox/examples/combobox-select-only/','Forms','forms'],
+['Padrão de interação','WAI-ARIA APG · Switch',A+'switch/','Forms','forms'],
+['Padrão de interação','WAI-ARIA APG · Tabs',A+'tabs/','Nav / Tabs','nav'],
+['Padrão de interação','WAI-ARIA APG · Radio Group',A+'radio/','Nav / Tabs','nav'],
+['CSS nativo','MDN · Container queries',M+'CSS_containment/Container_queries','Stats','stats'],
+['CSS nativo','MDN · prefers-reduced-motion',M+'@media/prefers-reduced-motion','Feedback','feedback'],
+['Inspiração · não incorporada','Lucide (ícones)','https://lucide.dev/icons/','Ícones','icons'],
+['Alternativa · não incorporada','Radix Primitives','https://www.radix-ui.com/primitives','Nav / Tabs','nav'],
+['Alternativa · não incorporada','React Aria Components','https://react-spectrum.adobe.com/react-aria/','Forms','forms'],
+['Alternativa · não incorporada','Recharts','https://recharts.org/','Gráficos','charts']
+].map(([k,n,u,s,id])=>`<li><span>${k}</span><a href="${u}" target="_blank" rel="noopener">${n}</a><em>Relacionado a <a href="#${id}">${s}</a></em></li>`).join('')})();
+
+/* ---------- Aprovados: índice das propostas ---------- */
+const SM=$$('.sample');
+$('#ap-n').textContent=SM.length;
+$('#ap-list').innerHTML=SM.map((s,i)=>{s.id=s.id||'p'+(i+1);return `<li><a href="#${s.id}"><span>${$('.s-comp',s).textContent}</span>${$('h3',s).textContent.replace('Proposta: ','')}</a><span class="bdg t-warn">Aguardando avaliação</span></li>`}).join('');
+
+/* ---------- Tema ---------- */
+const TB=$('#theme');
+function theme(t){R.dataset.theme=t;const d=t=='dark';$('span',TB).textContent=d?'Claro':'Escuro';TB.setAttribute('aria-label','Mudar para o tema '+(d?'claro':'escuro'));$('use',TB).setAttribute('href',d?'#i-sun':'#i-moon');paint();try{localStorage.setItem('ep-theme',t)}catch(e){}}
+TB.onclick=()=>theme(R.dataset.theme=='dark'?'light':'dark');
+let t0='dark';try{t0=localStorage.getItem('ep-theme')||t0}catch(e){}
+theme(t0=='light'?'light':'dark');
+
+/* ---------- Controles ---------- */
+const sb=$('#save-btn'),so=$('#save-out');
+sb.onclick=()=>{if(sb.getAttribute('aria-busy')=='true')return;sb.setAttribute('aria-busy','true');so.textContent='Salvando…';setTimeout(()=>{sb.removeAttribute('aria-busy');so.textContent='Alterações salvas.'},1400)};
+$$('.chip[aria-pressed]').forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!='true'));
+$$('.chip.act').forEach(c=>c.onclick=()=>$('#chip-out').textContent='Ação executada: '+c.dataset.say+'.');
+$$('[role=toolbar]').forEach(t=>{const b=$$('button',t),go=n=>b.forEach((y,j)=>y.tabIndex=j==n?0:-1);
+b.forEach((x,i)=>{x.tabIndex=i?-1:0;x.onfocus=()=>go(i);x.onkeydown=e=>{const n={ArrowRight:(i+1)%b.length,ArrowLeft:(i-1+b.length)%b.length,Home:0,End:b.length-1}[e.key];if(n!=null){e.preventDefault();go(n);b[n].focus()}}})});
+function rove(g,attr,vert,cb){const it=$$('[role=tab],[role=radio]',g),L=it.length,set=(i,f)=>{it.forEach((x,j)=>{x.setAttribute(attr,j==i);x.tabIndex=j==i?0:-1});if(f)it[i].focus();cb(it[i],it)};
+it.forEach((x,i)=>{x.onclick=()=>set(i);x.onkeydown=e=>{const nx=(i+1)%L,pv=(i-1+L)%L,k={ArrowRight:nx,ArrowLeft:pv,Home:0,End:L-1};if(vert){k.ArrowDown=nx;k.ArrowUp=pv}const n=k[e.key];if(n!=null){e.preventDefault();set(n,1)}}});
+set(Math.max(0,it.findIndex(x=>x.getAttribute(attr)=='true')))}
+$$('[role=tablist]').forEach(g=>rove(g,'aria-selected',false,(t,all)=>all.forEach(x=>{$('#'+x.getAttribute('aria-controls')).hidden=x!=t})));
+$$('[role=radiogroup]').forEach(g=>rove(g,'aria-checked',true,t=>{$('#seg-out').textContent='Período selecionado: '+t.textContent+'.'}));
+$$('[role=switch]').forEach(s=>s.onclick=()=>{const on=s.getAttribute('aria-checked')!='true';s.setAttribute('aria-checked',on);$('.st',s).textContent=on?'Ligado':'Desligado'});
+const tp=$('#topic'),te=$('#topic-e'),chk=()=>{const bad=!tp.value.trim();tp.setAttribute('aria-invalid',bad);te.hidden=!bad};
+tp.onblur=chk;tp.oninput=()=>{if(tp.getAttribute('aria-invalid')=='true')chk()};
+$$('.dd').forEach((d,k)=>{const b=$('.dd-b',d),l=$('.dd-l',d),o=$$('li',l),v=$('.dd-v',d);let cur=Math.max(0,o.findIndex(x=>x.getAttribute('aria-selected')=='true'));
+const mark=i=>{cur=(i+o.length)%o.length;o.forEach((x,j)=>x.classList.toggle('cur',j==cur));b.setAttribute('aria-activedescendant',o[cur].id)};
+const open=s=>{l.hidden=!s;b.setAttribute('aria-expanded',s);if(s)mark(o.findIndex(x=>x.getAttribute('aria-selected')=='true'));else b.removeAttribute('aria-activedescendant')};
+const pick=i=>{o.forEach((x,j)=>x.setAttribute('aria-selected',j==i));v.textContent=o[i].textContent.trim();open(false)};
+o.forEach((x,i)=>{x.id='dd'+k+'-'+i;x.onclick=()=>pick(i);x.onmousemove=()=>mark(i)});
+l.onmousedown=e=>e.preventDefault();
+b.onclick=()=>open(l.hidden);b.onblur=()=>open(false);
+b.onkeyup=e=>{if(e.key==' ')e.preventDefault()};
+b.onkeydown=e=>{const K=e.key,op=!l.hidden;
+if(K=='ArrowDown'||K=='ArrowUp'){e.preventDefault();op?mark(cur+(K=='ArrowDown'?1:-1)):open(true)}
+else if(K=='Enter'||K==' '){e.preventDefault();op?pick(cur):open(true)}
+else if(K=='Home'&&op){e.preventDefault();mark(0)}
+else if(K=='End'&&op){e.preventDefault();mark(o.length-1)}
+else if(K=='Escape'&&op){e.preventDefault();open(false)}}});
+$$('[data-mf]').forEach(b=>b.onclick=()=>$('#mf-out').textContent='Ação acionada: '+b.dataset.mf+'.');
+let sec=1448,flow=true;const fp=$('#flow'),fa=$('#flow-act'),po=$('#pill-out');
+const tick=()=>{fp.className='sp '+(flow?'t-ok live':'t-neu');fp.textContent=(flow?'Em Flow · ':'Pausado · ')+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
+const btnF=()=>{fa.innerHTML=ico(flow?'pause':'play')+'<span>'+(flow?'Pausar':'Retomar')+'</span>'};
+fa.onclick=()=>{flow=!flow;tick();btnF();po.textContent=flow?'Sessão retomada.':'Sessão pausada.'};
+setInterval(()=>{if(flow){sec++;tick()}},1000);tick();btnF();
+$$('.ap[data-say]').forEach(b=>b.onclick=()=>po.textContent='Ação acionada: '+b.dataset.say+'.');
+
+/* ---------- Menu: seção atual ---------- */
+const links=$$('.menu a');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>{const on=a.hash=='#'+e.target.id;if(on){a.setAttribute('aria-current','true');const m=a.parentNode;m.scrollTo({left:a.offsetLeft-m.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')})}),{rootMargin:'-112px 0px -70% 0px'});
+$$('main section').forEach(s=>io.observe(s))}
+
+/* ---------- Download com o nome pedido ---------- */
+$('#dl').onclick=async()=>{let h;try{h=await(await fetch(location.href)).text();if(!h.includes('id="alternatives"'))throw 0}catch(e){h='<!DOCTYPE html>\n'+R.outerHTML}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='design-system-catalog-claude.html';document.body.append(a);a.click();a.remove()};
+</script>
+</body>
+</html>

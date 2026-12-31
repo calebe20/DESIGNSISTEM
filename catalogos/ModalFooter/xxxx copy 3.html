@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EstudoPro · Rodapés de modal</title>
+<style>
+  /* ============================================================
+     Tokens
+     ============================================================ */
+  :root{
+    color-scheme: light;
+    --bg:#F2F0EB;
+    --bg-band:#E9E6DF;
+    --surface:#FFFFFF;
+    --surface-2:#F7F5F1;
+    --surface-3:#EFECE5;
+    --text:#1E1D1A;
+    --text-2:#63605A;
+    --text-3:#7E7A72;
+    --line:rgba(30,29,26,.075);
+    --line-2:rgba(30,29,26,.14);
+    --primary:#2C6A55;
+    --primary-hover:#235746;
+    --primary-ink:#FFFFFF;
+    --primary-soft:rgba(44,106,85,.09);
+    --danger:#A8412F;
+    --danger-hover:#8D3423;
+    --danger-ink:#FFFFFF;
+    --danger-soft:rgba(168,65,47,.085);
+    --focus:#2C6A55;
+    --shadow-sm:0 1px 2px rgba(28,26,22,.055);
+    --shadow-modal:0 1px 2px rgba(28,26,22,.05), 0 16px 36px -22px rgba(28,26,22,.34);
+    --radius-modal:.875rem;
+  }
+
+  [data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#151513;
+    --bg-band:#1B1B19;
+    --surface:#211F1D;
+    --surface-2:#272523;
+    --surface-3:#2E2C29;
+    --text:#E9E5DE;
+    --text-2:#A8A39A;
+    --text-3:#8C877E;
+    --line:rgba(233,229,222,.085);
+    --line-2:rgba(233,229,222,.17);
+    --primary:#5FAE8F;
+    --primary-hover:#74BE9F;
+    --primary-ink:#0C1512;
+    --primary-soft:rgba(95,174,143,.13);
+    --danger:#E28D7C;
+    --danger-hover:#EC9E8E;
+    --danger-ink:#1A0D09;
+    --danger-soft:rgba(226,141,124,.12);
+    --focus:#8AD2B6;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.28);
+    --shadow-modal:0 1px 2px rgba(0,0,0,.32), 0 18px 40px -22px rgba(0,0,0,.75);
+  }
+
+  /* ============================================================
+     Base
+     ============================================================ */
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:1rem;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    transition:background-color .3s ease, color .3s ease;
+  }
+  svg{display:block}
+  .ic{width:1rem;height:1rem;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .ic-sm{width:.875rem;height:.875rem}
+  .ic-lg{width:1.125rem;height:1.125rem}
+
+  .wrap{max-width:1000px;margin:0 auto;padding:0 1.25rem}
+
+  /* ============================================================
+     Topbar
+     ============================================================ */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  @supports (background: color-mix(in srgb, red 50%, transparent)){
+    .topbar{background:color-mix(in srgb, var(--bg) 84%, transparent);backdrop-filter:blur(12px) saturate(1.1)}
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+  .brand-mark{
+    width:1.5rem;height:1.5rem;border-radius:.4rem;flex:none;
+    display:grid;place-items:center;
+    background:var(--primary-soft);color:var(--primary);
+  }
+  .brand-name{font-size:.875rem;font-weight:600;letter-spacing:-.005em;white-space:nowrap}
+  .brand-sep{width:1px;height:.9rem;background:var(--line-2);flex:none}
+  .brand-sub{font-size:.8125rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .seg{
+    display:inline-flex;gap:2px;padding:2px;flex:none;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:.625rem;
+  }
+  .seg button{
+    display:inline-flex;align-items:center;gap:.35rem;
+    height:1.75rem;padding:0 .6rem;
+    font:inherit;font-size:.8125rem;font-weight:500;
+    color:var(--text-3);background:transparent;border:0;border-radius:.45rem;
+    cursor:pointer;transition:background-color .16s, color .16s;
+  }
+  .seg button:hover{color:var(--text-2)}
+  .seg button[aria-pressed="true"]{
+    background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);
+  }
+  .seg button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+  /* ============================================================
+     Cabeçalho / grupos
+     ============================================================ */
+  .intro{padding:2.5rem 0 1.25rem}
+  .eyebrow{font-size:.8125rem;color:var(--text-3);margin:0 0 .5rem}
+  h1{
+    margin:0 0 .55rem;
+    font-size:clamp(1.375rem,1.1rem + .8vw,1.75rem);
+    font-weight:600;letter-spacing:-.015em;line-height:1.2;
+  }
+  .lede{margin:0;max-width:62ch;font-size:.9375rem;color:var(--text-2)}
+
+  .group{padding:2.5rem 0}
+  .group.band{background:var(--bg-band);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .group-head{display:flex;align-items:center;gap:.875rem;margin-bottom:1.5rem}
+  .group-head h2{margin:0;font-size:.9375rem;font-weight:600;letter-spacing:-.005em;flex:none}
+  .group-head .rule{flex:1 1 auto;height:1px;background:var(--line-2);min-width:1rem}
+  .group-head .group-note{margin:0;font-size:.8125rem;color:var(--text-3);flex:none;text-align:right}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:2.25rem}
+  @media (min-width:880px){
+    .grid{grid-template-columns:1fr 1fr;gap:2.25rem 2rem;align-items:start}
+  }
+
+  .design{container-type:inline-size;container-name:design;min-width:0;display:flex;flex-direction:column;gap:.875rem}
+  .design-head{display:grid;grid-template-columns:auto 1fr;gap:.15rem .5rem;align-items:baseline}
+  .design-head .num{
+    font-size:.75rem;color:var(--text-3);font-variant-numeric:tabular-nums;
+    letter-spacing:.02em;
+  }
+  .design-head h3{margin:0;font-size:.9375rem;font-weight:600;letter-spacing:-.005em}
+  .design-head p{margin:0;grid-column:1 / -1;font-size:.8125rem;color:var(--text-3)}
+  .stage{position:relative}
+
+  /* ============================================================
+     Modal
+     ============================================================ */
+  .modal{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-modal);
+    box-shadow:var(--shadow-modal);
+    overflow:hidden;
+    transition:opacity .22s ease, transform .22s ease;
+  }
+  .modal.is-out{opacity:0;transform:translateY(6px) scale(.99)}
+
+  .modal-head{display:flex;align-items:flex-start;gap:.75rem;padding:1.05rem 1rem .35rem 1.05rem}
+  .modal-title{margin:0;font-size:1rem;font-weight:600;letter-spacing:-.008em;line-height:1.35}
+  .modal-sub{margin:.15rem 0 0;font-size:.8125rem;color:var(--text-2)}
+
+  .icon-btn{
+    margin-left:auto;flex:none;
+    width:1.875rem;height:1.875rem;display:grid;place-items:center;
+    border:1px solid transparent;border-radius:.5rem;
+    background:transparent;color:var(--text-3);cursor:pointer;
+    transition:background-color .16s, color .16s;
+  }
+  .icon-btn:hover{background:var(--surface-3);color:var(--text)}
+  .icon-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+  .modal-body{padding:.7rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.85rem}
+
+  .field{display:flex;flex-direction:column;gap:.35rem}
+  .field label{font-size:.75rem;font-weight:500;color:var(--text-2)}
+  .input{
+    width:100%;height:2.375rem;padding:0 .7rem;
+    font:inherit;font-size:.875rem;color:var(--text);
+    background:var(--surface-2);
+    border:1px solid var(--line-2);
+    border-radius:.5rem;
+    transition:border-color .16s, background-color .16s, box-shadow .16s;
+  }
+  .input::placeholder{color:var(--text-3)}
+  .input:hover{border-color:var(--line-2)}
+  .input:focus{
+    outline:none;background:var(--surface);
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px var(--primary-soft);
+  }
+
+  .rows{display:flex;flex-direction:column;gap:.45rem}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.8125rem;color:var(--text-2)}
+  .row .v{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+  .hint{margin:0;font-size:.8125rem;color:var(--text-2)}
+  .hint-strong{color:var(--text)}
+
+  /* ============================================================
+     Botões
+     ============================================================ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    height:2.375rem;padding:0 .9rem;
+    font:inherit;font-size:.875rem;font-weight:500;line-height:1;
+    border:1px solid transparent;border-radius:.5625rem;
+    background:transparent;color:var(--text);
+    cursor:pointer;white-space:nowrap;
+    transition:background-color .16s, color .16s, border-color .16s, box-shadow .16s, transform .1s;
+  }
+  .btn:active{transform:translateY(.5px)}
+  .btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  .btn-primary{background:var(--primary);color:var(--primary-ink);box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--primary-hover)}
+
+  .btn-secondary{background:var(--surface-2);color:var(--text);border-color:var(--line-2)}
+  .btn-secondary:hover{background:var(--surface-3)}
+
+  .btn-ghost{color:var(--text-2)}
+  .btn-ghost:hover{background:var(--surface-3);color:var(--text)}
+
+  .btn-danger{background:var(--danger);color:var(--danger-ink);box-shadow:var(--shadow-sm)}
+  .btn-danger:hover{background:var(--danger-hover)}
+
+  .btn-danger-quiet{background:var(--danger-soft);color:var(--danger)}
+  .btn-danger-quiet:hover{background:var(--danger-soft);color:var(--danger-hover);box-shadow:inset 0 0 0 1px var(--danger-soft)}
+
+  .btn-text-danger{color:var(--danger)}
+  .btn-text-danger:hover{background:var(--danger-soft)}
+
+  .btn-block{width:100%}
+  .spacer{flex:1 1 auto}
+
+  .btn.is-busy{color:transparent;pointer-events:none;position:relative}
+  .btn.is-busy::after{
+    content:"";position:absolute;width:.9rem;height:.9rem;border-radius:50%;
+    border:2px solid var(--primary-ink);border-top-color:transparent;
+    animation:spin .65s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .link{
+    font:inherit;font-size:.8125rem;font-weight:500;color:var(--primary);
+    background:none;border:0;padding:.15rem .1rem;border-radius:.3rem;cursor:pointer;
+  }
+  .link:hover{text-decoration:underline;text-underline-offset:2px}
+  .link:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+  /* ============================================================
+     Rodapés
+     ============================================================ */
+  .foot{
+    display:flex;align-items:center;gap:.5rem;
+    padding:.75rem .875rem;
+    background:var(--surface);
+    border-top:1px solid var(--line);
+  }
+  .foot-flat{border-top:0}
+  .foot-tint{background:var(--surface-2)}
+
+  /* 02 — faixa dupla */
+  .foot-split{
+    display:grid;grid-template-columns:auto 1fr;align-items:stretch;
+    background:var(--surface);
+    border-top:1px solid var(--line);
+  }
+  .foot-summary{
+    display:flex;flex-direction:column;justify-content:center;gap:.05rem;
+    padding:.7rem .95rem;
+    background:var(--surface-2);
+  }
+  .foot-summary .k{font-size:.6875rem;color:var(--text-3);letter-spacing:.01em}
+  .foot-summary .v{font-size:.8125rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--text)}
+  .foot-actions{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;padding:.7rem .8rem}
+  @container design (max-width:420px){
+    .foot-split{grid-template-columns:1fr}
+    .foot-summary{border-bottom:1px solid var(--line);padding:.6rem .875rem}
+    .foot-actions{padding:.7rem .75rem}
+    .foot-actions .btn{flex:1 1 0}
+  }
+
+  /* 01 — linha única */
+  .foot-done{background:var(--surface-2);border-top:1px solid transparent}
+  .done-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:500;color:var(--text)}
+  .done-label .ic{color:var(--primary)}
+
+  @container design (max-width:400px){
+    .hide-narrow{display:none !important}
+  }
+
+  /* 04 — opção à esquerda */
+  .check{display:inline-flex;align-items:center;gap:.55rem;font-size:.8125rem;color:var(--text);cursor:pointer;user-select:none;min-width:0}
+  .check input{position:absolute;opacity:0;width:1px;height:1px}
+  .check .box{
+    flex:none;width:1.0625rem;height:1.0625rem;border-radius:.3rem;
+    border:1px solid var(--line-2);background:var(--surface-2);
+    display:grid;place-items:center;color:transparent;
+    transition:background-color .16s, border-color .16s, color .16s;
+  }
+  .check .box .ic{width:.75rem;height:.75rem;stroke-width:2.4}
+  .check input:checked + .box{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+  .check input:focus-visible + .box{outline:2px solid var(--focus);outline-offset:2px}
+  .check:hover .box{border-color:var(--text-3)}
+  @container design (max-width:420px){
+    .foot-wrap{flex-wrap:wrap}
+    .foot-wrap .check{flex:1 1 100%;margin-bottom:.15rem}
+  }
+
+  /* 03 — estado final */
+  .gone{
+    display:flex;align-items:center;justify-content:center;gap:.75rem;
+    min-height:8.25rem;padding:1.5rem 1rem;
+    background:var(--surface-2);
+    border-radius:var(--radius-modal);
+    font-size:.875rem;color:var(--text-2);
+  }
+  .gone .ic{color:var(--text-3)}
+
+  /* ============================================================
+     Celular
+     ============================================================ */
+  .phone{
+    width:100%;max-width:332px;margin:0 auto;
+    display:flex;flex-direction:column;min-height:21.5rem;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:1.625rem;
+    box-shadow:var(--shadow-modal);
+    overflow:hidden;
+  }
+  .phone-top{display:flex;align-items:center;gap:.5rem;padding:.85rem .9rem .55rem}
+  .phone-title{font-size:.9375rem;font-weight:600;letter-spacing:-.008em;margin:0}
+  .phone-body{padding:.35rem .9rem 1rem;display:flex;flex-direction:column;gap:.85rem;flex:1 1 auto}
+  .sheet-foot{margin-top:auto}
+
+  .sheet-foot{
+    display:flex;flex-direction:column;gap:.5rem;
+    padding:.75rem .9rem 1.15rem;
+    background:var(--surface);
+    border-top:1px solid var(--line);
+  }
+  .sheet-foot .btn{height:2.625rem}
+  .sheet-foot-row{flex-direction:row;align-items:center}
+  .sheet-foot-row .btn{height:2.5rem}
+
+  /* segurar para excluir */
+  .hold{
+    position:relative;overflow:hidden;
+    background:var(--danger-soft);color:var(--danger);
+    border:1px solid transparent;
+    touch-action:none;
+  }
+  .hold:hover{background:var(--danger-soft);color:var(--danger-hover)}
+  .hold .hold-bar{
+    position:absolute;left:.55rem;right:.55rem;bottom:.3rem;height:2px;
+    background:var(--danger);border-radius:2px;
+    transform:scaleX(var(--p,0));transform-origin:left center;
+    transition:transform .18s ease;
+  }
+  .hold.is-holding .hold-bar{transition:none}
+  .hold .hold-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.45rem}
+  .hold.is-done{background:var(--surface-2);color:var(--text-2);border-color:var(--line)}
+  .hold.is-done .hold-bar{display:none}
+
+  /* ============================================================
+     Toast
+     ============================================================ */
+  .toast-wrap{
+    position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);
+    z-index:80;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+    pointer-events:none;width:max-content;max-width:calc(100vw - 2rem);
+  }
+  .toast{
+    pointer-events:auto;
+    display:flex;align-items:center;gap:.75rem;
+    padding:.6rem .6rem .6rem .9rem;
+    background:var(--surface);color:var(--text);
+    border:1px solid var(--line-2);
+    border-radius:.625rem;
+    font-size:.8125rem;
+    box-shadow:0 1px 2px rgba(20,18,14,.06), 0 14px 30px -18px rgba(20,18,14,.5);
+    animation:toast-in .2s ease both;
+  }
+  [data-theme="dark"] .toast{box-shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.8)}
+  .toast .toast-ic{color:var(--primary);flex:none}
+  .toast button{
+    font:inherit;font-size:.8125rem;font-weight:500;color:var(--primary);
+    background:none;border:0;border-radius:.35rem;padding:.2rem .35rem;cursor:pointer;
+  }
+  .toast button:hover{background:var(--primary-soft)}
+  .toast button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+  .toast.is-out{animation:toast-out .18s ease both}
+  @keyframes toast-in{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:none}}
+  @keyframes toast-out{to{opacity:0;transform:translateY(.4rem)}}
+
+  .page-foot{padding:2.5rem 0 3.5rem;font-size:.8125rem;color:var(--text-3);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="12.5" height="12.5" rx="2.5"/><path d="M8 4.5h9.5A2.5 2.5 0 0 1 20 7v9.5"/></svg>
+      </span>
+      <span class="brand-name">EstudoPro</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">Rodapés de modal</span>
+    </div>
+    <div class="seg" role="group" aria-label="Tema da interface">
+      <button type="button" data-set-theme="light" aria-pressed="true">
+        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        Claro
+      </button>
+      <button type="button" data-set-theme="dark" aria-pressed="false">
+        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z"/></svg>
+        Escuro
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap intro">
+    <p class="eyebrow">Seis composições · tema claro e escuro</p>
+    <h1>Rodapés de modal do EstudoPro</h1>
+    <p class="lede">Confirmações, exclusões e uso no celular. A hierarquia vem de peso, espaço e diferença sutil de superfície — sem bordas grossas nem sombras duras. Os botões funcionam: toque para ver cada estado.</p>
+  </div>
+
+  <!-- ══════════════ GRUPO 1 · CONFIRMAÇÃO ══════════════ -->
+  <section class="group">
+    <div class="wrap">
+      <div class="group-head">
+        <h2>Confirmação</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="group-note">Salvar baralho e encerrar sessão</p>
+      </div>
+
+      <div class="grid">
+
+        <!-- 01 · Linha única -->
+        <article class="design">
+          <div class="design-head">
+            <span class="num">01</span>
+            <h3>Linha única</h3>
+            <p>Salvar um baralho recém-criado</p>
+          </div>
+          <div class="stage">
+            <div class="modal">
+              <div class="modal-head">
+                <div>
+                  <h2 class="modal-title">Salvar baralho</h2>
+                  <p class="modal-sub">Biologia celular · 24 cartões</p>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Fechar" data-toast="Alterações mantidas em rascunho">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="field">
+                  <label for="d1-name">Nome do baralho</label>
+                  <input class="input" id="d1-name" type="text" value="Biologia celular — membranas">
+                </div>
+              </div>
+
+              <div class="foot" id="d1-foot">
+                <button class="btn btn-ghost" type="button" data-toast="Rascunho descartado">Descartar</button>
+                <span class="spacer"></span>
+                <button class="btn btn-secondary hide-narrow" type="button" data-toast="Baralho salvo. Formulário pronto para o próximo.">Salvar e adicionar</button>
+                <button class="btn btn-primary" type="button" id="d1-save">Salvar</button>
+              </div>
+
+              <div class="foot foot-done" id="d1-done" hidden>
+                <span class="done-label">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.6l4.6 4.6 9.8-10.4"/></svg>
+                  Baralho salvo
+                </span>
+                <span class="spacer"></span>
+                <button class="btn btn-ghost" type="button" id="d1-undo">Desfazer</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 · Faixa dupla -->
+        <article class="design">
+          <div class="design-head">
+            <span class="num">02</span>
+            <h3>Faixa dupla</h3>
+            <p>Encerrar a sessão de estudo em andamento</p>
+          </div>
+          <div class="stage">
+            <div class="modal">
+              <div class="modal-head">
+                <div>
+                  <h2 class="modal-title">Encerrar sessão?</h2>
+                  <p class="modal-sub">Fisiologia · revisão de hoje</p>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Fechar" data-toast="Sessão continua em andamento">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="rows">
+                  <div class="row"><span>Tempo de estudo</span><span class="v">42 min</span></div>
+                  <div class="row"><span>Questões respondidas</span><span class="v">18 de 20</span></div>
+                  <div class="row"><span>Flashcards revisados</span><span class="v">26</span></div>
+                </div>
+                <p class="hint">O progresso entra na sua rotina de hoje.</p>
+              </div>
+
+              <div class="foot-split">
+                <div class="foot-summary">
+                  <span class="k">Total da sessão</span>
+                  <span class="v">42 min · 18 questões</span>
+                </div>
+                <div class="foot-actions">
+                  <button class="btn btn-ghost" type="button" data-toast="Sessão retomada">Continuar</button>
+                  <button class="btn btn-primary" type="button" data-toast="Sessão registrada · 42 min na rotina de hoje">Encerrar e salvar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ GRUPO 2 · AÇÃO DESTRUTIVA ══════════════ -->
+  <section class="group band">
+    <div class="wrap">
+      <div class="group-head">
+        <h2>Ação destrutiva</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="group-note">Excluir baralho e excluir assunto</p>
+      </div>
+
+      <div class="grid">
+
+        <!-- 03 · Dois tempos -->
+        <article class="design">
+          <div class="design-head">
+            <span class="num">03</span>
+            <h3>Dois tempos</h3>
+            <p>Excluir baralho com confirmação no próprio rodapé</p>
+          </div>
+          <div class="stage">
+            <div class="modal" id="d3-modal">
+              <div class="modal-head">
+                <div>
+                  <h2 class="modal-title">Excluir baralho?</h2>
+                  <p class="modal-sub">Biologia celular — membranas</p>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Fechar" data-toast="Nada foi excluído">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="rows">
+                  <div class="row"><span>Cartões</span><span class="v">24</span></div>
+                  <div class="row"><span>Usado em</span><span class="v">2 revisões</span></div>
+                </div>
+                <p class="hint">O histórico de acertos deste baralho também é removido.</p>
+              </div>
+
+              <div class="foot" id="d3-step1">
+                <button class="btn btn-ghost" type="button" data-toast="Nada foi excluído">Cancelar</button>
+                <span class="spacer"></span>
+                <button class="btn btn-text-danger" type="button" id="d3-ask">
+                  <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.8 7V5.6A1.6 1.6 0 0 1 11.4 4h1.2a1.6 1.6 0 0 1 1.6 1.6V7M6.8 7l.7 11.2A1.6 1.6 0 0 0 9.1 19.8h5.8a1.6 1.6 0 0 0 1.6-1.6L17.2 7M10.2 10.8v5.6M13.8 10.8v5.6"/></svg>
+                  Excluir baralho
+                </button>
+              </div>
+
+              <div class="foot foot-tint" id="d3-step2" hidden>
+                <span class="hint hint-strong">Exclusão permanente</span>
+                <span class="spacer"></span>
+                <button class="btn btn-ghost" type="button" id="d3-back">Voltar</button>
+                <button class="btn btn-danger" type="button" id="d3-confirm">Excluir</button>
+              </div>
+            </div>
+
+            <div class="gone" id="d3-gone" hidden>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.6l4.6 4.6 9.8-10.4"/></svg>
+              <span>Baralho excluído</span>
+              <button class="link" type="button" id="d3-undo">Desfazer</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 · Opção à esquerda -->
+        <article class="design">
+          <div class="design-head">
+            <span class="num">04</span>
+            <h3>Opção à esquerda</h3>
+            <p>Excluir assunto preservando as questões</p>
+          </div>
+          <div class="stage">
+            <div class="modal">
+              <div class="modal-head">
+                <div>
+                  <h2 class="modal-title">Excluir assunto</h2>
+                  <p class="modal-sub">Fisiologia · Sistema nervoso</p>
+                </div>
+                <button class="icon-btn" type="button" aria-label="Fechar" data-toast="Nada foi excluído">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+                </button>
+              </div>
+              <div class="modal-body">
+                <div class="rows">
+                  <div class="row"><span>Questões</span><span class="v">18</span></div>
+                  <div class="row"><span>Flashcards</span><span class="v">6</span></div>
+                </div>
+                <p class="hint">As revisões agendadas para este assunto serão canceladas.</p>
+              </div>
+
+              <div class="foot foot-wrap">
+                <label class="check" for="d4-keep">
+                  <input type="checkbox" id="d4-keep" checked>
+                  <span class="box" aria-hidden="true">
+                    <svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+                  </span>
+                  <span>Manter questões no banco</span>
+                </label>
+                <span class="spacer"></span>
+                <button class="btn btn-ghost" type="button" data-toast="Nada foi excluído">Cancelar</button>
+                <button class="btn btn-danger" type="button" id="d4-del">Excluir assunto</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ GRUPO 3 · CELULAR ══════════════ -->
+  <section class="group">
+    <div class="wrap">
+      <div class="group-head">
+        <h2>Celular</h2>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="group-note">Rodapé empilhado e segurar para excluir</p>
+      </div>
+
+      <div class="grid">
+
+        <!-- 05 · Folha empilhada -->
+        <article class="design">
+          <div class="design-head">
+            <span class="num">05</span>
+            <h3>Folha empilhada</h3>
+            <p>Celular · confirmação ao salvar um baralho</p>
+          </div>
+          <div class="stage">
+            <div class="phone">
+              <div class="phone-top">
+                <h2 class="phone-title">Novo baralho</h2>
+                <button class="icon-btn" type="button" aria-label="Fechar" data-toast="Alterações mantidas em rascunho">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+                </button>
+              </div>
+              <div class="phone-body">
+                <div class="field">
+                  <label for="d5-name">Nome do baralho</label>
+                  <input class="input" id="d5-name" type="text" value="Fisiologia — sistema nervoso">
+                </div>
+                <div class="rows">
+                  <div class="row"><span>Matéria</span><span class="v">Fisiologia</span></div>
+                  <div class="row"><span>Cartões</span><span class="v">18</span></div>
+                </div>
+              </div>
+              <div class="sheet-foot">
+                <button class="btn btn-ghost btn-block" type="button" data-toast="Rascunho descartado">Descartar</button>
+                <button class="btn btn-primary btn-block" type="button" id="d5-save">Salvar baralho</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 · Toque e segure -->
+        <article class="design">
+          <div class="design-head">
+            <span class="num">06</span>
+            <h3>Toque e segure</h3>
+            <p>Celular · excluir baralho sem passo extra</p>
+          </div>
+          <div class="stage">
+            <div class="phone">
+              <div class="phone-top">
+                <h2 class="phone-title">Excluir baralho</h2>
+                <button class="icon-btn" type="button" aria-label="Fechar" data-toast="Nada foi excluído">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+                </button>
+              </div>
+              <div class="phone-body">
+                <div class="rows">
+                  <div class="row"><span>Baralho</span><span class="v">Fisiologia — S. nervoso</span></div>
+                  <div class="row"><span>Cartões</span><span class="v">18</span></div>
+                  <div class="row"><span>Revisões</span><span class="v">6 agendadas</span></div>
+                </div>
+                <p class="hint">Segure o botão até a barra completar para excluir.</p>
+              </div>
+              <div class="sheet-foot sheet-foot-row">
+                <button class="btn btn-ghost" type="button" data-toast="Nada foi excluído">Cancelar</button>
+                <button class="btn hold" type="button" id="d6-hold" style="flex:1 1 auto" aria-label="Segure para excluir o baralho">
+                  <span class="hold-bar" aria-hidden="true"></span>
+                  <span class="hold-label">
+                    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.8 7V5.6A1.6 1.6 0 0 1 11.4 4h1.2a1.6 1.6 0 0 1 1.6 1.6V7M6.8 7l.7 11.2A1.6 1.6 0 0 0 9.1 19.8h5.8a1.6 1.6 0 0 0 1.6-1.6L17.2 7M10.2 10.8v5.6M13.8 10.8v5.6"/></svg>
+                    Segure para excluir
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="page-foot">
+      <span>EstudoPro · biblioteca de rodapés de modal</span>
+      <span>Claro e escuro · responsivo</span>
+    </div>
+  </div>
+</main>
+
+<div class="toast-wrap" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Tema ---------- */
+  var root = document.documentElement;
+  var themeBtns = document.querySelectorAll("[data-set-theme]");
+
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.setTheme === t));
+    });
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(b.dataset.setTheme); });
+  });
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    setTheme("dark");
+  }
+
+  /* ---------- Toast ---------- */
+  var toastHost = document.getElementById("toasts");
+
+  function toast(message, actionLabel, actionFn) {
+    var el = document.createElement("div");
+    el.className = "toast";
+
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("class", "ic toast-ic");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<path d="M4.8 12.6l4.6 4.6 9.8-10.4"/>';
+
+    var text = document.createElement("span");
+    text.textContent = message;
+
+    el.appendChild(icon);
+    el.appendChild(text);
+
+    var timer;
+
+    function dismiss() {
+      clearTimeout(timer);
+      el.classList.add("is-out");
+      setTimeout(function () { el.remove(); }, 200);
+    }
+
+    if (actionLabel && actionFn) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = actionLabel;
+      btn.addEventListener("click", function () { actionFn(); dismiss(); });
+      el.appendChild(btn);
+    }
+
+    toastHost.appendChild(el);
+    while (toastHost.children.length > 3) { toastHost.firstElementChild.remove(); }
+    timer = setTimeout(dismiss, 4200);
+  }
+
+  /* data-toast genérico */
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-toast]");
+    if (t) { toast(t.dataset.toast); }
+  });
+
+  /* ---------- 01 · Linha única ---------- */
+  var d1Foot = document.getElementById("d1-foot");
+  var d1Done = document.getElementById("d1-done");
+  var d1Save = document.getElementById("d1-save");
+  var d1Timer;
+
+  function d1Reset() {
+    clearTimeout(d1Timer);
+    d1Done.hidden = true;
+    d1Foot.hidden = false;
+    d1Save.classList.remove("is-busy");
+    d1Save.disabled = false;
+  }
+
+  d1Save.addEventListener("click", function () {
+    d1Save.classList.add("is-busy");
+    d1Save.disabled = true;
+    setTimeout(function () {
+      d1Foot.hidden = true;
+      d1Done.hidden = false;
+      d1Save.classList.remove("is-busy");
+      d1Save.disabled = false;
+      clearTimeout(d1Timer);
+      d1Timer = setTimeout(d1Reset, 6000);
+    }, 620);
+  });
+
+  document.getElementById("d1-undo").addEventListener("click", function () {
+    d1Reset();
+    toast("Alteração desfeita");
+  });
+
+  /* ---------- 03 · Dois tempos ---------- */
+  var d3Modal = document.getElementById("d3-modal");
+  var d3Step1 = document.getElementById("d3-step1");
+  var d3Step2 = document.getElementById("d3-step2");
+  var d3Gone = document.getElementById("d3-gone");
+
+  document.getElementById("d3-ask").addEventListener("click", function () {
+    d3Step1.hidden = true;
+    d3Step2.hidden = false;
+    document.getElementById("d3-confirm").focus();
+  });
+
+  document.getElementById("d3-back").addEventListener("click", function () {
+    d3Step2.hidden = true;
+    d3Step1.hidden = false;
+    document.getElementById("d3-ask").focus();
+  });
+
+  function d3Restore() {
+    d3Gone.hidden = true;
+    d3Modal.hidden = false;
+    d3Modal.classList.remove("is-out");
+    d3Step2.hidden = true;
+    d3Step1.hidden = false;
+  }
+
+  document.getElementById("d3-confirm").addEventListener("click", function () {
+    d3Modal.classList.add("is-out");
+    setTimeout(function () {
+      d3Modal.hidden = true;
+      d3Gone.hidden = false;
+      d3Modal.classList.remove("is-out");
+      d3Step2.hidden = true;
+      d3Step1.hidden = false;
+    }, 200);
+    toast("Baralho excluído", "Desfazer", d3Restore);
+  });
+
+  document.getElementById("d3-undo").addEventListener("click", function () {
+    d3Restore();
+    toast("Baralho restaurado");
+  });
+
+  /* ---------- 04 · Opção à esquerda ---------- */
+  document.getElementById("d4-del").addEventListener("click", function () {
+    var keep = document.getElementById("d4-keep").checked;
+    toast(keep ? "Assunto excluído · 18 questões mantidas" : "Assunto e questões excluídos",
+      "Desfazer", function () { toast("Exclusão desfeita"); });
+  });
+
+  /* ---------- 05 · Folha empilhada ---------- */
+  var d5Save = document.getElementById("d5-save");
+  d5Save.addEventListener("click", function () {
+    var original = d5Save.textContent;
+    d5Save.classList.add("is-busy");
+    d5Save.disabled = true;
+    setTimeout(function () {
+      d5Save.classList.remove("is-busy");
+      d5Save.textContent = "Salvo";
+      toast("Baralho salvo");
+      setTimeout(function () {
+        d5Save.textContent = original;
+        d5Save.disabled = false;
+      }, 1800);
+    }, 600);
+  });
+
+  /* ---------- 06 · Toque e segure ---------- */
+  var hold = document.getElementById("d6-hold");
+  var holdDuration = 900;
+  var holdStart = 0;
+  var holdRaf = null;
+  var holding = false;
+
+  function paint(p) { hold.style.setProperty("--p", String(Math.min(1, Math.max(0, p)))); }
+
+  function startHold() {
+    if (holding) return;
+    holding = true;
+    hold.classList.add("is-holding");
+    holdStart = performance.now();
+    function frame(now) {
+      if (!holding) return;
+      var p = (now - holdStart) / holdDuration;
+      paint(p);
+      if (p >= 1) { finishHold(); return; }
+      holdRaf = requestAnimationFrame(frame);
+    }
+    holdRaf = requestAnimationFrame(frame);
+  }
+
+  function stopHold() {
+    if (!holding) return;
+    holding = false;
+    cancelAnimationFrame(holdRaf);
+    hold.classList.remove("is-holding");
+    paint(0);
+  }
+
+  var holdLabel = hold.querySelector(".hold-label");
+  var holdLabelHTML = holdLabel.innerHTML;
+
+  function finishHold() {
+    holding = false;
+    cancelAnimationFrame(holdRaf);
+    hold.classList.remove("is-holding");
+    hold.style.setProperty("--p", "0");
+    hold.disabled = true;
+    hold.classList.add("is-done");
+    holdLabel.innerHTML = '<svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 12.6l4.6 4.6 9.8-10.4"/></svg>Baralho excluído';
+    toast("Baralho excluído", "Desfazer", function () {
+      hold.disabled = false;
+      hold.classList.remove("is-done");
+      holdLabel.innerHTML = holdLabelHTML;
+      toast("Baralho restaurado");
+    });
+  }
+
+  hold.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    hold.setPointerCapture && e.pointerId != null && hold.setPointerCapture(e.pointerId);
+    startHold();
+  });
+  hold.addEventListener("pointerup", stopHold);
+  hold.addEventListener("pointercancel", stopHold);
+  hold.addEventListener("pointerleave", stopHold);
+  hold.addEventListener("click", function (e) {
+    /* ativação por teclado (sem clique de ponteiro) */
+    if (e.detail === 0) { finishHold(); }
+  });
+  hold.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { stopHold(); }
+  });
+})();
+</script>
+</body>
+</html>

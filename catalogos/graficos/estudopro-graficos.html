@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>EstudoPro · Propostas de Gráficos de Estudo</title>
+<script>
+(function(){ try { var t = localStorage.getItem('ep-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch(e){} })();
+</script>
+<style>
+/* ============ tokens ============ */
+:root{
+  color-scheme:light;
+  --bg:#F4F6FB; --surface:#FFFFFF; --surface-2:#F1F3F9; --surface-3:#E5E8F1;
+  --border:#E2E6EF; --border-2:#CCD2E0;
+  --text:#131726; --text-2:#525A70; --text-3:#828AA1;
+  --primary:#4F46E5; --primary-2:#6366F1; --primary-soft:#ECEEFF; --on-primary:#FFFFFF;
+  --success:#15803D; --success-soft:#E7F6EC; --warning:#B45309; --warning-soft:#FEF2DC; --danger:#C81E1E; --danger-soft:#FDE8E8;
+  --grid:#E8EBF3; --axis:#8B93A8;
+  --s0:#4F46E5; --s1:#0E9384; --s2:#D97706; --s3:#E11D48; --s4:#0284C7; --s5:#65A30D; --s6:#9333EA; --s7:#EA580C;
+  --seq0:#E9ECF4; --seq1:#D6D9FB; --seq2:#AEB2F4; --seq3:#8589EC; --seq4:#6366F1; --seq5:#3F37C9;
+  --glass:rgba(255,255,255,.88);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 12px 30px -14px rgba(16,24,40,.18);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0A0D14; --surface:#121722; --surface-2:#192030; --surface-3:#222A3C;
+  --border:#252C3E; --border-2:#37405A;
+  --text:#E9ECF4; --text-2:#A7AFC3; --text-3:#727B93;
+  --primary:#818CF8; --primary-2:#A5B4FC; --primary-soft:#1D2244; --on-primary:#0A0D14;
+  --success:#4ADE80; --success-soft:#11271C; --warning:#FBBF24; --warning-soft:#2A2110; --danger:#F87171; --danger-soft:#2D1618;
+  --grid:#1E2434; --axis:#5E6780;
+  --s0:#8B8CF8; --s1:#2DD4BF; --s2:#FBBF24; --s3:#FB7185; --s4:#38BDF8; --s5:#A3E635; --s6:#C084FC; --s7:#FB923C;
+  --seq0:#1A2030; --seq1:#262B54; --seq2:#383D8A; --seq3:#5357C6; --seq4:#7C80F0; --seq5:#A8ABFF;
+  --glass:rgba(18,23,34,.88);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 34px -16px rgba(0,0,0,.75);
+}
+/* ============ base ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--tb-h,64px) + 64px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font:400 15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.ic{width:15px;height:15px;flex:none}
+
+/* ============ topbar ============ */
+.topbar{position:sticky;top:0;z-index:40;background:var(--glass);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--border)}
+.tb-in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:32px;height:32px;flex:none}
+.brand b{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.brand small{display:block;font-size:11.5px;color:var(--text-3);line-height:1.25}
+.tb-ctrl{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.tb-actions{display:flex;gap:8px}
+.field{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-3);font-weight:600}
+.field select{appearance:none;-webkit-appearance:none;height:34px;padding:0 30px 0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23828AA1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/12px;color:var(--text);font-weight:600;font-size:13px;cursor:pointer}
+.field select:hover{border-color:var(--border-2)}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;max-width:100%;flex-wrap:wrap}
+.seg button{padding:5px 11px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--text-2);white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.ibtn{height:34px;min-width:34px;padding:0 9px;display:inline-flex;align-items:center;gap:7px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--text-2)}
+.ibtn:hover{color:var(--text);border-color:var(--border-2)}
+.ibtn[aria-pressed="true"]{background:var(--primary-soft);border-color:transparent;color:var(--primary)}
+.ibtn svg{width:17px;height:17px;flex:none}
+#themeBtn .i-sun,#themeBtn .lbl-dark{display:none}
+[data-theme="dark"] #themeBtn .i-sun,[data-theme="dark"] #themeBtn .lbl-dark{display:block}
+[data-theme="dark"] #themeBtn .i-moon,[data-theme="dark"] #themeBtn .lbl-light{display:none}
+
+/* ============ layout ============ */
+.layout{max-width:1320px;margin:0 auto;padding:26px 20px 72px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:36px;align-items:start}
+.sidenav{position:sticky;top:calc(var(--tb-h,64px) + 22px);display:flex;flex-direction:column;gap:2px}
+.sn-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);padding:6px 10px}
+.sidenav a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--text-2);transition:background .15s,color .15s}
+.sidenav a:hover{background:var(--surface-2);color:var(--text)}
+.sidenav a.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+.sn-n{font-size:11px;font-weight:700;color:var(--text-3);width:18px;font-variant-numeric:tabular-nums}
+.sidenav a.active .sn-n{color:var(--primary)}
+.sn-t b{display:block;font-size:13.5px;font-weight:650;line-height:1.2}
+.sn-t small{display:block;font-size:11.5px;color:var(--text-3)}
+main{min-width:0;max-width:1040px}
+
+/* ============ hero ============ */
+.hero{padding:4px 0 6px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.hero h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.025em;font-weight:750;margin:8px 0 12px}
+.lead{font-size:16px;color:var(--text-2);max-width:70ch}
+.reqs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.reqs li{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12.5px;color:var(--text-2)}
+.reqs li b{color:var(--text);font-weight:650}
+.reqs svg{width:14px;height:14px;color:var(--success);flex:none}
+
+/* ============ proposal ============ */
+.prop{padding-top:30px;margin-top:34px;border-top:1px solid var(--border)}
+.prop-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.prop-n{font-size:13px;font-weight:700;color:var(--primary);background:var(--primary-soft);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;font-variant-numeric:tabular-nums}
+.prop-head h2{font-size:24px;letter-spacing:-.02em;font-weight:720;line-height:1.2}
+.prop-head h2 small{font-size:14px;font-weight:500;color:var(--text-3);letter-spacing:0;margin-left:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tags li{font-size:11.5px;font-weight:600;color:var(--text-2);background:var(--surface-2);padding:4px 9px;border-radius:7px}
+.prop-desc{margin:10px 0 18px;color:var(--text-2);max-width:78ch}
+.stage{container-type:inline-size;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.st-head{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.st-title h3{font-size:16px;font-weight:680;letter-spacing:-.01em}
+.st-title p{font-size:13px;color:var(--text-3);margin-top:2px}
+.st-ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sub-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px}
+.sub-h span{font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-3);margin-left:6px}
+body.sim .stage{max-width:372px;margin:30px auto 0;padding:16px;border-radius:26px;border-color:var(--border-2);position:relative}
+body.sim .stage::before{content:"simulação · tela de 360 px";position:absolute;top:-22px;left:2px;font-size:11px;color:var(--text-3);font-weight:600}
+
+/* ============ 01 Pulso ============ */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.kpi{background:var(--surface-2);border-radius:12px;padding:12px 14px}
+.kpi span{display:block;font-size:11.5px;color:var(--text-3);font-weight:600}
+.kpi b{display:block;font-size:20px;font-weight:720;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0}
+.kpi small{font-size:11.5px;color:var(--text-3)}
+.pulso-body{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:26px;align-items:start}
+.heat-scroll{overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.hm-cell{cursor:pointer}
+.hm-cell:hover,.hm-cell:focus{outline:none;stroke:var(--text);stroke-width:1.5px}
+.hm-cell.is-today{stroke:var(--text-2);stroke-width:1px}
+.hm-cell.is-sel{stroke:var(--text);stroke-width:2px}
+.lv0{fill:var(--seq0)}.lv1{fill:var(--seq1)}.lv2{fill:var(--seq2)}.lv3{fill:var(--seq3)}.lv4{fill:var(--seq4)}.lv5{fill:var(--seq5)}
+.hm-future{fill:none;stroke:var(--border-2);stroke-width:1px;stroke-dasharray:2 2}
+.hm-wd,.hm-mo{font-size:10.5px;fill:var(--text-3)}
+.hm-mo{font-weight:600}
+.heat-legend{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--text-3)}
+.hm-scale{display:flex;gap:3px}
+.hm-scale div{width:34px;text-align:center;font-variant-numeric:tabular-nums}
+.hm-scale i{display:block;height:12px;border-radius:3px;margin-bottom:4px}
+.hm-none{display:inline-flex;align-items:center;gap:6px}
+.hm-none i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.wd-list li{display:grid;grid-template-columns:30px minmax(0,1fr) 48px;align-items:center;gap:8px;font-size:12.5px;padding:4px 0;color:var(--text-2)}
+.wd-bar{height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden}
+.wd-bar i{display:block;height:100%;border-radius:4px;background:var(--primary);opacity:.55}
+.wd-list li.best{color:var(--text);font-weight:600}
+.wd-list li.best .wd-bar i{opacity:1}
+.wd-list b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.side-note{font-size:11.5px;color:var(--text-3);margin-top:8px}
+.day-card{margin-top:18px;border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--surface-2)}
+.dc-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:8px}
+.dc-date{font-weight:680;font-size:14.5px}
+.dc-tot{font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.dc-list li{display:grid;grid-template-columns:100px minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-size:13px}
+.dc-time{color:var(--text-2);font-variant-numeric:tabular-nums}
+.dc-subj{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.dc-type{display:flex;align-items:center;gap:6px;color:var(--text-2)}
+.dc-dur{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.dc-list li.todo{color:var(--text-3)}
+.dc-list li.todo .dc-subj{font-weight:500}
+.dc-list li.doing .dc-time{color:var(--primary);font-weight:600}
+.dc-empty{font-size:13px;color:var(--text-3);padding:6px 0 2px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface-3);color:var(--text-2);letter-spacing:.02em;white-space:nowrap}
+.pill.done{background:var(--success-soft);color:var(--success)}
+.pill.doing{background:var(--primary-soft);color:var(--primary)}
+
+/* ============ 02 Fatias ============ */
+.fatias-body{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:32px;align-items:center}
+.donut-wrap{position:relative;width:100%;max-width:280px;margin:0 auto;aspect-ratio:1}
+.donut-wrap svg{width:100%;height:100%;overflow:visible}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:0 17%}
+.donut-center b{display:block;font-size:26px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.donut-center span{display:block;font-size:12px;color:var(--text-3);margin-top:3px;line-height:1.3}
+.slice{cursor:pointer;transition:opacity .15s,transform .15s;transform-box:view-box;transform-origin:50% 50%}
+.slice.on{transform:scale(1.04)}
+.slice.dim{opacity:.35}
+.slice:focus{outline:none}
+.slice:focus-visible{stroke:var(--text);stroke-width:2px}
+.legend{display:flex;flex-direction:column;gap:2px}
+.lg-row{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:3px 10px;align-items:center;padding:8px 10px;border-radius:10px;text-align:left;transition:background .15s}
+.lg-row:hover,.lg-row.on{background:var(--surface-2)}
+.lg-name{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-val{font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.lg-pct{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+.lg-bar{grid-column:2/-1;height:4px;border-radius:2px;background:var(--surface-3);overflow:hidden}
+.lg-bar i{display:block;height:100%;border-radius:2px}
+.topics{margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+.tp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.tp-head h4{font-size:14px;font-weight:680}
+.tp-head span{font-size:12px;color:var(--text-3)}
+.tp-list li{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(0,2fr) auto auto;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.tp-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-bar{height:8px;border-radius:4px;background:var(--surface-3);overflow:hidden}
+.tp-bar i{display:block;height:100%;border-radius:4px}
+.tp-val{font-variant-numeric:tabular-nums;font-weight:600;min-width:52px;text-align:right}
+.tp-acc{font-variant-numeric:tabular-nums;color:var(--text-3);min-width:40px;text-align:right}
+.tp-note{font-size:11.5px;color:var(--text-3);margin-top:8px}
+
+/* ============ 03 Pódio ============ */
+.podio-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px}
+.rk li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"pos name val" "pos bar bar";gap:3px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.rk li:last-child{border-bottom:0}
+.rk li:hover,.rk li:focus{background:var(--surface-2);border-radius:8px}
+.rk li:focus{outline:none}
+.rk-pos{grid-area:pos;font-size:13px;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums;align-self:start;padding-top:2px;text-align:center}
+.rk li:nth-child(-n+3) .rk-pos{color:var(--primary)}
+.rk-name{grid-area:name;display:flex;align-items:center;gap:8px;min-width:0}
+.rk-name b{font-weight:620;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-name small{font-size:11.5px;color:var(--text-3);white-space:nowrap}
+.rk-val{grid-area:val;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.rk-val b{font-size:14.5px;font-weight:700}
+.rk-bar{grid-area:bar;position:relative;height:8px;border-radius:4px;background:var(--surface-3);margin-top:4px}
+.rk-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;min-width:2px}
+.rk-goal{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text-2);border-radius:1px;opacity:.75}
+.delta{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 6px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.delta.up{color:var(--success);background:var(--success-soft)}
+.delta.down{color:var(--danger);background:var(--danger-soft)}
+.delta.flat{color:var(--text-3);background:var(--surface-3)}
+.db-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--text-3);margin:-4px 0 8px}
+.db-legend span{display:inline-flex;align-items:center;gap:6px}
+.db-legend .db-dot{position:static;transform:none;box-shadow:none}
+.db li{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,2fr) 66px;gap:10px;align-items:center;padding:7px 0;font-size:13px}
+.db-name{display:flex;align-items:center;gap:7px;min-width:0}
+.db-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-track{position:relative;height:18px}
+.db-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--surface-3);transform:translateY(-50%);border-radius:1px}
+.db-line{position:absolute;top:50%;height:3px;transform:translateY(-50%);border-radius:2px;opacity:.45}
+.db-goal{position:absolute;top:2px;bottom:2px;width:1px;background:var(--text-3)}
+.db-dot{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surface);flex:none}
+.db-dot.prev{background:var(--surface);border:2px solid var(--text-3);width:9px;height:9px}
+.db-delta{text-align:right;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.db-delta.up{color:var(--success)}.db-delta.down{color:var(--danger)}.db-delta.flat{color:var(--text-3)}
+.db-axis{display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,2fr) 66px;gap:10px;font-size:11px;color:var(--text-3);margin-top:4px}
+.ax{position:relative;height:18px;border-top:1px solid var(--border)}
+.ax span{position:absolute;top:3px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.ax span:first-child{transform:none}
+.ax span:nth-child(3){transform:translateX(-100%)}
+.ax i{position:absolute;top:-4px;height:8px;width:1px;background:var(--text-3)}
+
+/* ============ 04 Bússola ============ */
+.bus-body{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:28px;align-items:start}
+.bus-plot svg{width:100%;height:auto;overflow:visible}
+.ax-line{stroke:var(--grid);stroke-width:1}
+.ax-t{font-size:11px;fill:var(--text-3);font-variant-numeric:tabular-nums}
+.ax-l{font-size:11.5px;fill:var(--text-2);font-weight:600}
+.q-lab{font-size:10px;font-weight:700;letter-spacing:.07em;fill:var(--text-3)}
+.thr{stroke:var(--text-3);stroke-width:1;stroke-dasharray:4 4}
+.thr-t{font-size:10.5px;fill:var(--text-2);font-weight:600}
+.bub{cursor:pointer}
+.bub circle{transition:transform .15s,opacity .15s;transform-box:fill-box;transform-origin:center;stroke:var(--surface);stroke-width:2px}
+.bub text{font-size:11.5px;font-weight:650;fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.bub:hover circle,.bub.on circle{transform:scale(1.14)}
+.bub.dim circle{opacity:.3}
+.bub.dim text{opacity:.5}
+.bub:focus{outline:none}
+.bub:focus-visible circle{stroke:var(--text);stroke-width:2px}
+.meta-ctrl{background:var(--surface-2);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.meta-ctrl label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-2);font-weight:600;margin-bottom:8px}
+.meta-ctrl b{color:var(--text);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--primary);margin:0}
+.prio li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:13px;cursor:pointer}
+.prio li:hover,.prio li.on{background:var(--surface-2)}
+.prio li span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prio .pc{font-variant-numeric:tabular-nums;font-weight:600}
+.gap{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.gap.bad{color:var(--danger)}.gap.good{color:var(--success)}
+.diag{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--text-2)}
+.diag b{display:block;color:var(--text);font-size:13.5px;margin-bottom:3px}
+
+/* ============ 05 Ritmo ============ */
+.ritmo-body{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:34px;align-items:center}
+.clock-wrap{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1}
+.clock-wrap svg{width:100%;height:100%;overflow:visible}
+.clock-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:0 22%}
+.clock-center b{display:block;font-size:28px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock-center span{display:block;font-size:12px;color:var(--text-3);margin-top:2px;line-height:1.35}
+.ring-day{fill:none;stroke:var(--surface-3);stroke-width:18}
+.ring-night{fill:none;stroke:var(--surface-2);stroke-width:18}
+.hr-t{font-size:10.5px;fill:var(--text-3);font-weight:600}
+.hr-tick{stroke:var(--border-2);stroke-width:1}
+.sess{fill:none;stroke-width:18;cursor:pointer;transition:stroke-width .15s,opacity .15s}
+.sess.on{stroke-width:24}
+.sess.dim{opacity:.3}
+.sess.todo{stroke-dasharray:3 3;opacity:.6}
+.sess.todo.on{opacity:1}
+.sess.doing{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.now-line{stroke:var(--text);stroke-width:1.5;stroke-linecap:round}
+.now-dot{fill:var(--text)}
+.sector{cursor:pointer;transition:opacity .15s}
+.sector:hover,.sector:focus{outline:none;stroke:var(--text);stroke-width:1.5px}
+.ritmo-sum{font-size:13px;color:var(--text-2);margin-bottom:10px}
+.ritmo-sum b{color:var(--text)}
+.blk-list li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:9px 10px;border-radius:10px;font-size:13px;border:1px solid transparent;cursor:pointer}
+.blk-list li:hover,.blk-list li.on{background:var(--surface-2);border-color:var(--border)}
+.blk-list li:focus{outline:none;border-color:var(--primary)}
+.blk-time{color:var(--text-2);font-variant-numeric:tabular-nums;font-size:12.5px}
+.blk-name{display:flex;align-items:center;gap:8px;font-weight:620;min-width:0}
+.blk-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk-dur{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.blk-meta{grid-column:2/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px;color:var(--text-3)}
+.blk-meta .pill{margin-left:auto}
+.win-list li{display:grid;grid-template-columns:74px minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:13px;padding:6px 0}
+.win-list b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ============ 06 Horizonte ============ */
+.hor-body{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:28px;align-items:start}
+.hor-plot svg{width:100%;height:auto;overflow:visible}
+.fbar{cursor:pointer}
+.fbar:focus{outline:none}
+.fbar:focus-visible .f-hit{stroke:var(--primary);stroke-width:1.5px}
+.cap-line{stroke:var(--text-2);stroke-width:1.5;stroke-dasharray:5 4}
+.cap-t{font-size:10.5px;fill:var(--text-2);font-weight:600}
+.hor-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12px;color:var(--text-2)}
+.hor-legend li{display:flex;align-items:center;gap:6px}
+.hor-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.hor-legend i.cap{width:18px;height:0;border-top:2px dashed var(--text-2);border-radius:0}
+.hor-legend i.ex{background:repeating-linear-gradient(45deg,var(--danger) 0 2px,var(--danger-soft) 2px 5px)}
+.hs-card{background:var(--surface-2);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.hs-card>span{display:block;font-size:11.5px;color:var(--text-3);font-weight:600}
+.hs-card>b{display:block;font-size:20px;font-weight:720;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0}
+.hs-card small{font-size:12px;color:var(--text-2)}
+.ret{position:relative;height:10px;border-radius:5px;background:var(--surface-3);margin:8px 0 6px}
+.ret i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--primary)}
+.ret em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text-2);border-radius:1px}
+.hs-note{font-size:12px;color:var(--warning);background:var(--warning-soft);border-radius:10px;padding:10px 12px}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--text-2);cursor:pointer;user-select:none;position:relative}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.sw{width:34px;height:20px;border-radius:999px;background:var(--surface-3);position:relative;transition:background .15s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .15s}
+.switch input:checked+.sw{background:var(--primary)}
+.switch input:checked+.sw::after{transform:translateX(14px)}
+.switch input:focus-visible+.sw{outline:2px solid var(--primary);outline-offset:2px}
+
+/* ============ notas / sistema / rodapé ============ */
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.notes div{padding:12px 14px;border-radius:12px;border:1px dashed var(--border-2)}
+.notes b{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.notes p{font-size:13px;color:var(--text-2)}
+.tokens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tok{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.tok h3{font-size:15px;font-weight:680;margin-bottom:4px}
+.tok>p{font-size:13px;color:var(--text-2);margin-bottom:14px}
+.sw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.sw i{display:block;height:34px;border-radius:9px;margin-bottom:4px;border:1px solid var(--border)}
+.sw b{display:block;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw span{display:block;font-size:10.5px;color:var(--text-3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.rules li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--border);font-size:13.5px;color:var(--text-2)}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules li b{color:var(--text);font-weight:650;min-width:132px;flex:none}
+footer{max-width:1320px;margin:0 auto;padding:24px 20px 44px;border-top:1px solid var(--border);color:var(--text-3);font-size:12.5px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+
+/* ============ tooltip ============ */
+.tip{position:fixed;left:0;top:0;z-index:100;pointer-events:none;max-width:264px;padding:9px 11px;border-radius:10px;background:var(--surface);color:var(--text);border:1px solid var(--border-2);font-size:12.5px;line-height:1.45;box-shadow:0 12px 28px -8px rgba(0,0,0,.35);opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip .t-h{font-weight:700;margin-bottom:3px}
+.tip .t-r{display:flex;justify-content:space-between;gap:16px}
+.tip .t-r span:first-child{color:var(--text-2)}
+.tip .t-r b{font-variant-numeric:tabular-nums}
+.tip .t-bar{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:7px;gap:1px}
+.tip .t-bar i{display:block;height:100%}
+.tip .t-warn{color:var(--danger);font-weight:600;margin-top:3px}
+
+/* ============ responsivo ============ */
+@container (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pulso-body,.podio-body,.bus-body,.ritmo-body,.hor-body{grid-template-columns:minmax(0,1fr)}
+  .ritmo-body,.hor-body,.bus-body{gap:22px}
+}
+@container (max-width:640px){
+  .fatias-body{grid-template-columns:minmax(0,1fr);gap:18px}
+  .stage{padding:16px}
+}
+@container (max-width:560px){
+  .dc-list li{grid-template-columns:1fr auto;gap:2px 10px}
+  .dc-time{grid-column:1}.dc-dur{grid-column:2;grid-row:1}
+  .dc-subj,.dc-type{grid-column:1/-1}
+  .tp-list li{grid-template-columns:minmax(0,1fr) auto auto}
+  .tp-bar{grid-column:1/-1;grid-row:2}
+  .rk-name small{display:none}
+  .blk-list li{grid-template-columns:1fr auto}
+  .blk-time{grid-column:1}.blk-dur{grid-column:2;grid-row:1}
+  .blk-name,.blk-meta{grid-column:1/-1}
+}
+@media (max-width:1080px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+  .sidenav{position:sticky;top:var(--tb-h,64px);z-index:30;flex-direction:row;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:10px 20px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .sidenav::-webkit-scrollbar{display:none}
+  .sn-title,.sn-t small{display:none}
+  .sidenav a{flex:none;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+  main{padding-top:24px}
+}
+@media (max-width:760px){
+  .notes,.tokens{grid-template-columns:1fr}
+  .rules li{flex-direction:column;gap:2px}
+}
+@media (max-width:720px){
+  .tb-in{padding:8px 14px}
+  .brand small,.field span,.ibtn span{display:none}
+  .tb-ctrl{order:3;flex-basis:100%;margin-left:0;justify-content:space-between}
+  .tb-actions{order:2;margin-left:auto}
+  .layout{padding-left:14px;padding-right:14px}
+  .sidenav{margin:0 -14px;padding:8px 14px}
+  .prop-head h2 small{display:block;margin-left:0;font-size:13px}
+  .tags{margin-left:0;flex-basis:100%}
+  footer{padding-left:14px;padding-right:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-in">
+    <a class="brand" href="#top">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#4338CA"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#lg)"/>
+        <rect x="7.5" y="17" width="4" height="7.5" rx="1.5" fill="#fff" opacity=".7"/>
+        <rect x="14" y="12" width="4" height="12.5" rx="1.5" fill="#fff"/>
+        <rect x="20.5" y="7.5" width="4" height="17" rx="1.5" fill="#fff" opacity=".85"/>
+      </svg>
+      <span><b>EstudoPro</b><small>Design · Gráficos de estudo</small></span>
+    </a>
+    <div class="tb-ctrl">
+      <label class="field"><span>Cenário</span>
+        <select id="scenario" aria-label="Cenário de dados">
+          <option value="vestibular">Vestibular</option>
+          <option value="concurso">Concurso</option>
+          <option value="autodidata">Autodidata</option>
+        </select>
+      </label>
+      <div class="seg" id="period" role="group" aria-label="Período de análise">
+        <button type="button" data-v="7">7 dias</button>
+        <button type="button" data-v="30">30 dias</button>
+        <button type="button" data-v="90">90 dias</button>
+      </div>
+    </div>
+    <div class="tb-actions">
+      <button type="button" class="ibtn" id="simBtn" aria-pressed="false" title="Simular tela de celular">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7 12.3h2"/></svg>
+        <span>Celular</span>
+      </button>
+      <button type="button" class="ibtn" id="themeBtn" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+        <svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>
+        <svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+        <span class="lbl-light">Escuro</span><span class="lbl-dark">Claro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidenav" aria-label="Propostas">
+    <div class="sn-title">Propostas</div>
+    <a href="#pulso"><span class="sn-n">01</span><span class="sn-t"><b>Pulso</b><small>Mapa de atividade</small></span></a>
+    <a href="#fatias"><span class="sn-n">02</span><span class="sn-t"><b>Fatias</b><small>Distribuição por matéria</small></span></a>
+    <a href="#podio"><span class="sn-n">03</span><span class="sn-t"><b>Pódio</b><small>Ranking e comparação</small></span></a>
+    <a href="#bussola"><span class="sn-n">04</span><span class="sn-t"><b>Bússola</b><small>Esforço × resultado</small></span></a>
+    <a href="#ritmo"><span class="sn-n">05</span><span class="sn-t"><b>Ritmo</b><small>Rotina diária</small></span></a>
+    <a href="#horizonte"><span class="sn-n">06</span><span class="sn-t"><b>Horizonte</b><small>Revisões e flashcards</small></span></a>
+    <a href="#sistema"><span class="sn-n">✦</span><span class="sn-t"><b>Sistema</b><small>Cores e regras</small></span></a>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Propostas de design · dados de exemplo</p>
+      <h1>Gráficos de estudo</h1>
+      <p class="lead">Seis propostas para transformar matérias, assuntos, questões, flashcards, revisões e rotina diária em leitura visual. Todas são interativas, responsivas e funcionam offline: alterne o tema, o período, o cenário de dados e a simulação de celular para testar cada gráfico.</p>
+      <ul class="reqs">
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Mapa de atividade · <b>Pulso</b></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Distribuição por matéria · <b>Fatias</b></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Ranking e comparação · <b>Pódio</b></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Esforço × resultado · <b>Bússola</b></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Rotina diária · <b>Ritmo</b></li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Revisões e flashcards · <b>Horizonte</b></li>
+      </ul>
+    </section>
+
+    <!-- ============ 01 PULSO ============ -->
+    <section class="prop" id="pulso">
+      <div class="prop-head">
+        <span class="prop-n">01</span>
+        <h2>Pulso <small>Mapa de atividade ao longo dos dias</small></h2>
+        <ul class="tags"><li>Calendário</li><li>Constância</li><li>Sequência</li></ul>
+      </div>
+      <p class="prop-desc">Um quadrado por dia, como um calendário de constância. Responde “estou estudando todos os dias?” e “quanto?” sem punir: dias sem estudo são neutros, nunca vermelhos. Ao lado, o ritmo da semana mostra em quais dias o estudo costuma render mais.</p>
+      <div class="stage" id="st-pulso">
+        <div class="st-head">
+          <div class="st-title"><h3>Atividade ao longo dos dias</h3><p>Cada quadrado é um dia; a intensidade indica o volume.</p></div>
+          <div class="st-ctrl">
+            <div class="seg" id="pulsoMetric" role="group" aria-label="Métrica do mapa">
+              <button type="button" data-v="min">Tempo</button><button type="button" data-v="q">Questões</button><button type="button" data-v="cards">Flashcards</button><button type="button" data-v="revs">Revisões</button>
+            </div>
+            <div class="seg" id="pulsoRange" role="group" aria-label="Intervalo do mapa">
+              <button type="button" data-v="16">16 sem.</button><button type="button" data-v="26">6 meses</button><button type="button" data-v="52">12 meses</button>
+            </div>
+          </div>
+        </div>
+        <div class="kpis" id="pulsoKpis"></div>
+        <div class="pulso-body">
+          <div>
+            <div class="heat-scroll" id="heat"></div>
+            <div class="heat-legend" id="heatLegend"></div>
+          </div>
+          <aside id="pulsoSide"></aside>
+        </div>
+        <div class="day-card" id="dayCard" aria-live="polite"></div>
+      </div>
+      <div class="notes">
+        <div><b>Leitura</b><p>A intensidade responde “quanto”; o padrão das colunas responde “quando”. A sequência em dias aparece nos indicadores, não em cor.</p></div>
+        <div><b>Interação</b><p>Troque a métrica e o intervalo. Passe o cursor, toque ou use as setas do teclado para percorrer os dias e ver os blocos.</p></div>
+        <div><b>Acessibilidade</b><p>Escala de 5 níveis com legenda numérica, navegação por setas e detalhe do dia em texto.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 FATIAS ============ -->
+    <section class="prop" id="fatias">
+      <div class="prop-head">
+        <span class="prop-n">02</span>
+        <h2>Fatias <small>Distribuição do tempo e das questões por matéria</small></h2>
+        <ul class="tags"><li>Rosca</li><li>Composição</li><li>Assuntos</li></ul>
+      </div>
+      <p class="prop-desc">Mostra para onde o estudo está indo. A rosca dá a visão de conjunto; a lista ao lado traz valores absolutos e percentuais; ao selecionar uma matéria, seus assuntos aparecem em barras ordenadas.</p>
+      <div class="stage" id="st-fatias">
+        <div class="st-head">
+          <div class="st-title"><h3>Para onde vai o estudo</h3><p>Participação de cada matéria no período selecionado.</p></div>
+          <div class="st-ctrl">
+            <div class="seg" id="fatiasMetric" role="group" aria-label="Métrica da distribuição">
+              <button type="button" data-v="min">Tempo</button><button type="button" data-v="q">Questões</button><button type="button" data-v="cards">Flashcards</button>
+            </div>
+          </div>
+        </div>
+        <div class="fatias-body">
+          <div class="donut-wrap" id="donutWrap">
+            <svg id="donut" role="group" aria-label="Distribuição por matéria"></svg>
+            <div class="donut-center" id="donutCenter"></div>
+          </div>
+          <ul class="legend" id="fatiasLegend"></ul>
+        </div>
+        <div class="topics" id="fatiasTopics"></div>
+      </div>
+      <div class="notes">
+        <div><b>Leitura</b><p>O centro mostra o total ou a matéria em foco. A lista repete todos os valores para quem prefere números.</p></div>
+        <div><b>Interação</b><p>Clique em uma fatia ou na legenda para fixar a matéria; os assuntos são recalculados na métrica escolhida.</p></div>
+        <div><b>Acessibilidade</b><p>Fatias e itens da legenda são focáveis por teclado e o valor permanece em texto.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 03 PÓDIO ============ -->
+    <section class="prop" id="podio">
+      <div class="prop-head">
+        <span class="prop-n">03</span>
+        <h2>Pódio <small>Ranking e comparação entre matérias e assuntos</small></h2>
+        <ul class="tags"><li>Ranking</li><li>Evolução</li><li>Meta</li></ul>
+      </div>
+      <p class="prop-desc">Quem está melhor e quem evoluiu. As barras ordenadas respondem “onde estou melhor”; os halteres comparam o período atual com o anterior e destacam quem ganhou ou perdeu posição.</p>
+      <div class="stage" id="st-podio">
+        <div class="st-head">
+          <div class="st-title"><h3>Ranking e evolução</h3><p>Período atual comparado ao período imediatamente anterior.</p></div>
+          <div class="st-ctrl">
+            <div class="seg" id="podioMetric" role="group" aria-label="Métrica do ranking">
+              <button type="button" data-v="acc">Aproveitamento</button><button type="button" data-v="q">Questões</button><button type="button" data-v="min">Tempo</button><button type="button" data-v="cards">Flashcards</button>
+            </div>
+            <div class="seg" id="podioLevel" role="group" aria-label="Nível do ranking">
+              <button type="button" data-v="subj">Matérias</button><button type="button" data-v="top">Assuntos</button>
+            </div>
+          </div>
+        </div>
+        <div class="podio-body">
+          <div>
+            <h4 class="sub-h">Ranking<span id="rankSub"></span></h4>
+            <ol class="rk" id="rank"></ol>
+          </div>
+          <div>
+            <h4 class="sub-h">Evolução<span id="dumbSub"></span></h4>
+            <p class="db-legend"><span><i class="db-dot prev"></i>período anterior</span><span><i class="db-dot cur" style="background:var(--text-2)"></i>período atual</span></p>
+            <ul class="db" id="dumb"></ul>
+            <div class="db-axis" id="dbAxis"></div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        <div><b>Leitura</b><p>A barra mostra o valor atual; o selo ao lado mostra a variação. No aproveitamento, um marcador indica a meta.</p></div>
+        <div><b>Interação</b><p>Ordene por aproveitamento, questões, tempo ou flashcards e alterne entre matérias e assuntos.</p></div>
+        <div><b>Acessibilidade</b><p>Posição e variação têm rótulos com seta e texto, sem depender apenas de cor.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 BÚSSOLA ============ -->
+    <section class="prop" id="bussola">
+      <div class="prop-head">
+        <span class="prop-n">04</span>
+        <h2>Bússola <small>Esforço × resultado por matéria</small></h2>
+        <ul class="tags"><li>Dispersão</li><li>Quadrantes</li><li>Prioridade</li></ul>
+      </div>
+      <p class="prop-desc">Cruza tempo dedicado e aproveitamento para separar o que funciona do que só consome tempo. Os quadrantes sugerem a ação: manter, otimizar, reforçar ou priorizar com urgência.</p>
+      <div class="stage" id="st-bussola">
+        <div class="st-head">
+          <div class="st-title"><h3>Onde vale a pena investir</h3><p>À direita, mais tempo dedicado; acima, melhor aproveitamento.</p></div>
+          <div class="st-ctrl">
+            <div class="seg" id="bussolaSize" role="group" aria-label="Tamanho da bolha">
+              <button type="button" data-v="q">Bolha = questões</button><button type="button" data-v="cards">Bolha = flashcards</button>
+            </div>
+          </div>
+        </div>
+        <div class="bus-body">
+          <div class="bus-plot" id="scatterWrap"><svg id="scatter" role="group" aria-label="Gráfico de esforço por resultado"></svg></div>
+          <aside>
+            <div class="meta-ctrl">
+              <label for="metaRange">Meta de aproveitamento <b id="metaVal">75%</b></label>
+              <input type="range" id="metaRange" min="55" max="90" step="5" value="75">
+            </div>
+            <h4 class="sub-h">Prioridades</h4>
+            <ul class="prio" id="prio"></ul>
+            <div class="diag" id="diag"></div>
+          </aside>
+        </div>
+      </div>
+      <div class="notes">
+        <div><b>Leitura</b><p>Cada bolha é uma matéria; o tamanho é o volume de questões ou flashcards. A lista lateral ordena quem está mais longe da meta.</p></div>
+        <div><b>Interação</b><p>Mova a meta de aproveitamento para ver os quadrantes mudarem e clique em uma bolha para ler a recomendação.</p></div>
+        <div><b>Acessibilidade</b><p>Os quadrantes têm rótulos em texto e a lista repete a informação sem depender da posição no gráfico.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 RITMO ============ -->
+    <section class="prop" id="ritmo">
+      <div class="prop-head">
+        <span class="prop-n">05</span>
+        <h2>Ritmo <small>Rotina diária de estudo</small></h2>
+        <ul class="tags"><li>Relógio de 24 h</li><li>Blocos</li><li>Horários</li></ul>
+      </div>
+      <p class="prop-desc">O dia inteiro em um relógio de 24 horas: manhã à esquerda, noite à direita. Blocos concluídos e planejados ficam lado a lado; nas visões de média, o anel mostra os horários em que você costuma render.</p>
+      <div class="stage" id="st-ritmo">
+        <div class="st-head">
+          <div class="st-title"><h3>Como está o dia de hoje</h3><p>Blocos de estudo em torno do relógio, do amanhecer à noite.</p></div>
+          <div class="st-ctrl">
+            <div class="seg" id="ritmoView" role="group" aria-label="Visão da rotina">
+              <button type="button" data-v="hoje">Hoje</button><button type="button" data-v="util">Dia útil médio</button><button type="button" data-v="fds">Fim de semana</button>
+            </div>
+          </div>
+        </div>
+        <div class="ritmo-body">
+          <div class="clock-wrap" id="clockWrap">
+            <svg id="clock" role="group" aria-label="Relógio de 24 horas"></svg>
+            <div class="clock-center" id="clockCenter"></div>
+          </div>
+          <div id="ritmoSide"></div>
+        </div>
+      </div>
+      <div class="notes">
+        <div><b>Leitura</b><p>O marcador “agora” situa o momento atual. A lista ao lado detalha horário, matéria, tipo de atividade e duração.</p></div>
+        <div><b>Interação</b><p>Alterne entre hoje, média dos dias úteis e dos fins de semana; passe o cursor ou toque nos blocos para destacá-los.</p></div>
+        <div><b>Acessibilidade</b><p>Blocos planejados usam tracejado, não apenas transparência, e tudo é repetido na lista textual.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 06 HORIZONTE ============ -->
+    <section class="prop" id="horizonte">
+      <div class="prop-head">
+        <span class="prop-n">06</span>
+        <h2>Horizonte <small>Previsão de revisões e flashcards</small></h2>
+        <ul class="tags"><li>Previsão</li><li>Capacidade</li><li>Retenção</li></ul>
+      </div>
+      <p class="prop-desc">Olha para frente: quanto de revisão há para os próximos dias e onde a carga ultrapassa a sua capacidade. A simulação de adiamento mostra o custo de empurrar o estudo para depois.</p>
+      <div class="stage" id="st-horizonte">
+        <div class="st-head">
+          <div class="st-title"><h3>Carga de revisão dos próximos dias</h3><p>Flashcards e revisões de assunto agendados por dia.</p></div>
+          <div class="st-ctrl">
+            <div class="seg" id="horDays" role="group" aria-label="Horizonte da previsão">
+              <button type="button" data-v="7">7 dias</button><button type="button" data-v="14">14 dias</button><button type="button" data-v="30">30 dias</button>
+            </div>
+            <label class="switch"><input type="checkbox" id="horPostpone"><span class="sw"></span>Simular adiamento de 1 dia</label>
+          </div>
+        </div>
+        <div class="hor-body">
+          <div class="hor-plot" id="forecastWrap">
+            <svg id="forecast" role="group" aria-label="Previsão de carga de revisão"></svg>
+            <ul class="hor-legend">
+              <li><i style="background:var(--primary)"></i>Flashcards</li>
+              <li><i style="background:var(--s1)"></i>Revisões de assunto</li>
+              <li><i class="ex"></i>Acima da capacidade</li>
+              <li><i class="cap"></i>Capacidade diária</li>
+            </ul>
+          </div>
+          <aside id="horSide"></aside>
+        </div>
+      </div>
+      <div class="notes">
+        <div><b>Leitura</b><p>Barras empilhadas mostram a carga de cada dia; o trecho hachurado é o que excede a capacidade planejada.</p></div>
+        <div><b>Interação</b><p>Mude o horizonte e simule um adiamento de um dia para ver o efeito do acúmulo sobre os dias seguintes.</p></div>
+        <div><b>Acessibilidade</b><p>O resumo ao lado repete carga de hoje, atrasos, pico e retenção estimada em texto.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ SISTEMA ============ -->
+    <section class="prop" id="sistema">
+      <div class="prop-head">
+        <span class="prop-n">✦</span>
+        <h2>Sistema <small>Cores, escalas e regras comuns</small></h2>
+        <ul class="tags"><li>Tokens</li><li>Claro / Escuro</li></ul>
+      </div>
+      <p class="prop-desc">Todos os gráficos compartilham a mesma linguagem: a cor identifica a matéria, a intensidade representa volume e os estados semânticos ficam reservados para metas, atenção e risco.</p>
+      <div class="tokens">
+        <div class="tok">
+          <h3>Cores por matéria</h3>
+          <p>A mesma cor em todos os gráficos, ajustada para manter contraste nos dois temas.</p>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:var(--s0)"></i><b>Índigo</b><span>--s0</span></div>
+            <div class="sw"><i style="background:var(--s1)"></i><b>Verde-água</b><span>--s1</span></div>
+            <div class="sw"><i style="background:var(--s2)"></i><b>Âmbar</b><span>--s2</span></div>
+            <div class="sw"><i style="background:var(--s3)"></i><b>Rosa</b><span>--s3</span></div>
+            <div class="sw"><i style="background:var(--s4)"></i><b>Azul</b><span>--s4</span></div>
+            <div class="sw"><i style="background:var(--s5)"></i><b>Verde</b><span>--s5</span></div>
+            <div class="sw"><i style="background:var(--s6)"></i><b>Violeta</b><span>--s6</span></div>
+            <div class="sw"><i style="background:var(--s7)"></i><b>Laranja</b><span>--s7</span></div>
+          </div>
+        </div>
+        <div class="tok">
+          <h3>Intensidade e estados</h3>
+          <p>Escala sequencial de 5 níveis para volume; cores semânticas para metas e risco.</p>
+          <div class="sw-grid">
+            <div class="sw"><i style="background:var(--seq0)"></i><b>Sem registro</b><span>--seq0</span></div>
+            <div class="sw"><i style="background:var(--seq1)"></i><b>Nível 1</b><span>--seq1</span></div>
+            <div class="sw"><i style="background:var(--seq2)"></i><b>Nível 2</b><span>--seq2</span></div>
+            <div class="sw"><i style="background:var(--seq3)"></i><b>Nível 3</b><span>--seq3</span></div>
+            <div class="sw"><i style="background:var(--seq4)"></i><b>Nível 4</b><span>--seq4</span></div>
+            <div class="sw"><i style="background:var(--seq5)"></i><b>Nível 5</b><span>--seq5</span></div>
+            <div class="sw"><i style="background:var(--success)"></i><b>Meta atingida</b><span>--success</span></div>
+            <div class="sw"><i style="background:var(--danger)"></i><b>Risco</b><span>--danger</span></div>
+          </div>
+        </div>
+        <div class="tok" style="grid-column:1/-1">
+          <h3>Regras de leitura</h3>
+          <p>Princípios aplicados a todas as propostas.</p>
+          <ul class="rules">
+            <li><b>Cor = matéria</b><span>A paleta categórica identifica matérias; tipos de atividade usam ícones e rótulos.</span></li>
+            <li><b>Intensidade = volume</b><span>Só a escala sequencial representa quantidade, nunca a paleta de matérias.</span></li>
+            <li><b>Número sempre visível</b><span>Todo gráfico tem o valor em texto ao lado, no centro ou no toque.</span></li>
+            <li><b>Ausência é neutra</b><span>Dia sem estudo não é vermelho; o vermelho fica reservado para risco e excesso.</span></li>
+            <li><b>Variação com sinal</b><span>Setas ▲ ▼ acompanhadas de texto e cor, também para quem não distingue cores.</span></li>
+            <li><b>Toque e teclado</b><span>Listas com alvos amplos, gráficos navegáveis por teclado e foco visível.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <span>EstudoPro · Propostas de design para Gráficos de Estudo</span>
+  <span>Arquivo único · funciona offline · sem dependências externas</span>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+<noscript><p style="max-width:680px;margin:24px auto;padding:0 20px">Esta página precisa de JavaScript para desenhar os gráficos.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= utilidades ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sum = a => a.reduce((x, y) => x + y, 0);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const nInt = n => Math.round(n).toLocaleString('pt-BR');
+const nDec = (n, d = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const nTick = v => nDec(v, Number.isInteger(v) ? 0 : 1);
+const fmtMin = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}h${String(r).padStart(2, '0')}` : `${h}h`) : `${r} min`; };
+const fmtPct = (x, d = 0) => nDec(x * 100, d) + '%';
+const fmtHour = h => { const hh = Math.floor(h), mm = Math.min(59, Math.round((h - hh) * 60)); return `${String(hh).padStart(2, '0')}h${String(mm).padStart(2, '0')}`; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const f2 = n => n.toFixed(2);
+
+const WD = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const WD_LONG = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const TYPES = { teoria: 'Teoria', questoes: 'Questões', flashcards: 'Flashcards', revisao: 'Revisão' };
+const MIX = { teoria: .22, questoes: .42, flashcards: .2, revisao: .16 };
+const HIST = 365;
+
+const ICON = {
+  teoria: '<path d="M2.5 3.5h4.2c.9 0 1.3.5 1.3 1.2v8.3c-.4-.4-.8-.6-1.4-.6H2.5zM13.5 3.5H9.3c-.9 0-1.3.5-1.3 1.2v8.3c.4-.4.8-.6 1.4-.6h4.1z"/>',
+  questoes: '<path d="M3 8.5l3 3 7-7"/>',
+  flashcards: '<rect x="2.5" y="5" width="11" height="8" rx="1.5"/><path d="M5 3h8.5"/>',
+  revisao: '<path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.8h-2.8"/>'
+};
+const icon = n => `<svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+const METRICS = {
+  min:   { label: 'Tempo', unit: 'de estudo', val: o => o.min, fmt: fmtMin, short: fmtMin },
+  q:     { label: 'Questões', unit: 'questões', val: o => o.q, fmt: nInt, short: nInt },
+  cards: { label: 'Flashcards', unit: 'flashcards', val: o => o.cards, fmt: nInt, short: nInt },
+  revs:  { label: 'Revisões', unit: 'revisões', val: o => o.revs, fmt: nInt, short: nInt },
+  acc:   { label: 'Aproveitamento', unit: 'de acerto', val: o => o.q ? o.c / o.q : 0, fmt: x => fmtPct(x), short: x => fmtPct(x) }
+};
+
+/* ================= datas ================= */
+const TODAY = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); })();
+const NOW_H = (() => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; })();
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const mondayOf = d => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const fmtDay = d => `${d.getDate()} de ${MONTHS[d.getMonth()]}`;
+const fmtDayLong = d => `${cap(WD_LONG[(d.getDay() + 6) % 7])}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`;
+
+/* ================= cenários de dados ================= */
+const SCENARIOS = {
+  vestibular: {
+    label: 'Vestibular', seed: 20251, hours: { wd: [2.2, 4.4], we: [2.8, 5.2] }, skip: .08,
+    windows: [[7, 10], [14, 18], [19, 22.5]], ww: [.3, .3, .4],
+    cap: 45, cardsBase: 72, revBase: 2.1, overdue: { cards: 18, revs: 2 }, retention: .84,
+    subjects: [
+      { name: 'Matemática', abbr: 'MAT', w: 1.4, acc: .62, mix: { teoria: .18, questoes: .55, flashcards: .12, revisao: .15 }, topics: [['Funções', 1.3, -.07], ['Geometria', 1.1, -.03], ['Probabilidade', .8, .05], ['Álgebra', 1, .02], ['Trigonometria', .7, -.1]] },
+      { name: 'Biologia', abbr: 'BIO', w: 1.15, acc: .71, topics: [['Citologia', 1.1, .03], ['Genética', 1, -.06], ['Ecologia', .9, .06], ['Fisiologia', 1, -.02], ['Evolução', .7, .02]] },
+      { name: 'Química', abbr: 'QUÍ', w: 1.05, acc: .58, mix: { teoria: .2, questoes: .5, flashcards: .14, revisao: .16 }, topics: [['Estequiometria', 1.1, -.08], ['Equilíbrio', .9, -.04], ['Orgânica', 1.1, -.02], ['Termoquímica', .7, .03], ['Eletroquímica', .6, -.09]] },
+      { name: 'Física', abbr: 'FÍS', w: 1, acc: .55, mix: { teoria: .2, questoes: .55, flashcards: .1, revisao: .15 }, topics: [['Cinemática', 1, .04], ['Dinâmica', 1.1, -.05], ['Eletricidade', 1, -.08], ['Termologia', .7, .05], ['Óptica', .6, .01]] },
+      { name: 'História', abbr: 'HIS', w: .8, acc: .76, mix: { teoria: .28, questoes: .3, flashcards: .27, revisao: .15 }, topics: [['Brasil Colônia', 1, .02], ['República', 1, -.01], ['Idade Moderna', .8, .03], ['Mundo Atual', .8, -.04], ['Antiguidade', .6, .05]] },
+      { name: 'Português', abbr: 'POR', w: .9, acc: .74, topics: [['Interpretação', 1.3, .05], ['Gramática', 1.1, -.06], ['Literatura', .8, .01], ['Redação', .9, -.03]] }
+    ]
+  },
+  concurso: {
+    label: 'Concurso', seed: 7741, hours: { wd: [3, 5.2], we: [3.5, 6] }, skip: .04,
+    windows: [[6, 9], [13, 17], [19, 23]], ww: [.4, .25, .35],
+    cap: 60, cardsBase: 96, revBase: 3, overdue: { cards: 26, revs: 3 }, retention: .81,
+    subjects: [
+      { name: 'Português', abbr: 'POR', w: 1.2, acc: .78, topics: [['Interpretação', 1.3, .04], ['Gramática', 1.1, -.05], ['Sintaxe', 1, -.03], ['Semântica', .7, .03], ['Literatura', .6, .01]] },
+      { name: 'Raciocínio Lógico', abbr: 'RLM', w: 1.1, acc: .61, mix: { teoria: .16, questoes: .6, flashcards: .1, revisao: .14 }, topics: [['Proposições', 1.2, .03], ['Negações', .9, -.02], ['Probabilidade', 1, -.08], ['Análise Combinatória', .9, -.06], ['Sequências', .7, .04]] },
+      { name: 'Direito Constitucional', abbr: 'DCO', w: 1.3, acc: .69, mix: { teoria: .3, questoes: .36, flashcards: .18, revisao: .16 }, topics: [['Princípios', 1, .05], ['Direitos Fundamentais', 1.2, .02], ['Organização do Estado', 1, -.03], ['Poder Legislativo', .9, -.02], ['Controle de Constitucionalidade', .8, -.07]] },
+      { name: 'Direito Administrativo', abbr: 'DAD', w: 1, acc: .64, mix: { teoria: .28, questoes: .4, flashcards: .16, revisao: .16 }, topics: [['Atos Administrativos', 1.1, .02], ['Licitações', 1.1, -.05], ['Servidores', .9, -.01], ['Improbidade', .8, -.04], ['Contratos', .7, .01]] },
+      { name: 'Informática', abbr: 'INF', w: .8, acc: .82, mix: { teoria: .2, questoes: .45, flashcards: .2, revisao: .15 }, topics: [['Conceitos', 1, .04], ['Planilhas', 1, .02], ['Redes', .9, -.04], ['Segurança', .9, -.02], ['Bancos de Dados', .7, -.05]] },
+      { name: 'Atualidades', abbr: 'ATU', w: .6, acc: .72, mix: { teoria: .3, questoes: .25, flashcards: .3, revisao: .15 }, topics: [['Brasil', 1.2, .02], ['Mundo', 1, -.02], ['Economia', .8, -.04], ['Política', .8, .01], ['Ciência', .6, .03]] },
+      { name: 'Matemática Financeira', abbr: 'MFIN', w: .7, acc: .52, mix: { teoria: .18, questoes: .58, flashcards: .1, revisao: .14 }, topics: [['Juros Simples', 1, .05], ['Juros Compostos', 1.2, -.03], ['Descontos', .8, -.06], ['Amortização', .8, -.09], ['Taxas', .7, -.02]] }
+    ]
+  },
+  autodidata: {
+    label: 'Autodidata', seed: 903, hours: { wd: [1, 2.6], we: [1.4, 3.2] }, skip: .16,
+    windows: [[8, 10], [12.5, 14], [20, 23]], ww: [.25, .2, .55],
+    cap: 30, cardsBase: 44, revBase: 1.3, overdue: { cards: 9, revs: 1 }, retention: .78,
+    subjects: [
+      { name: 'Programação', abbr: 'PROG', w: 1.5, acc: .74, mix: { teoria: .25, questoes: .4, flashcards: .15, revisao: .2 }, topics: [['JavaScript', 1.3, .03], ['Estruturas de Dados', 1, -.04], ['APIs', .9, .01], ['Testes', .7, .05], ['Git', .6, .02]] },
+      { name: 'Inglês', abbr: 'ING', w: 1.1, acc: .7, mix: { teoria: .15, questoes: .3, flashcards: .4, revisao: .15 }, topics: [['Vocabulário', 1.3, .03], ['Gramática', 1, -.05], ['Listening', 1, -.03], ['Reading', .9, .05], ['Speaking', .7, -.08]] },
+      { name: 'Estatística', abbr: 'EST', w: .9, acc: .6, mix: { teoria: .2, questoes: .55, flashcards: .1, revisao: .15 }, topics: [['Probabilidade', 1.1, -.02], ['Inferência', 1, -.07], ['Regressão', .8, -.05], ['Distribuições', .9, .02], ['Visualização', .7, .06]] },
+      { name: 'Design de Interface', abbr: 'UX', w: .7, acc: .8, mix: { teoria: .3, questoes: .25, flashcards: .25, revisao: .2 }, topics: [['Tipografia', 1, .03], ['Cores', .9, .02], ['Layout', 1, -.01], ['Componentes', .9, .01], ['Acessibilidade', .7, -.04]] },
+      { name: 'Escrita Técnica', abbr: 'ESC', w: .6, acc: .77, mix: { teoria: .3, questoes: .25, flashcards: .2, revisao: .25 }, topics: [['Estrutura', 1, .03], ['Clareza', 1.1, .01], ['Revisão', .8, -.03], ['Documentação', .8, .02], ['Exemplos', .6, -.02]] }
+    ]
+  }
+};
+
+/* ================= geração determinística ================= */
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+let SC = null, DAYS = [], FC = null;
+const aggCache = new Map();
+
+function build(scn){
+  const rnd = mulberry32(scn.seed);
+  const n = scn.subjects.length;
+  const days = new Array(HIST);
+  const sw = scn.subjects.map(s => s.w);
+  const typeKeys = Object.keys(MIX);
+  const pick = (items, weights) => { let r = rnd() * sum(weights); for (let i = 0; i < items.length; i++){ r -= weights[i]; if (r <= 0) return i; } return items.length - 1; };
+  for (let ago = HIST - 1; ago >= 0; ago--){
+    const date = addDays(TODAY, -ago);
+    const dow = (date.getDay() + 6) % 7, isWe = dow >= 5;
+    const t = 1 - ago / (HIST - 1);
+    let k = (0.68 + 0.32 * t) * (0.9 + 0.1 * Math.sin(ago / 8 + 1));
+    if ((ago >= 99 && ago <= 107) || (ago >= 44 && ago <= 46)) k = 0;
+    if (rnd() < scn.skip * (isWe ? 1.4 : 1)) k = 0;
+    if (ago === 0 && k <= 0) k = .85;
+    const d = { date, ago, dow, min: 0, q: 0, c: 0, cards: 0, revs: 0, by: new Array(n).fill(0), sessions: [] };
+    if (k > 0){
+      const [h0, h1] = isWe ? scn.hours.we : scn.hours.wd;
+      const total = (h0 + (h1 - h0) * rnd()) * k * 60;
+      const ns = clamp(Math.round(total / 75), 1, 4);
+      const ws = Array.from({ length: ns }, () => .75 + .5 * rnd());
+      const wsum = sum(ws), used = [];
+      ws.forEach(w => {
+        const dur = Math.max(20, Math.round(total * w / wsum)), dh = dur / 60;
+        let start = 0, tries = 0, ok = false;
+        while (tries++ < 14 && !ok){
+          const wi = pick(scn.windows, scn.ww);
+          start = scn.windows[wi][0] + rnd() * Math.max(.1, scn.windows[wi][1] - scn.windows[wi][0] - dh);
+          start = Math.min(start, 23.9 - dh);
+          ok = !used.some(u => start < u[1] + .2 && start + dh > u[0] - .2);
+        }
+        if (!ok) start = Math.min(23.9 - dh, Math.max(...used.map(u => u[1])) + .3);
+        used.push([start, start + dh]);
+        const si = pick(scn.subjects, sw), S = scn.subjects[si], mix = S.mix || MIX;
+        const type = typeKeys[pick(typeKeys, typeKeys.map(x => mix[x]))];
+        const ti = pick(S.topics, S.topics.map(x => x[1]));
+        const acc = clamp(S.acc + S.topics[ti][2] + .07 * (t - .5) + (rnd() - .5) * .08, .15, .97);
+        let q = 0, c = 0, cards = 0, revs = 0;
+        if (type === 'questoes') q = Math.round(dur / 2.4 * (.8 + .4 * rnd()));
+        else if (type === 'teoria') q = Math.round(dur / 14 * rnd());
+        else if (type === 'revisao'){ q = Math.round(dur / 9 * rnd()); revs = 1 + Math.floor(rnd() * 2.4); }
+        else { cards = Math.round(dur / 1.5 * (.8 + .4 * rnd())); q = Math.round(dur / 16 * rnd()); }
+        for (let x = 0; x < q; x++) if (rnd() < acc) c++;
+        let status = 'done', min = dur;
+        if (ago === 0){
+          if (start >= NOW_H){ status = 'todo'; min = 0; }
+          else if (start + dh > NOW_H){ status = 'doing'; min = Math.round((NOW_H - start) * 60); }
+        }
+        d.sessions.push({ si, ti, type, start, dur, min, q, c, cards, revs, status });
+      });
+      d.sessions.sort((a, b) => a.start - b.start);
+      for (const s of d.sessions){
+        if (s.status === 'todo') continue;
+        d.min += s.min; d.q += s.q; d.c += s.c; d.cards += s.cards; d.revs += s.revs; d.by[s.si] += s.min;
+      }
+    }
+    days[ago] = d;
+  }
+  return days;
+}
+
+function aggregate(p, off){
+  const key = state.scenario + '|' + p + '|' + off;
+  if (aggCache.has(key)) return aggCache.get(key);
+  const subs = SC.subjects.map(s => ({ name: s.name, min: 0, q: 0, c: 0, cards: 0, revs: 0, topics: s.topics.map(t => ({ name: t[0], min: 0, q: 0, c: 0, cards: 0, revs: 0 })) }));
+  const tot = { min: 0, q: 0, c: 0, cards: 0, revs: 0 };
+  let active = 0, n = 0;
+  for (let a = off; a < off + p && a < HIST; a++){
+    const d = DAYS[a]; n++;
+    if (d.min > 0) active++;
+    for (const s of d.sessions){
+      if (s.status === 'todo') continue;
+      const S = subs[s.si], T = S.topics[s.ti];
+      for (const o of [S, T, tot]){ o.min += s.min; o.q += s.q; o.c += s.c; o.cards += s.cards; o.revs += s.revs; }
+    }
+  }
+  const out = { subs, tot, active, n };
+  aggCache.set(key, out);
+  return out;
+}
+
+function hourly(p, weekend){
+  const n = SC.subjects.length;
+  const acc = Array.from({ length: 24 }, () => ({ min: 0, by: new Array(n).fill(0) }));
+  let count = 0;
+  for (let a = 0; a < p; a++){
+    const d = DAYS[a];
+    if ((d.dow >= 5) !== weekend) continue;
+    count++;
+    for (const s of d.sessions){
+      if (s.status === 'todo') continue;
+      const end = s.start + s.min / 60;
+      for (let hh = Math.floor(s.start); hh < 24 && hh < end; hh++){
+        const ov = Math.min(end, hh + 1) - Math.max(s.start, hh);
+        if (ov > 0){ acc[hh].min += ov * 60; acc[hh].by[s.si] += ov * 60; }
+      }
+    }
+  }
+  count = Math.max(1, count);
+  return { avg: acc.map(x => x.min / count), by: acc.map(x => x.by.map(v => v / count)), days: count };
+}
+
+function forecast(){
+  if (FC) return FC;
+  const rnd = mulberry32(SC.seed + 7), out = [];
+  for (let i = 0; i < 30; i++){
+    const date = addDays(TODAY, i), dow = (date.getDay() + 6) % 7, we = dow >= 5;
+    const wave = 1 + .35 * Math.sin(i / 2.3) + (rnd() - .5) * .3;
+    const cards = Math.max(8, Math.round(SC.cardsBase * wave * (we ? .7 : 1)));
+    const revs = Math.max(0, Math.round(SC.revBase * (.6 + rnd() * .9) * (we ? .5 : 1)));
+    out.push({ date, cards, revs, overdue: i === 0 ? { ...SC.overdue } : { cards: 0, revs: 0 } });
+  }
+  FC = out;
+  return out;
+}
+
+/* ================= estado ================= */
+const state = {
+  scenario: 'vestibular', period: 30, meta: 75,
+  pulso: { metric: 'min', range: 26, sel: 0 },
+  fatias: { metric: 'min', sel: null, hover: null },
+  podio: { metric: 'acc', level: 'subj' },
+  bussola: { size: 'q', sel: null, hover: null },
+  ritmo: { view: 'hoje', sel: null, hover: null },
+  horizonte: { days: 14, postpone: false }
+};
+let fatiasCtx = null, podioCtx = null, busCtx = null, ritmoCtx = null;
+
+function loadScenario(){
+  SC = SCENARIOS[state.scenario];
+  DAYS = build(SC);
+  aggCache.clear(); FC = null;
+  state.fatias.sel = null; state.bussola.sel = null; state.ritmo.sel = null; state.ritmo.hover = null; state.pulso.sel = 0;
+}
+
+/* ================= tooltip ================= */
+const tipEl = $('#tip');
+function showTip(html, x, y){
+  tipEl.innerHTML = html; tipEl.classList.add('on');
+  const r = tipEl.getBoundingClientRect();
+  let left = x - r.width / 2, top = y - r.height - 14;
+  if (left < 8) left = 8;
+  if (left + r.width > innerWidth - 8) left = innerWidth - r.width - 8;
+  if (top < 8) top = y + 20;
+  tipEl.style.transform = `translate(${Math.round(left)}px,${Math.round(top)}px)`;
+}
+function showTipAt(el, html){ const r = el.getBoundingClientRect(); showTip(html, r.left + r.width / 2, r.top); }
+function hideTip(){ tipEl.classList.remove('on'); }
+function subjBar(by){
+  const tot = sum(by); if (!tot) return '';
+  return '<div class="t-bar">' + by.map((v, i) => v > 0 ? `<i style="flex:${v.toFixed(1)};background:var(--s${i})"></i>` : '').join('') + '</div>';
+}
+
+/* ================= geometria SVG ================= */
+function arcPath(cx, cy, r0, r1, a0, a1){
+  const P = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  const big = a1 - a0 > Math.PI ? 1 : 0;
+  const [x0, y0] = P(r1, a0), [x1, y1] = P(r1, a1), [x2, y2] = P(r0, a1), [x3, y3] = P(r0, a0);
+  return `M${f2(x0)} ${f2(y0)}A${r1} ${r1} 0 ${big} 1 ${f2(x1)} ${f2(y1)}L${f2(x2)} ${f2(y2)}A${r0} ${r0} 0 ${big} 0 ${f2(x3)} ${f2(y3)}Z`;
+}
+function ringPath(cx, cy, r0, r1){
+  return `M${cx} ${cy - r1}A${r1} ${r1} 0 1 1 ${cx} ${cy + r1}A${r1} ${r1} 0 1 1 ${cx} ${cy - r1}ZM${cx} ${cy - r0}A${r0} ${r0} 0 1 0 ${cx} ${cy + r0}A${r0} ${r0} 0 1 0 ${cx} ${cy - r0}Z`;
+}
+function niceStep(v){
+  if (v <= 0) return 1;
+  const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e;
+}
+
+/* ================= 01 · PULSO ================= */
+function renderPulso(){
+  const st = state.pulso, W = st.range, M = METRICS[st.metric];
+  const wrap = $('#heat');
+  const avail = Math.max(220, wrap.clientWidth), narrow = avail < 460;
+  const labelW = narrow ? 26 : 36, gap = narrow ? 2 : 3, top = 20;
+  const cell = clamp(Math.floor((avail - labelW - (W - 1) * gap) / W), 9, 22);
+  const svgW = labelW + W * cell + (W - 1) * gap, svgH = top + 7 * cell + 6 * gap + 2;
+  const start = addDays(mondayOf(TODAY), -(W - 1) * 7);
+  const cells = [];
+  for (let i = 0; i < W * 7; i++){
+    const date = addDays(start, i), ago = Math.round((TODAY - date) / 864e5);
+    cells.push({ date, ago, future: ago < 0, v: ago >= 0 ? M.val(DAYS[ago]) : 0, min: ago >= 0 ? DAYS[ago].min : 0 });
+  }
+  const act = cells.filter(c => !c.future && c.v > 0).map(c => c.v).sort((a, b) => a - b);
+  const qtl = p => act.length ? act[Math.min(act.length - 1, Math.floor(p * (act.length - 1)))] : 0;
+  const thr = st.metric === 'revs' ? [1, 2, 3, 4, 5] : [1, qtl(.2), qtl(.4), qtl(.6), qtl(.8)];
+  for (let i = 1; i < thr.length; i++) thr[i] = Math.max(thr[i], thr[i - 1] + 1);
+  const level = v => { if (v <= 0) return 0; let l = 0; for (const t of thr) if (v >= t) l++; return Math.min(5, l); };
+  const rx = Math.min(4, Math.round(cell / 4));
+
+  let s = `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" role="grid" aria-label="Mapa de atividade diária">`;
+  (narrow ? [0, 2, 4, 6] : [0, 1, 2, 3, 4, 5, 6]).forEach(r => { s += `<text class="hm-wd" x="0" y="${top + r * (cell + gap) + cell / 2 + 3.5}">${WD[r]}</text>`; });
+  let lastX = -99;
+  for (let w = 0; w < W; w++){
+    const mon = addDays(start, w * 7), sun = addDays(start, w * 7 + 6);
+    if (!(w === 0 || sun.getDate() <= 7)) continue;
+    const x = labelW + w * (cell + gap);
+    if (x - lastX < 30) continue;
+    s += `<text class="hm-mo" x="${x}" y="11">${MONTHS[(w === 0 ? mon : sun).getMonth()]}</text>`;
+    lastX = x;
+  }
+  cells.forEach((c, i) => {
+    const x = labelW + Math.floor(i / 7) * (cell + gap), y = top + (i % 7) * (cell + gap);
+    if (c.future){ s += `<rect class="hm-future" x="${x + .5}" y="${y + .5}" width="${cell - 1}" height="${cell - 1}" rx="${rx}"/>`; return; }
+    const sel = c.ago === st.sel;
+    s += `<rect class="hm-cell lv${level(c.v)}${c.ago === 0 ? ' is-today' : ''}${sel ? ' is-sel' : ''}" data-i="${i}" data-ago="${c.ago}" tabindex="${sel ? 0 : -1}" role="gridcell" aria-label="${fmtDayLong(c.date)}: ${c.v > 0 ? M.fmt(c.v) + ' ' + M.unit : 'sem estudo'}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="${rx}"/>`;
+  });
+  s += '</svg>';
+  wrap.innerHTML = s;
+
+  $('#heatLegend').innerHTML = `<span>${M.label} por dia</span><div class="hm-scale">${thr.map((t, i) => `<div><i class="lv${i + 1}"></i><span>${i === 0 ? '1+' : M.short(t) + '+'}</span></div>`).join('')}</div><span class="hm-none"><i class="lv0"></i>sem estudo</span>`;
+
+  const vis = cells.filter(c => !c.future);
+  let streak = 0;
+  if (DAYS[0].min > 0 || DAYS[1].min > 0) for (let a = DAYS[0].min > 0 ? 0 : 1; a < HIST && DAYS[a].min > 0; a++) streak++;
+  let best = 0, run = 0, active = 0, totMin = 0;
+  const wdSum = new Array(7).fill(0), wdCnt = new Array(7).fill(0);
+  for (const c of vis){
+    if (c.min > 0){ run++; best = Math.max(best, run); active++; } else run = 0;
+    totMin += c.min;
+    const dow = (c.date.getDay() + 6) % 7; wdSum[dow] += c.min; wdCnt[dow]++;
+  }
+  const kpi = (l, v, sub) => `<div class="kpi"><span>${l}</span><b>${v}</b><small>${sub}</small></div>`;
+  $('#pulsoKpis').innerHTML =
+    kpi('Sequência atual', `${streak} ${streak === 1 ? 'dia' : 'dias'}`, streak > 0 ? 'seguidos de estudo' : 'sem sequência ativa') +
+    kpi('Melhor sequência', `${best} dias`, 'no intervalo exibido') +
+    kpi('Dias ativos', `${active} de ${vis.length}`, fmtPct(active / vis.length) + ' do intervalo') +
+    kpi('Média por dia ativo', fmtMin(totMin / Math.max(1, active)), `${fmtMin(totMin)} no total`);
+
+  const wdAvg = wdSum.map((v, i) => v / Math.max(1, wdCnt[i])), mx = Math.max(1, ...wdAvg);
+  $('#pulsoSide').innerHTML = `<h4 class="sub-h">Ritmo da semana</h4><ul class="wd-list">${wdAvg.map((v, i) => `<li class="${v === mx ? 'best' : ''}"><span>${WD[i]}</span><span class="wd-bar"><i style="width:${v / mx * 100}%"></i></span><b>${fmtMin(v)}</b></li>`).join('')}</ul><p class="side-note">Média de tempo por dia da semana, incluindo dias sem estudo.</p>`;
+
+  renderDayCard(st.sel);
+}
+
+function dayTip(ago){
+  const d = DAYS[ago];
+  if (!d.sessions.length) return `<div class="t-h">${fmtDayLong(d.date)}</div>Sem estudo registrado`;
+  return `<div class="t-h">${fmtDayLong(d.date)}</div>` +
+    `<div class="t-r"><span>Tempo</span><b>${fmtMin(d.min)}</b></div>` +
+    `<div class="t-r"><span>Questões</span><b>${nInt(d.q)}${d.q ? ' · ' + fmtPct(d.c / d.q) : ''}</b></div>` +
+    `<div class="t-r"><span>Flashcards</span><b>${nInt(d.cards)}</b></div>` +
+    `<div class="t-r"><span>Revisões</span><b>${nInt(d.revs)}</b></div>${subjBar(d.by)}`;
+}
+
+function renderDayCard(ago){
+  const d = DAYS[ago], el = $('#dayCard');
+  if (!d) return;
+  let html = `<div class="dc-head"><div><span class="dc-date">${fmtDayLong(d.date)}</span> ${ago === 0 ? '<span class="pill doing">hoje</span>' : ''}</div><div class="dc-tot">${d.min > 0 ? fmtMin(d.min) + ' de estudo' : 'sem registros'}</div></div>`;
+  if (!d.sessions.length){
+    html += '<p class="dc-empty">Nenhum bloco de estudo neste dia. Dias sem registro permanecem neutros no mapa.</p>';
+  } else {
+    html += '<ul class="dc-list">' + d.sessions.map(s => {
+      const S = SC.subjects[s.si];
+      const tag = s.status === 'todo' ? ' <span class="pill">planejado</span>' : s.status === 'doing' ? ' <span class="pill doing">agora</span>' : '';
+      return `<li class="${s.status}"><span class="dc-time">${fmtHour(s.start)} – ${fmtHour(s.start + s.dur / 60)}</span><span class="dc-subj"><i class="dot" style="background:var(--s${s.si})"></i>${esc(S.name)}</span><span class="dc-type">${icon(s.type)}${TYPES[s.type]}</span><span class="dc-dur">${fmtMin(s.status === 'doing' ? s.min : s.dur)}${tag}</span></li>`;
+    }).join('') + '</ul>';
+  }
+  el.innerHTML = html;
+}
+
+function selectDay(ago){
+  const st = state.pulso;
+  if (st.sel === ago) return;
+  const prev = $('#heat .hm-cell.is-sel');
+  if (prev){ prev.classList.remove('is-sel'); prev.setAttribute('tabindex', '-1'); }
+  const next = $(`#heat .hm-cell[data-ago="${ago}"]`);
+  if (next){ next.classList.add('is-sel'); next.setAttribute('tabindex', '0'); }
+  st.sel = ago;
+  renderDayCard(ago);
+}
+
+/* ================= 02 · FATIAS ================= */
+function renderFatias(){
+  const A = aggregate(state.period, 0), M = METRICS[state.fatias.metric];
+  const items = A.subs.map((s, i) => ({ i, name: s.name, v: M.val(s) })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const total = Math.max(1e-9, sum(items.map(x => x.v)));
+  const size = Math.round(clamp($('#donutWrap').clientWidth || 260, 160, 280));
+  const cx = size / 2, cy = size / 2, R = size / 2 - 3, r0 = R * .63;
+  let a = 0, s = '<svg viewBox="0 0 ' + size + ' ' + size + '" role="group" aria-label="Distribuição por matéria">';
+  items.forEach(it => {
+    const ang = it.v / total * Math.PI * 2, pad = items.length > 1 ? Math.min(.024, ang / 4) : 0;
+    const d = items.length === 1 ? ringPath(cx, cy, r0, R) : arcPath(cx, cy, r0, R, a + pad / 2, a + ang - pad / 2);
+    s += `<path class="slice" data-i="${it.i}" tabindex="0" role="button" aria-label="${esc(it.name)}: ${M.fmt(it.v)} (${fmtPct(it.v / total)})" style="fill:var(--s${it.i})" d="${d}"/>`;
+    a += ang;
+  });
+  $('#donut').innerHTML = s + '</svg>';
+
+  $('#fatiasLegend').innerHTML = items.map(it => `<li><button type="button" class="lg-row" data-i="${it.i}"><i class="dot" style="background:var(--s${it.i})"></i><span class="lg-name">${esc(it.name)}</span><span class="lg-val">${M.fmt(it.v)}</span><span class="lg-pct">${fmtPct(it.v / total)}</span><span class="lg-bar"><i style="width:${it.v / total * 100}%;background:var(--s${it.i})"></i></span></button></li>`).join('');
+
+  $('#fatiasTopics').innerHTML = A.subs.map((sb, i) => {
+    const ts = sb.topics.map(t => ({ name: t.name, v: M.val(t), acc: t.q ? t.c / t.q : null })).sort((x, y) => y.v - x.v);
+    const mx = Math.max(1e-9, ...ts.map(t => t.v));
+    return `<div class="tp-panel" data-i="${i}" hidden><div class="tp-head"><h4>Assuntos de ${esc(sb.name)}</h4><span>${M.label.toLowerCase()} · ${state.period} dias</span></div><ul class="tp-list">${ts.map(t => `<li><span class="tp-name">${esc(t.name)}</span><span class="tp-bar"><i style="width:${t.v / mx * 100}%;background:var(--s${i})"></i></span><span class="tp-val">${M.fmt(t.v)}</span><span class="tp-acc">${t.acc == null ? '—' : fmtPct(t.acc)}</span></li>`).join('')}</ul><p class="tp-note">Barras: ${M.label.toLowerCase()} no período · coluna à direita: aproveitamento nas questões.</p></div>`;
+  }).join('');
+
+  fatiasCtx = { items, total, M, top: items.length ? items[0].i : null };
+  applyFatias();
+}
+
+function applyFatias(){
+  const st = state.fatias, c = fatiasCtx;
+  if (!c) return;
+  const f = st.hover != null ? st.hover : st.sel;
+  $$('#donut .slice').forEach(el => { const on = f != null && +el.dataset.i === f; el.classList.toggle('on', on); el.classList.toggle('dim', f != null && !on); });
+  $$('#fatiasLegend .lg-row').forEach(el => { el.classList.toggle('on', f != null && +el.dataset.i === f); el.setAttribute('aria-pressed', String(st.sel === +el.dataset.i)); });
+  const show = f != null ? f : c.top;
+  $$('#fatiasTopics .tp-panel').forEach(el => { el.hidden = +el.dataset.i !== show; });
+  const center = $('#donutCenter');
+  if (f == null){
+    center.innerHTML = `<b>${c.M.fmt(c.total)}</b><span>${c.M.unit} no período</span>`;
+  } else {
+    const it = c.items.find(x => x.i === f) || { name: SC.subjects[f].name, v: 0 };
+    center.innerHTML = `<b>${c.M.fmt(it.v)}</b><span>${esc(it.name)} · ${fmtPct(it.v / c.total)}</span>`;
+  }
+}
+
+/* ================= 03 · PÓDIO ================= */
+function renderPodio(){
+  const st = state.podio, M = METRICS[st.metric], p = state.period, isAcc = st.metric === 'acc';
+  const cur = aggregate(p, 0), prev = aggregate(p, p);
+  let rows;
+  if (st.level === 'subj') rows = cur.subs.map((s, i) => ({ i, name: s.name, sub: null, c: M.val(s), p: M.val(prev.subs[i]), cObj: s }));
+  else rows = cur.subs.flatMap((s, i) => s.topics.map((t, j) => ({ i, name: t.name, sub: s.name, c: M.val(t), p: M.val(prev.subs[i].topics[j]), cObj: t })));
+  rows.sort((a, b) => b.c - a.c);
+  const top = st.level === 'subj' ? rows : rows.slice(0, 10);
+  const maxV = isAcc ? 1 : Math.max(1e-9, ...top.map(r => r.c));
+  const delta = r => isAcc ? (r.c - r.p) * 100 : (r.p > 0 ? (r.c - r.p) / r.p * 100 : null);
+  const fmtDelta = d => d == null ? '—' : `${d > 0 ? '▲' : d < 0 ? '▼' : '•'} ${nDec(Math.abs(d), isAcc ? 1 : 0)}${isAcc ? ' p.p.' : '%'}`;
+  const cls = d => (d == null || Math.abs(d) < (isAcc ? .05 : .5)) ? 'flat' : d > 0 ? 'up' : 'down';
+  const subInfo = r => st.metric === 'acc' ? `${nInt(r.cObj.q)} questões` : st.metric === 'q' ? `${r.cObj.q ? fmtPct(r.cObj.c / r.cObj.q) : '—'} de acerto` : st.metric === 'min' ? `${fmtPct(r.cObj.min / Math.max(1, cur.tot.min))} do tempo` : `${nInt(r.cObj.revs)} revisões`;
+
+  $('#rankSub').textContent = `· ${p} dias${isAcc ? ' · meta ' + state.meta + '%' : ''}`;
+  $('#rank').innerHTML = top.map((r, k) => {
+    const d = delta(r);
+    return `<li tabindex="0" data-k="${k}"><span class="rk-pos">${k + 1}</span><span class="rk-name"><i class="dot" style="background:var(--s${r.i})"></i><b>${esc(r.name)}</b><small>${subInfo(r)}</small></span><span class="rk-val"><b>${M.fmt(r.c)}</b><span class="delta ${cls(d)}">${fmtDelta(d)}</span></span><span class="rk-bar"><i style="width:${Math.max(1, r.c / maxV * 100)}%;background:var(--s${r.i})"></i>${isAcc ? `<span class="rk-goal" style="left:${state.meta}%"></span>` : ''}</span></li>`;
+  }).join('');
+
+  const byDelta = rows.slice().sort((a, b) => (delta(b) == null ? -1e9 : delta(b)) - (delta(a) == null ? -1e9 : delta(a))).slice(0, 8);
+  const dmax = isAcc ? 1 : Math.max(1e-9, ...byDelta.flatMap(r => [r.c, r.p]));
+  $('#dumbSub').textContent = `· atual vs. anterior`;
+  $('#dumb').innerHTML = byDelta.map((r, k) => {
+    const a = clamp(r.p / dmax * 100, 0, 100), b = clamp(r.c / dmax * 100, 0, 100), d = delta(r);
+    return `<li tabindex="0" data-k="${k}"><span class="db-name"><i class="dot" style="background:var(--s${r.i})"></i><span>${esc(r.name)}</span></span><span class="db-track">${isAcc ? `<span class="db-goal" style="left:${state.meta}%"></span>` : ''}<span class="db-line" style="left:${Math.min(a, b)}%;width:${Math.abs(b - a)}%;background:var(--s${r.i})"></span><span class="db-dot prev" style="left:${a}%"></span><span class="db-dot cur" style="left:${b}%;background:var(--s${r.i})"></span></span><span class="db-delta ${cls(d)}">${fmtDelta(d)}</span></li>`;
+  }).join('');
+  $('#dbAxis').innerHTML = `<span></span><div class="ax"><span>${M.fmt(0)}</span><span>${M.fmt(dmax / 2)}</span><span>${M.fmt(dmax)}</span>${isAcc ? `<i style="left:${state.meta}%"></i>` : ''}</div><span></span>`;
+
+  podioCtx = { top, byDelta, M };
+}
+
+function rankTip(k){
+  const r = podioCtx.top[k], M = podioCtx.M;
+  if (!r) return '';
+  return `<div class="t-h">${esc(r.name)}${r.sub ? ' · ' + esc(r.sub) : ''}</div>` +
+    `<div class="t-r"><span>Período atual</span><b>${M.fmt(r.c)}</b></div>` +
+    `<div class="t-r"><span>Período anterior</span><b>${M.fmt(r.p)}</b></div>` +
+    `<div class="t-r"><span>Questões</span><b>${nInt(r.cObj.q)} (${r.cObj.q ? fmtPct(r.cObj.c / r.cObj.q) : '—'})</b></div>` +
+    `<div class="t-r"><span>Tempo</span><b>${fmtMin(r.cObj.min)}</b></div>`;
+}
+function dumbTip(k){
+  const r = podioCtx.byDelta[k], M = podioCtx.M;
+  if (!r) return '';
+  return `<div class="t-h">${esc(r.name)}${r.sub ? ' · ' + esc(r.sub) : ''}</div>` +
+    `<div class="t-r"><span>Anterior</span><b>${M.fmt(r.p)}</b></div>` +
+    `<div class="t-r"><span>Atual</span><b>${M.fmt(r.c)}</b></div>`;
+}
+
+/* ================= 04 · BÚSSOLA ================= */
+function renderBussola(){
+  const A = aggregate(state.period, 0), st = state.bussola, meta = state.meta;
+  const pts = A.subs.map((s, i) => ({ i, name: s.name, abbr: SC.subjects[i].abbr, h: s.min / 60, acc: s.q ? s.c / s.q : 0, q: s.q, cards: s.cards, size: st.size === 'q' ? s.q : s.cards }));
+  const W = Math.max(260, Math.round($('#scatterWrap').clientWidth || 600)), narrow = W < 470;
+  const H = clamp(Math.round(W * .64), 300, 420);
+  const ml = 46, mr = 16, mt = 22, mb = 44, pw = W - ml - mr, ph = H - mt - mb;
+  const maxH = Math.max(.1, ...pts.map(p => p.h));
+  const step = niceStep(maxH * 1.15 / 4), xmax = Math.ceil(maxH * 1.15 / step) * step;
+  const minA = Math.min(...pts.map(p => p.acc)) * 100;
+  const ymin = clamp(Math.floor((minA - 8) / 10) * 10, 0, 80);
+  const X = v => ml + v / xmax * pw, Y = v => mt + ph - (v - ymin) / (100 - ymin) * ph;
+  const xm = sum(pts.map(p => p.h)) / pts.length;
+  const smax = Math.max(1, ...pts.map(p => p.size)), rMax = narrow ? 15 : 22;
+  pts.forEach(p => {
+    p.r = 7 + Math.sqrt(p.size / smax) * rMax;
+    p.x = clamp(X(p.h), ml + p.r + 2, ml + pw - p.r - 2);
+    p.y = clamp(Y(p.acc * 100), mt + p.r + 16, mt + ph - p.r - 2);
+    p.qd = p.h >= xm ? (p.acc * 100 >= meta ? 'manter' : 'reforcar') : (p.acc * 100 >= meta ? 'otimizar' : 'urgente');
+  });
+  const qx = X(xm), qy = Y(meta);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Esforço por resultado">`;
+  s += `<rect x="${qx}" y="${mt}" width="${ml + pw - qx}" height="${qy - mt}" style="fill:var(--success-soft)" opacity=".7"/>`;
+  s += `<rect x="${ml}" y="${mt}" width="${qx - ml}" height="${qy - mt}" style="fill:var(--primary-soft)" opacity=".7"/>`;
+  s += `<rect x="${qx}" y="${qy}" width="${ml + pw - qx}" height="${mt + ph - qy}" style="fill:var(--warning-soft)" opacity=".7"/>`;
+  s += `<rect x="${ml}" y="${qy}" width="${qx - ml}" height="${mt + ph - qy}" style="fill:var(--danger-soft)" opacity=".7"/>`;
+  for (let v = ymin; v <= 100; v += 10) s += `<line class="ax-line" x1="${ml}" x2="${ml + pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax-t" x="${ml - 7}" y="${Y(v) + 3.5}" text-anchor="end">${v}%</text>`;
+  for (let v = 0; v <= xmax + 1e-9; v += step) s += `<text class="ax-t" x="${X(v)}" y="${mt + ph + 16}" text-anchor="middle">${nTick(v)}h</text>`;
+  s += `<line class="ax-line" x1="${ml}" x2="${ml + pw}" y1="${mt + ph}" y2="${mt + ph}"/>`;
+  s += `<line class="thr" x1="${ml}" x2="${ml + pw}" y1="${qy}" y2="${qy}"/><text class="thr-t" x="${ml + pw - 6}" y="${qy - 6}" text-anchor="end">meta ${meta}%</text>`;
+  s += `<line class="thr" x1="${qx}" x2="${qx}" y1="${mt}" y2="${mt + ph}"/><text class="thr-t" x="${qx + 6}" y="${mt + ph - 7}">média ${fmtMin(xm * 60)}</text>`;
+  s += `<text class="q-lab" x="${ml + 8}" y="${mt + 15}">OTIMIZAR</text><text class="q-lab" x="${ml + pw - 8}" y="${mt + 15}" text-anchor="end">MANTER</text>`;
+  s += `<text class="q-lab" x="${ml + 8}" y="${mt + ph - 8}">URGENTE</text><text class="q-lab" x="${ml + pw - 8}" y="${mt + ph - 8}" text-anchor="end">REFORÇAR</text>`;
+  s += `<text class="ax-l" x="${ml + pw / 2}" y="${H - 8}" text-anchor="middle">tempo dedicado</text>`;
+  s += `<text class="ax-l" transform="translate(12 ${mt + ph / 2}) rotate(-90)" text-anchor="middle">aproveitamento</text>`;
+  pts.forEach(p => {
+    s += `<g class="bub" data-i="${p.i}" tabindex="0" role="button" aria-label="${esc(p.name)}: ${fmtMin(p.h * 60)}, ${fmtPct(p.acc)} de aproveitamento"><circle cx="${f2(p.x)}" cy="${f2(p.y)}" r="${f2(p.r)}" style="fill:var(--s${p.i})"/><text x="${f2(p.x)}" y="${f2(p.y - p.r - 6)}" text-anchor="middle">${narrow ? p.abbr : esc(p.name)}</text></g>`;
+  });
+  $('#scatter').innerHTML = s + '</svg>';
+
+  const order = pts.slice().sort((a, b) => (meta - b.acc * 100) - (meta - a.acc * 100));
+  $('#prio').innerHTML = order.map(p => {
+    const gap = meta - p.acc * 100;
+    return `<li data-i="${p.i}" tabindex="0"><i class="dot" style="background:var(--s${p.i})"></i><span>${esc(p.name)}</span><span class="pc">${fmtPct(p.acc)}</span><span class="gap ${gap > 0 ? 'bad' : 'good'}">${gap > 0 ? '−' : '+'}${nDec(Math.abs(gap), 0)} p.p.</span></li>`;
+  }).join('');
+  busCtx = { pts, order, meta };
+  applyBussola();
+}
+
+const QD = {
+  manter: ['Manter', 'Muito tempo e bom resultado: mantenha a carga e siga com revisões espaçadas.'],
+  otimizar: ['Otimizar', 'Pouco tempo e bom resultado: pode reduzir ou realocar parte do estudo para matérias críticas.'],
+  reforcar: ['Reforçar', 'Muito tempo e baixo retorno: revise o método, com mais questões e menos leitura passiva.'],
+  urgente: ['Priorizar', 'Pouco tempo e baixo resultado: aumente a carga e comece pelos assuntos de maior peso.']
+};
+function applyBussola(){
+  if (!busCtx) return;
+  const st = state.bussola, f = st.hover != null ? st.hover : st.sel != null ? st.sel : busCtx.order[0].i;
+  $$('#scatter .bub').forEach(el => { const on = +el.dataset.i === f; el.classList.toggle('on', on); el.classList.toggle('dim', !on); });
+  $$('#prio li').forEach(el => el.classList.toggle('on', +el.dataset.i === f));
+  const p = busCtx.pts.find(x => x.i === f), d = QD[p.qd];
+  $('#diag').innerHTML = `<b>${esc(p.name)} · ${d[0]}</b>${d[1]}`;
+}
+function busTip(i){
+  const p = busCtx.pts.find(x => x.i === i);
+  if (!p) return '';
+  return `<div class="t-h">${esc(p.name)}</div>` +
+    `<div class="t-r"><span>Tempo</span><b>${fmtMin(p.h * 60)}</b></div>` +
+    `<div class="t-r"><span>Aproveitamento</span><b>${fmtPct(p.acc)}</b></div>` +
+    `<div class="t-r"><span>Questões</span><b>${nInt(p.q)}</b></div>` +
+    `<div class="t-r"><span>Flashcards</span><b>${nInt(p.cards)}</b></div>` +
+    `<div class="t-r"><span>Quadrante</span><b>${QD[p.qd][0]}</b></div>`;
+}
+
+/* ================= 05 · RITMO ================= */
+function renderRitmo(){
+  const st = state.ritmo, wrap = $('#clockWrap');
+  const S = Math.round(clamp(wrap.clientWidth || 300, 200, 340));
+  const cx = S / 2, cy = S / 2, R = S / 2 - 28, rt = R - 9;
+  const ang = h => (h - 12) / 24 * Math.PI * 2;
+  const P = (r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+  const arcStroke = (r, a0, a1) => { const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return `M${f2(x0)} ${f2(y0)}A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${f2(x1)} ${f2(y1)}`; };
+  let s = `<svg viewBox="0 0 ${S} ${S}" role="group" aria-label="Relógio de 24 horas">`;
+  s += `<path class="ring-day" d="${arcStroke(rt, ang(6), ang(18))}"/><path class="ring-night" d="${arcStroke(rt, ang(18), ang(30))}"/>`;
+  for (let h = 0; h < 24; h++){
+    const a = ang(h), major = h % 6 === 0;
+    const [x0, y0] = P(R + 3, a), [x1, y1] = P(R + (major ? 8 : 6), a);
+    s += `<line class="hr-tick" x1="${f2(x0)}" y1="${f2(y0)}" x2="${f2(x1)}" y2="${f2(y1)}"/>`;
+    if (major){ const [tx, ty] = P(R + 17, a); s += `<text class="hr-t" x="${f2(tx)}" y="${f2(ty + 3.5)}" text-anchor="middle">${h}h</text>`; }
+  }
+  const center = $('#clockCenter'), side = $('#ritmoSide');
+  if (st.view === 'hoje'){
+    const d = DAYS[0];
+    d.sessions.forEach((se, k) => {
+      const a0 = ang(se.start) + .012, a1 = ang(se.start + se.dur / 60) - .012;
+      s += `<path class="sess ${se.status}" data-k="${k}" tabindex="0" role="button" aria-label="${fmtHour(se.start)} às ${fmtHour(se.start + se.dur / 60)}: ${esc(SC.subjects[se.si].name)}, ${TYPES[se.type]}" style="stroke:var(--s${se.si})" d="${arcStroke(rt, a0, a1)}"/>`;
+    });
+    const [nx0, ny0] = P(R - 30, ang(NOW_H)), [nx1, ny1] = P(R + 9, ang(NOW_H));
+    s += `<line class="now-line" x1="${f2(nx0)}" y1="${f2(ny0)}" x2="${f2(nx1)}" y2="${f2(ny1)}"/><circle class="now-dot" cx="${f2(nx1)}" cy="${f2(ny1)}" r="3.5"><title>Agora · ${fmtHour(NOW_H)}</title></circle>`;
+    const planned = sum(d.sessions.map(x => x.dur)), done = d.sessions.filter(x => x.status === 'done').length;
+    center.innerHTML = `<b>${fmtMin(d.min)}</b><span>estudado hoje</span>${planned ? `<span>de ${fmtMin(planned)} planejado</span>` : ''}`;
+    if (!d.sessions.length){
+      side.innerHTML = '<p class="ritmo-sum">Nenhum bloco planejado para hoje. Adicione blocos à rotina para acompanhar o dia.</p>';
+    } else {
+      side.innerHTML = `<p class="ritmo-sum"><b>${done} de ${d.sessions.length}</b> blocos concluídos · agora são ${fmtHour(NOW_H)}</p><ul class="blk-list">${d.sessions.map((se, k) => {
+        const pill = se.status === 'done' ? '<span class="pill done">feito</span>' : se.status === 'doing' ? '<span class="pill doing">agora</span>' : '<span class="pill">planejado</span>';
+        const extra = `${se.q ? ` · ${nInt(se.q)} questões` : ''}${se.cards ? ` · ${nInt(se.cards)} cartões` : ''}${se.revs ? ` · ${se.revs} revisões` : ''}`;
+        return `<li data-k="${k}" tabindex="0"><span class="blk-time">${fmtHour(se.start)} – ${fmtHour(se.start + se.dur / 60)}</span><span class="blk-name"><i class="dot" style="background:var(--s${se.si})"></i><span>${esc(SC.subjects[se.si].name)}</span></span><span class="blk-dur">${fmtMin(se.dur)}</span><span class="blk-meta">${icon(se.type)}${TYPES[se.type]}${extra}${pill}</span></li>`;
+      }).join('')}</ul>`;
+    }
+    ritmoCtx = { mode: 'hoje' };
+  } else {
+    const weekend = st.view === 'fds', H = hourly(state.period, weekend);
+    const act = H.avg.filter(v => v > 0).sort((a, b) => a - b);
+    const qtl = p => act.length ? act[Math.min(act.length - 1, Math.floor(p * (act.length - 1)))] : 0;
+    const thr = [1, qtl(.2), qtl(.4), qtl(.6), qtl(.8)];
+    for (let i = 1; i < thr.length; i++) thr[i] = Math.max(thr[i], thr[i - 1] + 1);
+    const level = v => { if (v <= 0) return 0; let l = 0; for (const t of thr) if (v >= t) l++; return Math.min(5, l); };
+    const r0 = R - 36;
+    for (let h = 0; h < 24; h++){
+      s += `<path class="sector lv${level(H.avg[h])}" data-h="${h}" tabindex="0" role="img" aria-label="${h}h às ${h + 1}h: média de ${fmtMin(H.avg[h])}" d="${arcPath(cx, cy, r0, R, ang(h) + .014, ang(h + 1) - .014)}"/>`;
+    }
+    const total = sum(H.avg);
+    center.innerHTML = `<b>${fmtMin(total)}</b><span>média por ${weekend ? 'fim de semana' : 'dia útil'}</span>`;
+    const used = new Set(), wins = [];
+    const order = Array.from({ length: 23 }, (_, i) => i).sort((a, b) => (H.avg[b] + H.avg[b + 1]) - (H.avg[a] + H.avg[a + 1]));
+    for (const h of order){
+      if (used.has(h) || used.has(h + 1)) continue;
+      const v = H.avg[h] + H.avg[h + 1];
+      if (v <= 0) break;
+      wins.push({ h, v }); used.add(h); used.add(h + 1);
+      if (wins.length === 3) break;
+    }
+    const mx = Math.max(1, ...wins.map(w => w.v));
+    side.innerHTML = `<h4 class="sub-h">Janelas mais produtivas</h4>${wins.length ? `<ul class="win-list">${wins.map(w => `<li><span>${w.h}h – ${w.h + 2}h</span><span class="wd-bar"><i style="width:${w.v / mx * 100}%;opacity:1"></i></span><b>${fmtMin(w.v)}/dia</b></li>`).join('')}</ul>` : '<p class="ritmo-sum">Sem registros suficientes neste período.</p>'}<p class="side-note">Média de minutos por hora em ${H.days} ${weekend ? 'dias de fim de semana' : 'dias úteis'} dos últimos ${state.period} dias. A intensidade do anel segue a escala de 5 níveis.</p>`;
+    ritmoCtx = { mode: 'media', H };
+  }
+  $('#clock').innerHTML = s + '</svg>';
+  applyRitmo();
+}
+
+function applyRitmo(){
+  const st = state.ritmo, f = st.hover != null ? st.hover : st.sel;
+  $$('#clock .sess').forEach(el => { const on = f != null && +el.dataset.k === f; el.classList.toggle('on', on); el.classList.toggle('dim', f != null && !on); });
+  $$('#ritmoSide .blk-list li').forEach(el => el.classList.toggle('on', f != null && +el.dataset.k === f));
+}
+function blockTip(k){
+  const se = DAYS[0].sessions[k];
+  if (!se) return '';
+  return `<div class="t-h">${fmtHour(se.start)} – ${fmtHour(se.start + se.dur / 60)}</div>` +
+    `<div class="t-r"><span>Matéria</span><b>${esc(SC.subjects[se.si].name)}</b></div>` +
+    `<div class="t-r"><span>Atividade</span><b>${TYPES[se.type]}</b></div>` +
+    `<div class="t-r"><span>Duração</span><b>${fmtMin(se.dur)}</b></div>` +
+    `<div class="t-r"><span>Situação</span><b>${se.status === 'done' ? 'concluído' : se.status === 'doing' ? 'em andamento' : 'planejado'}</b></div>`;
+}
+function sectorTip(h){
+  if (!ritmoCtx || ritmoCtx.mode !== 'media') return '';
+  const H = ritmoCtx.H, by = H.by[h].map((v, i) => ({ v, i })).filter(x => x.v > .05).sort((a, b) => b.v - a.v).slice(0, 3);
+  return `<div class="t-h">${h}h – ${h + 1}h</div><div class="t-r"><span>Média</span><b>${fmtMin(H.avg[h])}</b></div>` +
+    by.map(x => `<div class="t-r"><span>${esc(SC.subjects[x.i].name)}</span><b>${fmtMin(x.v)}</b></div>`).join('');
+}
+
+/* ================= 06 · HORIZONTE ================= */
+function renderHorizonte(){
+  const st = state.horizonte, N = st.days, cap = SC.cap;
+  const base = forecast().slice(0, N).map(f => ({ ...f }));
+  const fc = base.map(f => ({ ...f }));
+  if (st.postpone){
+    for (let i = N - 1; i >= 1; i--) fc[i] = { ...fc[i - 1], date: fc[i].date };
+    fc[0] = { ...fc[0], cards: 0, revs: 0, overdue: { cards: 0, revs: 0 } };
+  }
+  const minOf = f => f.cards * .4 + f.revs * 9;
+  const W = Math.max(260, Math.round($('#forecastWrap').clientWidth || 600));
+  const H = 270, ml = 38, mr = 10, mt = 20, mb = 30, pw = W - ml - mr, ph = H - mt - mb;
+  const maxv = Math.max(cap, ...fc.map(minOf));
+  const step = niceStep(maxv * 1.1 / 4), ymax = Math.ceil(maxv * 1.1 / step) * step;
+  const Y = v => mt + ph - v / ymax * ph, slot = pw / N, bw = clamp(slot * .66, 4, 28), capY = Y(cap);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Previsão de carga de revisão">`;
+  s += `<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--danger-soft)"/><rect width="2" height="5" style="fill:var(--danger)" opacity=".6"/></pattern></defs>`;
+  fc.forEach((f, i) => { const dow = (f.date.getDay() + 6) % 7; if (dow >= 5) s += `<rect x="${f2(ml + slot * i)}" y="${mt}" width="${f2(slot)}" height="${ph}" style="fill:var(--surface-2)"/>`; });
+  for (let v = 0; v <= ymax + 1e-9; v += step) s += `<line class="ax-line" x1="${ml}" x2="${ml + pw}" y1="${f2(Y(v))}" y2="${f2(Y(v))}"/><text class="ax-t" x="${ml - 6}" y="${f2(Y(v) + 3.5)}" text-anchor="end">${nTick(v)}</text>`;
+  s += `<text class="ax-t" x="${ml - 6}" y="${mt - 7}" text-anchor="end">min</text>`;
+  fc.forEach((f, i) => {
+    const cm = f.cards * .4, rm = f.revs * 9, tot = cm + rm, x = ml + slot * (i + .5) - bw / 2, top = Y(tot), yc = Y(cm);
+    s += `<g class="fbar" data-i="${i}" tabindex="0" role="img" aria-label="${fmtDayLong(f.date)}: ${fmtMin(tot)} de revisão"><rect class="f-hit" x="${f2(ml + slot * i)}" y="${mt}" width="${f2(slot)}" height="${ph}" fill="transparent"/>`;
+    if (cm > 0) s += `<rect x="${f2(x)}" y="${f2(yc)}" width="${f2(bw)}" height="${f2(mt + ph - yc)}" rx="2" style="fill:var(--primary)"/>`;
+    if (rm > 0) s += `<rect x="${f2(x)}" y="${f2(top)}" width="${f2(bw)}" height="${f2(yc - top)}" rx="2" style="fill:var(--s1)"/>`;
+    if (tot > cap){ s += `<rect x="${f2(x)}" y="${f2(top)}" width="${f2(bw)}" height="${f2(capY - top)}" fill="url(#hatch)"/><rect x="${f2(x)}" y="${f2(top)}" width="${f2(bw)}" height="2" style="fill:var(--danger)"/>`; }
+    s += '</g>';
+  });
+  s += `<line class="cap-line" x1="${ml}" x2="${ml + pw}" y1="${f2(capY)}" y2="${f2(capY)}"/><text class="cap-t" x="${ml + 6}" y="${f2(capY - 5)}">capacidade · ${cap} min/dia</text>`;
+  const every = N <= 7 ? 1 : N <= 14 ? 2 : 3;
+  fc.forEach((f, i) => {
+    if (i % every) return;
+    const dow = (f.date.getDay() + 6) % 7, lbl = N <= 7 ? `${WD[dow]} ${f.date.getDate()}` : `${f.date.getDate()}`;
+    s += `<text class="ax-t" x="${f2(ml + slot * (i + .5))}" y="${mt + ph + 17}" text-anchor="middle">${lbl}</text>`;
+  });
+  $('#forecast').innerHTML = s + '</svg>';
+
+  const today = fc[0], todayMin = minOf(today);
+  const over = fc.filter(f => minOf(f) > cap).length;
+  const peak = fc.reduce((a, b) => minOf(b) > minOf(a) ? b : a, fc[0]);
+  const bOver = base.filter(f => minOf(f) > cap).length;
+  const bPeak = base.reduce((a, b) => minOf(b) > minOf(a) ? b : a, base[0]);
+  const od = today.overdue;
+  $('#horSide').innerHTML =
+    `<div class="hs-card"><span>Carga de hoje</span><b>${fmtMin(todayMin)}</b><small>${todayMin > cap ? `<span class="delta down">▲ ${fmtMin(todayMin - cap)} acima</span> ` : '<span class="delta up">dentro da capacidade</span> '}de ${cap} min</small></div>` +
+    `<div class="hs-card"><span>Atrasadas</span><b>${nInt(od.cards + od.revs)} itens</b><small>${od.cards} flashcards · ${od.revs} revisões</small></div>` +
+    `<div class="hs-card"><span>Pico no horizonte</span><b>${fmtMin(minOf(peak))}</b><small>${fmtDayLong(peak.date)} · ${over} ${over === 1 ? 'dia' : 'dias'} acima da capacidade</small></div>` +
+    `<div class="hs-card"><span>Retenção estimada</span><b>${fmtPct(SC.retention)}</b><div class="ret"><i style="width:${SC.retention * 100}%"></i><em style="left:85%"></em></div><small>meta de 85% · ${SC.retention >= .85 ? 'dentro do esperado' : 'abaixo: priorize as revisões'}</small></div>` +
+    (st.postpone ? `<p class="hs-note">Simulação ativa: sem o adiamento, o pico seria de ${fmtMin(minOf(bPeak))} e ${bOver} ${bOver === 1 ? 'dia estaria' : 'dias estariam'} acima da capacidade.</p>` : '');
+}
+function horTip(i){
+  const f = horCtx[i];
+  if (!f) return '';
+  const cm = f.cards * .4, rm = f.revs * 9, tot = cm + rm;
+  return `<div class="t-h">${fmtDayLong(f.date)}</div>` +
+    `<div class="t-r"><span>Flashcards</span><b>${nInt(f.cards)} · ${fmtMin(cm)}</b></div>` +
+    `<div class="t-r"><span>Revisões</span><b>${nInt(f.revs)} · ${fmtMin(rm)}</b></div>` +
+    `<div class="t-r"><span>Total</span><b>${fmtMin(tot)}</b></div>` +
+    (f.overdue.cards + f.overdue.revs ? `<div class="t-r"><span>Atrasadas</span><b>${nInt(f.overdue.cards + f.overdue.revs)} itens</b></div>` : '') +
+    (tot > SC.cap ? `<div class="t-warn">▲ ${fmtMin(tot - SC.cap)} acima da capacidade</div>` : '');
+}
+let horCtx = [];
+
+/* ================= eventos ================= */
+function setSeg(root, v){ $$('button[data-v]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(v)))); }
+function bindSeg(root, fn){ root.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; setSeg(root, b.dataset.v); fn(b.dataset.v); }); }
+function hoverBind(root, sel, onIn, onOut){
+  const inside = (e, t) => e.relatedTarget && t.contains(e.relatedTarget);
+  root.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest(sel); if (t && !inside(e, t)) onIn(t); });
+  root.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest(sel); if (t && !inside(e, t)) onOut(t); });
+  root.addEventListener('focusin', e => { const t = e.target.closest(sel); if (t) onIn(t); });
+  root.addEventListener('focusout', e => { const t = e.target.closest(sel); if (t) onOut(t); });
+}
+
+function init(){
+  /* controles globais */
+  $('#scenario').addEventListener('change', e => { state.scenario = e.target.value; loadScenario(); renderAll(); });
+  bindSeg($('#period'), v => { state.period = +v; renderAll(); });
+  $('#simBtn').addEventListener('click', e => { const on = document.body.classList.toggle('sim'); e.currentTarget.setAttribute('aria-pressed', String(on)); });
+  $('#themeBtn').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('ep-theme', next); } catch(e){}
+  });
+
+  /* 01 Pulso */
+  bindSeg($('#pulsoMetric'), v => { state.pulso.metric = v; renderPulso(); });
+  bindSeg($('#pulsoRange'), v => { state.pulso.range = +v; renderPulso(); });
+  const heat = $('#heat');
+  heat.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const c = e.target.closest('.hm-cell'); if (c) showTip(dayTip(+c.dataset.ago), e.clientX, e.clientY - 6); });
+  heat.addEventListener('pointerleave', hideTip);
+  heat.addEventListener('click', e => { const c = e.target.closest('.hm-cell'); if (!c) return; selectDay(+c.dataset.ago); if (e.pointerType !== 'mouse') showTipAt(c, dayTip(+c.dataset.ago)); });
+  heat.addEventListener('focusin', e => { const c = e.target.closest('.hm-cell'); if (!c) return; selectDay(+c.dataset.ago); showTipAt(c, dayTip(+c.dataset.ago)); });
+  heat.addEventListener('focusout', hideTip);
+  heat.addEventListener('keydown', e => {
+    const c = e.target.closest('.hm-cell'); if (!c) return;
+    const map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -9999, End: 9999 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    const n = $$('.hm-cell', heat).length, idx = clamp(+c.dataset.i + map[e.key], 0, n - 1);
+    const next = $(`.hm-cell[data-i="${idx}"]`, heat);
+    if (next) next.focus();
+  });
+
+  /* 02 Fatias */
+  bindSeg($('#fatiasMetric'), v => { state.fatias.metric = v; renderFatias(); });
+  const fs = $('#st-fatias');
+  hoverBind(fs, '#donut .slice, #fatiasLegend .lg-row', t => { state.fatias.hover = +t.dataset.i; applyFatias(); }, () => { state.fatias.hover = null; applyFatias(); });
+  fs.addEventListener('click', e => { const t = e.target.closest('#donut .slice, #fatiasLegend .lg-row'); if (!t) return; const i = +t.dataset.i; state.fatias.sel = state.fatias.sel === i ? null : i; applyFatias(); });
+
+  /* 03 Pódio */
+  bindSeg($('#podioMetric'), v => { state.podio.metric = v; renderPodio(); });
+  bindSeg($('#podioLevel'), v => { state.podio.level = v; renderPodio(); });
+  const ps = $('#st-podio');
+  ps.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const li = e.target.closest('#rank li, #dumb li'); if (!li) return;
+    showTip(li.closest('#rank') ? rankTip(+li.dataset.k) : dumbTip(+li.dataset.k), e.clientX, e.clientY - 6);
+  });
+  ps.addEventListener('pointerleave', hideTip);
+  ps.addEventListener('focusin', e => { const li = e.target.closest('#rank li, #dumb li'); if (li) showTipAt(li, li.closest('#rank') ? rankTip(+li.dataset.k) : dumbTip(+li.dataset.k)); });
+  ps.addEventListener('focusout', hideTip);
+
+  /* 04 Bússola */
+  bindSeg($('#bussolaSize'), v => { state.bussola.size = v; renderBussola(); });
+  $('#metaRange').addEventListener('input', e => { state.meta = +e.target.value; $('#metaVal').textContent = state.meta + '%'; renderBussola(); renderPodio(); });
+  const bs = $('#st-bussola');
+  hoverBind(bs, '[data-i]', t => { state.bussola.hover = +t.dataset.i; applyBussola(); }, () => { state.bussola.hover = null; applyBussola(); });
+  bs.addEventListener('click', e => { const t = e.target.closest('[data-i]'); if (!t) return; const i = +t.dataset.i; state.bussola.sel = state.bussola.sel === i ? null : i; applyBussola(); });
+  bs.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('.bub, #prio li'); if (t) showTip(busTip(+t.dataset.i), e.clientX, e.clientY - 6); });
+  bs.addEventListener('pointerleave', hideTip);
+  bs.addEventListener('focusin', e => { const t = e.target.closest('.bub'); if (t) showTipAt(t, busTip(+t.dataset.i)); });
+  bs.addEventListener('focusout', hideTip);
+
+  /* 05 Ritmo */
+  bindSeg($('#ritmoView'), v => { state.ritmo.view = v; state.ritmo.sel = null; state.ritmo.hover = null; renderRitmo(); });
+  const rs = $('#st-ritmo');
+  hoverBind(rs, '[data-k]', t => { state.ritmo.hover = +t.dataset.k; applyRitmo(); }, () => { state.ritmo.hover = null; applyRitmo(); });
+  rs.addEventListener('click', e => { const t = e.target.closest('[data-k]'); if (!t) return; const k = +t.dataset.k; state.ritmo.sel = state.ritmo.sel === k ? null : k; applyRitmo(); });
+  rs.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const t = e.target.closest('.sess, .sector'); if (!t) return;
+    showTip(t.classList.contains('sess') ? blockTip(+t.dataset.k) : sectorTip(+t.dataset.h), e.clientX, e.clientY - 6);
+  });
+  rs.addEventListener('pointerleave', hideTip);
+  rs.addEventListener('focusin', e => { const t = e.target.closest('.sess, .sector'); if (t) showTipAt(t, t.classList.contains('sess') ? blockTip(+t.dataset.k) : sectorTip(+t.dataset.h)); });
+  rs.addEventListener('focusout', hideTip);
+
+  /* 06 Horizonte */
+  bindSeg($('#horDays'), v => { state.horizonte.days = +v; renderHorizonte(); });
+  $('#horPostpone').addEventListener('change', e => { state.horizonte.postpone = e.target.checked; renderHorizonte(); });
+  const hs = $('#st-horizonte');
+  hs.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('.fbar'); if (t) showTip(horTip(+t.dataset.i), e.clientX, e.clientY - 6); });
+  hs.addEventListener('pointerleave', hideTip);
+  hs.addEventListener('focusin', e => { const t = e.target.closest('.fbar'); if (t) showTipAt(t, horTip(+t.dataset.i)); });
+  hs.addEventListener('focusout', hideTip);
+
+  /* estados iniciais */
+  setSeg($('#period'), state.period);
+  setSeg($('#pulsoMetric'), state.pulso.metric); setSeg($('#pulsoRange'), state.pulso.range);
+  setSeg($('#fatiasMetric'), state.fatias.metric);
+  setSeg($('#podioMetric'), state.podio.metric); setSeg($('#podioLevel'), state.podio.level);
+  setSeg($('#bussolaSize'), state.bussola.size);
+  setSeg($('#ritmoView'), state.ritmo.view);
+  setSeg($('#horDays'), state.horizonte.days);
+
+  $$('.stage').forEach(s => s.addEventListener('pointerleave', hideTip));
+  addEventListener('scroll', hideTip, { passive: true });
+
+  /* navegação */
+  const links = $$('.sidenav a'), nav = $('.sidenav');
+  const setActive = id => {
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    const a = $('.sidenav a.active');
+    if (a && innerWidth <= 1080) nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
+  };
+  if ('IntersectionObserver' in window){
+    const spy = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }); }, { rootMargin: '-25% 0px -62% 0px' });
+    links.forEach(a => { const el = $(a.getAttribute('href')); if (el) spy.observe(el); });
+  }
+  const setTb = () => document.documentElement.style.setProperty('--tb-h', $('.topbar').offsetHeight + 'px');
+  addEventListener('resize', setTb); setTb();
+
+  /* redesenho responsivo */
+  const chartFor = { 'st-pulso': renderPulso, 'st-fatias': renderFatias, 'st-podio': renderPodio, 'st-bussola': renderBussola, 'st-ritmo': renderRitmo, 'st-horizonte': renderHorizonte };
+  if ('ResizeObserver' in window){
+    const ro = new ResizeObserver(es => { for (const e of es){ const w = Math.round(e.contentRect.width); if (w !== e.target._w){ e.target._w = w; chartFor[e.target.id](); } } });
+    $$('.stage').forEach(s => ro.observe(s));
+  } else {
+    let t = 0;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(renderAll, 150); });
+  }
+}
+
+/* horizonte: contexto dos dados exibidos (para o tooltip) */
+const _renderHorizonte = renderHorizonte;
+renderHorizonte = function(){
+  const st = state.horizonte, N = st.days;
+  const fc = forecast().slice(0, N).map(f => ({ ...f }));
+  if (st.postpone){
+    for (let i = N - 1; i >= 1; i--) fc[i] = { ...fc[i - 1], date: fc[i].date };
+    fc[0] = { ...fc[0], cards: 0, revs: 0, overdue: { cards: 0, revs: 0 } };
+  }
+  horCtx = fc;
+  _renderHorizonte();
+};
+
+function renderAll(){
+  renderPulso(); renderFatias(); renderPodio(); renderBussola(); renderRitmo(); renderHorizonte();
+}
+
+loadScenario();
+init();
+renderAll();
+})();
+</script>
+</body>
+</html>

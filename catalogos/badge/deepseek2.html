@@ -1,0 +1,2448 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EstudoPro — Badges e rótulos de seção</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('estudopro-theme');
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #F3F2EE;
+    --page-2: #EDECE7;
+    --surface: #FAF9F6;
+    --surface-2: #F1F0EB;
+    --ink: #1E201D;
+    --ink-2: #4C5049;
+    --muted: #6B6F68;
+    --line: rgba(30, 32, 29, .11);
+    --line-2: rgba(30, 32, 29, .075);
+    --dot: rgba(30, 32, 29, .20);
+    --focus: #285E45;
+    --green: #2F6B4F;
+    --green-bg: #E4EEE7;
+    --amber: #8C5F19;
+    --amber-bg: #F2E8D5;
+    --clay: #984735;
+    --clay-bg: #F1DFD9;
+    --shadow: 0 12px 34px rgba(30, 32, 29, .07), 0 1px 2px rgba(30, 32, 29, .04);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --page: #161718;
+    --page-2: #1B1C1D;
+    --surface: #212223;
+    --surface-2: #292B2B;
+    --ink: #EAE8E2;
+    --ink-2: #C3C5BE;
+    --muted: #989B94;
+    --line: rgba(234, 232, 226, .12);
+    --line-2: rgba(234, 232, 226, .08);
+    --dot: rgba(234, 232, 226, .22);
+    --focus: #A8D8BC;
+    --green: #8FC0A4;
+    --green-bg: rgba(143, 192, 164, .13);
+    --amber: #D8B16C;
+    --amber-bg: rgba(216, 177, 108, .13);
+    --clay: #E09A83;
+    --clay-bg: rgba(224, 154, 131, .13);
+    --shadow: 0 16px 40px rgba(0, 0, 0, .30), 0 1px 2px rgba(0, 0, 0, .22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  svg { display: block; }
+  [hidden] { display: none !important; }
+  ::selection { background: var(--green-bg); color: var(--ink); }
+
+  .svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .ic {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 5px;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* Top bar */
+  .site-head {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 24px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    min-width: 0;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--ink);
+    color: var(--page);
+    font-size: 12px;
+    font-weight: 700;
+    flex: none;
+  }
+  .brand-name { font-weight: 650; letter-spacing: -.01em; }
+  .brand-sep { color: var(--dot); }
+  .brand-sub { color: var(--muted); font-size: 12px; }
+
+  .head-tools {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .anchors {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .anchors a {
+    padding: 4px 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .anchors a:hover {
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    background: var(--surface);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .theme-btn:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .theme-btn .ic { width: 14px; height: 14px; }
+  .theme-btn .icon-sun { display: none; }
+  [data-theme="dark"] .theme-btn .icon-moon { display: none; }
+  [data-theme="dark"] .theme-btn .icon-sun { display: block; }
+
+  /* Intro */
+  .page-intro {
+    max-width: 650px;
+    padding: 34px 0 6px;
+  }
+  .page-intro h1 {
+    margin: 0 0 10px;
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.15;
+    font-weight: 650;
+    letter-spacing: -.025em;
+  }
+  .page-intro p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* Proposal shell */
+  .proposal {
+    margin-top: 52px;
+    scroll-margin-top: 22px;
+  }
+  .proposal-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .p-title {
+    display: flex;
+    align-items: baseline;
+    gap: 11px;
+  }
+  .p-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .03em;
+  }
+  .p-title h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.1;
+    font-weight: 650;
+    letter-spacing: -.015em;
+  }
+  .p-desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .stage {
+    padding: clamp(12px, 2.3vw, 24px);
+    border-radius: 16px;
+    background: var(--page-2);
+    transition: background-color .25s ease;
+  }
+  .screen {
+    --section-accent: var(--green);
+    padding: clamp(18px, 2.6vw, 28px);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .screen[data-mode="review"] {
+    --section-accent: var(--amber);
+  }
+
+  /* Shared screen header */
+  .screen-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 650;
+    letter-spacing: -.005em;
+  }
+  .section-count {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .head-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+  .mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 4px;
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mode-toggle:hover { color: var(--ink); }
+  .mode-toggle .mode-num {
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .mode-toggle .ic {
+    width: 13px;
+    height: 13px;
+    transition: transform .2s ease;
+  }
+  .screen[data-mode="review"] .mode-toggle .ic { transform: rotate(180deg); }
+
+  /* Shared bits */
+  .item { min-width: 0; }
+  .item-title { min-width: 0; }
+  .subject {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.25;
+    font-weight: 650;
+    letter-spacing: -.01em;
+  }
+  .topic {
+    margin: 3px 0 0;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .status-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pct {
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tone-green { --tone: var(--green); --tone-bg: var(--green-bg); }
+  .tone-amber { --tone: var(--amber); --tone-bg: var(--amber-bg); }
+  .tone-clay { --tone: var(--clay); --tone-bg: var(--clay-bg); }
+
+  /* =========================================================
+     01 — FIO
+     ========================================================= */
+  .d-fio {
+    --page-2: #EEEDE8;
+    --surface: #FCFBF8;
+    --surface-2: #F4F2ED;
+    --line: rgba(32, 33, 30, .11);
+    --line-2: rgba(32, 33, 30, .075);
+  }
+  [data-theme="dark"] .d-fio {
+    --page-2: #1A1B1C;
+    --surface: #202223;
+    --surface-2: #282A2A;
+    --line: rgba(234, 232, 226, .12);
+    --line-2: rgba(234, 232, 226, .08);
+  }
+  .d-fio .screen { border-radius: 12px; }
+  .d-fio .section-label::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--section-accent);
+    flex: none;
+  }
+  .d-fio .mode-toggle {
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+  }
+  .d-fio .mode-toggle:hover { background: var(--surface-2); }
+  .d-fio .list { margin-top: 4px; }
+  .d-fio .item {
+    padding: 15px 0;
+    border-top: 1px solid var(--line-2);
+  }
+  .d-fio .item:first-child { border-top: 0; }
+  .d-fio .item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .d-fio .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    background: var(--surface);
+    color: var(--tone);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .d-fio .badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tone);
+    flex: none;
+  }
+  .d-fio .badge .pct { margin-left: 2px; }
+  .d-fio .item-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 11px;
+  }
+  .d-fio .counters {
+    display: flex;
+    align-items: center;
+    gap: 5px 14px;
+    flex-wrap: wrap;
+  }
+  .d-fio .counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .d-fio .counter .ic { width: 13px; height: 13px; color: var(--muted); }
+  .d-fio .counter b {
+    color: var(--ink-2);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-fio .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: transparent;
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .d-fio .btn:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .d-fio .btn .ic { width: 13px; height: 13px; }
+  .d-fio .btn.is-active {
+    background: var(--green-bg);
+    border-color: transparent;
+    color: var(--green);
+  }
+  .d-fio .today {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 15px;
+    margin-top: 2px;
+    border-top: 1px solid var(--line);
+  }
+  .d-fio .today-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .d-fio .today-title .ic { width: 13px; height: 13px; color: var(--muted); }
+
+  /* =========================================================
+     02 — SELO
+     ========================================================= */
+  .d-selo {
+    --page-2: #EEF1ED;
+    --surface: #FBFCF9;
+    --surface-2: #EEF2ED;
+    --line: rgba(28, 37, 29, .115);
+    --line-2: rgba(28, 37, 29, .08);
+    --green: #456B55;
+    --green-bg: #E4EEE6;
+    --amber: #8B621F;
+    --amber-bg: #F1E8D5;
+    --clay: #9B4D3A;
+    --clay-bg: #F2E0DA;
+  }
+  [data-theme="dark"] .d-selo {
+    --page-2: #191B19;
+    --surface: #202320;
+    --surface-2: #282C28;
+    --line: rgba(226, 233, 225, .12);
+    --line-2: rgba(226, 233, 225, .08);
+    --green: #93C0A7;
+    --green-bg: rgba(147, 192, 167, .14);
+    --amber: #D8B370;
+    --amber-bg: rgba(216, 179, 112, .14);
+    --clay: #E29D86;
+    --clay-bg: rgba(226, 157, 134, .14);
+  }
+  .d-selo .screen { border-radius: 13px; }
+  .d-selo .screen-head {
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .d-selo .section-label {
+    position: relative;
+    padding: 2px 0 11px;
+    gap: 8px;
+  }
+  .d-selo .section-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--section-accent);
+    flex: none;
+  }
+  .d-selo .section-label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--section-accent);
+  }
+  .d-selo .head-right { padding-bottom: 7px; }
+  .d-selo .mode-toggle {
+    padding: 7px 10px;
+    background: var(--surface-2);
+    border-radius: 7px;
+  }
+  .d-selo .mode-toggle:hover {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .d-selo .list { margin-top: 2px; }
+  .d-selo .item {
+    padding: 18px 0 16px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .d-selo .item:last-child { border-bottom: 0; }
+  .d-selo .item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .d-selo .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    background: var(--tone-bg);
+    color: var(--tone);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .d-selo .badge .ic { width: 12px; height: 12px; }
+  .d-selo .level {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+  }
+  .d-selo .level i {
+    width: 3px;
+    background: currentColor;
+    border-radius: 1px;
+    opacity: .22;
+  }
+  .d-selo .level i:nth-child(1) { height: 4px; }
+  .d-selo .level i:nth-child(2) { height: 6px; }
+  .d-selo .level i:nth-child(3) { height: 8px; }
+  .d-selo .level i:nth-child(4) { height: 10px; }
+  .d-selo .level i.on { opacity: 1; }
+  .d-selo .item-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .d-selo .stats {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .d-selo .stat {
+    padding: 0 13px;
+    border-left: 1px solid var(--line);
+  }
+  .d-selo .stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .d-selo .stat-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 650;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-selo .stat-top .ic { width: 12px; height: 12px; color: var(--muted); }
+  .d-selo .stat-label {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.2;
+  }
+  .d-selo .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    background: var(--green-bg);
+    color: var(--green);
+    border: 0;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: box-shadow .18s ease, background-color .18s ease, color .18s ease;
+  }
+  .d-selo .btn:hover { box-shadow: inset 0 0 0 1px var(--green); }
+  .d-selo .btn .ic { width: 13px; height: 13px; }
+  .d-selo .btn.is-active {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+  .d-selo .today {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+  .d-selo .today-title {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .d-selo .today-meta {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .d-selo .today-meta b {
+    color: var(--ink-2);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-selo .today-meta span {
+    margin: 0 4px;
+    color: var(--line);
+  }
+
+  /* =========================================================
+     03 — CADERNO
+     ========================================================= */
+  .d-caderno {
+    --page-2: #EFECE4;
+    --surface: #FBF9F3;
+    --surface-2: #F2EEE4;
+    --line: rgba(48, 42, 32, .12);
+    --line-2: rgba(48, 42, 32, .08);
+    --ink: #24211B;
+    --ink-2: #514C42;
+    --muted: #716B5F;
+    --green: #5D6A40;
+    --green-bg: #EAEDDA;
+    --amber: #8F621D;
+    --amber-bg: #F2E7D2;
+    --clay: #964636;
+    --clay-bg: #F1DFD9;
+    --ring-track: #E5DFD2;
+    --focus: #4E5A36;
+    --shadow: 0 10px 28px rgba(48, 42, 32, .06), 0 1px 2px rgba(48, 42, 32, .04);
+  }
+  [data-theme="dark"] .d-caderno {
+    --page-2: #1A1917;
+    --surface: #22201C;
+    --surface-2: #2A2722;
+    --line: rgba(236, 231, 220, .12);
+    --line-2: rgba(236, 231, 220, .08);
+    --ink: #EDE8DD;
+    --ink-2: #C9C2B5;
+    --muted: #9D9689;
+    --green: #B1BD8D;
+    --green-bg: rgba(177, 189, 141, .13);
+    --amber: #D8B06B;
+    --amber-bg: rgba(216, 176, 107, .13);
+    --clay: #DF9A83;
+    --clay-bg: rgba(223, 154, 131, .13);
+    --ring-track: #36322B;
+    --focus: #C2CEA0;
+    --shadow: 0 14px 34px rgba(0, 0, 0, .30), 0 1px 2px rgba(0, 0, 0, .20);
+  }
+  .d-caderno .screen { border-radius: 10px; }
+  .d-caderno .screen-head {
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .d-caderno .section-label {
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+  }
+  .d-caderno .label-index {
+    color: var(--section-accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .05em;
+  }
+  .d-caderno .label-text {
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    white-space: nowrap;
+  }
+  .d-caderno .rule {
+    flex: 1 1 30px;
+    min-width: 18px;
+    height: 1px;
+    background: var(--line);
+  }
+  .d-caderno .mode-toggle {
+    padding: 3px 1px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .d-caderno .mode-toggle:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .d-caderno .mode-toggle .mode-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  .d-caderno .list { margin-top: 2px; }
+  .d-caderno .item {
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .d-caderno .item:first-child { border-top: 0; }
+  .d-caderno .item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .d-caderno .subject {
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 16.5px;
+    line-height: 1.22;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .d-caderno .topic {
+    margin-top: 4px;
+    font-size: 11.5px;
+  }
+  .d-caderno .mastery {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex: none;
+  }
+  .d-caderno .ring {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: conic-gradient(var(--tone) calc(var(--p) * 1%), var(--ring-track) 0);
+    flex: none;
+  }
+  .d-caderno .ring::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .d-caderno .mastery-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .d-caderno .mastery-label {
+    color: var(--tone);
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.15;
+  }
+  .d-caderno .mastery-pct {
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .d-caderno .item-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 11px;
+  }
+  .d-caderno .mono-counters {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .d-caderno .mono-counters .c { white-space: nowrap; }
+  .d-caderno .mono-counters b {
+    color: var(--ink-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .d-caderno .mono-counters .sep {
+    margin: 0 7px;
+    color: var(--dot);
+  }
+  .d-caderno .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+    background: none;
+    color: var(--ink-2);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .d-caderno .link-btn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .d-caderno .link-btn .ic { width: 13px; height: 13px; }
+  .d-caderno .link-btn.is-active {
+    color: var(--green);
+    border-color: var(--green);
+  }
+  .d-caderno .today {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    margin-top: 2px;
+    border-top: 1px solid var(--line);
+  }
+  .d-caderno .today-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .d-caderno .today-title {
+    margin: 0;
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .d-caderno .today-count {
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .d-caderno .today-count b {
+    color: var(--ink-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-weight: 600;
+  }
+  .d-caderno .review-status { text-align: right; }
+  .d-caderno .status-plain {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--tone);
+    font-size: 11px;
+    font-weight: 650;
+  }
+  .d-caderno .status-plain::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--tone);
+  }
+  .d-caderno .status-meta {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 10px;
+  }
+
+  /* =========================================================
+     04 — PAINEL
+     ========================================================= */
+  .d-painel {
+    --page-2: #EDF0F0;
+    --surface: #FAFBFB;
+    --surface-2: #EEF2F2;
+    --line: rgba(24, 34, 34, .115);
+    --line-2: rgba(24, 34, 34, .08);
+    --green: #2E7659;
+    --green-bg: #E0EFE7;
+    --amber: #9A691C;
+    --amber-bg: #F3E8D2;
+    --clay: #A24C39;
+    --clay-bg: #F2DFD9;
+  }
+  [data-theme="dark"] .d-painel {
+    --page-2: #191B1B;
+    --surface: #1F2222;
+    --surface-2: #272B2B;
+    --line: rgba(224, 233, 232, .12);
+    --line-2: rgba(224, 233, 232, .08);
+    --green: #8FC3A8;
+    --green-bg: rgba(143, 195, 168, .13);
+    --amber: #DAB36E;
+    --amber-bg: rgba(218, 179, 110, .13);
+    --clay: #E29C84;
+    --clay-bg: rgba(226, 156, 132, .13);
+  }
+  .d-painel .screen { border-radius: 13px; }
+  .d-painel .section-label { gap: 10px; }
+  .d-painel .label-icon {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--section-accent);
+    flex: none;
+  }
+  .d-painel .label-icon .ic { width: 13px; height: 13px; }
+  .d-painel .mode-toggle {
+    padding: 7px 10px;
+    background: var(--surface-2);
+    border-radius: 6px;
+  }
+  .d-painel .mode-toggle:hover {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .d-painel .panel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 204px;
+    column-gap: 22px;
+    margin-top: 12px;
+  }
+  .d-painel .list { min-width: 0; }
+  .d-painel .aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+  .d-painel .item {
+    padding: 14px 0;
+    border-top: 1px solid var(--line-2);
+  }
+  .d-painel .item:first-child {
+    padding-top: 2px;
+    border-top: 0;
+  }
+  .d-painel .item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .d-painel .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    background: var(--tone-bg);
+    color: var(--tone);
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .d-painel .badge .ic { width: 11px; height: 11px; }
+  .d-painel .ticks {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 10px;
+  }
+  .d-painel .ticks i {
+    width: 3px;
+    height: 9px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: .22;
+  }
+  .d-painel .ticks i.on { opacity: 1; }
+  .d-painel .item-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .d-painel .readout {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 4px 2px;
+    background: var(--surface-2);
+    border-radius: 6px;
+  }
+  .d-painel .cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .d-painel .cell + .cell { border-left: 1px solid var(--line); }
+  .d-painel .cell .ic { width: 12px; height: 12px; color: var(--muted); }
+  .d-painel .cell b {
+    color: var(--ink-2);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-painel .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    background: var(--green-bg);
+    color: var(--green);
+    border: 0;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: box-shadow .18s ease, background-color .18s ease;
+  }
+  .d-painel .btn:hover { box-shadow: inset 0 0 0 1px var(--green); }
+  .d-painel .btn .ic { width: 12px; height: 12px; }
+  .d-painel .btn.is-active {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+  .d-painel .aside-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 650;
+  }
+  .d-painel .aside-kicker .ic { width: 12px; height: 12px; }
+  .d-painel .aside-big {
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-painel .aside-unit {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+  .d-painel .aside-row {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 7px;
+    border-top: 1px solid var(--line-2);
+    color: var(--muted);
+    font-size: 10.5px;
+  }
+  .d-painel .aside-row b {
+    color: var(--ink-2);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-painel .aside .btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 8px 9px;
+  }
+
+  /* =========================================================
+     05 — TRAÇO
+     ========================================================= */
+  .d-traco {
+    --page-2: #EFEEEA;
+    --surface: #FDFCF9;
+    --surface-2: #F3F1EC;
+    --line: rgba(34, 32, 28, .11);
+    --line-2: rgba(34, 32, 28, .075);
+    --green: #356C51;
+    --green-bg: rgba(53, 108, 81, .08);
+    --amber: #93621D;
+    --amber-bg: rgba(147, 98, 29, .08);
+    --clay: #A04B38;
+    --clay-bg: rgba(160, 75, 56, .08);
+    --accent: #B4552D;
+  }
+  [data-theme="dark"] .d-traco {
+    --page-2: #1A1A19;
+    --surface: #21211F;
+    --surface-2: #292826;
+    --line: rgba(236, 233, 225, .11);
+    --line-2: rgba(236, 233, 225, .075);
+    --green: #93C3A8;
+    --green-bg: rgba(147, 195, 168, .09);
+    --amber: #DAB36E;
+    --amber-bg: rgba(218, 179, 110, .09);
+    --clay: #E29D86;
+    --clay-bg: rgba(226, 157, 134, .09);
+    --accent: #E08A62;
+  }
+  .d-traco .screen { border-radius: 11px; }
+  .d-traco .section-label {
+    flex: 1 1 auto;
+    gap: 12px;
+  }
+  .d-traco .label-text {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -.015em;
+    white-space: nowrap;
+  }
+  .d-traco .rule {
+    position: relative;
+    flex: 1 1 30px;
+    min-width: 24px;
+    height: 1px;
+    background: var(--line);
+  }
+  .d-traco .rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 5px;
+    height: 3px;
+    border-radius: 1px;
+    background: var(--section-accent);
+  }
+  .d-traco .mode-toggle { padding: 5px 0; }
+  .d-traco .mode-toggle:hover { color: var(--accent); }
+  .d-traco .list { margin-top: 4px; }
+  .d-traco .item {
+    padding: 16px 0;
+    border-top: 1px solid var(--line-2);
+  }
+  .d-traco .item:first-child { border-top: 0; }
+  .d-traco .item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .d-traco .status {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px 6px 11px;
+    background: var(--tone-bg);
+    color: var(--tone);
+    border-radius: 3px 7px 7px 3px;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .d-traco .status::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--tone);
+  }
+  .d-traco .status b {
+    color: var(--ink-2);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-traco .item-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .d-traco .typo-counters {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .d-traco .typo-counters .c { white-space: nowrap; }
+  .d-traco .typo-counters b {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  .d-traco .typo-counters .sep {
+    margin: 0 9px;
+    color: var(--dot);
+    font-weight: 700;
+  }
+  .d-traco .text-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 0;
+    background: none;
+    color: var(--ink-2);
+    border: 0;
+    border-radius: 0;
+    font-size: 11.5px;
+    font-weight: 650;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .d-traco .text-btn:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+  .d-traco .text-btn .ic { width: 12px; height: 12px; }
+  .d-traco .text-btn.is-active {
+    color: var(--green);
+    text-decoration-color: currentColor;
+  }
+  .d-traco .today {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    margin-top: 2px;
+    border-top: 1px solid var(--line);
+  }
+  .d-traco .today-label {
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 650;
+  }
+
+  /* Site footer */
+  .site-foot {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px 36px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .anchors { display: none; }
+  }
+
+  @media (max-width: 760px) {
+    .d-painel .panel-grid {
+      grid-template-columns: 1fr;
+      row-gap: 16px;
+    }
+    .d-painel .aside {
+      padding-top: 16px;
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .d-selo .screen-head {
+      align-items: flex-start;
+      border-bottom: 0;
+    }
+    .d-selo .section-label {
+      width: 100%;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line);
+    }
+    .d-selo .section-label::after { bottom: -1px; }
+    .d-selo .head-right {
+      width: 100%;
+      justify-content: space-between;
+      padding-top: 10px;
+      padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .site-head { padding: 16px 18px 8px; }
+    .wrap { padding: 0 18px 64px; }
+    .site-foot { padding: 0 18px 30px; }
+    .page-intro { padding-top: 28px; }
+    .proposal { margin-top: 42px; }
+    .stage {
+      padding: 12px;
+      border-radius: 14px;
+    }
+    .screen {
+      padding: 18px 16px;
+      border-radius: 11px;
+    }
+    .proposal-head { margin-bottom: 12px; }
+  }
+
+  @media (max-width: 520px) {
+    .brand-sub, .brand-sep { display: none; }
+    .page-intro h1 { font-size: 23px; }
+    .screen-head { gap: 10px; }
+    .head-right { gap: 8px; }
+    .d-painel .readout {
+      width: 100%;
+    }
+    .d-painel .cell {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 0 6px;
+    }
+    .d-selo .stat {
+      padding: 0 10px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .wrap { padding: 0 14px 56px; }
+    .site-head { padding: 14px 14px 6px; }
+    .site-foot { padding: 0 14px 26px; }
+    .stage { padding: 8px; }
+    .screen { padding: 16px 13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-question" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9.7 9.3a2.5 2.5 0 1 1 4 2c-.9.6-1.7 1.1-1.7 2.2"/>
+      <path d="M12 16.6h.01"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.4-4.9L4 8"/>
+      <path d="M4 4v4h4"/>
+      <path d="M4 13a8 8 0 0 0 14.4 4.9L20 16"/>
+      <path d="M20 20v-4h-4"/>
+    </symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24">
+      <rect x="8" y="4" width="11" height="14" rx="2"/>
+      <path d="M5 7.5V18a2 2 0 0 0 2 2h9"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14"/>
+      <path d="m13 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.2 4L19 6.8"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z"/>
+      <path d="m4 12 8 4.2 8-4.2"/>
+      <path d="m4 16.2 8 4.2 8-4.2"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="brand">
+    <span class="brand-mark">E</span>
+    <span class="brand-name">EstudoPro</span>
+    <span class="brand-sep">/</span>
+    <span class="brand-sub">Badges e rótulos de seção</span>
+  </div>
+  <div class="head-tools">
+    <nav class="anchors" aria-label="Propostas">
+      <a href="#fio">01 Fio</a>
+      <a href="#selo">02 Selo</a>
+      <a href="#caderno">03 Caderno</a>
+      <a href="#painel">04 Painel</a>
+      <a href="#traco">05 Traço</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+      <svg class="ic icon-moon"><use href="#i-moon"/></svg>
+      <svg class="ic icon-sun"><use href="#i-sun"/></svg>
+      <span class="theme-text">Escuro</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page-intro" aria-labelledby="pageTitle">
+    <h1 id="pageTitle">Badges e rótulos de seção</h1>
+    <p>Cinco propostas visuais para o EstudoPro, com status de domínio, contadores e cabeçalhos de estudo.</p>
+  </section>
+
+  <!-- =========================================================
+       01 — FIO
+       ========================================================= -->
+  <section class="proposal d-fio" id="fio">
+    <div class="proposal-head">
+      <div class="p-title">
+        <span class="p-num">01</span>
+        <h2>Fio</h2>
+      </div>
+      <p class="p-desc">Linhas finas e dados em linha, com leitura calma.</p>
+    </div>
+
+    <div class="stage">
+      <div class="screen" data-mode="main">
+        <header class="screen-head">
+          <div class="section-label">
+            <span class="label-text" data-main="Matérias em foco" data-review="Revisões de hoje">Matérias em foco</span>
+          </div>
+          <div class="head-right">
+            <span class="section-count" data-main="2 em foco" data-review="3 pendentes">2 em foco</span>
+            <button class="mode-toggle" type="button" aria-expanded="false">
+              <span class="mode-text" data-main="Revisões" data-review="Matérias">Revisões</span>
+              <span class="mode-num" data-main="7" data-review="2">7</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="panel" data-panel="main">
+          <div class="list">
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Direito Constitucional</h3>
+                  <p class="topic">Controle de constitucionalidade</p>
+                </div>
+                <span class="badge tone-green">
+                  <span class="dot"></span>Em progresso<span class="pct">62%</span>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="counters">
+                  <span class="counter"><svg class="ic"><use href="#i-question"/></svg><b>12</b> questões</span>
+                  <span class="counter"><svg class="ic"><use href="#i-refresh"/></svg><b>4</b> revisões</span>
+                  <span class="counter"><svg class="ic"><use href="#i-cards"/></svg><b>18</b> cards</span>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Continuar" data-active="Sessão ativa">
+                  <span class="btn-label">Continuar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Português</h3>
+                  <p class="topic">Crase e regência</p>
+                </div>
+                <span class="badge tone-amber">
+                  <span class="dot"></span>Precisa revisar<span class="pct">48%</span>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="counters">
+                  <span class="counter"><svg class="ic"><use href="#i-question"/></svg><b>8</b> questões</span>
+                  <span class="counter"><svg class="ic"><use href="#i-refresh"/></svg><b>2</b> revisões</span>
+                  <span class="counter"><svg class="ic"><use href="#i-cards"/></svg><b>12</b> cards</span>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Revisar" data-active="Sessão ativa">
+                  <span class="btn-label">Revisar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <div class="today-title">
+              <svg class="ic"><use href="#i-clock"/></svg>Rotina de hoje
+            </div>
+            <div class="counters">
+              <span class="counter"><svg class="ic"><use href="#i-refresh"/></svg><b>7</b> revisões</span>
+              <span class="counter"><svg class="ic"><use href="#i-cards"/></svg><b>24</b> cards</span>
+            </div>
+            <button class="btn" type="button">
+              <span>Iniciar rotina</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="review" hidden>
+          <div class="list">
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Controle difuso</h3>
+                  <p class="topic">Direito Constitucional</p>
+                </div>
+                <span class="badge tone-clay">
+                  <span class="dot"></span>Atrasada<span class="pct">2 dias</span>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="counters">
+                  <span class="counter"><svg class="ic"><use href="#i-cards"/></svg><b>18</b> cards</span>
+                  <span class="counter"><svg class="ic"><use href="#i-question"/></svg><b>6</b> questões</span>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Crase e regência</h3>
+                  <p class="topic">Português</p>
+                </div>
+                <span class="badge tone-amber">
+                  <span class="dot"></span>Hoje<span class="pct">19:30</span>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="counters">
+                  <span class="counter"><svg class="ic"><use href="#i-cards"/></svg><b>12</b> cards</span>
+                  <span class="counter"><svg class="ic"><use href="#i-question"/></svg><b>4</b> questões</span>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <div class="today-title">
+              <svg class="ic"><use href="#i-refresh"/></svg>Fila de revisões
+            </div>
+            <div class="counters">
+              <span class="counter"><svg class="ic"><use href="#i-refresh"/></svg><b>3</b> pendentes</span>
+              <span class="counter"><svg class="ic"><use href="#i-cards"/></svg><b>24</b> cards</span>
+            </div>
+            <button class="btn" type="button">
+              <span>Iniciar rotina</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       02 — SELO
+       ========================================================= -->
+  <section class="proposal d-selo" id="selo">
+    <div class="proposal-head">
+      <div class="p-title">
+        <span class="p-num">02</span>
+        <h2>Selo</h2>
+      </div>
+      <p class="p-desc">Blocos tonais e níveis visuais para progresso.</p>
+    </div>
+
+    <div class="stage">
+      <div class="screen" data-mode="main">
+        <header class="screen-head">
+          <div class="section-label">
+            <span class="label-text" data-main="Matérias em foco" data-review="Revisões de hoje">Matérias em foco</span>
+          </div>
+          <div class="head-right">
+            <span class="section-count" data-main="2 em foco" data-review="3 pendentes">2 em foco</span>
+            <button class="mode-toggle" type="button" aria-expanded="false">
+              <span class="mode-text" data-main="Revisões" data-review="Matérias">Revisões</span>
+              <span class="mode-num" data-main="7" data-review="2">7</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="panel" data-panel="main">
+          <div class="list">
+            <article class="item">
+              <div class="item-top">
+                <div class="item-title">
+                  <h3 class="subject">Direito Constitucional</h3>
+                  <p class="topic">Controle de constitucionalidade</p>
+                </div>
+                <div class="status-wrap">
+                  <span class="badge tone-green">
+                    <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+                    Em progresso
+                  </span>
+                  <span class="pct">62%</span>
+                </div>
+              </div>
+              <div class="item-bottom">
+                <div class="stats">
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-question"/></svg><b>12</b></span>
+                    <span class="stat-label">questões</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-refresh"/></svg><b>4</b></span>
+                    <span class="stat-label">revisões</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-cards"/></svg><b>18</b></span>
+                    <span class="stat-label">cards</span>
+                  </div>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Continuar" data-active="Sessão ativa">
+                  <span class="btn-label">Continuar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-top">
+                <div class="item-title">
+                  <h3 class="subject">Português</h3>
+                  <p class="topic">Crase e regência</p>
+                </div>
+                <div class="status-wrap">
+                  <span class="badge tone-amber">
+                    <span class="level" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
+                    Precisa revisar
+                  </span>
+                  <span class="pct">48%</span>
+                </div>
+              </div>
+              <div class="item-bottom">
+                <div class="stats">
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-question"/></svg><b>8</b></span>
+                    <span class="stat-label">questões</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-refresh"/></svg><b>2</b></span>
+                    <span class="stat-label">revisões</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-cards"/></svg><b>12</b></span>
+                    <span class="stat-label">cards</span>
+                  </div>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Revisar" data-active="Sessão ativa">
+                  <span class="btn-label">Revisar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <div class="today-copy">
+              <h3 class="today-title">Revisões de hoje</h3>
+              <p class="today-meta"><b>7</b> pendentes <span>·</span> <b>24</b> cards</p>
+            </div>
+            <button class="btn" type="button">
+              <span>Revisar</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="review" hidden>
+          <div class="list">
+            <article class="item">
+              <div class="item-top">
+                <div class="item-title">
+                  <h3 class="subject">Controle difuso</h3>
+                  <p class="topic">Direito Constitucional</p>
+                </div>
+                <div class="status-wrap">
+                  <span class="badge tone-clay">
+                    <svg class="ic"><use href="#i-clock"/></svg>
+                    Atrasada
+                  </span>
+                  <span class="pct">2 dias</span>
+                </div>
+              </div>
+              <div class="item-bottom">
+                <div class="stats">
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-cards"/></svg><b>18</b></span>
+                    <span class="stat-label">cards</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-question"/></svg><b>6</b></span>
+                    <span class="stat-label">questões</span>
+                  </div>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-top">
+                <div class="item-title">
+                  <h3 class="subject">Crase e regência</h3>
+                  <p class="topic">Português</p>
+                </div>
+                <div class="status-wrap">
+                  <span class="badge tone-amber">
+                    <svg class="ic"><use href="#i-clock"/></svg>
+                    Hoje
+                  </span>
+                  <span class="pct">19:30</span>
+                </div>
+              </div>
+              <div class="item-bottom">
+                <div class="stats">
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-cards"/></svg><b>12</b></span>
+                    <span class="stat-label">cards</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-top"><svg class="ic"><use href="#i-question"/></svg><b>4</b></span>
+                    <span class="stat-label">questões</span>
+                  </div>
+                </div>
+                <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <div class="today-copy">
+              <h3 class="today-title">Fila de revisões</h3>
+              <p class="today-meta"><b>3</b> pendentes <span>·</span> <b>24</b> cards</p>
+            </div>
+            <button class="btn" type="button">
+              <span>Iniciar rotina</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       03 — CADERNO
+       ========================================================= -->
+  <section class="proposal d-caderno" id="caderno">
+    <div class="proposal-head">
+      <div class="p-title">
+        <span class="p-num">03</span>
+        <h2>Caderno</h2>
+      </div>
+      <p class="p-desc">Toque editorial, anéis e numerais monoespaçados.</p>
+    </div>
+
+    <div class="stage">
+      <div class="screen" data-mode="main">
+        <header class="screen-head">
+          <div class="section-label">
+            <span class="label-index" data-main="01" data-review="02">01</span>
+            <span class="label-text" data-main="Matérias em foco" data-review="Revisões de hoje">Matérias em foco</span>
+            <span class="rule"></span>
+          </div>
+          <div class="head-right">
+            <span class="section-count" data-main="2 em foco" data-review="3 pendentes">2 em foco</span>
+            <button class="mode-toggle" type="button" aria-expanded="false">
+              <span class="mode-text" data-main="Revisões" data-review="Matérias">Revisões</span>
+              <span class="mode-num" data-main="7" data-review="2">7</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="panel" data-panel="main">
+          <div class="list">
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Direito Constitucional</h3>
+                  <p class="topic">Controle de constitucionalidade</p>
+                </div>
+                <div class="mastery tone-green">
+                  <span class="ring" style="--p: 62" aria-hidden="true"></span>
+                  <span class="mastery-text">
+                    <span class="mastery-label">Em progresso</span>
+                    <span class="mastery-pct">62%</span>
+                  </span>
+                </div>
+              </div>
+              <div class="item-foot">
+                <div class="mono-counters">
+                  <span class="c"><b>12</b> questões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>4</b> revisões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>18</b> cards</span>
+                </div>
+                <button class="link-btn study-btn" type="button" aria-pressed="false" data-idle="Continuar" data-active="Sessão ativa">
+                  <span class="btn-label">Continuar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Português</h3>
+                  <p class="topic">Crase e regência</p>
+                </div>
+                <div class="mastery tone-amber">
+                  <span class="ring" style="--p: 48" aria-hidden="true"></span>
+                  <span class="mastery-text">
+                    <span class="mastery-label">Precisa revisar</span>
+                    <span class="mastery-pct">48%</span>
+                  </span>
+                </div>
+              </div>
+              <div class="item-foot">
+                <div class="mono-counters">
+                  <span class="c"><b>8</b> questões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>2</b> revisões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>12</b> cards</span>
+                </div>
+                <button class="link-btn study-btn" type="button" aria-pressed="false" data-idle="Revisar" data-active="Sessão ativa">
+                  <span class="btn-label">Revisar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <div class="today-left">
+              <h3 class="today-title">Hoje</h3>
+              <span class="today-count"><b>7</b> revisões · <b>24</b> cards</span>
+            </div>
+            <button class="link-btn" type="button">
+              <span>Revisar</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="review" hidden>
+          <div class="list">
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Controle difuso</h3>
+                  <p class="topic">Direito Constitucional</p>
+                </div>
+                <div class="review-status tone-clay">
+                  <span class="status-plain">Atrasada</span>
+                  <span class="status-meta">2 dias</span>
+                </div>
+              </div>
+              <div class="item-foot">
+                <div class="mono-counters">
+                  <span class="c"><b>18</b> cards</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>6</b> questões</span>
+                </div>
+                <button class="link-btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Crase e regência</h3>
+                  <p class="topic">Português</p>
+                </div>
+                <div class="review-status tone-amber">
+                  <span class="status-plain">Hoje</span>
+                  <span class="status-meta">19:30</span>
+                </div>
+              </div>
+              <div class="item-foot">
+                <div class="mono-counters">
+                  <span class="c"><b>12</b> cards</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>4</b> questões</span>
+                </div>
+                <button class="link-btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <div class="today-left">
+              <h3 class="today-title">Fila</h3>
+              <span class="today-count"><b>3</b> pendentes · <b>24</b> cards</span>
+            </div>
+            <button class="link-btn" type="button">
+              <span>Iniciar rotina</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       04 — PAINEL
+       ========================================================= -->
+  <section class="proposal d-painel" id="painel">
+    <div class="proposal-head">
+      <div class="p-title">
+        <span class="p-num">04</span>
+        <h2>Painel</h2>
+      </div>
+      <p class="p-desc">Leitura operacional com medidor de cinco marcas.</p>
+    </div>
+
+    <div class="stage">
+      <div class="screen" data-mode="main">
+        <header class="screen-head">
+          <div class="section-label">
+            <span class="label-icon" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
+            <span class="label-text" data-main="Matérias em foco" data-review="Revisões de hoje">Matérias em foco</span>
+          </div>
+          <div class="head-right">
+            <span class="section-count" data-main="2 em foco" data-review="3 pendentes">2 em foco</span>
+            <button class="mode-toggle" type="button" aria-expanded="false">
+              <span class="mode-text" data-main="Revisões" data-review="Matérias">Revisões</span>
+              <span class="mode-num" data-main="7" data-review="2">7</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="panel" data-panel="main">
+          <div class="panel-grid">
+            <div class="list">
+              <article class="item">
+                <div class="item-head">
+                  <div class="item-title">
+                    <h3 class="subject">Direito Constitucional</h3>
+                    <p class="topic">Controle de constitucionalidade</p>
+                  </div>
+                  <div class="status-wrap">
+                    <span class="badge tone-green">
+                      <span class="ticks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+                      Em progresso
+                    </span>
+                    <span class="pct">62%</span>
+                  </div>
+                </div>
+                <div class="item-foot">
+                  <div class="readout">
+                    <span class="cell"><svg class="ic"><use href="#i-question"/></svg><b>12</b> questões</span>
+                    <span class="cell"><svg class="ic"><use href="#i-refresh"/></svg><b>4</b> revisões</span>
+                    <span class="cell"><svg class="ic"><use href="#i-cards"/></svg><b>18</b> cards</span>
+                  </div>
+                  <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Continuar" data-active="Sessão ativa">
+                    <span class="btn-label">Continuar</span>
+                    <svg class="ic"><use href="#i-arrow"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="item">
+                <div class="item-head">
+                  <div class="item-title">
+                    <h3 class="subject">Português</h3>
+                    <p class="topic">Crase e regência</p>
+                  </div>
+                  <div class="status-wrap">
+                    <span class="badge tone-amber">
+                      <span class="ticks" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
+                      Precisa revisar
+                    </span>
+                    <span class="pct">48%</span>
+                  </div>
+                </div>
+                <div class="item-foot">
+                  <div class="readout">
+                    <span class="cell"><svg class="ic"><use href="#i-question"/></svg><b>8</b> questões</span>
+                    <span class="cell"><svg class="ic"><use href="#i-refresh"/></svg><b>2</b> revisões</span>
+                    <span class="cell"><svg class="ic"><use href="#i-cards"/></svg><b>12</b> cards</span>
+                  </div>
+                  <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Revisar" data-active="Sessão ativa">
+                    <span class="btn-label">Revisar</span>
+                    <svg class="ic"><use href="#i-arrow"/></svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <aside class="aside">
+              <div class="aside-kicker"><svg class="ic"><use href="#i-clock"/></svg>Hoje</div>
+              <div>
+                <div class="aside-big">7</div>
+                <div class="aside-unit">revisões pendentes</div>
+              </div>
+              <div class="aside-row"><span>Cards para hoje</span><b>24</b></div>
+              <div class="aside-row"><span>Questões da rotina</span><b>10</b></div>
+              <button class="btn" type="button">
+                <span>Iniciar rotina</span>
+                <svg class="ic"><use href="#i-arrow"/></svg>
+              </button>
+            </aside>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="review" hidden>
+          <div class="panel-grid">
+            <div class="list">
+              <article class="item">
+                <div class="item-head">
+                  <div class="item-title">
+                    <h3 class="subject">Controle difuso</h3>
+                    <p class="topic">Direito Constitucional</p>
+                  </div>
+                  <div class="status-wrap">
+                    <span class="badge tone-clay">
+                      <svg class="ic"><use href="#i-clock"/></svg>
+                      Atrasada
+                    </span>
+                    <span class="pct">2 dias</span>
+                  </div>
+                </div>
+                <div class="item-foot">
+                  <div class="readout">
+                    <span class="cell"><svg class="ic"><use href="#i-cards"/></svg><b>18</b> cards</span>
+                    <span class="cell"><svg class="ic"><use href="#i-question"/></svg><b>6</b> questões</span>
+                  </div>
+                  <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                    <span class="btn-label">Iniciar</span>
+                    <svg class="ic"><use href="#i-arrow"/></svg>
+                  </button>
+                </div>
+              </article>
+
+              <article class="item">
+                <div class="item-head">
+                  <div class="item-title">
+                    <h3 class="subject">Crase e regência</h3>
+                    <p class="topic">Português</p>
+                  </div>
+                  <div class="status-wrap">
+                    <span class="badge tone-amber">
+                      <svg class="ic"><use href="#i-clock"/></svg>
+                      Hoje
+                    </span>
+                    <span class="pct">19:30</span>
+                  </div>
+                </div>
+                <div class="item-foot">
+                  <div class="readout">
+                    <span class="cell"><svg class="ic"><use href="#i-cards"/></svg><b>12</b> cards</span>
+                    <span class="cell"><svg class="ic"><use href="#i-question"/></svg><b>4</b> questões</span>
+                  </div>
+                  <button class="btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                    <span class="btn-label">Iniciar</span>
+                    <svg class="ic"><use href="#i-arrow"/></svg>
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <aside class="aside">
+              <div class="aside-kicker"><svg class="ic"><use href="#i-refresh"/></svg>Fila</div>
+              <div>
+                <div class="aside-big">3</div>
+                <div class="aside-unit">pendentes hoje</div>
+              </div>
+              <div class="aside-row"><span>Atrasadas</span><b>1</b></div>
+              <div class="aside-row"><span>Para hoje</span><b>2</b></div>
+              <button class="btn" type="button">
+                <span>Iniciar revisão</span>
+                <svg class="ic"><use href="#i-arrow"/></svg>
+              </button>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       05 — TRAÇO
+       ========================================================= -->
+  <section class="proposal d-traco" id="traco">
+    <div class="proposal-head">
+      <div class="p-title">
+        <span class="p-num">05</span>
+        <h2>Traço</h2>
+      </div>
+      <p class="p-desc">Barras de acento e hierarquia tipográfica enxuta.</p>
+    </div>
+
+    <div class="stage">
+      <div class="screen" data-mode="main">
+        <header class="screen-head">
+          <div class="section-label">
+            <span class="label-text" data-main="Matérias em foco" data-review="Revisões de hoje">Matérias em foco</span>
+            <span class="rule"></span>
+          </div>
+          <div class="head-right">
+            <span class="section-count" data-main="2 em foco" data-review="3 pendentes">2 em foco</span>
+            <button class="mode-toggle" type="button" aria-expanded="false">
+              <span class="mode-text" data-main="Revisões" data-review="Matérias">Revisões</span>
+              <span class="mode-num" data-main="7" data-review="2">7</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="panel" data-panel="main">
+          <div class="list">
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Direito Constitucional</h3>
+                  <p class="topic">Controle de constitucionalidade</p>
+                </div>
+                <span class="status tone-green">
+                  <span>Em progresso</span><b>62%</b>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="typo-counters">
+                  <span class="c"><b>12</b> questões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>4</b> revisões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>18</b> cards</span>
+                </div>
+                <button class="text-btn study-btn" type="button" aria-pressed="false" data-idle="Continuar" data-active="Sessão ativa">
+                  <span class="btn-label">Continuar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Português</h3>
+                  <p class="topic">Crase e regência</p>
+                </div>
+                <span class="status tone-amber">
+                  <span>Precisa revisar</span><b>48%</b>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="typo-counters">
+                  <span class="c"><b>8</b> questões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>2</b> revisões</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>12</b> cards</span>
+                </div>
+                <button class="text-btn study-btn" type="button" aria-pressed="false" data-idle="Revisar" data-active="Sessão ativa">
+                  <span class="btn-label">Revisar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <span class="today-label">Hoje</span>
+            <div class="typo-counters">
+              <span class="c"><b>7</b> revisões</span>
+              <span class="sep">·</span>
+              <span class="c"><b>24</b> cards</span>
+            </div>
+            <button class="text-btn" type="button">
+              <span>Revisar</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="review" hidden>
+          <div class="list">
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Controle difuso</h3>
+                  <p class="topic">Direito Constitucional</p>
+                </div>
+                <span class="status tone-clay">
+                  <span>Atrasada</span><b>2 dias</b>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="typo-counters">
+                  <span class="c"><b>18</b> cards</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>6</b> questões</span>
+                </div>
+                <button class="text-btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="item">
+              <div class="item-head">
+                <div class="item-title">
+                  <h3 class="subject">Crase e regência</h3>
+                  <p class="topic">Português</p>
+                </div>
+                <span class="status tone-amber">
+                  <span>Hoje</span><b>19:30</b>
+                </span>
+              </div>
+              <div class="item-foot">
+                <div class="typo-counters">
+                  <span class="c"><b>12</b> cards</span>
+                  <span class="sep">·</span>
+                  <span class="c"><b>4</b> questões</span>
+                </div>
+                <button class="text-btn study-btn" type="button" aria-pressed="false" data-idle="Iniciar" data-active="Em andamento">
+                  <span class="btn-label">Iniciar</span>
+                  <svg class="ic"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="today">
+            <span class="today-label">Fila</span>
+            <div class="typo-counters">
+              <span class="c"><b>3</b> pendentes</span>
+              <span class="sep">·</span>
+              <span class="c"><b>24</b> cards</span>
+            </div>
+            <button class="text-btn" type="button">
+              <span>Iniciar rotina</span>
+              <svg class="ic"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>EstudoPro</span>
+  <span>Proposta de badges e rótulos de seção · modo claro e escuro</span>
+</footer>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeText = themeToggle.querySelector('.theme-text');
+
+    function applyTheme(theme, persist) {
+      const dark = theme === 'dark';
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeText.textContent = dark ? 'Claro' : 'Escuro';
+      themeToggle.setAttribute('aria-label', dark ? 'Ativar modo claro' : 'Ativar modo escuro');
+      themeToggle.setAttribute('aria-pressed', String(dark));
+      if (persist) {
+        try { localStorage.setItem('estudopro-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      }
+    }
+
+    applyTheme(root.getAttribute('data-theme') || 'light', false);
+
+    themeToggle.addEventListener('click', function () {
+      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+
+    document.querySelectorAll('.screen').forEach(function (screen) {
+      const toggle = screen.querySelector('.mode-toggle');
+      const main = screen.querySelector('[data-panel="main"]');
+      const review = screen.querySelector('[data-panel="review"]');
+      if (!toggle || !main || !review) return;
+
+      function setMode(mode) {
+        const isReview = mode === 'review';
+        screen.setAttribute('data-mode', mode);
+        main.hidden = isReview;
+        review.hidden = !isReview;
+
+        screen.querySelectorAll('[data-main][data-review]').forEach(function (el) {
+          el.textContent = isReview ? el.dataset.review : el.dataset.main;
+        });
+
+        toggle.setAttribute('aria-expanded', String(isReview));
+      }
+
+      toggle.addEventListener('click', function () {
+        setMode(screen.getAttribute('data-mode') === 'review' ? 'main' : 'review');
+      });
+    });
+
+    document.querySelectorAll('.study-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const active = btn.getAttribute('aria-pressed') === 'true';
+        const next = !active;
+        btn.setAttribute('aria-pressed', String(next));
+        btn.classList.toggle('is-active', next);
+
+        const label = btn.querySelector('.btn-label');
+        if (label) {
+          label.textContent = next ? btn.dataset.active : btn.dataset.idle;
+        }
+
+        const iconUse = btn.querySelector('use');
+        if (iconUse) {
+          iconUse.setAttribute('href', next ? '#i-check' : '#i-arrow');
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
+```

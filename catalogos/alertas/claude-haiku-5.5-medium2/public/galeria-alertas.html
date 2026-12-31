@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria de Alertas · 13 designs exploratórios</title>
+<style>
+/* ---------- Tokens globais (Claro / Escuro) ---------- */
+:root{
+  --page:#f4f4f1; --card:#ffffff; --stage:#f1f2f5; --stage-dot:rgba(20,22,26,.08);
+  --text:#14161a; --muted:#545a65; --line:#e1e3e8; --focus:#1d4ed8;
+  --i-c:#1d4ed8; --i-t:#eff6ff; --i-s:#2563eb;
+  --ok-c:#166534; --ok-t:#f0fdf4; --ok-s:#16a34a;
+  --wa-c:#92400e; --wa-t:#fffbeb; --wa-s:#f59e0b;
+  --er-c:#b91c1c; --er-t:#fef2f2; --er-s:#dc2626;
+}
+[data-theme=dark]{
+  --page:#0c0d10; --card:#15171c; --stage:#1a1d24; --stage-dot:rgba(255,255,255,.05);
+  --text:#eceef3; --muted:#a4abb8; --line:#2a2e38; --focus:#8ab4ff;
+  --i-c:#93c5fd; --i-t:#162540; --i-s:#60a5fa;
+  --ok-c:#86efac; --ok-t:#12271b; --ok-s:#4ade80;
+  --wa-c:#fcd34d; --wa-t:#2b2310; --wa-s:#fbbf24;
+  --er-c:#fca5a5; --er-t:#2e1717; --er-s:#f87171;
+}
+/* Severidade: --sc (texto/ícone), --st (superfície suave), --ss (sólido) */
+.s-info{--sc:var(--i-c);--st:var(--i-t);--ss:var(--i-s)}
+.s-success{--sc:var(--ok-c);--st:var(--ok-t);--ss:var(--ok-s)}
+.s-warn{--sc:var(--wa-c);--st:var(--wa-t);--ss:var(--wa-s)}
+.s-error{--sc:var(--er-c);--st:var(--er-t);--ss:var(--er-s)}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.ico{width:20px;height:20px;flex:none;display:block;color:var(--sc,currentColor)}
+.ico.sm{width:16px;height:16px}
+.ico.lg{width:28px;height:28px}
+button .ico{color:inherit}
+[aria-expanded=true] > .chev,[aria-expanded=true] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s}
+.x{width:30px;height:30px;display:grid;place-items:center;border:0;background:transparent;border-radius:8px;color:var(--muted);flex:none;padding:0}
+.x:hover{background:var(--line)}
+.btn-sm{font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.btn-sm:hover{border-color:var(--text)}
+.btn-sm.primary{background:var(--sc);border-color:var(--sc);color:var(--card)}
+.gone{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:14px;padding:18px}
+pre.log{margin:0;padding:10px 12px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--text);background:var(--card);border-radius:8px;border:1px solid var(--line)}
+
+/* ---------- Cabeçalho e filtros ---------- */
+.top{max-width:1280px;margin:0 auto;padding:28px 24px 8px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end}
+.eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(26px,3.4vw,38px);margin:0;letter-spacing:-.025em;line-height:1.1}
+.sub{margin:8px 0 0;color:var(--muted);font-size:15px;max-width:62ch}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+.theme{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.theme button,.seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.theme button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--text);color:var(--card)}
+.filters{max-width:1280px;margin:0 auto;padding:14px 24px 22px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--text)}
+.chip[aria-pressed=true]{background:var(--text);color:var(--card);border-color:var(--text)}
+
+/* ---------- Grade e cards ---------- */
+main{max-width:1280px;margin:0 auto;padding:0 24px 72px;display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ref{display:inline-block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.card h2{font-size:19px;margin:2px 0 0;letter-spacing:-.015em}
+.idx{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);padding-top:4px}
+.stage{position:relative;min-height:230px;border-radius:12px;background-color:var(--stage);background-image:radial-gradient(var(--stage-dot) 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px;overflow:hidden}
+.stage:has(.c4){padding:0;justify-content:flex-start}
+.stage:has(.c3){min-height:340px}
+.ctrl{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--page)}
+.seg button{padding:5px 10px;font-size:12.5px}
+.restore{display:inline-flex;gap:6px;align-items:center;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:6px 8px;border-radius:8px}
+.restore .ico{width:15px;height:15px}
+.restore:hover{color:var(--text);background:var(--stage)}
+.why{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.why strong{color:var(--text)}
+.status{margin:0;min-height:18px;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* ===== 01 · Callout Notion ===== */
+.c1{display:flex;gap:14px;align-items:flex-start;background:var(--st);border-radius:14px;padding:20px 20px 20px 22px;width:100%;max-width:460px;color:var(--text)}
+.c1-emo{font-size:24px;line-height:1.2;flex:none}
+.c1-body{flex:1;min-width:0}
+.c1-t{margin:0 0 4px;font-size:16px;font-weight:650}
+.c1-d{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.c1-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.c1-link{border:0;background:none;padding:0;font-size:14px;font-weight:650;color:var(--sc);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;display:inline-flex;gap:4px;align-items:center}
+.c1-link:hover{text-decoration-color:currentColor}
+.c1-link.mu{color:var(--muted);font-weight:500}
+.c1-panel{margin-top:12px}
+
+/* ===== 02 · Barra técnica (Carbon / Primer) ===== */
+.c2{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ss);border-radius:4px;padding:14px 16px 16px;color:var(--text)}
+.c2-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c2-k{font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--sc);display:inline-flex;gap:6px;align-items:center}
+.c2-ts{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.c2-t{font-weight:600;font-size:15px;margin:12px 0 2px}
+.c2-d{font-size:14px;color:var(--muted);margin:0 0 10px}
+.c2-code{display:block;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--stage);padding:6px 8px;border-radius:3px;margin-bottom:12px;color:var(--text)}
+.c2-act{display:flex;gap:8px;flex-wrap:wrap}
+.c2 .btn-sm{border-radius:4px}
+
+/* ===== 03 · Pilha de toasts (Sonner) ===== */
+.c3{width:100%;display:flex;flex-direction:column;gap:14px;align-items:center}
+.c3-list{position:relative;width:100%;height:236px}
+.c3-t{position:absolute;left:0;right:0;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;box-shadow:0 14px 28px -12px rgba(0,0,0,.4);transform-origin:bottom center;transform:translateY(calc(var(--i,0) * -9px)) scale(calc(1 - var(--i,0) * .045));transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:clamp(0,calc(1 - var(--i,0) * .28),1);z-index:calc(20 - var(--i,0))}
+.c3-list:hover .c3-t,.c3-list:focus-within .c3-t{transform:translateY(calc(var(--i,0) * -80px)) scale(1);opacity:1}
+.c3-t.out{opacity:0!important;transform:translateY(14px)!important}
+.c3-t.new{animation:c3in .3s ease}
+@keyframes c3in{from{opacity:0}}
+.c3-t .ico{margin-top:2px}
+.c3-tx{min-width:0}
+.c3-tx strong{display:block;font-size:14px;font-weight:650}
+.c3-tx span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.c3-act{margin-top:6px;border:0;background:none;color:var(--sc);font-weight:700;font-size:13px;padding:0}
+.c3-fire{border:0;background:var(--text);color:var(--card);border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px}
+
+/* ===== 04 · Banner de sistema (Material 3) ===== */
+.c4{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px;background:var(--st);color:var(--text);border-bottom:1px solid var(--line)}
+.c4 .ico{color:var(--sc)}
+.c4-msg{margin:0;flex:1;font-size:14.5px;line-height:1.45}
+.c4-btn{border:0;background:transparent;color:var(--sc);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.c4-btn:hover{background:var(--line)}
+.c4-page{padding:20px 18px;display:grid;gap:10px;width:100%}
+.c4-page i{display:block;height:10px;border-radius:6px;background:var(--line);width:92%}
+.c4-page i:nth-child(2){width:64%}
+.c4-page i:nth-child(3){width:78%}
+.c4-page i:nth-child(4){width:46%}
+@media (max-width:560px){.c4{flex-wrap:wrap}.c4-msg{flex-basis:calc(100% - 44px)}.c4-acts{margin-left:auto}}
+
+/* ===== 05 · Cartão flutuante (Linear / Stripe) ===== */
+.c5-bg{width:100%;min-height:200px;display:grid;place-items:center;padding:16px;border-radius:12px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-color:transparent}
+.c5{width:100%;max-width:360px;background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line);box-shadow:0 1px 1px rgba(0,0,0,.04),0 8px 16px -6px rgba(0,0,0,.14),0 28px 56px -14px rgba(0,0,0,.28);color:var(--text)}
+.c5-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.c5-chip{width:32px;height:32px;border-radius:9px;background:var(--st);display:grid;place-items:center}
+.c5-t{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.c5-d{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.c5-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.c5-time{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.c5-acts{display:flex;gap:6px}
+.c5-ghost{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px}
+.c5-ghost:hover{color:var(--text);background:var(--stage)}
+.c5-pri{border:0;background:var(--text);color:var(--card);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+
+/* ===== 06 · Linha de formulário (autoral) ===== */
+.c6{width:100%;max-width:370px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(0,0,0,.05);color:var(--text)}
+.c6-title{margin:0;font-size:15px;font-weight:650}
+.c6-lbl{font-size:13px;font-weight:600;margin-top:4px}
+.c6-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.c6-in{width:100%;font:inherit;font-size:14px;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--page);color:var(--text)}
+.c6-field.s-warn .c6-in,.c6-field.s-error .c6-in{border-color:var(--sc);box-shadow:0 0 0 1px var(--sc)}
+.c6-field.s-success .c6-in{border-color:var(--sc)}
+.c6-hint{margin:0;display:flex;gap:6px;align-items:center;font-size:13px;min-width:0;white-space:nowrap}
+.c6-hint .ico{color:var(--sc)}
+.c6-hint .tx{overflow:hidden;text-overflow:ellipsis;color:var(--muted);min-width:0}
+.c6-hint button{background:none;border:0;color:var(--sc);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;flex:none;font-size:13px}
+.c6-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.c6-cancel{border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px}
+.c6-send{border:0;background:var(--text);color:var(--card);font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px}
+
+/* ===== 07 · Diagnóstico expansível (shadcn-like) ===== */
+.c7{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text)}
+.c7-sum{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.c7-t{margin:0;font-weight:650;font-size:15px}
+.c7-d{margin:2px 0 0;color:var(--muted);font-size:14px}
+.c7-tog{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--page);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600;color:var(--text)}
+.c7-panel{margin-top:12px;display:grid;gap:12px}
+.c7-code{background:var(--stage);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.c7-code pre.log{border:0;border-radius:0;background:transparent}
+.c7-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line);font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.c7-copy{display:inline-flex;gap:5px;align-items:center;border:0;background:none;color:var(--text);font:600 12px system-ui,sans-serif;padding:4px 6px;border-radius:6px}
+.c7-copy:hover{background:var(--line)}
+.c7-acts{display:flex;gap:8px;justify-content:flex-end}
+
+/* ===== 08 · Contagem reversível com pausa ===== */
+.c8{position:relative;width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 0;overflow:hidden;box-shadow:0 12px 30px -16px rgba(0,0,0,.4);color:var(--text)}
+.c8-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:start}
+.c8-t{margin:0;font-weight:650;font-size:15px}
+.c8-d{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.c8-foot{display:flex;align-items:center;gap:12px;padding:12px 0 16px;flex-wrap:wrap}
+.c8-hint{font-size:12.5px;color:var(--muted)}
+.c8-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line)}
+.c8-bar{display:block;height:100%;background:var(--sc);transform-origin:left center;animation:c8s 7s linear forwards}
+.c8.paused .c8-bar,.c8:hover .c8-bar,.c8:focus-within .c8-bar{animation-play-state:paused}
+@keyframes c8s{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ===== 09 · Pop brutal ===== */
+.c9{--sc:#0a0a0a;--bgc:#93c5fd;width:100%;max-width:400px;background:var(--bgc);color:#0a0a0a;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;padding:18px;transition:transform .15s,box-shadow .15s}
+.c9.s-info{--bgc:#93c5fd}.c9.s-success{--bgc:#4ade80}.c9.s-warn{--bgc:#facc15}.c9.s-error{--bgc:#f87171}
+.c9:hover{transform:rotate(-1deg)}
+[data-theme=dark] .c9{border-color:#f5f5f0;box-shadow:8px 8px 0 #f5f5f0}
+.c9-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c9-ic{width:46px;height:46px;background:#0a0a0a;color:#fff;display:grid;place-items:center}
+.c9-ic .ico{color:#fff;width:26px;height:26px}
+.c9-tag{background:#0a0a0a;color:#fff;font:900 13px/1 "Arial Black",system-ui,sans-serif;text-transform:uppercase;padding:7px 9px;letter-spacing:.04em}
+.c9-t{font:900 28px/1 "Arial Black","Helvetica Neue",system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:16px 0 8px}
+.c9-d{font:600 15px/1.45 system-ui,sans-serif;margin:0 0 16px}
+.c9-acts{display:flex;gap:12px;flex-wrap:wrap}
+.c9-b{border:3px solid #0a0a0a;background:#fff;color:#0a0a0a;font:800 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px;box-shadow:4px 4px 0 #0a0a0a;border-radius:0}
+.c9-b:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0a0a0a}
+.c9-b.alt{background:transparent}
+.c9-b:focus-visible{outline:3px solid #0a0a0a;outline-offset:4px;border-radius:0}
+
+/* ===== 10 · Contraste máximo (WCAG AAA) ===== */
+.c10{--hc-bg:#000;--hc-fg:#fff;--hc-acc:#7dd3fc;--sc:var(--hc-acc);width:100%;max-width:440px;background:var(--hc-bg);color:var(--hc-fg);border:3px solid var(--hc-fg);padding:18px 20px;border-radius:4px}
+.c10.s-info{--hc-acc:#7dd3fc}.c10.s-success{--hc-acc:#86efac}.c10.s-warn{--hc-acc:#fde047}.c10.s-error{--hc-acc:#fca5a5}
+[data-theme=dark] .c10{--hc-bg:#fff;--hc-fg:#000}
+[data-theme=dark] .c10.s-info{--hc-acc:#075985}
+[data-theme=dark] .c10.s-success{--hc-acc:#14532d}
+[data-theme=dark] .c10.s-warn{--hc-acc:#713f12}
+[data-theme=dark] .c10.s-error{--hc-acc:#991b1b}
+.c10-h{display:flex;align-items:center;gap:10px;color:var(--hc-acc)}
+.c10-lb{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:14px}
+.c10-code{margin-left:auto;font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--hc-fg)}
+.c10-t{font-size:21px;font-weight:700;margin:14px 0 6px;color:var(--hc-fg);line-height:1.3}
+.c10-d{font-size:16px;line-height:1.6;margin:0 0 16px;color:var(--hc-fg)}
+.c10-acts{display:flex;gap:10px;flex-wrap:wrap}
+.c10-b{font:700 16px system-ui,sans-serif;padding:9px 16px;border:3px solid var(--hc-fg);background:var(--hc-fg);color:var(--hc-bg);border-radius:0}
+.c10-b.ghost{background:transparent;color:var(--hc-fg)}
+.c10 :focus-visible{outline:4px solid var(--hc-acc);outline-offset:3px;border-radius:0}
+
+/* ===== 11 · Nota editorial ===== */
+.c11{--pp:#faf8f3;--ink11:#1f1b16;--mu11:#6b645a;width:100%;max-width:460px;background:var(--pp);color:var(--ink11);padding:22px 24px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 1px 0 rgba(0,0,0,.04)}
+[data-theme=dark] .c11{--pp:#1f1d1a;--ink11:#efe9dd;--mu11:#a59d8f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.c11-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.c11-badge{width:34px;height:34px;border-radius:50%;background:var(--st);display:grid;place-items:center;flex:none}
+.c11-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu11);font-weight:600}
+.c11-t{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:500;font-size:26px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.c11-d{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:16px;line-height:1.6;color:var(--mu11);margin:0 0 16px}
+.c11-f{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid color-mix(in srgb,var(--ink11) 16%,transparent);padding-top:12px;flex-wrap:wrap}
+.c11-lk{background:none;border:0;padding:0;color:var(--ink11);font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.c11-lk.mu{color:var(--mu11);font-weight:500}
+
+/* ===== 12 · Confirmação de ação dupla ===== */
+.c12{width:100%;max-width:520px;background:var(--st);border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:14px;color:var(--text)}
+.c12-main{display:flex;gap:12px;align-items:flex-start}
+.c12-main .ico{margin-top:1px}
+.c12-t{margin:0;font-weight:650;font-size:15px}
+.c12-d{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.c12-acts{display:flex;gap:8px;justify-content:flex-end}
+.c12-done{display:none;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.c12.is-done .c12-main,.c12.is-done .c12-acts{display:none}
+.c12.is-done .c12-done{display:flex;animation:c12in .35s ease}
+@keyframes c12in{from{opacity:0;transform:translateY(4px)}}
+.c12-ok{width:26px;height:26px;border-radius:50%;background:var(--sc);display:grid;place-items:center;flex:none}
+.c12-ok .ico{color:var(--card);width:14px;height:14px}
+.c12-undo{margin-left:auto;background:none;border:0;color:var(--sc);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:4px}
+
+/* ===== 13 · Pílula viva (Apple-like) ===== */
+.c13{--sc:#7dd3fc;display:inline-flex;flex-direction:column;background:#0b0b0d;color:#f4f4f5;border-radius:999px;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 30px -12px rgba(0,0,0,.55);max-width:100%;transition:border-radius .3s}
+.c13.s-info{--sc:#93c5fd}.c13.s-success{--sc:#86efac}.c13.s-warn{--sc:#fcd34d}.c13.s-error{--sc:#fca5a5}
+.c13[data-open=true]{width:100%;max-width:340px;border-radius:24px}
+.c13 :focus-visible{outline-color:#93c5fd}
+.c13-c{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 12px;border:0;background:none;color:#f4f4f5;font-size:14px;font-weight:600;border-radius:999px}
+.c13-txt{white-space:nowrap}
+.s-info .c13-c .ico{animation:c13p 1.2s ease-in-out infinite}
+@keyframes c13p{50%{opacity:.35}}
+.c13-f{padding:16px;display:grid;gap:14px;animation:c13in .25s ease}
+@keyframes c13in{from{opacity:0;transform:scale(.96)}}
+.c13-fh{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.c13-t{margin:0;font-weight:650;font-size:15px}
+.c13-d{margin:2px 0 0;font-size:13.5px;color:#b4b4bb}
+.c13-fa{display:flex;gap:8px;flex-wrap:wrap}
+.c13-b{border:0;background:#f4f4f5;color:#0b0b0d;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+.c13-g{border:1px solid rgba(255,255,255,.22);background:none;color:#e4e4e7;font-size:13px;padding:6px 11px;border-radius:999px}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:640px){
+  .top{padding:22px 16px 6px}
+  .filters{padding:10px 16px 16px}
+  main{grid-template-columns:1fr;padding:0 12px 48px;gap:16px}
+  .card{padding:12px}
+  .stage{padding:14px}
+  .stage:has(.c4){padding:0}
+  .c9-t{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- Sprite de ícones (SVG inline) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.5"/><path d="M12 11v6" stroke-width="2.2"/><path d="M12 7.6v.2" stroke-width="2.8"/>
+    </symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.5"/><path d="M8 12.4l2.7 2.7L16 9.6" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5" stroke-width="2.2"/><path d="M12 17.2v.2" stroke-width="2.8"/>
+    </symbol>
+    <symbol id="i-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <!-- Formas exclusivas do contraste máximo: quadrado, losango-triângulo e octógono -->
+    <symbol id="h-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"/><path d="M12 10.5v6.5"/><path d="M12 6.8v.4" stroke-width="3"/></symbol>
+    <symbol id="h-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"/><path d="M7.5 12.5l3 3 6-6.5"/></symbol>
+    <symbol id="h-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"><path d="M12 2.8L22.2 20.5H1.8z"/><path d="M12 9.5v5.5" stroke-linecap="square"/><path d="M12 17.6v.4" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="h-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"><path d="M8 2.5h8l5.5 5.5v8L16 21.5H8L2.5 16V8z"/><path d="M9 9l6 6M15 9l-6 6" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div>
+    <p class="eyebrow">Galeria exploratória · Alertas &amp; Notificações</p>
+    <h1>13 jeitos de dizer “atenção”</h1>
+    <p class="sub">Informação, sucesso, atenção e erro em linguagens visuais autorais. Troque a severidade, dispense, expanda, pause ou navegue com Tab em cada exemplo.</p>
+  </div>
+  <div class="tools">
+    <span class="count" id="count" aria-live="polite">13 designs</span>
+    <div class="theme" role="group" aria-label="Tema">
+      <button type="button" data-theme-set="light" aria-pressed="false">Claro</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Escuro</button>
+    </div>
+  </div>
+</header>
+
+<nav class="filters" aria-label="Filtrar designs por categoria">
+  <button type="button" class="chip" data-filter="all" aria-pressed="true">Todos</button>
+  <button type="button" class="chip" data-filter="calmo" aria-pressed="false">Calmos</button>
+  <button type="button" class="chip" data-filter="tecnico" aria-pressed="false">Técnicos</button>
+  <button type="button" class="chip" data-filter="interativo" aria-pressed="false">Interativos</button>
+  <button type="button" class="chip" data-filter="expressivo" aria-pressed="false">Expressivos</button>
+  <button type="button" class="chip" data-filter="layout" aria-pressed="false">Layout</button>
+  <button type="button" class="chip" data-filter="acessivel" aria-pressed="false">Acessíveis</button>
+</nav>
+
+<main id="grid"></main>
+
+<script>
+/* ============ Dados compartilhados ============ */
+const SEVS = ['info','success','warn','error'];
+const M = {
+  info:    {l:'Informação', t:'Nova versão disponível', d:'A v2.4 traz exportação em lote e atalhos de teclado.', a:'Ver novidades', ref:'v2.4.0'},
+  success: {l:'Sucesso',    t:'Alterações salvas',      d:'Seu projeto foi sincronizado com a nuvem agora mesmo.', a:'Desfazer', ref:'OK 201'},
+  warn:    {l:'Atenção',    t:'Armazenamento em 90%',   d:'Libere espaço ou faça upgrade antes de sexta-feira.', a:'Revisar', ref:'WARN 507'},
+  error:   {l:'Erro',       t:'Falha ao publicar',      d:'O servidor respondeu com erro 503. Nenhum dado foi perdido.', a:'Tentar novamente', ref:'ERR 503'}
+};
+const EMO = {info:'💡', success:'✅', warn:'⚠️', error:'🛑'};
+const SEVI = {info:'i-info', success:'i-ok', warn:'i-warn', error:'i-err'};
+const HCI  = {info:'h-info', success:'h-ok', warn:'h-warn', error:'h-err'};
+const Q12  = {info:'Ativar atualizações automáticas?', success:'Excluir o rascunho anterior?', warn:'Limitar uploads a 500 MB?', error:'Cobrar o cartão novamente?'};
+const F6   = {
+  info:    {h:'Enviaremos um convite por e-mail.'},
+  success: {h:'Convite enviado com sucesso.'},
+  warn:    {h:'Domínio externo: exige aprovação.', a:'Revisar'},
+  error:   {h:'Falha no envio.', a:'Tentar de novo'}
+};
+
+const ic  = (s, cls='') => `<svg class="ico ${cls}" aria-hidden="true" focusable="false"><use href="#${SEVI[s]}"/></svg>`;
+const hic = s => `<svg class="ico lg" aria-hidden="true" focusable="false"><use href="#${HCI[s]}"/></svg>`;
+const sv  = (id, cls='ico sm') => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
+const X   = sv('i-x');
+const LOG = s => [
+  '10:42:03  POST /api/publish  → iniciado',
+  `10:42:0${s==='success'?'7':'8'}  resposta ${M[s].ref}`,
+  `10:42:08  ${s==='error' ? 'retry agendado em 30s' : 'nenhuma ação pendente'}`
+].join('\n');
+
+/* ============ Designs ============
+   render(sev) -> HTML do exemplo
+   bind(stage, ctx) -> interações; retorna função de limpeza  */
+const DESIGNS = [
+/* 01 · Callout estilo Notion */
+{ id:'d1', name:'Callout Documento', ref:'Inspirado em · Notion Callout', cat:'calmo',
+  why:'Wikis e páginas de documentação, onde o aviso informa sem interromper a leitura.',
+  render: s => { const m = M[s]; return `
+    <div class="c1 s-${s}">
+      <div class="c1-emo" aria-hidden="true">${EMO[s]}</div>
+      <div class="c1-body" data-exp-root>
+        <p class="c1-t">${m.t}</p>
+        <p class="c1-d">${m.d}</p>
+        <div class="c1-row">
+          <button type="button" class="c1-link" data-act>${m.a}</button>
+          <button type="button" class="c1-link mu" data-toggle aria-expanded="false">Ver detalhes ${sv('i-chev','ico sm chev')}</button>
+        </div>
+        <div class="c1-panel" data-exp-panel hidden><pre class="log">${LOG(s)}</pre></div>
+      </div>
+      <button type="button" class="x" data-dismiss aria-label="Dispensar callout">${X}</button>
+    </div>`; } },
+
+/* 02 · Barra técnica */
+{ id:'d2', name:'Barra Técnica', ref:'Estilo · IBM Carbon / GitHub Primer', cat:'tecnico',
+  why:'Consoles e painéis de operação, com densidade alta e leitura técnica rápida.',
+  render: s => { const m = M[s]; return `
+    <div class="c2 s-${s}">
+      <div class="c2-h">
+        <span class="c2-k">${ic(s,'sm')}${m.l}</span>
+        <span class="c2-ts">10:42:08 UTC</span>
+      </div>
+      <p class="c2-t">${m.t}</p>
+      <p class="c2-d">${m.d}</p>
+      <code class="c2-code">req_id=7f3a9c · ${m.ref}</code>
+      <div class="c2-act">
+        <button type="button" class="btn-sm primary" data-act>${m.a}</button>
+        <button type="button" class="btn-sm" data-dismiss>Dispensar</button>
+      </div>
+    </div>`; } },
+
+/* 03 · Toasts empilháveis (Sonner-like) */
+{ id:'d3', name:'Pilha de Toasts', ref:'Inspirado em · Sonner', cat:'interativo',
+  why:'Feedback de ações rápidas (salvar, enviar, copiar) sem sair da tela atual.',
+  render: s => `
+    <div class="c3">
+      <div class="c3-list" data-list aria-live="polite"></div>
+      <button type="button" class="c3-fire" data-fire>Disparar ${M[s].l.toLowerCase()}</button>
+    </div>`,
+  bind(stage, ctx) {
+    const list = stage.querySelector('[data-list]');
+    const live = () => [...list.querySelectorAll('.c3-t:not(.out)')];
+    const reindex = () => live().forEach((el, i) => el.style.setProperty('--i', i));
+    const remove = el => {
+      if (!el || el.classList.contains('out')) return;
+      el.classList.add('out'); reindex();
+      setTimeout(() => { el.remove(); reindex(); }, 320);
+    };
+    const add = s => {
+      const m = M[s];
+      const el = document.createElement('div');
+      el.className = `c3-t s-${s} new`;
+      el.innerHTML = `${ic(s)}
+        <div class="c3-tx"><strong>${m.t}</strong><span>${m.d}</span>
+          <button type="button" class="c3-act" data-tact>${m.a}</button></div>
+        <button type="button" class="x" data-tclose aria-label="Fechar notificação">${X}</button>`;
+      list.prepend(el);
+      const items = live();
+      if (items.length > 4) remove(items[items.length - 1]);
+      reindex();
+    };
+    const h = e => {
+      const cl = e.target.closest('[data-tclose]');
+      if (cl) return remove(cl.closest('.c3-t'));
+      if (e.target.closest('[data-fire]')) return add(ctx.sev());
+      const t = e.target.closest('[data-tact]');
+      if (t) ctx.flash(`Ação “${t.textContent.trim()}” acionada`);
+    };
+    stage.addEventListener('click', h);
+    add(ctx.sev());
+    return () => stage.removeEventListener('click', h);
+  } },
+
+/* 04 · Banner de topo (Material 3) */
+{ id:'d4', name:'Banner de Sistema', ref:'Estilo · Material Design 3', cat:'layout',
+  why:'Avisos globais como manutenção ou modo offline, fixados no topo da aplicação.',
+  render: s => { const m = M[s]; return `
+    <div class="c4 s-${s}" role="status">
+      ${ic(s)}
+      <p class="c4-msg"><strong>${m.t}.</strong> ${m.d}</p>
+      <div class="c4-acts" style="display:flex;align-items:center;gap:4px">
+        <button type="button" class="c4-btn" data-act>${m.a}</button>
+        <button type="button" class="x" data-dismiss aria-label="Fechar banner">${X}</button>
+      </div>
+    </div>
+    <div class="c4-page"><i></i><i></i><i></i><i></i></div>`; } },
+
+/* 05 · Cartão flutuante minimalista (Linear / Stripe) */
+{ id:'d5', name:'Cartão Flutuante', ref:'Inspirado em · Linear / Stripe', cat:'calmo',
+  why:'Confirmações sutis dentro de apps de produtividade, flutuando sobre o trabalho.',
+  render: s => { const m = M[s]; return `
+    <div class="c5-bg">
+      <div class="c5 s-${s}">
+        <div class="c5-top">
+          <span class="c5-chip">${ic(s)}</span>
+          <div><p class="c5-t">${m.t}</p><p class="c5-d">${m.d}</p></div>
+          <button type="button" class="x" data-dismiss aria-label="Fechar">${X}</button>
+        </div>
+        <div class="c5-foot">
+          <span class="c5-time">agora · ${m.ref}</span>
+          <div class="c5-acts">
+            <button type="button" class="c5-ghost" data-dismiss>Mais tarde</button>
+            <button type="button" class="c5-pri" data-act>${m.a}</button>
+          </div>
+        </div>
+      </div>
+    </div>`; } },
+
+/* 06 · Linha única dentro de formulário (autoral) */
+{ id:'d6', name:'Linha de Formulário', ref:'Design autoral', cat:'layout tecnico',
+  why:'Validação de formulários e modais, exibida exatamente onde o usuário precisa agir.',
+  render: s => { const f = F6[s]; const id = 'c6-' + s; return `
+    <div class="c6">
+      <p class="c6-title">Convidar membro</p>
+      <label class="c6-lbl" for="${id}">E-mail do convidado</label>
+      <div class="c6-field s-${s}">
+        <input id="${id}" class="c6-in" type="email" value="ana@acme.co" aria-invalid="${s==='error'}" aria-describedby="${id}-msg">
+        <p class="c6-hint" id="${id}-msg" role="status">${ic(s,'sm')}<span class="tx">${f.h}</span>${f.a ? `<button type="button" data-act>${f.a}</button>` : ''}</p>
+      </div>
+      <div class="c6-foot">
+        <button type="button" class="c6-cancel" data-act>Cancelar</button>
+        <button type="button" class="c6-send" data-act>Enviar convite</button>
+      </div>
+    </div>`; } },
+
+/* 07 · Alerta expansível com log (shadcn-like) */
+{ id:'d7', name:'Diagnóstico Expansível', ref:'Inspirado em · shadcn/ui Alert', cat:'tecnico interativo',
+  why:'Falhas de integração em que desenvolvedores precisam do log, sem poluir a interface.',
+  render: s => { const m = M[s]; return `
+    <div class="c7 s-${s}" data-exp-root>
+      <div class="c7-sum">
+        <span class="c7-ic">${ic(s)}</span>
+        <div><p class="c7-t">${m.t}</p><p class="c7-d">${m.d}</p></div>
+        <button type="button" class="c7-tog" data-toggle aria-expanded="false"><span>Detalhes</span>${sv('i-chev','ico sm chev')}</button>
+      </div>
+      <div class="c7-panel" data-exp-panel hidden>
+        <div class="c7-code">
+          <div class="c7-bar"><span>log · ${m.ref}</span><button type="button" class="c7-copy" data-copy>${sv('i-copy')} Copiar</button></div>
+          <pre class="log">${LOG(s)}</pre>
+        </div>
+        <div class="c7-acts">
+          <button type="button" class="btn-sm primary" data-act>${m.a}</button>
+          <button type="button" class="btn-sm" data-dismiss>Dispensar</button>
+        </div>
+      </div>
+    </div>`; } },
+
+/* 08 · Auto-dismiss com barra e pausa (hover / botão) */
+{ id:'d8', name:'Contagem Reversível', ref:'Design autoral · pausa no hover', cat:'interativo',
+  why:'Ações reversíveis e temporárias, como excluir um item com a opção de desfazer.',
+  render: s => { const m = M[s]; return `
+    <div class="c8 s-${s}" role="status">
+      <div class="c8-row">
+        ${ic(s)}
+        <div><p class="c8-t">${m.t}</p><p class="c8-d">${m.d}</p></div>
+        <button type="button" class="x" data-pause aria-pressed="false" aria-label="Pausar contagem">${sv('i-pause')}</button>
+        <button type="button" class="x" data-dismiss aria-label="Fechar">${X}</button>
+      </div>
+      <div class="c8-foot">
+        <button type="button" class="btn-sm primary" data-act>${m.a}</button>
+        <span class="c8-hint">Some em 7 s · pausa ao passar o cursor</span>
+      </div>
+      <div class="c8-track"><i class="c8-bar"></i></div>
+    </div>`; },
+  bind(stage, ctx) {
+    const root = stage.querySelector('.c8');
+    const pb = stage.querySelector('[data-pause]');
+    const onEnd = e => { if (e.animationName === 'c8s') ctx.dismiss(); };
+    const onPause = () => {
+      const p = root.classList.toggle('paused');
+      pb.setAttribute('aria-pressed', String(p));
+      pb.setAttribute('aria-label', p ? 'Retomar contagem' : 'Pausar contagem');
+      pb.innerHTML = p ? sv('i-play') : sv('i-pause');
+      ctx.flash(p ? 'Contagem pausada' : 'Contagem retomada');
+    };
+    root.addEventListener('animationend', onEnd);
+    pb.addEventListener('click', onPause);
+    return () => { root.removeEventListener('animationend', onEnd); pb.removeEventListener('click', onPause); };
+  } },
+
+/* 09 · Neo-brutalista */
+{ id:'d9', name:'Pop Brutal', ref:'Design autoral · neo-brutalista', cat:'expressivo',
+  why:'Campanhas, onboarding e produtos com personalidade forte e tom irreverente.',
+  render: s => { const m = M[s]; return `
+    <div class="c9 s-${s}">
+      <div class="c9-top">
+        <span class="c9-ic">${ic(s)}</span>
+        <span class="c9-tag">${m.l}!</span>
+      </div>
+      <p class="c9-t">${m.t}</p>
+      <p class="c9-d">${m.d}</p>
+      <div class="c9-acts">
+        <button type="button" class="c9-b" data-act>${m.a} →</button>
+        <button type="button" class="c9-b alt" data-dismiss>Fechar</button>
+      </div>
+    </div>`; } },
+
+/* 10 · Contraste máximo WCAG AAA */
+{ id:'d10', name:'Contraste Máximo', ref:'Estilo · WCAG AAA', cat:'acessivel',
+  why:'Sistemas críticos (saúde, governo, bancos), onde a leitura precisa ser inequívoca.',
+  render: s => { const m = M[s]; return `
+    <div class="c10 s-${s}" role="status">
+      <div class="c10-h">${hic(s)}<span class="c10-lb">${m.l}</span><span class="c10-code">${m.ref}</span></div>
+      <p class="c10-t">${m.t}</p>
+      <p class="c10-d">${m.d}</p>
+      <div class="c10-acts">
+        <button type="button" class="c10-b" data-act>${m.a}</button>
+        <button type="button" class="c10-b ghost" data-dismiss>Ignorar</button>
+      </div>
+    </div>`; } },
+
+/* 11 · Nota editorial */
+{ id:'d11', name:'Nota Editorial', ref:'Design autoral · editorial', cat:'calmo expressivo',
+  why:'Jornalismo, newsletters e publicações, onde o alerta é uma nota e não um grito.',
+  render: s => { const m = M[s]; return `
+    <article class="c11 s-${s}">
+      <header class="c11-h">
+        <span class="c11-badge">${ic(s)}</span>
+        <span class="c11-k">${m.l} · Nota do editor</span>
+      </header>
+      <h3 class="c11-t">${m.t}.</h3>
+      <p class="c11-d">${m.d}</p>
+      <footer class="c11-f">
+        <button type="button" class="c11-lk" data-act>${m.a} <span aria-hidden="true">→</span></button>
+        <button type="button" class="c11-lk mu" data-dismiss>Fechar nota</button>
+      </footer>
+    </article>`; } },
+
+/* 12 · Banner com ação dupla e confirmação imediata */
+{ id:'d12', name:'Confirmação Dupla', ref:'Inspirado em · HeroUI Alert', cat:'interativo',
+  why:'Decisões que exigem consentimento explícito, como mudanças de plano ou exclusões.',
+  render: s => { const m = M[s]; return `
+    <div class="c12 s-${s}">
+      <div class="c12-main">
+        ${ic(s)}
+        <div><p class="c12-t">${Q12[s]}</p><p class="c12-d">${m.d}</p></div>
+      </div>
+      <div class="c12-acts">
+        <button type="button" class="btn-sm primary" data-confirm>Confirmar</button>
+        <button type="button" class="btn-sm" data-dismiss>Ignorar</button>
+      </div>
+      <div class="c12-done" role="status">
+        <span class="c12-ok">${sv('i-check')}</span>
+        <span>Confirmado. Aplicado agora.</span>
+        <button type="button" class="c12-undo" data-undo>Desfazer</button>
+      </div>
+    </div>`; },
+  bind(stage, ctx) {
+    const h = e => {
+      const root = stage.querySelector('.c12');
+      if (!root) return;
+      if (e.target.closest('[data-confirm]')) { root.classList.add('is-done'); ctx.flash('Ação confirmada imediatamente'); }
+      else if (e.target.closest('[data-undo]')) { root.classList.remove('is-done'); ctx.flash('Ação desfeita'); }
+    };
+    stage.addEventListener('click', h);
+    return () => stage.removeEventListener('click', h);
+  } },
+
+/* 13 · Pílula viva (Apple HIG-like) */
+{ id:'d13', name:'Pílula Viva', ref:'Inspirado em · Apple HIG', cat:'interativo expressivo',
+  why:'Status em tempo real de uploads, sincronização e gravações, sem ocupar espaço fixo.',
+  render: s => { const m = M[s];
+    const pill = {info:'Sincronizando…', success:'Salvo', warn:'Cota em 90%', error:'Falha no envio'}[s];
+    return `
+    <div class="c13 s-${s}" data-open="false">
+      <button type="button" class="c13-c" data-pill-tog aria-expanded="false">
+        ${ic(s,'sm')}<span class="c13-txt">${pill}</span>
+      </button>
+      <div class="c13-f" hidden>
+        <div class="c13-fh">
+          ${ic(s)}
+          <div><p class="c13-t">${m.t}</p><p class="c13-d">${m.d}</p></div>
+        </div>
+        <div class="c13-fa">
+          <button type="button" class="c13-b" data-act>${m.a}</button>
+          <button type="button" class="c13-g" data-collapse>Recolher</button>
+          <button type="button" class="c13-g" data-dismiss>Dispensar</button>
+        </div>
+      </div>
+    </div>`; },
+  bind(stage, ctx) {
+    const root = stage.querySelector('.c13');
+    const comp = root.querySelector('.c13-c');
+    const full = root.querySelector('.c13-f');
+    const set = (open, focus) => {
+      comp.hidden = open; full.hidden = !open;
+      comp.setAttribute('aria-expanded', String(open));
+      root.dataset.open = String(open);
+      if (!open && focus) comp.focus();
+    };
+    const h = e => {
+      if (e.target.closest('[data-pill-tog]')) set(true, false);
+      else if (e.target.closest('[data-collapse]')) set(false, true);
+    };
+    const k = e => { if (e.key === 'Escape' && root.dataset.open === 'true') set(false, true); };
+    stage.addEventListener('click', h);
+    root.addEventListener('keydown', k);
+    return () => { stage.removeEventListener('click', h); root.removeEventListener('keydown', k); };
+  } }
+];
+
+/* ============ Motor da galeria ============ */
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+
+function flash(card, msg){
+  const p = card.querySelector('[data-status]');
+  p.textContent = msg;
+  clearTimeout(p._t);
+  p._t = setTimeout(() => { p.textContent = ''; }, 2800);
+}
+
+function renderStage(card){
+  const st = card._st;
+  if (st.cleanup) st.cleanup();
+  st.cleanup = null;
+  card.classList.remove('is-gone');
+  const stage = card.querySelector('[data-stage]');
+  stage.innerHTML = card._d.render(st.sev);
+  const ctx = {
+    sev: () => st.sev,
+    flash: msg => flash(card, msg),
+    dismiss: () => dismiss(card)
+  };
+  if (card._d.bind) st.cleanup = card._d.bind(stage, ctx) || null;
+  card.querySelectorAll('[data-sev]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sev === st.sev)));
+}
+
+function dismiss(card){
+  const st = card._st;
+  if (st.cleanup) st.cleanup();
+  st.cleanup = null;
+  card.classList.add('is-gone');
+  card.querySelector('[data-stage]').innerHTML =
+    `<div class="gone"><span>Alerta dispensado.</span><button type="button" class="btn-sm" data-restore>Restaurar exemplo</button></div>`;
+  flash(card, 'Alerta dispensado');
+}
+
+function buildCard(d, i){
+  const art = document.createElement('article');
+  art.className = 'card';
+  art.dataset.cat = d.cat;
+  art.dataset.id = d.id;
+  art.innerHTML = `
+    <header class="card-h">
+      <div><span class="ref">${d.ref}</span><h2>${d.name}</h2></div>
+      <span class="idx">${String(i + 1).padStart(2, '0')}</span>
+    </header>
+    <div class="stage" data-stage></div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Severidade do exemplo">
+        ${SEVS.map(s => `<button type="button" data-sev="${s}" aria-pressed="false">${M[s].l}</button>`).join('')}
+      </div>
+      <button type="button" class="restore" data-restore>${sv('i-restore')} Restaurar</button>
+    </div>
+    <p class="why"><strong>Brilha em:</strong> ${d.why}</p>
+    <p class="status" data-status aria-live="polite"></p>`;
+  art._d = d;
+  art._st = { sev: SEVS[i % SEVS.length], cleanup: null };
+  return art;
+}
+
+DESIGNS.forEach((d, i) => grid.appendChild(buildCard(d, i)));
+const cards = [...grid.querySelectorAll('.card')];
+cards.forEach(renderStage);
+
+/* Delegação de eventos genéricos */
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const t = e.target;
+  let el;
+  if ((el = t.closest('[data-sev]'))) { card._st.sev = el.dataset.sev; renderStage(card); return; }
+  if ((el = t.closest('[data-restore]'))) { renderStage(card); flash(card, 'Exemplo restaurado'); return; }
+  if ((el = t.closest('[data-dismiss]'))) { dismiss(card); return; }
+  if ((el = t.closest('[data-toggle]'))) {
+    const root = el.closest('[data-exp-root]');
+    const panel = root.querySelector('[data-exp-panel]');
+    panel.hidden = !panel.hidden;
+    el.setAttribute('aria-expanded', String(!panel.hidden));
+    return;
+  }
+  if ((el = t.closest('[data-copy]'))) {
+    const txt = el.closest('[data-exp-panel]').querySelector('pre').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    flash(card, 'Log copiado');
+    return;
+  }
+  if ((el = t.closest('[data-act]'))) flash(card, `Ação “${el.textContent.trim()}” acionada`);
+});
+
+/* Filtros por categoria */
+const chips = [...document.querySelectorAll('[data-filter]')];
+chips.forEach(ch => ch.addEventListener('click', () => {
+  const f = ch.dataset.filter;
+  chips.forEach(c => c.setAttribute('aria-pressed', String(c === ch)));
+  let n = 0;
+  cards.forEach(c => {
+    const ok = f === 'all' || c.dataset.cat.split(' ').includes(f);
+    c.hidden = !ok;
+    if (ok) n++;
+  });
+  countEl.textContent = `${n} de ${cards.length} designs`;
+}));
+countEl.textContent = `${cards.length} designs`;
+
+/* Tema Claro / Escuro */
+const themeBtns = [...document.querySelectorAll('[data-theme-set]')];
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+  try { localStorage.setItem('alert-gallery-theme', t); } catch (e) {}
+}
+themeBtns.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.themeSet)));
+let saved = null;
+try { saved = localStorage.getItem('alert-gallery-theme'); } catch (e) {}
+setTheme(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+</body>
+</html>

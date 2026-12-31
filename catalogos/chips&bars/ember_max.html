@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstudoPro — Chips e Barra de Ferramentas</title>
+<style>
+  :root{
+    --bg:#F4F4F2;
+    --surface:#FFFFFF;
+    --surface-2:#ECECE9;
+    --surface-3:#E1E1DC;
+    --border:#ECECE9;
+    --border-strong:#DDDDD8;
+    --text:#191A19;
+    --muted:#5C5F5B;
+    --faint:#8B8E89;
+    --accent:#166534;
+    --accent-hover:#14532D;
+    --accent-soft:#E7F0EA;
+    --accent-text:#14532D;
+    --accent-contrast:#FFFFFF;
+    --st-progress:#B45309;
+    --st-done:#15803D;
+    --st-paused:#9A9D97;
+    --shadow:0 1px 3px rgba(25,26,25,.06);
+    --shadow-lg:0 10px 30px rgba(25,26,25,.16);
+    --radius:12px;
+    --radius-sm:8px;
+  }
+  [data-theme="dark"]{
+    --bg:#161616;
+    --surface:#1D1D1C;
+    --surface-2:#262625;
+    --surface-3:#2F2F2E;
+    --border:#262625;
+    --border-strong:#313130;
+    --text:#EDEDEA;
+    --muted:#A6A8A3;
+    --faint:#7D7F7A;
+    --accent:#357A4E;
+    --accent-hover:#41865A;
+    --accent-soft:#1E2B22;
+    --accent-text:#8AD6A4;
+    --accent-contrast:#FFFFFF;
+    --st-progress:#E0A94E;
+    --st-done:#5DBE7E;
+    --st-paused:#8B8E89;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+    --shadow-lg:0 10px 30px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    transition:background .25s ease,color .25s ease;
+  }
+  button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+  input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  svg{display:block;flex-shrink:0}
+
+  /* ---------- Topo ---------- */
+  .site-head{border-bottom:1px solid var(--border);background:var(--surface)}
+  .site-head-inner{
+    max-width:1100px;margin:0 auto;padding:10px 24px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{
+    width:32px;height:32px;border-radius:8px;
+    background:var(--text);color:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-name{font-size:15px;font-weight:700;letter-spacing:-.02em}
+  .head-spacer{flex:1}
+  .theme-toggle{
+    display:flex;align-items:center;gap:7px;
+    border:1px solid var(--border);background:var(--surface);
+    padding:7px 11px;border-radius:var(--radius-sm);
+    font-size:13px;font-weight:600;transition:border-color .15s,background .15s;
+  }
+  .theme-toggle:hover{border-color:var(--border-strong);background:var(--surface-2)}
+  .theme-toggle .icon-moon{display:none}
+  [data-theme="dark"] .theme-toggle .icon-sun{display:none}
+  [data-theme="dark"] .theme-toggle .icon-moon{display:block}
+
+  main{max-width:1100px;margin:0 auto;padding:20px 24px 48px}
+  .page-title{font-size:18px;font-weight:700;letter-spacing:-.02em}
+
+  /* ---------- Cabeçalho de cada design ---------- */
+  .design{margin-top:28px}
+  .design-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .num{
+    width:28px;height:28px;border-radius:var(--radius-sm);
+    border:1px solid var(--border);background:var(--surface);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;color:var(--muted);
+  }
+  .design-head h2{font-size:16px;font-weight:700;letter-spacing:-.01em}
+
+  .demo{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);overflow:hidden;
+  }
+
+  /* ---------- Controles ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:600;line-height:1;
+    padding:8px 12px;height:36px;border-radius:var(--radius-sm);
+    border:1px solid transparent;white-space:nowrap;
+    transition:background .15s,border-color .15s;
+  }
+  .btn-solid{background:var(--accent);color:var(--accent-contrast)}
+  .btn-solid:hover{background:var(--accent-hover)}
+  .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
+  .btn-ghost:hover{background:var(--surface-2);border-color:var(--border-strong)}
+
+  .search{
+    display:flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius-sm);padding:0 10px;height:36px;
+    transition:border-color .15s;
+  }
+  .search:focus-within{border-color:var(--accent)}
+  .search svg{color:var(--faint)}
+  .search input{border:none;background:none;outline:none;width:100%;font-size:13.5px;color:var(--text)}
+  .search input::placeholder{color:var(--faint)}
+
+  .select{
+    height:36px;border:1px solid var(--border);background:var(--surface);
+    border-radius:var(--radius-sm);padding:0 8px;font-size:13px;font-weight:500;
+    cursor:pointer;outline:none;
+  }
+  .select:focus{border-color:var(--accent)}
+
+  .segmented{
+    display:inline-flex;border:1px solid var(--border);
+    border-radius:var(--radius-sm);overflow:hidden;background:var(--surface-2);
+  }
+  .segmented button{
+    font-size:12.5px;font-weight:500;color:var(--muted);
+    padding:8px 11px;transition:all .15s;white-space:nowrap;
+  }
+  .segmented button + button{border-left:1px solid var(--border)}
+  .segmented button:hover{color:var(--text)}
+  .segmented button.active{background:var(--text);color:var(--bg);font-weight:600}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:500;line-height:1;
+    padding:8px 10px;border-radius:var(--radius-sm);
+    border:1px solid var(--border);background:var(--surface-2);color:var(--muted);
+    transition:all .15s;white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--border-strong);color:var(--text);background:var(--surface-3)}
+  .chip.active{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
+  .chip .count{font-size:11px;font-weight:600;opacity:.7}
+  .chips-accent .chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast);font-weight:600}
+  .lists-soft .chip.active{background:var(--accent-soft);border-color:var(--border-strong);color:var(--accent-text);font-weight:600}
+  .lists-soft .chip.active svg{color:var(--accent)}
+  .filter-panel .chip{background:var(--surface)}
+
+  .chip-row{
+    display:flex;gap:6px;flex-wrap:wrap;align-items:center;
+    padding:8px 14px;border-top:1px solid var(--border);
+  }
+  .chip-scroll{
+    display:flex;gap:6px;overflow-x:auto;padding:2px;
+    scrollbar-width:none;
+  }
+  .chip-scroll::-webkit-scrollbar{display:none}
+
+  /* ---------- Lista de matérias ---------- */
+  .subject-list{border-top:1px solid var(--border)}
+  .subject-row{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 14px;border-bottom:1px solid var(--border);
+    transition:background .15s;
+    animation:fadeIn .25s ease both;
+  }
+  .subject-row:hover{background:var(--surface-2)}
+  .subject-row:last-child{border-bottom:none}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .avatar{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0;
+  }
+  .subject-info{flex:1;min-width:0}
+  .subject-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .subject-top strong{font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:500}
+  .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+  .dot-andamento{background:var(--st-progress)}
+  .dot-concluida{background:var(--st-done)}
+  .dot-pausada{background:var(--st-paused)}
+  .subject-topic{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .progress{height:4px;background:var(--surface-2);border-radius:99px;margin-top:6px;overflow:hidden;max-width:320px}
+  .progress span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s ease}
+  .progress span.done{background:var(--st-done)}
+  .subject-meta{text-align:right;flex-shrink:0}
+  .subject-meta .pct{font-size:13.5px;font-weight:700}
+  .subject-meta .meta-sub{display:block;font-size:11.5px;color:var(--muted)}
+  .empty-state{padding:28px 14px;text-align:center;color:var(--muted);font-size:13.5px}
+
+  /* ---------- 01 Barra de comando ---------- */
+  .cmd-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px}
+  .cmd-bar .search{flex:1 1 180px;min-width:0}
+
+  /* ---------- 02 Coluna de filtros ---------- */
+  .demo-split{display:flex}
+  .rail{
+    width:230px;flex-shrink:0;border-right:1px solid var(--border);
+    padding:14px 12px;display:flex;flex-direction:column;gap:16px;
+  }
+  .rail-actions{display:flex;flex-direction:column;gap:6px}
+  .rail-actions .btn{justify-content:center;width:100%}
+  .rail-label{font-size:12.5px;font-weight:600;margin-bottom:5px}
+  .radio-row,.list-row{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    font-size:13px;color:var(--muted);padding:6px 8px;
+    border-radius:var(--radius-sm);transition:all .15s;
+  }
+  .radio-row:hover,.list-row:hover{background:var(--surface-2);color:var(--text)}
+  .radio-row.active{background:var(--surface-2);color:var(--text);font-weight:600}
+  .radio{
+    width:15px;height:15px;border-radius:50%;flex-shrink:0;
+    border:1.5px solid var(--faint);
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:border-color .15s;
+  }
+  .radio::after{
+    content:"";width:7px;height:7px;border-radius:50%;
+    background:var(--accent);transform:scale(0);transition:transform .15s;
+  }
+  .radio-row.active .radio{border-color:var(--accent)}
+  .radio-row.active .radio::after{transform:scale(1)}
+  .list-row svg{color:var(--faint)}
+  .list-row:hover svg{color:var(--text)}
+  .list-row.active{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+  .list-row.active svg{color:var(--accent)}
+  .rcount{margin-left:auto;font-size:11.5px;color:var(--faint);font-weight:600}
+  .list-row.active .rcount{color:var(--accent-text)}
+  .split-main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .split-head{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:10px 14px;border-bottom:1px solid var(--border);
+  }
+  .split-head h3{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .split-head .search{margin-left:auto;flex:1 1 180px;max-width:260px}
+
+  /* ---------- 03 Barra inferior do app ---------- */
+  .app-top{padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+  .app-top .search{width:100%}
+  .app-bar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:10px 12px;border-top:1px solid var(--border);
+  }
+  .app-bar .segmented{flex:1;display:flex;justify-content:center}
+  .app-bar .segmented button{flex:1}
+
+  /* ---------- 04 Filtros expansíveis ---------- */
+  .exp-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px}
+  .exp-title h3{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .exp-head .search{flex:1 1 160px;max-width:280px;margin-left:auto}
+  .filter-btn .chev{transition:transform .2s ease}
+  .filter-btn.open .chev{transform:rotate(180deg)}
+  .filter-dot{
+    width:7px;height:7px;border-radius:50%;background:var(--accent);
+    opacity:0;transition:opacity .2s;
+  }
+  .filter-panel{
+    background:var(--surface-2);max-height:0;overflow:hidden;
+    transition:max-height .3s ease;
+  }
+  .filter-panel.open{max-height:340px}
+  .fp-inner{
+    padding:12px 14px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;
+  }
+  .fp-group{display:flex;flex-direction:column;gap:7px}
+  .fp-label{font-size:12.5px;font-weight:600}
+  .chip-wrap{display:flex;gap:6px;flex-wrap:wrap}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(22,22,21,.5);
+    display:none;align-items:center;justify-content:center;padding:16px;z-index:50;
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);width:100%;max-width:420px;
+    padding:20px;box-shadow:var(--shadow-lg);
+    animation:pop .2s ease both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .modal h3{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+  .field input,.field select{
+    width:100%;height:38px;border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:0 10px;font-size:13.5px;background:var(--surface);outline:none;
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;bottom:18px;right:18px;z-index:60;
+    background:var(--text);color:var(--bg);
+    font-size:13px;font-weight:600;
+    padding:10px 14px;border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-lg);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .25s,transform .25s;max-width:min(340px,calc(100vw - 36px));
+    display:flex;align-items:center;gap:8px;
+  }
+  .toast.show{opacity:1;transform:none}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:900px){
+    .demo-split{flex-direction:column}
+    .rail{
+      width:100%;border-right:none;border-bottom:1px solid var(--border);
+      flex-direction:row;flex-wrap:wrap;gap:14px;padding:12px;
+    }
+    .rail-actions{flex-direction:row;flex:1 1 100%}
+    .rail-actions .btn{flex:1}
+    .rail-group{flex:1 1 150px}
+    .split-head .search{max-width:none}
+  }
+  @media (max-width:560px){
+    .site-head-inner,main{padding-left:14px;padding-right:14px}
+    .subject-row{padding:9px 12px;gap:10px}
+    .subject-meta .meta-sub{display:none}
+    .cmd-bar,.app-top,.split-head,.exp-head{padding:10px 12px}
+    .chip-row{padding:8px 12px}
+    .fp-inner{padding:10px 12px}
+    .field-row{grid-template-columns:1fr}
+    .app-bar .segmented{order:-1;flex-basis:100%}
+    .exp-head .search{flex-basis:100%;max-width:none;order:5;margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="site-head-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <span class="brand-name">EstudoPro</span>
+    </div>
+    <div class="head-spacer"></div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro">
+      <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span id="themeLabel">Escuro</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Chips e barra de ferramentas</h1>
+
+  <!-- ============ 01 Barra de comando ============ -->
+  <section class="design" aria-labelledby="t1">
+    <div class="design-head">
+      <span class="num">01</span>
+      <h2 id="t1">Barra de comando</h2>
+    </div>
+    <div class="demo">
+      <div class="cmd-bar">
+        <div class="segmented" data-status-group="1" role="group" aria-label="Filtrar por status">
+          <button class="active" data-status="todas">Todas</button>
+          <button data-status="andamento">Em andamento</button>
+          <button data-status="concluida">Concluídas</button>
+          <button data-status="pausada">Pausadas</button>
+        </div>
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Buscar..." data-search="1" aria-label="Buscar matéria">
+        </label>
+        <select class="select" data-period-select="1" aria-label="Filtrar por período">
+          <option value="todas">Todos</option>
+          <option value="hoje">Hoje</option>
+          <option value="semana">Semana</option>
+          <option value="mes">Mês</option>
+        </select>
+        <button class="btn btn-ghost" data-import>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Importar
+        </button>
+        <button class="btn btn-solid" data-add>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nova matéria
+        </button>
+      </div>
+      <div class="chip-row" data-list-group="1" role="group" aria-label="Listas de estudo"></div>
+      <div class="subject-list" id="list-1"></div>
+    </div>
+  </section>
+
+  <!-- ============ 02 Coluna de filtros ============ -->
+  <section class="design" aria-labelledby="t2">
+    <div class="design-head">
+      <span class="num">02</span>
+      <h2 id="t2">Coluna de filtros</h2>
+    </div>
+    <div class="demo demo-split">
+      <aside class="rail">
+        <div class="rail-actions">
+          <button class="btn btn-solid" data-add>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nova matéria
+          </button>
+          <button class="btn btn-ghost" data-import>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Importar
+          </button>
+        </div>
+
+        <div class="rail-group">
+          <p class="rail-label">Status</p>
+          <div data-status-group="2" role="group" aria-label="Filtrar por status">
+            <button class="radio-row active" data-status="todas"><span class="radio"></span>Todas<span class="rcount" data-count-status="todas"></span></button>
+            <button class="radio-row" data-status="andamento"><span class="radio"></span>Em andamento<span class="rcount" data-count-status="andamento"></span></button>
+            <button class="radio-row" data-status="concluida"><span class="radio"></span>Concluídas<span class="rcount" data-count-status="concluida"></span></button>
+            <button class="radio-row" data-status="pausada"><span class="radio"></span>Pausadas<span class="rcount" data-count-status="pausada"></span></button>
+          </div>
+        </div>
+
+        <div class="rail-group">
+          <p class="rail-label">Período</p>
+          <div data-period-group="2" role="group" aria-label="Filtrar por período">
+            <button class="radio-row active" data-period="todas"><span class="radio"></span>Todos</button>
+            <button class="radio-row" data-period="hoje"><span class="radio"></span>Hoje</button>
+            <button class="radio-row" data-period="semana"><span class="radio"></span>Semana</button>
+            <button class="radio-row" data-period="mes"><span class="radio"></span>Mês</button>
+          </div>
+        </div>
+
+        <div class="rail-group">
+          <p class="rail-label">Listas</p>
+          <div data-list-group="2" role="group" aria-label="Listas de estudo"></div>
+        </div>
+      </aside>
+
+      <div class="split-main">
+        <div class="split-head">
+          <h3>Matérias</h3>
+          <label class="search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" placeholder="Buscar..." data-search="2" aria-label="Buscar matéria">
+          </label>
+        </div>
+        <div class="subject-list" id="list-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 Barra inferior do app ============ -->
+  <section class="design" aria-labelledby="t3">
+    <div class="design-head">
+      <span class="num">03</span>
+      <h2 id="t3">Barra inferior do app</h2>
+    </div>
+    <div class="demo">
+      <div class="app-top">
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Buscar..." data-search="3" aria-label="Buscar matéria">
+        </label>
+        <div class="chip-scroll chips-accent" data-status-group="3" role="group" aria-label="Filtrar por status">
+          <button class="chip active" data-status="todas">Todas</button>
+          <button class="chip" data-status="andamento">Em andamento</button>
+          <button class="chip" data-status="concluida">Concluídas</button>
+          <button class="chip" data-status="pausada">Pausadas</button>
+        </div>
+        <div class="chip-scroll chips-accent" data-list-group="3" role="group" aria-label="Listas de estudo"></div>
+      </div>
+      <div class="subject-list" id="list-3"></div>
+      <div class="app-bar">
+        <button class="btn btn-ghost" data-import>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Importar
+        </button>
+        <div class="segmented" data-period-group="3" role="group" aria-label="Filtrar por período">
+          <button class="active" data-period="todas">Todos</button>
+          <button data-period="hoje">Hoje</button>
+          <button data-period="semana">Semana</button>
+          <button data-period="mes">Mês</button>
+        </div>
+        <button class="btn btn-solid" data-add>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nova matéria
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 Filtros expansíveis ============ -->
+  <section class="design" aria-labelledby="t4">
+    <div class="design-head">
+      <span class="num">04</span>
+      <h2 id="t4">Filtros expansíveis</h2>
+    </div>
+    <div class="demo">
+      <div class="exp-head">
+        <h3 class="exp-title">Matérias</h3>
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" placeholder="Buscar..." data-search="4" aria-label="Buscar matéria">
+        </label>
+        <button class="btn btn-ghost filter-btn" id="panelToggle" aria-expanded="false" aria-controls="filterPanel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+          Filtros
+          <span class="filter-dot" id="panelDot"></span>
+          <svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="btn btn-ghost" data-import>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Importar
+        </button>
+        <button class="btn btn-solid" data-add>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nova matéria
+        </button>
+      </div>
+
+      <div class="filter-panel" id="filterPanel">
+        <div class="fp-inner">
+          <div class="fp-group">
+            <span class="fp-label">Status</span>
+            <div class="chip-wrap" data-status-group="4" role="group" aria-label="Filtrar por status">
+              <button class="chip active" data-status="todas">Todas</button>
+              <button class="chip" data-status="andamento">Em andamento</button>
+              <button class="chip" data-status="concluida">Concluídas</button>
+              <button class="chip" data-status="pausada">Pausadas</button>
+            </div>
+          </div>
+          <div class="fp-group">
+            <span class="fp-label">Período</span>
+            <div class="segmented" data-period-group="4" role="group" aria-label="Filtrar por período">
+              <button class="active" data-period="todas">Todos</button>
+              <button data-period="hoje">Hoje</button>
+              <button data-period="semana">Semana</button>
+              <button data-period="mes">Mês</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip-row lists-soft" data-list-group="4" role="group" aria-label="Listas de estudo"></div>
+      <div class="subject-list" id="list-4"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Nova matéria</h3>
+    <form id="addForm">
+      <div class="field">
+        <label for="fName">Nome</label>
+        <input id="fName" type="text" placeholder="Ex.: Filosofia" required maxlength="40">
+      </div>
+      <div class="field">
+        <label for="fTopic">Assunto</label>
+        <input id="fTopic" type="text" placeholder="Ex.: Ética e moral" maxlength="60">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fStatus">Status</label>
+          <select id="fStatus">
+            <option value="andamento">Em andamento</option>
+            <option value="concluida">Concluída</option>
+            <option value="pausada">Pausada</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPeriod">Período</label>
+          <select id="fPeriod">
+            <option value="hoje">Hoje</option>
+            <option value="semana">Semana</option>
+            <option value="mes">Mês</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelAdd">Cancelar</button>
+        <button type="submit" class="btn btn-solid">Adicionar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ---------- Dados ----------
+  const STATUS_LABEL = { todas:'Todas', andamento:'Em andamento', concluida:'Concluídas', pausada:'Pausadas' };
+  const PERIOD_LABEL = { todas:'Todos', hoje:'Hoje', semana:'Semana', mes:'Mês' };
+
+  const svgWrap = inner => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+  const ICONS = {
+    todas:     svgWrap('<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'),
+    hoje:      svgWrap('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'),
+    questoes:  svgWrap('<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'),
+    flashcards:svgWrap('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
+    semana:    svgWrap('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h8"/><path d="M8 18h5"/>')
+  };
+
+  const LISTS = [
+    { id:'todas',      label:'Todas' },
+    { id:'hoje',       label:'Revisão de hoje' },
+    { id:'questoes',   label:'Questões' },
+    { id:'flashcards', label:'Flashcards' },
+    { id:'semana',     label:'Rotina semanal' }
+  ];
+
+  let subjects = [
+    { id:1, name:'Matemática', topic:'Funções e equações', status:'andamento', period:'hoje',   progress:68,  review:true,  questions:12, flashcards:8,  week:true  },
+    { id:2, name:'Física',     topic:'Cinemática',         status:'andamento', period:'semana', progress:42,  review:true,  questions:6,  flashcards:4,  week:true  },
+    { id:3, name:'Química',    topic:'Estequiometria',     status:'concluida', period:'mes',    progress:100, review:false, questions:0,  flashcards:2,  week:false },
+    { id:4, name:'Biologia',   topic:'Citologia',          status:'andamento', period:'hoje',   progress:55,  review:true,  questions:9,  flashcards:14, week:true  },
+    { id:5, name:'História',   topic:'Brasil Colônia',     status:'pausada',   period:'mes',    progress:30,  review:false, questions:3,  flashcards:0,  week:false },
+    { id:6, name:'Português',  topic:'Sintaxe',            status:'andamento', period:'semana', progress:81,  review:false, questions:15, flashcards:6,  week:true  },
+    { id:7, name:'Inglês',     topic:'Tempos verbais',     status:'concluida', period:'hoje',   progress:100, review:true,  questions:4,  flashcards:20, week:false },
+    { id:8, name:'Geografia',  topic:'Clima e relevo',     status:'pausada',   period:'semana', progress:18,  review:false, questions:2,  flashcards:5,  week:true  }
+  ];
+
+  const state = {
+    1:{ search:'', status:'todas', period:'todas', list:'todas' },
+    2:{ search:'', status:'todas', period:'todas', list:'todas' },
+    3:{ search:'', status:'todas', period:'todas', list:'todas' },
+    4:{ search:'', status:'todas', period:'todas', list:'todas' }
+  };
+
+  // ---------- Helpers ----------
+  const $  = (s, c=document) => c.querySelector(s);
+  const $$ = (s, c=document) => [...c.querySelectorAll(s)];
+
+  function listCount(id){
+    if(id==='todas') return subjects.length;
+    if(id==='hoje') return subjects.filter(s=>s.review).length;
+    if(id==='questoes') return subjects.filter(s=>s.questions>0).length;
+    if(id==='flashcards') return subjects.filter(s=>s.flashcards>0).length;
+    if(id==='semana') return subjects.filter(s=>s.week).length;
+    return 0;
+  }
+
+  function getFiltered(st){
+    let arr = subjects.slice();
+    if(st.list==='hoje') arr = arr.filter(s=>s.review);
+    if(st.list==='questoes') arr = arr.filter(s=>s.questions>0).sort((a,b)=>b.questions-a.questions);
+    if(st.list==='flashcards') arr = arr.filter(s=>s.flashcards>0).sort((a,b)=>b.flashcards-a.flashcards);
+    if(st.list==='semana') arr = arr.filter(s=>s.week);
+    if(st.status!=='todas') arr = arr.filter(s=>s.status===st.status);
+    if(st.period!=='todas') arr = arr.filter(s=>s.period===st.period);
+    if(st.search.trim()){
+      const q = st.search.trim().toLowerCase();
+      arr = arr.filter(s=> s.name.toLowerCase().includes(q) || s.topic.toLowerCase().includes(q));
+    }
+    return arr;
+  }
+
+  const initials = name => name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+
+  function rowHTML(s, i){
+    const done = s.progress >= 100;
+    const meta = s.questions > 0 ? s.questions + (s.questions===1 ? ' questão' : ' questões')
+               : s.flashcards > 0 ? s.flashcards + ' flashcards' : 'Sem pendências';
+    return `
+      <div class="subject-row" style="animation-delay:${i*35}ms">
+        <div class="avatar" aria-hidden="true">${initials(s.name)}</div>
+        <div class="subject-info">
+          <div class="subject-top">
+            <strong>${s.name}</strong>
+            <span class="status"><span class="dot dot-${s.status}"></span>${STATUS_LABEL[s.status]}</span>
+          </div>
+          <p class="subject-topic">${s.topic} · ${PERIOD_LABEL[s.period]}</p>
+          <div class="progress" role="progressbar" aria-valuenow="${s.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de ${s.name}">
+            <span class="${done?'done':''}" style="width:${s.progress}%"></span>
+          </div>
+        </div>
+        <div class="subject-meta">
+          <span class="pct">${s.progress}%</span>
+          <span class="meta-sub">${meta}</span>
+        </div>
+      </div>`;
+  }
+
+  function renderList(d){
+    const st = state[d];
+    const arr = getFiltered(st);
+    const container = $('#list-'+d);
+    if(!container) return;
+    container.innerHTML = arr.length
+      ? arr.map(rowHTML).join('')
+      : '<div class="empty-state">Nada encontrado.</div>';
+    if(d===4){
+      const active = st.status!=='todas' || st.period!=='todas';
+      $('#panelDot').style.opacity = active ? 1 : 0;
+    }
+  }
+
+  function renderListGroups(){
+    [1,3,4].forEach(d=>{
+      const g = $(`[data-list-group="${d}"]`);
+      if(!g) return;
+      g.innerHTML = LISTS.map(l =>
+        `<button class="chip ${state[d].list===l.id?'active':''}" data-list="${l.id}">${ICONS[l.id]}<span>${l.label}</span><span class="count">${listCount(l.id)}</span></button>`
+      ).join('');
+    });
+    const g2 = $('[data-list-group="2"]');
+    if(g2){
+      g2.innerHTML = LISTS.map(l =>
+        `<button class="list-row ${state[2].list===l.id?'active':''}" data-list="${l.id}">${ICONS[l.id]}<span>${l.label}</span><span class="rcount">${listCount(l.id)}</span></button>`
+      ).join('');
+    }
+    $$('[data-count-status]').forEach(el=>{
+      const k = el.dataset.countStatus;
+      el.textContent = k==='todas' ? subjects.length : subjects.filter(s=>s.status===k).length;
+    });
+  }
+
+  function renderAll(){
+    [1,2,3,4].forEach(renderList);
+    renderListGroups();
+  }
+
+  // ---------- Toast ----------
+  let toastTimer;
+  function showToast(msg){
+    const t = $('#toast');
+    t.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 2800);
+  }
+
+  // ---------- Eventos ----------
+  $$('[data-search]').forEach(input=>{
+    input.addEventListener('input', e=>{
+      const d = +e.target.dataset.search;
+      state[d].search = e.target.value;
+      renderList(d);
+    });
+  });
+
+  $$('[data-status-group]').forEach(group=>{
+    const d = +group.dataset.statusGroup;
+    group.addEventListener('click', e=>{
+      const btn = e.target.closest('[data-status]');
+      if(!btn) return;
+      state[d].status = btn.dataset.status;
+      $$('[data-status]', group).forEach(b=>b.classList.toggle('active', b===btn));
+      renderList(d);
+    });
+  });
+
+  $$('[data-period-select]').forEach(sel=>{
+    sel.addEventListener('change', e=>{
+      const d = +e.target.dataset.periodSelect;
+      state[d].period = e.target.value;
+      renderList(d);
+    });
+  });
+
+  $$('[data-period-group]').forEach(group=>{
+    const d = +group.dataset.periodGroup;
+    group.addEventListener('click', e=>{
+      const btn = e.target.closest('[data-period]');
+      if(!btn) return;
+      state[d].period = btn.dataset.period;
+      $$('[data-period]', group).forEach(b=>b.classList.toggle('active', b===btn));
+      renderList(d);
+    });
+  });
+
+  $$('[data-list-group]').forEach(group=>{
+    const d = +group.dataset.listGroup;
+    group.addEventListener('click', e=>{
+      const btn = e.target.closest('[data-list]');
+      if(!btn) return;
+      state[d].list = btn.dataset.list;
+      renderListGroups();
+      renderList(d);
+    });
+  });
+
+  const panel = $('#filterPanel');
+  const panelToggle = $('#panelToggle');
+  panelToggle.addEventListener('click', ()=>{
+    const open = panel.classList.toggle('open');
+    panelToggle.classList.toggle('open', open);
+    panelToggle.setAttribute('aria-expanded', open);
+  });
+
+  // ---------- Modal ----------
+  const overlay = $('#modalOverlay');
+  const openModal = () => { overlay.classList.add('open'); $('#fName').focus(); };
+  const closeModal = () => { overlay.classList.remove('open'); $('#addForm').reset(); };
+
+  $$('[data-add]').forEach(b=>b.addEventListener('click', openModal));
+  $('#cancelAdd').addEventListener('click', closeModal);
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape'){
+      closeModal();
+      panel.classList.remove('open');
+      panelToggle.classList.remove('open');
+      panelToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  $('#addForm').addEventListener('submit', e=>{
+    e.preventDefault();
+    const name = $('#fName').value.trim();
+    if(!name) return;
+    const status = $('#fStatus').value;
+    const period = $('#fPeriod').value;
+    subjects.unshift({
+      id: Date.now(), name,
+      topic: $('#fTopic').value.trim() || 'Assunto a definir',
+      status, period,
+      progress: status==='concluida' ? 100 : 0,
+      review: period==='hoje', questions: 0, flashcards: 0, week: period!=='mes'
+    });
+    closeModal();
+    renderAll();
+    showToast(`Matéria "${name}" adicionada.`);
+  });
+
+  // ---------- Importar ----------
+  $$('[data-import]').forEach(b=>b.addEventListener('click', ()=>{
+    if(subjects.some(s=>s.name==='Filosofia')){
+      showToast('Nenhuma matéria nova para importar.');
+      return;
+    }
+    subjects.push({
+      id: Date.now(), name:'Filosofia', topic:'Ética e moral', status:'andamento', period:'semana',
+      progress:12, review:false, questions:5, flashcards:3, week:true
+    });
+    renderAll();
+    showToast('1 matéria importada.');
+  }));
+
+  // ---------- Tema ----------
+  const root = document.documentElement;
+  const themeLabel = $('#themeLabel');
+  $('#themeToggle').addEventListener('click', ()=>{
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    themeLabel.textContent = dark ? 'Claro' : 'Escuro';
+  });
+
+  renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EstudoPro — Rodapés de Modal</title>
+  <style>
+    :root {
+      --bg: #f8f8f7;
+      --surface: #ffffff;
+      --surface-subtle: #f3f3f1;
+      --border: #e8e8e5;
+      --text: #202422;
+      --text-muted: #6a706c;
+      --primary: #2d6a4f;
+      --primary-hover: #24563f;
+      --primary-text: #ffffff;
+      --danger: #c13a30;
+      --danger-hover: #a82f26;
+      --danger-text: #ffffff;
+      --radius: 8px;
+      --modal-radius: 12px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #161817;
+      --surface: #212322;
+      --surface-subtle: #1c1e1d;
+      --border: #2d302e;
+      --text: #ecedeb;
+      --text-muted: #959b97;
+      --primary: #40916c;
+      --primary-hover: #52b788;
+      --primary-text: #0e1d15;
+      --danger: #d9534f;
+      --danger-hover: #e26a66;
+      --danger-text: #1a0a09;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 16px 64px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    /* Lista de Propostas */
+    .proposals {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .proposal-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proposal-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Estrutura do Modal */
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--modal-radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .modal--mobile {
+      max-width: 360px;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-body h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .modal-body p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Rodapés */
+    .modal-footer {
+      padding: 14px 20px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Variação 1: Clássico (alinhado à direita) */
+    .footer-classic {
+      justify-content: flex-end;
+    }
+
+    /* Variação 2: Alerta / Destrutivo (espaçado) */
+    .footer-danger {
+      justify-content: space-between;
+    }
+
+    /* Variação 3: Celular (empilhado) */
+    .footer-mobile {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: var(--danger-text);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger-hover);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 10px 14px;
+    }
+
+    /* Feedback visual simples de clique */
+    .feedback {
+      font-size: 0.8rem;
+      color: var(--primary);
+      display: none;
+    }
+
+    .feedback.active {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>EstudoPro</h1>
+        <p>Propostas de rodapé para modais de estudo</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button">
+        Alternar tema
+      </button>
+    </header>
+
+    <main class="proposals">
+      
+      <!-- 1. Clássico (Salvar) -->
+      <section class="proposal-item">
+        <span class="proposal-label">1. Clássico — Confirmação de salvamento</span>
+        <div class="modal">
+          <div class="modal-body">
+            <h2>Salvar novo baralho</h2>
+            <p>Os 24 flashcards de Direito Constitucional serão organizados para a rotina de revisão espaçada.</p>
+          </div>
+          <footer class="modal-footer footer-classic">
+            <span class="feedback" id="feed1">Salvo!</span>
+            <button class="btn btn-secondary" type="button" onclick="resetFeed(1)">Cancelar</button>
+            <button class="btn btn-primary" type="button" onclick="showFeed(1)">Salvar baralho</button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 2. Destrutivo (Exclusão) -->
+      <section class="proposal-item">
+        <span class="proposal-label">2. Destrutivo — Exclusão definitiva</span>
+        <div class="modal">
+          <div class="modal-body">
+            <h2>Excluir baralho</h2>
+            <p>Você perderá o progresso e o histórico de questões vinculadas a este baralho. Esta ação não pode ser desfeita.</p>
+          </div>
+          <footer class="modal-footer footer-danger">
+            <button class="btn btn-secondary" type="button">Cancelar</button>
+            <button class="btn btn-danger" type="button" onclick="alert('Baralho excluído.')">Excluir baralho</button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 3. Mobile (Sessão de Estudo) -->
+      <section class="proposal-item">
+        <span class="proposal-label">3. Mobile — Ações em tela cheia / celular</span>
+        <div class="modal modal--mobile">
+          <div class="modal-body">
+            <h2>Finalizar sessão</h2>
+            <p>Sua rotina de hoje foi concluída com 18 questões respondidas e 85% de acertos.</p>
+          </div>
+          <footer class="modal-footer footer-mobile">
+            <button class="btn btn-primary btn-full" type="button" onclick="alert('Sessão registrada com sucesso!')">Salvar e concluir</button>
+            <button class="btn btn-secondary btn-full" type="button">Continuar revisando</button>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Alternância Claro / Escuro
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+
+    themeBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+    });
+
+    // Feedback simples de ação
+    function showFeed(id) {
+      const el = document.getElementById('feed' + id);
+      if (el) {
+        el.classList.add('active');
+        setTimeout(() => el.classList.remove('active'), 2000);
+      }
+    }
+
+    function resetFeed(id) {
+      const el = document.getElementById('feed' + id);
+      if (el) el.classList.remove('active');
+    }
+  </script>
+</body>
+</html>

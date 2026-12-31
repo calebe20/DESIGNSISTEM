@@ -1,0 +1,1404 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>EstudoPro · Badges e rótulos de seção</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #F4F4F0;
+      --surface: #FFFFFF;
+      --surface-2: #EFEFEA;
+      --surface-3: #E7E7E1;
+      --ink: #1D1F22;
+      --ink-2: #4B4F56;
+      --muted: #676C74;
+      --line: #E6E6E0;
+      --line-strong: #CFCFC7;
+      --shadow: 0 1px 2px rgba(25, 25, 22, 0.035), 0 10px 28px rgba(25, 25, 22, 0.05);
+      --focus: #2A2D31;
+
+      --green: #2E674D;
+      --green-soft: rgba(46, 103, 77, 0.09);
+      --green-line: rgba(46, 103, 77, 0.18);
+
+      --amber: #85561D;
+      --amber-soft: rgba(133, 86, 29, 0.10);
+      --amber-line: rgba(133, 86, 29, 0.20);
+
+      --red: #8B3832;
+      --red-soft: rgba(139, 56, 50, 0.09);
+      --red-line: rgba(139, 56, 50, 0.18);
+
+      --neutral: #5B6067;
+      --neutral-soft: rgba(91, 96, 103, 0.08);
+      --neutral-line: rgba(91, 96, 103, 0.16);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #121213;
+      --surface: #1A1A1B;
+      --surface-2: #222224;
+      --surface-3: #2A2A2D;
+      --ink: #ECECE9;
+      --ink-2: #C8C8C3;
+      --muted: #A4A49F;
+      --line: #2A2A2D;
+      --line-strong: #414145;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 16px 36px rgba(0, 0, 0, 0.18);
+      --focus: #F0F0EC;
+
+      --green: #9CCFB1;
+      --green-soft: rgba(124, 190, 151, 0.12);
+      --green-line: rgba(124, 190, 151, 0.20);
+
+      --amber: #DEB47B;
+      --amber-soft: rgba(210, 162, 96, 0.12);
+      --amber-line: rgba(210, 162, 96, 0.20);
+
+      --red: #E39A93;
+      --red-soft: rgba(214, 128, 121, 0.12);
+      --red-line: rgba(214, 128, 121, 0.20);
+
+      --neutral: #B6B6B0;
+      --neutral-soft: rgba(182, 182, 176, 0.09);
+      --neutral-line: rgba(182, 182, 176, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--green);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .brand-mark .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .brand-kicker {
+      margin-bottom: 2px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: 19px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .theme-btn:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--surface-2);
+      border-color: var(--line);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .page-note {
+      margin: 16px 0 26px;
+      max-width: 66ch;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .design {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .design + .design {
+      margin-top: 18px;
+    }
+
+    .design-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-bottom: 22px;
+    }
+
+    .design-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .design-index {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .design-note {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .specimens {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr 1.15fr;
+      align-items: stretch;
+    }
+
+    .specimen {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 0 22px;
+      border-left: 1px solid var(--line);
+    }
+
+    .specimen:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .specimen:last-child {
+      padding-right: 0;
+    }
+
+    .specimen-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--muted);
+    }
+
+    .specimen-stage {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .specimen-stage > * {
+      max-width: 100%;
+    }
+
+    /* Status tokens */
+    [data-status="novo"] {
+      --status-color: var(--neutral);
+      --status-bg: var(--neutral-soft);
+      --status-line: var(--neutral-line);
+    }
+
+    [data-status="estudo"] {
+      --status-color: var(--amber);
+      --status-bg: var(--amber-soft);
+      --status-line: var(--amber-line);
+    }
+
+    [data-status="dominio"] {
+      --status-color: var(--green);
+      --status-bg: var(--green-soft);
+      --status-line: var(--green-line);
+    }
+
+    [data-status="revisar"] {
+      --status-color: var(--red);
+      --status-bg: var(--red-soft);
+      --status-line: var(--red-line);
+    }
+
+    /* Shared status context */
+    .status-demo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .subject-name {
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .subject-meta {
+      font-size: 11.5px;
+      line-height: 1.3;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ------------------------------------------------------------
+       01 · Abertura
+    ------------------------------------------------------------ */
+    .abertura-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--status-line);
+      background: var(--status-bg);
+      color: var(--status-color);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        transform 0.1s ease;
+    }
+
+    .abertura-badge .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .abertura-badge:hover {
+      background: var(--status-line);
+    }
+
+    .abertura-badge:active {
+      transform: translateY(1px);
+    }
+
+    .inline-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .stat-icon {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+
+    .stat-icon .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .abertura-section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .abertura-section .section-icon {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+    }
+
+    .abertura-section h3 {
+      font-size: 13.5px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+
+    .abertura-section .section-meta {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ------------------------------------------------------------
+       02 · Sinal
+    ------------------------------------------------------------ */
+    .sinal-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        transform 0.1s ease;
+    }
+
+    .sinal-status:hover {
+      background: var(--surface-3);
+    }
+
+    .sinal-status:active {
+      transform: translateY(1px);
+    }
+
+    .signal-dot {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--status-color);
+      box-shadow: 0 0 0 3px var(--status-bg);
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .signal-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      margin-left: 2px;
+    }
+
+    .signal-bars i {
+      display: block;
+      width: 3px;
+      border-radius: 1px;
+      background: var(--line-strong);
+      transition: background-color 0.15s ease;
+    }
+
+    .signal-bars i:nth-child(1) { height: 5px; }
+    .signal-bars i:nth-child(2) { height: 7px; }
+    .signal-bars i:nth-child(3) { height: 9px; }
+    .signal-bars i:nth-child(4) { height: 11px; }
+
+    .signal-bars i.is-on {
+      background: var(--status-color);
+    }
+
+    .sinal-stats {
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .sinal-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 52px;
+    }
+
+    .sinal-stat + .sinal-stat {
+      padding-left: 16px;
+      border-left: 1px solid var(--line);
+    }
+
+    .sinal-stat strong {
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .sinal-stat span {
+      font-size: 11.5px;
+      line-height: 1.2;
+      color: var(--muted);
+    }
+
+    .sinal-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .sinal-rail {
+      width: 3px;
+      height: 28px;
+      flex: none;
+      border-radius: 2px;
+      background: var(--green);
+      opacity: 0.86;
+    }
+
+    .sinal-section-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .sinal-section h3 {
+      font-size: 13.5px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .sinal-section p {
+      font-size: 11.5px;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+
+    /* ------------------------------------------------------------
+       03 · Trilha
+    ------------------------------------------------------------ */
+    .trilha-status {
+      width: 220px;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        transform 0.1s ease;
+    }
+
+    .trilha-status:hover {
+      background: var(--surface-3);
+    }
+
+    .trilha-status:active {
+      transform: translateY(1px);
+    }
+
+    .trilha-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .trilha-status .status-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .status-pct {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--status-color);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.15s ease;
+    }
+
+    .trilha-meter {
+      display: flex;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .trilha-meter i {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--line-strong);
+      transition: background-color 0.15s ease;
+    }
+
+    .trilha-meter i.is-on {
+      background: var(--status-color);
+    }
+
+    .trilha-counter {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .trilha-num {
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .trilha-counter-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .trilha-counter-label {
+      font-size: 12.5px;
+      line-height: 1.1;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .trilha-counter-sub {
+      font-size: 11px;
+      line-height: 1.2;
+      color: var(--muted);
+    }
+
+    .trilha-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .trilha-index {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .trilha-section h3 {
+      flex: none;
+      font-size: 13.5px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .trilha-rule {
+      flex: 1;
+      min-width: 12px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .trilha-meta {
+      flex: none;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ------------------------------------------------------------
+       04 · Mosaico
+    ------------------------------------------------------------ */
+    .mosaico-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px 5px 5px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        transform 0.1s ease;
+    }
+
+    .mosaico-status:hover {
+      background: var(--surface-3);
+    }
+
+    .mosaico-status:active {
+      transform: translateY(1px);
+    }
+
+    .mosaico-icon {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1px solid var(--status-line);
+      background: var(--status-bg);
+      color: var(--status-color);
+      transition: background-color 0.15s ease, border-color 0.15s ease,
+        color 0.15s ease;
+    }
+
+    .mosaico-status:hover .mosaico-icon {
+      background: var(--status-line);
+    }
+
+    .mosaico-icon .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .mosaico-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 8px 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .mosaico-counter-icon {
+      width: 30px;
+      height: 30px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+    }
+
+    .mosaico-counter-icon .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .mosaico-counter-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .mosaico-counter-copy strong {
+      font-size: 20px;
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .mosaico-counter-copy span {
+      font-size: 11.5px;
+      line-height: 1.2;
+      color: var(--muted);
+    }
+
+    .mosaico-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .mosaico-section-marker {
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border-radius: 2px;
+      background: var(--amber);
+    }
+
+    .mosaico-section h3 {
+      font-size: 13px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mosaico-section-meta {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Responsivo */
+    @media (max-width: 860px) {
+      .specimens {
+        grid-template-columns: 1fr;
+      }
+
+      .specimen {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 20px 0 0;
+        margin-top: 20px;
+      }
+
+      .specimen:first-child {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      .specimen:last-child {
+        padding-right: 0;
+      }
+
+      .specimen-stage {
+        min-height: 68px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 20px 14px 48px;
+      }
+
+      .design {
+        padding: 18px;
+        border-radius: 14px;
+      }
+
+      .design-head {
+        margin-bottom: 18px;
+      }
+
+      .topbar {
+        padding-bottom: 16px;
+      }
+
+      h1 {
+        font-size: 18px;
+      }
+
+      .page-note {
+        margin: 14px 0 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </symbol>
+
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.5 14.2A8.2 8.2 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>
+    </symbol>
+
+    <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m8.3 12.4 2.4 2.4 5-5.1"/>
+    </symbol>
+
+    <symbol id="icon-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5"/>
+    </symbol>
+
+    <symbol id="icon-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 6.6C10.1 5.2 7.7 4.6 4.5 4.8v13.4c3.2-.2 5.6.4 7.5 1.8 1.9-1.4 4.3-2 7.5-1.8V4.8c-3.2-.2-5.6.4-7.5 1.8Z"/>
+      <path d="M12 6.6v13.4"/>
+    </symbol>
+
+    <symbol id="icon-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 11a8 8 0 0 0-14.4-4.2L4 8.5"/>
+      <path d="M4 4.5v4h4"/>
+      <path d="M4 13a8 8 0 0 0 14.4 4.2L20 15.5"/>
+      <path d="M20 19.5v-4h-4"/>
+    </symbol>
+
+    <symbol id="icon-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 6h11M9 12h11M9 18h11"/>
+      <path d="m4 6 1.5 1.5L8 5"/>
+      <path d="m4 12 1.5 1.5L8 11"/>
+      <path d="m4 18 1.5 1.5L8 17"/>
+    </symbol>
+
+    <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M16 3v4M8 3v4M3 10h18"/>
+    </symbol>
+  </svg>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-book-open"></use></svg>
+        </span>
+        <div>
+          <p class="brand-kicker">EstudoPro</p>
+          <h1>Badges e rótulos de seção</h1>
+        </div>
+      </div>
+
+      <div class="theme-toggle" role="group" aria-label="Tema da interface">
+        <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          Claro
+        </button>
+        <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          Escuro
+        </button>
+      </div>
+    </header>
+
+    <p class="page-note">
+      Quatro propostas para status de matéria, contadores e rótulos de seção.
+      Os status são clicáveis; o tema alterna no topo.
+    </p>
+
+    <main>
+
+      <!-- 01 · Abertura -->
+      <section class="design" aria-labelledby="design-1-title">
+        <header class="design-head">
+          <div class="design-title">
+            <span class="design-index">01</span>
+            <h2 id="design-1-title">Abertura</h2>
+          </div>
+          <p class="design-note">Leve, com estado por cor e ícone.</p>
+        </header>
+
+        <div class="specimens">
+          <article class="specimen">
+            <p class="specimen-label">Status de domínio</p>
+            <div class="specimen-stage">
+              <div class="status-demo">
+                <span class="subject-name">Direito Constitucional</span>
+                <span class="subject-meta"><span class="demo-pct">80%</span> concluído</span>
+                <button type="button" class="abertura-badge" data-status="dominio" data-status-demo aria-label="Alternar status. Atual: Em domínio.">
+                  <svg class="icon status-icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg>
+                  <span class="status-label">Em domínio</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Contador</p>
+            <div class="specimen-stage">
+              <div class="inline-stat">
+                <span class="stat-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-list-checks"></use></svg>
+                </span>
+                <span class="stat-value">128</span>
+                <span class="stat-label">questões</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Rótulo de seção</p>
+            <div class="specimen-stage">
+              <header class="abertura-section">
+                <span class="section-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-calendar"></use></svg>
+                </span>
+                <h3>Revisões de hoje</h3>
+                <span class="section-meta">12 pendentes</span>
+              </header>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02 · Sinal -->
+      <section class="design" aria-labelledby="design-2-title">
+        <header class="design-head">
+          <div class="design-title">
+            <span class="design-index">02</span>
+            <h2 id="design-2-title">Sinal</h2>
+          </div>
+          <p class="design-note">Medidor curto e marcação por intensidade.</p>
+        </header>
+
+        <div class="specimens">
+          <article class="specimen">
+            <p class="specimen-label">Status de domínio</p>
+            <div class="specimen-stage">
+              <div class="status-demo">
+                <span class="subject-name">Física · Ondulatória</span>
+                <button type="button" class="sinal-status" data-status="estudo" data-status-demo aria-label="Alternar status. Atual: Em estudo.">
+                  <span class="signal-dot" aria-hidden="true"></span>
+                  <span class="status-label">Em estudo</span>
+                  <span class="signal-bars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Contador</p>
+            <div class="specimen-stage">
+              <div class="sinal-stats">
+                <div class="sinal-stat">
+                  <strong>12</strong>
+                  <span>revisões</span>
+                </div>
+                <div class="sinal-stat">
+                  <strong>8</strong>
+                  <span>cards</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Rótulo de seção</p>
+            <div class="specimen-stage">
+              <div class="sinal-section">
+                <span class="sinal-rail" aria-hidden="true"></span>
+                <div class="sinal-section-copy">
+                  <h3>Bloco de exercícios</h3>
+                  <p>20 questões · 3 matérias</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 · Trilha -->
+      <section class="design" aria-labelledby="design-3-title">
+        <header class="design-head">
+          <div class="design-title">
+            <span class="design-index">03</span>
+            <h2 id="design-3-title">Trilha</h2>
+          </div>
+          <p class="design-note">Progresso em segmentos e números em destaque.</p>
+        </header>
+
+        <div class="specimens">
+          <article class="specimen">
+            <p class="specimen-label">Status de domínio</p>
+            <div class="specimen-stage">
+              <div class="status-demo">
+                <span class="subject-name">Química · Estequiometria</span>
+                <button type="button" class="trilha-status" data-status="dominio" data-status-demo aria-label="Alternar status. Atual: Em domínio.">
+                  <span class="trilha-label-row">
+                    <span class="status-label">Em domínio</span>
+                    <span class="status-pct">80%</span>
+                  </span>
+                  <span class="trilha-meter" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Contador</p>
+            <div class="specimen-stage">
+              <div class="trilha-counter">
+                <span class="trilha-num">56</span>
+                <div class="trilha-counter-copy">
+                  <span class="trilha-counter-label">cards</span>
+                  <span class="trilha-counter-sub">para revisar</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Rótulo de seção</p>
+            <div class="specimen-stage">
+              <div class="trilha-section">
+                <span class="trilha-index">02</span>
+                <h3>Flashcards</h3>
+                <span class="trilha-rule" aria-hidden="true"></span>
+                <span class="trilha-meta">8 pendentes</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 · Mosaico -->
+      <section class="design" aria-labelledby="design-4-title">
+        <header class="design-head">
+          <div class="design-title">
+            <span class="design-index">04</span>
+            <h2 id="design-4-title">Mosaico</h2>
+          </div>
+          <p class="design-note">Blocos tonais com ícones em quadrado.</p>
+        </header>
+
+        <div class="specimens">
+          <article class="specimen">
+            <p class="specimen-label">Status de domínio</p>
+            <div class="specimen-stage">
+              <div class="status-demo">
+                <span class="subject-name">História do Brasil</span>
+                <button type="button" class="mosaico-status" data-status="revisar" data-status-demo aria-label="Alternar status. Atual: Revisar.">
+                  <span class="mosaico-icon" aria-hidden="true">
+                    <svg class="icon status-icon"><use href="#icon-rotate"></use></svg>
+                  </span>
+                  <span class="status-label">Revisar</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Contador</p>
+            <div class="specimen-stage">
+              <div class="mosaico-counter">
+                <span class="mosaico-counter-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-list-checks"></use></svg>
+                </span>
+                <div class="mosaico-counter-copy">
+                  <strong>24</strong>
+                  <span>questões</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="specimen">
+            <p class="specimen-label">Rótulo de seção</p>
+            <div class="specimen-stage">
+              <div class="mosaico-section">
+                <span class="mosaico-section-marker" aria-hidden="true"></span>
+                <h3>Rotina de hoje</h3>
+                <span class="mosaico-section-meta">3 blocos</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeButtons = Array.prototype.slice.call(
+        document.querySelectorAll('[data-set-theme]')
+      );
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        themeButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-set-theme') === theme;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      var initialTheme = 'light';
+
+      try {
+        var savedTheme = localStorage.getItem('estudopro-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          initialTheme = savedTheme;
+        } else if (
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        ) {
+          initialTheme = 'dark';
+        }
+      } catch (error) {
+        if (
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        ) {
+          initialTheme = 'dark';
+        }
+      }
+
+      applyTheme(initialTheme);
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var theme = btn.getAttribute('data-set-theme');
+          applyTheme(theme);
+          try {
+            localStorage.setItem('estudopro-theme', theme);
+          } catch (error) {
+            // Armazenamento indisponível: o tema continua valendo na sessão.
+          }
+        });
+      });
+
+      var STATES = [
+        {
+          key: 'novo',
+          label: 'Não iniciado',
+          icon: 'icon-circle',
+          pct: '0%',
+          bars: 0,
+          segments: 0
+        },
+        {
+          key: 'estudo',
+          label: 'Em estudo',
+          icon: 'icon-book-open',
+          pct: '40%',
+          bars: 2,
+          segments: 2
+        },
+        {
+          key: 'dominio',
+          label: 'Em domínio',
+          icon: 'icon-check-circle',
+          pct: '80%',
+          bars: 4,
+          segments: 4
+        },
+        {
+          key: 'revisar',
+          label: 'Revisar',
+          icon: 'icon-rotate',
+          pct: '60%',
+          bars: 1,
+          segments: 3
+        }
+      ];
+
+      function stateFromKey(key) {
+        for (var i = 0; i < STATES.length; i++) {
+          if (STATES[i].key === key) return STATES[i];
+        }
+        return STATES[0];
+      }
+
+      function renderStatus(btn, state) {
+        btn.setAttribute('data-status', state.key);
+
+        var label = btn.querySelector('.status-label');
+        if (label) label.textContent = state.label;
+
+        var iconUse = btn.querySelector('.status-icon use');
+        if (iconUse) iconUse.setAttribute('href', '#' + state.icon);
+
+        var pct = btn.querySelector('.status-pct');
+        if (pct) pct.textContent = state.pct;
+
+        var demo = btn.closest('.status-demo');
+        var demoPct = demo ? demo.querySelector('.demo-pct') : null;
+        if (demoPct) demoPct.textContent = state.pct;
+
+        var bars = btn.querySelectorAll('.signal-bars i');
+        Array.prototype.forEach.call(bars, function (bar, index) {
+          bar.classList.toggle('is-on', index < state.bars);
+        });
+
+        var segments = btn.querySelectorAll('.trilha-meter i');
+        Array.prototype.forEach.call(segments, function (segment, index) {
+          segment.classList.toggle('is-on', index < state.segments);
+        });
+
+        btn.setAttribute(
+          'aria-label',
+          'Alternar status. Atual: ' + state.label + '.'
+        );
+      }
+
+      var statusButtons = document.querySelectorAll('[data-status-demo]');
+
+      Array.prototype.forEach.call(statusButtons, function (btn) {
+        renderStatus(btn, stateFromKey(btn.getAttribute('data-status')));
+      });
+
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        var btn = target.closest('[data-status-demo]');
+        if (!btn) return;
+
+        var current = stateFromKey(btn.getAttribute('data-status'));
+        var currentIndex = STATES.indexOf(current);
+        var nextIndex = (currentIndex + 1) % STATES.length;
+
+        renderStatus(btn, STATES[nextIndex]);
+      });
+    })();
+  </script>
+</body>
+</html>
+```

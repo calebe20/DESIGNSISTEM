@@ -33,6 +33,8 @@ Mantenha **Chips, Badges e Pills** em seções distintas. A mesma regra vale par
 
 ## Como apresentar cada proposta
 
+Use bordas quase invisíveis, finas e em tom próximo ao fundo, nos modos claro e escuro. Para separar superfícies, prefira uma diferença leve de fundo, espaçamento ou uma sombra suave e difusa. Evite bordas fortes, grossas ou tracejadas e sombras pesadas. Mantenha legíveis os textos e ícones e preserve a visibilidade dos limites necessários para identificar controles, do foco de teclado e dos estados interativos.
+
 Use um bloco por componente, nesta ordem:
 
 1. **Título e origem.** Identifique o componente correspondente no catálogo principal e nomeie a proposta. Informe o sistema, a biblioteca ou o conjunto de ícones e inclua o link da documentação, quando houver. Use **Implementado com** para uma biblioteca efetivamente usada, **Inspirado em** para uma referência de design e **Design autoral** para uma solução própria.

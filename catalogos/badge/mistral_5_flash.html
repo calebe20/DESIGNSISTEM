@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>EstudoPro — Badges e Rótulos de Seção</title>
+<style>
+  :root {
+    --bg: #F4F3EE;
+    --surface: #FCFBF7;
+    --surface-2: #ECEBE4;
+    --ink: #1D2420;
+    --ink-soft: #46524B;
+    --muted: #5E6962;
+    --line: #E1E0D8;
+    --line-strong: #CFCEC5;
+    --track: #DAD9D1;
+    --accent: #2D6A4F;
+    --accent-soft: #E3EEE7;
+    --warn: #8A5A17;
+    --warn-soft: #F4EAD7;
+    --info: #3D5A73;
+    --info-soft: #E6EDF2;
+    --success: #2D6A4F;
+    --success-soft: #E3EEE7;
+    --danger: #8A3B32;
+    --danger-soft: #F4E5E1;
+    --focus: #1E5A3F;
+    --shadow: rgba(29, 36, 32, 0.045);
+    --radius: 16px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #151716;
+    --surface: #1D201E;
+    --surface-2: #252926;
+    --ink: #ECEFE9;
+    --ink-soft: #C8CFC9;
+    --muted: #A8B1AA;
+    --line: #2A2E2B;
+    --line-strong: #3A3F3B;
+    --track: #343936;
+    --accent: #8BC7A4;
+    --accent-soft: #223229;
+    --warn: #E0B56E;
+    --warn-soft: #332A1B;
+    --info: #9AB7CF;
+    --info-soft: #1F2B33;
+    --success: #8BC7A4;
+    --success-soft: #223229;
+    --danger: #E29C92;
+    --danger-soft: #34201D;
+    --focus: #C7F0D6;
+    --shadow: rgba(0, 0, 0, 0.2);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  svg {
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 16px;
+    z-index: 100;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    left: 16px;
+  }
+
+  .site-header,
+  main,
+  .site-footer {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+
+  .brand-mark svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .brand-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .theme-toggle:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .theme-toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  html[data-theme="light"] .theme-icon-sun {
+    display: none;
+  }
+
+  html[data-theme="dark"] .theme-icon-moon {
+    display: none;
+  }
+
+  main {
+    padding: 8px 0 72px;
+  }
+
+  .intro {
+    max-width: 680px;
+    margin: 0 0 44px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .intro p {
+    margin: 0;
+  }
+
+  .design {
+    margin-top: 56px;
+  }
+
+  .intro + .design {
+    margin-top: 0;
+  }
+
+  .design-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .design-number {
+    min-width: 24px;
+    padding-top: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .design-copy h2 {
+    margin: 0 0 5px;
+    font-size: 21px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .design-copy p {
+    margin: 0;
+    max-width: 660px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .specimen {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: 0 12px 30px var(--shadow);
+  }
+
+  /* 01 — Trilha */
+  .d1-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .d1-section-mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+    flex: 0 0 auto;
+  }
+
+  .d1-section h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .d1-section-meta {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .d1-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .d1-subject {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .d1-subject-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+
+  .d1-subject-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .d1-subject-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .d1-subject-copy strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .d1-subject-copy span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .d1-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .d1-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .d1-status svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .d1-status-progress {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .d1-status-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .d1-status-done {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .d1-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
+
+  .d1-mini-progress {
+    width: 32px;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--track);
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+
+  .d1-mini-progress span {
+    display: block;
+    height: 100%;
+    background: currentColor;
+    border-radius: inherit;
+  }
+
+  .d1-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .d1-counter svg {
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+  }
+
+  .d1-counter strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .d1-variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+  }
+
+  /* 02 — Caderno */
+  .d2-section {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 2px 0 12px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .d2-section-copy {
+    min-width: 0;
+  }
+
+  .d2-kicker {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .d2-section h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .d2-section-meta {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .d2-section-meta strong {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .d2-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .d2-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .d2-item-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .d2-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .d2-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .d2-item-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .d2-item-copy strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .d2-item-copy span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .d2-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .d2-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .d2-status-pending {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .d2-status-progress {
+    background: var(--info-soft);
+    color: var(--info);
+  }
+
+  .d2-status-done {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .d2-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .d2-counter strong {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .d2-action {
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 9px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .d2-action:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  .d2-action[aria-pressed="true"] {
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: var(--line);
+  }
+
+  .d2-item.is-done .d2-icon {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  /* 03 — Atlas */
+  .d3-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .d3-section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+  }
+
+  .d3-section-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .d3-section-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .d3-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .d3-section h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .d3-section-line {
+    flex: 1 1 40px;
+    height: 1px;
+    min-width: 24px;
+    background: var(--line);
+  }
+
+  .d3-section-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .d3-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .d3-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .d3-item-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .d3-subject-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+    flex: 0 0 auto;
+  }
+
+  .d3-subject-dot-warn {
+    background: var(--warn);
+    box-shadow: 0 0 0 4px var(--warn-soft);
+  }
+
+  .d3-item-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .d3-item-copy strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .d3-item-copy span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .d3-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .d3-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .d3-status-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .d3-meter {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 2px;
+    width: 24px;
+    height: 6px;
+  }
+
+  .d3-meter span {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--track);
+  }
+
+  .d3-meter span.is-filled {
+    background: currentColor;
+  }
+
+  .d3-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 4px 4px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .d3-ring {
+    --ring-color: var(--accent);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: conic-gradient(var(--ring-color) var(--p), var(--track) 0);
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .d3-ring-warn {
+    --ring-color: var(--warn);
+  }
+
+  .d3-ring::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--surface-2);
+  }
+
+  .d3-counter-copy {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 1;
+  }
+
+  .d3-counter-copy strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .d3-counter-copy span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .site-footer {
+    padding: 0 0 32px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 780px) {
+    .d1-row,
+    .d2-item,
+    .d3-item {
+      align-items: flex-start;
+    }
+
+    .d1-badges,
+    .d2-item-meta,
+    .d3-item-meta {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .d3-section-line {
+      display: none;
+    }
+
+    .d3-section h3 {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-header,
+    main,
+    .site-footer {
+      width: min(100% - 28px, 1120px);
+    }
+
+    .site-header {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      margin-left: auto;
+    }
+
+    .specimen {
+      padding: 16px;
+    }
+
+    .d2-section {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .d2-section-meta {
+      white-space: normal;
+    }
+
+    .d1-subject,
+    .d2-item-main,
+    .d3-item-main {
+      width: 100%;
+    }
+
+    .d1-badges,
+    .d2-item-meta,
+    .d3-item-meta {
+      width: 100%;
+    }
+
+    .d3-section {
+      flex-wrap: wrap;
+    }
+
+    .d3-section-meta {
+      margin-left: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path d="M9 10h14M9 16h10M9 22h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <div class="brand-copy">
+      <h1 class="brand-name">EstudoPro</h1>
+      <span class="brand-sub">Badges e rótulos de seção</span>
+    </div>
+  </div>
+
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Ativar modo escuro">
+    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.2 14.2A8.5 8.5 0 0 1 9.8 3.8 8.5 8.5 0 1 0 20.2 14.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>
+    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="theme-label" data-theme-label>Escuro</span>
+  </button>
+</header>
+
+<main id="conteudo">
+  <section class="intro" aria-label="Introdução">
+    <p>Três propostas para status, contadores e rótulos de seção, com hierarquia clara e sem excessos.</p>
+  </section>
+
+  <section class="design" aria-labelledby="trilha-title">
+    <div class="design-head">
+      <span class="design-number" aria-hidden="true">01</span>
+      <div class="design-copy">
+        <h2 id="trilha-title">Trilha</h2>
+        <p>Rótulo de seção em linha, status com progresso integrado e contador compacto de questões.</p>
+      </div>
+    </div>
+
+    <div class="specimen" role="group" aria-label="Exemplos do design Trilha">
+      <div class="d1-section">
+        <span class="d1-section-mark" aria-hidden="true"></span>
+        <h3>Matérias em andamento</h3>
+        <span class="d1-section-meta">4 de 7</span>
+      </div>
+
+      <div class="d1-row">
+        <div class="d1-subject">
+          <span class="d1-subject-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5v-16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="d1-subject-copy">
+            <strong>Biologia</strong>
+            <span>Citologia · 68% concluído</span>
+          </div>
+        </div>
+
+        <div class="d1-badges">
+          <span class="d1-status d1-status-progress">
+            <span class="d1-status-dot" aria-hidden="true"></span>
+            <span>Em domínio</span>
+            <span class="d1-mini-progress" aria-hidden="true"><span style="width:68%"></span></span>
+          </span>
+
+          <span class="d1-counter">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.9.7-1.7 1.2-1.7 2.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="12" cy="17" r="1" fill="currentColor"/>
+            </svg>
+            <strong>24</strong>
+            <span>questões</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="d1-variants">
+        <span class="d1-status d1-status-warn">
+          <span class="d1-status-dot" aria-hidden="true"></span>
+          <span>Revisão pendente</span>
+        </span>
+        <span class="d1-status d1-status-done">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Concluída</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="design" aria-labelledby="caderno-title">
+    <div class="design-head">
+      <span class="design-number" aria-hidden="true">02</span>
+      <div class="design-copy">
+        <h2 id="caderno-title">Caderno</h2>
+        <p>Rótulo com linha de apoio, status em etiqueta discreta e contador em números tabulares.</p>
+      </div>
+    </div>
+
+    <div class="specimen" role="group" aria-label="Exemplos do design Caderno">
+      <div class="d2-section">
+        <div class="d2-section-copy">
+          <span class="d2-kicker">Rotina de hoje</span>
+          <h3>Revisões de hoje</h3>
+        </div>
+        <span class="d2-section-meta"><strong>12</strong> pendentes</span>
+      </div>
+
+      <div class="d2-item" data-demo-item>
+        <div class="d2-item-main">
+          <span class="d2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div class="d2-item-copy">
+            <strong>Genética</strong>
+            <span>12 cards · revisão espaçada</span>
+          </div>
+        </div>
+
+        <div class="d2-item-meta">
+          <span class="d2-status d2-status-pending" data-status aria-live="polite">Pendente</span>
+          <span class="d2-counter" data-counter><strong>1</strong><span>de 4</span></span>
+          <button class="d2-action" type="button" data-demo-action aria-pressed="false" aria-label="Concluir revisão de genética">Concluir</button>
+        </div>
+      </div>
+
+      <div class="d2-item">
+        <div class="d2-item-main">
+          <span class="d2-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5v-16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="d2-item-copy">
+            <strong>Química</strong>
+            <span>8 questões · bloco de estudo</span>
+          </div>
+        </div>
+
+        <div class="d2-item-meta">
+          <span class="d2-status d2-status-progress">Em andamento</span>
+          <span class="d2-counter"><strong>6</strong><span>de 8</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="design" aria-labelledby="atlas-title">
+    <div class="design-head">
+      <span class="design-number" aria-hidden="true">03</span>
+      <div class="design-copy">
+        <h2 id="atlas-title">Atlas</h2>
+        <p>Meters segmentados, anéis de progresso e rótulo de seção com ícone e linha de apoio.</p>
+      </div>
+    </div>
+
+    <div class="specimen" role="group" aria-label="Exemplos do design Atlas">
+      <div class="d3-section">
+        <span class="d3-section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+
+        <div class="d3-section-copy">
+          <span class="d3-kicker">Bloco de hoje</span>
+          <h3>Assuntos de Física</h3>
+        </div>
+
+        <span class="d3-section-line" aria-hidden="true"></span>
+        <span class="d3-section-meta">8 de 12</span>
+      </div>
+
+      <div class="d3-item">
+        <div class="d3-item-main">
+          <span class="d3-subject-dot" aria-hidden="true"></span>
+          <div class="d3-item-copy">
+            <strong>Cinemática</strong>
+            <span>Movimento uniforme</span>
+          </div>
+        </div>
+
+        <div class="d3-item-meta">
+          <span class="d3-status">
+            <span class="d3-meter" aria-hidden="true">
+              <span class="is-filled"></span><span class="is-filled"></span><span></span>
+            </span>
+            <span>Em domínio</span>
+          </span>
+
+          <span class="d3-counter">
+            <span class="d3-ring" style="--p:75%" aria-hidden="true"></span>
+            <span class="d3-counter-copy" aria-hidden="true"><strong>18</strong><span>/24</span></span>
+            <span class="sr-only">18 de 24 questões concluídas</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="d3-item">
+        <div class="d3-item-main">
+          <span class="d3-subject-dot d3-subject-dot-warn" aria-hidden="true"></span>
+          <div class="d3-item-copy">
+            <strong>Termodinâmica</strong>
+            <span>Revisão pendente</span>
+          </div>
+        </div>
+
+        <div class="d3-item-meta">
+          <span class="d3-status d3-status-warn">
+            <span class="d3-meter" aria-hidden="true">
+              <span class="is-filled"></span><span></span><span></span>
+            </span>
+            <span>Revisão pendente</span>
+          </span>
+
+          <span class="d3-counter">
+            <span class="d3-ring d3-ring-warn" style="--p:40%" aria-hidden="true"></span>
+            <span class="d3-counter-copy" aria-hidden="true"><strong>4</strong><span>/10</span></span>
+            <span class="sr-only">4 de 10 questões concluídas</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>EstudoPro · demonstração visual</span>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeLabel = themeToggle.querySelector("[data-theme-label]");
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    const isDark = theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", isDark ? "Ativar modo claro" : "Ativar modo escuro");
+    themeLabel.textContent = isDark ? "Claro" : "Escuro";
+  }
+
+  applyTheme(root.dataset.theme || "light");
+
+  themeToggle.addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  });
+
+  const demoItem = document.querySelector("[data-demo-item]");
+
+  if (demoItem) {
+    const action = demoItem.querySelector("[data-demo-action]");
+    const status = demoItem.querySelector("[data-status]");
+    const counter = demoItem.querySelector("[data-counter]");
+
+    action.addEventListener("click", () => {
+      const done = demoItem.classList.toggle("is-done");
+
+      action.textContent = done ? "Reabrir" : "Concluir";
+      action.setAttribute("aria-pressed", String(done));
+      action.setAttribute("aria-label", done ? "Reabrir revisão de genética" : "Concluir revisão de genética");
+
+      status.textContent = done ? "Concluída" : "Pendente";
+      status.className = "d2-status " + (done ? "d2-status-done" : "d2-status-pending");
+
+      counter.innerHTML = done
+        ? "<strong>4</strong><span>de 4</span>"
+        : "<strong>1</strong><span>de 4</span>";
+    });
+  }
+</script>
+</body>
+</html>

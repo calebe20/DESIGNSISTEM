@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstudoPro — Propostas de Design para Gráficos de Estudo</title>
+<style>
+  :root{
+    --bg:#F6F4EF;
+    --bg-soft:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F0EDE4;
+    --surface-3:#E8E3D6;
+    --border:#E3DDCF;
+    --border-strong:#D4CCB8;
+    --text:#171717;
+    --muted:#6B7280;
+    --muted-2:#9CA3AF;
+    --accent:#4F46E5;
+    --accent-2:#7C3AED;
+    --accent-soft:#EEF2FF;
+    --accent-soft-2:#E0E7FF;
+    --green:#059669;
+    --green-soft:#ECFDF5;
+    --red:#DC2626;
+    --red-soft:#FEF2F2;
+    --amber:#D97706;
+    --amber-soft:#FFFBEB;
+    --header-bg:rgba(246,244,239,.88);
+    --shadow:0 1px 2px rgba(23,23,23,.05),0 8px 24px rgba(23,23,23,.06);
+    --shadow-lg:0 2px 4px rgba(23,23,23,.06),0 16px 40px rgba(23,23,23,.10);
+    --heat-0:#EDE9DF;
+    --cell:13px;
+    --radius:20px;
+  }
+  [data-theme="dark"]{
+    --bg:#0B0D12;
+    --bg-soft:#12141B;
+    --surface:#161923;
+    --surface-2:#1C202E;
+    --surface-3:#252A3B;
+    --border:#262B3A;
+    --border-strong:#343B52;
+    --text:#F3F4F6;
+    --muted:#9CA3AF;
+    --muted-2:#6B7280;
+    --accent:#818CF8;
+    --accent-2:#A78BFA;
+    --accent-soft:#1E1B4B;
+    --accent-soft-2:#312E81;
+    --green:#34D399;
+    --green-soft:#064E3B;
+    --red:#F87171;
+    --red-soft:#450A0A;
+    --amber:#FBBF24;
+    --amber-soft:#451A03;
+    --header-bg:rgba(11,13,18,.88);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 16px 40px rgba(0,0,0,.5);
+    --heat-0:#1E2230;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:ui-sans-system,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    transition:background .3s,color .3s;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(700px 380px at 12% -5%,rgba(99,102,241,.10),transparent 60%),
+      radial-gradient(600px 340px at 88% 8%,rgba(236,72,153,.07),transparent 60%),
+      radial-gradient(500px 300px at 50% 110%,rgba(16,185,129,.06),transparent 60%);
+  }
+  [data-theme="dark"] body::before{background:
+      radial-gradient(700px 380px at 12% -5%,rgba(129,140,248,.14),transparent 60%),
+      radial-gradient(600px 340px at 88% 8%,rgba(236,72,153,.10),transparent 60%);}
+  h1,h2,h3,h4,p,ul,ol,figure{margin:0;}
+  ul{padding:0;list-style:none;}
+  button{font-family:inherit;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+  /* Header */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:var(--header-bg);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{display:flex;align-items:center;gap:16px;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;flex-shrink:0;}
+  .brand-mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,#4F46E5,#7C3AED 55%,#EC4899);
+    box-shadow:0 6px 16px rgba(99,102,241,.35);
+  }
+  .brand-badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:3px 8px;border-radius:999px;background:var(--surface);}
+  .topnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;}
+  .topnav::-webkit-scrollbar{display:none;}
+  .topnav a{font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:999px;white-space:nowrap;transition:.2s;}
+  .topnav a:hover{color:var(--text);background:var(--surface-2);}
+  .theme-btn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);
+    background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;
+    font-size:13px;font-weight:700;cursor:pointer;transition:.2s;flex-shrink:0;
+  }
+  .theme-btn:hover{border-color:var(--border-strong);transform:translateY(-1px);}
+  .theme-btn svg{width:16px;height:16px;}
+  /* Hero */
+  .hero{padding:56px 0 28px;text-align:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-soft-2);
+    padding:6px 12px;border-radius:999px;
+  }
+  .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.03em;margin-top:18px;font-weight:850;}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent-2) 50%,#EC4899);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{max-width:720px;margin:16px auto 0;color:var(--muted);font-size:clamp(1rem,2vw,1.12rem);}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px;}
+  .chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:7px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;}
+  .chip b{color:var(--text);}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+  /* Index cards */
+  .index-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 8px;}
+  .index-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;
+    display:flex;flex-direction:column;gap:8px;transition:.25s;box-shadow:var(--shadow);
+  }
+  .index-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--border-strong);}
+  .index-card .num{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);}
+  .index-card h3{font-size:17px;letter-spacing:-.01em;}
+  .index-card p{font-size:13px;color:var(--muted);line-height:1.45;}
+  .index-card .go{margin-top:auto;font-size:13px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px;}
+  /* Design sections */
+  .design{margin-top:44px;scroll-margin-top:84px;}
+  .design-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;}
+  .design-num{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex-shrink:0;
+    font-weight:850;font-size:18px;color:#fff;letter-spacing:-.02em;
+  }
+  .d1 .design-num{background:linear-gradient(135deg,#4F46E5,#6366F1);}
+  .d2 .design-num{background:linear-gradient(135deg,#7C3AED,#EC4899);}
+  .d3 .design-num{background:linear-gradient(135deg,#D97706,#F59E0B);}
+  .d4 .design-num{background:linear-gradient(135deg,#059669,#10B981);}
+  .design-head-main{flex:1;min-width:260px;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+  .tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--text);color:var(--bg);}
+  .tag.soft{background:var(--surface-2);color:var(--muted);border:1px solid var(--border);}
+  .design-head h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.025em;line-height:1.1;}
+  .design-head p{color:var(--muted);margin-top:6px;max-width:640px;font-size:15px;}
+  .design-meta{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;
+    font-size:13px;color:var(--muted);max-width:300px;box-shadow:var(--shadow);
+  }
+  .design-meta b{color:var(--text);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+  .panel{
+    margin-top:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .panel-top{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:16px 18px;border-bottom:1px solid var(--border);background:var(--bg-soft);
+  }
+  .panel-top h3{font-size:15px;letter-spacing:-.01em;}
+  .panel-top .spacer{flex:1;}
+  .panel-body{padding:18px;}
+  .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap;}
+  .seg button{
+    border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:999px;
+    font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.18s;
+  }
+  .seg button:hover{color:var(--text);}
+  .seg button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.10);}
+  .seg-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+  .control-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+  .kpi{background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:12px 14px;}
+  .kpi .k-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+  .kpi .k-value{font-size:22px;font-weight:850;letter-spacing:-.02em;margin-top:2px;}
+  .kpi .k-sub{font-size:12px;color:var(--muted);margin-top:1px;}
+  /* Heatmap */
+  .heat-scroll{overflow-x:auto;padding-bottom:6px;}
+  .heat-inner{display:inline-flex;gap:10px;min-width:100%;}
+  .heat-weekdays{display:flex;flex-direction:column;gap:3px;padding-top:22px;}
+  .heat-weekdays span{height:var(--cell);font-size:10px;font-weight:700;color:var(--muted-2);display:flex;align-items:center;width:30px;}
+  .heat-main{display:flex;flex-direction:column;gap:6px;}
+  .heat-months{display:flex;gap:3px;height:16px;}
+  .heat-months span{font-size:11px;font-weight:700;color:var(--muted);width:var(--cell);overflow:visible;white-space:nowrap;}
+  .heat-weeks{display:flex;gap:3px;}
+  .heat-week{display:flex;flex-direction:column;gap:3px;}
+  .heat-cell{
+    width:var(--cell);height:var(--cell);border-radius:3px;background:var(--heat-0);
+    cursor:pointer;border:1px solid transparent;transition:transform .12s,outline-color .12s;padding:0;
+  }
+  .heat-cell:hover{outline:2px solid var(--accent);outline-offset:1px;transform:scale(1.15);}
+  .heat-cell.selected{outline:2px solid var(--text);outline-offset:1px;}
+  .heat-cell.lv1{background:#C7D2FE;}
+  .heat-cell.lv2{background:#818CF8;}
+  .heat-cell.lv3{background:#6366F1;}
+  .heat-cell.lv4{background:#4338CA;}
+  [data-theme="dark"] .heat-cell.lv1{background:#3730A3;}
+  [data-theme="dark"] .heat-cell.lv2{background:#4F46E5;}
+  [data-theme="dark"] .heat-cell.lv3{background:#6366F1;}
+  [data-theme="dark"] .heat-cell.lv4{background:#A5B4FC;}
+  .heat-legend{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap;}
+  .heat-legend .sw{width:12px;height:12px;border-radius:3px;background:var(--heat-0);}
+  .heat-legend .sw.lv1{background:#C7D2FE;}.heat-legend .sw.lv2{background:#818CF8;}
+  .heat-legend .sw.lv3{background:#6366F1;}.heat-legend .sw.lv4{background:#4338CA;}
+  [data-theme="dark"] .heat-legend .sw.lv1{background:#3730A3;}
+  [data-theme="dark"] .heat-legend .sw.lv2{background:#4F46E5;}
+  [data-theme="dark"] .heat-legend .sw.lv3{background:#6366F1;}
+  [data-theme="dark"] .heat-legend .sw.lv4{background:#A5B4FC;}
+  .day-detail{
+    margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    background:var(--accent-soft);border:1px solid var(--accent-soft-2);border-radius:14px;padding:12px 14px;
+  }
+  .day-detail .dd-date{font-weight:800;font-size:14px;}
+  .day-detail .dd-stats{font-size:13px;color:var(--muted);}
+  .day-detail .dd-msg{margin-left:auto;font-size:13px;font-weight:700;color:var(--accent);}
+  .heat-tip{
+    position:fixed;z-index:120;pointer-events:none;background:var(--text);color:var(--bg);
+    font-size:12px;font-weight:600;padding:8px 10px;border-radius:10px;box-shadow:var(--shadow-lg);
+    opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;max-width:220px;line-height:1.45;
+  }
+  .heat-tip.show{opacity:1;transform:translateY(0);}
+  .heat-tip b{display:block;font-size:12px;}
+  .heat-tip span{opacity:.75;font-weight:500;}
+  /* Donut */
+  .donut-layout{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:center;}
+  .donut-box{position:relative;width:300px;height:300px;margin:0 auto;}
+  .donut-box svg{width:100%;height:100%;display:block;}
+  .donut-track{fill:none;stroke:var(--surface-2);stroke-width:26;}
+  .donut-seg{fill:none;stroke-width:26;cursor:pointer;transition:stroke-width .25s,opacity .25s;}
+  .donut-seg.active{stroke-width:34;}
+  .donut-seg.dim{opacity:.28;}
+  .donut-center{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;pointer-events:none;padding:0 40px;
+  }
+  .donut-center .dc-value{font-size:30px;font-weight:850;letter-spacing:-.03em;line-height:1;}
+  .donut-center .dc-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:6px;}
+  .donut-center .dc-sub{font-size:13px;color:var(--muted);margin-top:4px;}
+  .donut-legend{display:flex;flex-direction:column;gap:6px;}
+  .donut-item{
+    display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;
+    padding:10px 12px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:.18s;
+  }
+  .donut-item:hover,.donut-item.active{background:var(--bg-soft);border-color:var(--border);}
+  .donut-item .sw{width:12px;height:12px;border-radius:4px;}
+  .donut-item .nm{font-weight:700;font-size:14px;}
+  .donut-item .vl{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .donut-item .pc{font-size:13px;font-weight:800;min-width:48px;text-align:right;font-variant-numeric:tabular-nums;}
+  .insight-bar{
+    margin-top:16px;display:flex;gap:10px;align-items:flex-start;
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--muted);
+  }
+  .insight-bar b{color:var(--text);}
+  .insight-bar .icon{flex-shrink:0;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);}
+  /* Ranking */
+  .rank-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .search{
+    display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);
+    border-radius:999px;padding:8px 14px;min-width:200px;flex:1;max-width:280px;
+  }
+  .search input{border:0;background:transparent;outline:none;color:var(--text);font-size:14px;width:100%;font-family:inherit;}
+  .search input::placeholder{color:var(--muted-2);}
+  .rank-list{display:flex;flex-direction:column;gap:8px;}
+  .rank-row{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:16px;padding:14px 16px;
+    cursor:pointer;transition:.2s;
+  }
+  .rank-row:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow);}
+  .rank-row.podium{border-width:1.5px;}
+  .rank-row.p1{border-color:#F59E0B;background:linear-gradient(180deg,var(--amber-soft),var(--bg-soft) 70%);}
+  .rank-row.p2{border-color:#9CA3AF;}
+  .rank-row.p3{border-color:#B45309;}
+  .rank-main{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;}
+  .rank-pos{
+    width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:850;font-size:15px;
+    background:var(--surface-2);color:var(--muted);border:1px solid var(--border);
+  }
+  .p1 .rank-pos{background:#F59E0B;color:#fff;border-color:#F59E0B;}
+  .p2 .rank-pos{background:#E5E7EB;color:#374151;border-color:#D1D5DB;}
+  .p3 .rank-pos{background:#D97706;color:#fff;border-color:#D97706;}
+  [data-theme="dark"] .p2 .rank-pos{background:#374151;color:#E5E7EB;border-color:#4B5563;}
+  .rank-name{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;flex-wrap:wrap;}
+  .rank-name .sw{width:10px;height:10px;border-radius:50%;}
+  .rank-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+  .rank-bar-track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:10px;border:1px solid var(--border);}
+  .rank-bar-fill{height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.22,1,.36,1);}
+  .rank-side{text-align:right;min-width:110px;}
+  .rank-side .rv{font-weight:850;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+  .rank-side .rl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;}
+  .trend{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:4px;}
+  .trend.up{background:var(--green-soft);color:var(--green);}
+  .trend.down{background:var(--red-soft);color:var(--red);}
+  .rank-detail{display:none;margin-top:14px;border-top:1px dashed var(--border);padding-top:12px;}
+  .rank-row.open .rank-detail{display:block;}
+  .assunto{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px;}
+  .assunto .an{font-size:13px;font-weight:600;}
+  .assunto .ap{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .assunto-track{grid-column:1/-1;height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;}
+  .assunto-fill{height:100%;border-radius:999px;}
+  .rank-empty{text-align:center;color:var(--muted);padding:24px;font-size:14px;}
+  /* Line */
+  .line-wrap{position:relative;}
+  .line-wrap svg{width:100%;height:auto;display:block;}
+  .axis-label{fill:var(--muted);font-size:11px;font-weight:600;}
+  .grid-line{stroke:var(--border);stroke-width:1;}
+  #linePath{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  #lineArea{fill:url(#areaGrad);}
+  .goal-line{stroke:var(--amber);stroke-width:1.5;stroke-dasharray:6 5;}
+  .avg-line{stroke:var(--muted-2);stroke-width:1.5;stroke-dasharray:3 5;}
+  .line-dot{fill:var(--surface);stroke:var(--accent);stroke-width:2.5;cursor:pointer;}
+  .line-dot:hover{fill:var(--accent);}
+  .line-tip{
+    position:absolute;pointer-events:none;background:var(--text);color:var(--bg);
+    font-size:12px;font-weight:600;padding:8px 10px;border-radius:10px;box-shadow:var(--shadow-lg);
+    transform:translate(-50%,-130%);white-space:nowrap;z-index:5;
+  }
+  .line-tip b{display:block;}
+  .line-tip span{opacity:.75;font-weight:500;}
+  .toggle-btn{
+    border:1px solid var(--border);background:var(--surface-2);color:var(--muted);
+    padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;transition:.18s;
+  }
+  .toggle-btn.active{background:var(--surface);color:var(--text);border-color:var(--border-strong);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+  .line-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;}
+  .line-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .line-legend .ln{width:22px;height:0;border-top:3px solid var(--accent);border-radius:2px;}
+  .line-legend .ln.goal{border-top:2px dashed var(--amber);}
+  .line-legend .ln.avg{border-top:2px dashed var(--muted-2);}
+  /* Notes + comparison */
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+  .note{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow);}
+  .note b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px;}
+  .note p{font-size:13px;color:var(--muted);}
+  .compare{margin-top:56px;scroll-margin-top:84px;}
+  .compare h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.025em;}
+  .compare > p{color:var(--muted);margin-top:6px;max-width:680px;}
+  .table-wrap{overflow-x:auto;margin-top:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+  table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px;}
+  th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg-soft);}
+  tr:last-child td{border-bottom:0;}
+  td b{font-weight:800;}
+  .rec{
+    margin-top:16px;background:linear-gradient(135deg,var(--accent-soft),var(--surface));
+    border:1px solid var(--accent-soft-2);border-radius:var(--radius);padding:20px;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .rec .icon{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;flex-shrink:0;}
+  .rec h3{font-size:16px;}
+  .rec p{color:var(--muted);font-size:14px;margin-top:4px;}
+  footer{margin-top:56px;border-top:1px solid var(--border);padding:28px 0 40px;color:var(--muted);font-size:13px;}
+  .footer-inner{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);}
+  .reveal.in{opacity:1;transform:none;}
+  /* Responsive */
+  @media (max-width:1024px){
+    .index-grid{grid-template-columns:repeat(2,1fr);}
+    .donut-layout{grid-template-columns:1fr;}
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .notes{grid-template-columns:1fr;}
+    .design-meta{max-width:none;width:100%;}
+  }
+  @media (max-width:640px){
+    :root{--cell:11px;}
+    .topnav{display:none;}
+    .index-grid{grid-template-columns:1fr;}
+    .donut-box{width:260px;height:260px;}
+    .donut-center .dc-value{font-size:26px;}
+    .rank-main{grid-template-columns:32px 1fr;}
+    .rank-side{grid-column:2;text-align:left;display:flex;gap:10px;align-items:center;}
+    .panel-body{padding:14px;}
+    .panel-top{padding:14px;}
+    .day-detail .dd-msg{margin-left:0;width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="EstudoPro">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>
+      </span>
+      EstudoPro
+      <span class="brand-badge">Design</span>
+    </a>
+    <nav class="topnav" aria-label="Designs">
+      <a href="#design-1">01 · Mapa de Calor</a>
+      <a href="#design-2">02 · Anel de Foco</a>
+      <a href="#design-3">03 · Ranking Vivo</a>
+      <a href="#design-4">04 · Curva de Ritmo</a>
+      <a href="#comparativo">Comparativo</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Alternar tema claro e escuro">
+      <span id="themeIcon" aria-hidden="true"></span>
+      <span id="themeLabel">Escuro</span>
+    </button>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <!-- HERO -->
+  <section class="hero reveal in">
+    <span class="eyebrow">Propostas de design · Gráficos de Estudo</span>
+    <h1>Como visualizar o <span class="grad">progresso de estudo</span> sem ruído?</h1>
+    <p>Quatro direções visuais para o EstudoPro — acompanhamento de matérias, assuntos, questões, flashcards, revisões e rotina diária. Cada proposta é um protótipo vivo: passe o mouse, clique, ordene e alterne o tema.</p>
+    <div class="hero-chips">
+      <span class="chip"><span class="dot"></span><b>4 designs</b> distintos</span>
+      <span class="chip">Mapa de atividade</span>
+      <span class="chip">Distribuição</span>
+      <span class="chip">Ranking / comparação</span>
+      <span class="chip">Evolução no tempo</span>
+      <span class="chip"><b>100% offline</b> · 1 arquivo</span>
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <nav class="index-grid reveal" aria-label="Índice de designs">
+    <a class="index-card" href="#design-1">
+      <span class="num">DESIGN 01 · MAPA DE ATIVIDADE</span>
+      <h3>Mapa de Calor</h3>
+      <p>Grade estilo “GitHub” dos últimos dias. Mostra constância, pausas e sequências de uma olhada.</p>
+      <span class="go">Ver protótipo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="index-card" href="#design-2">
+      <span class="num">DESIGN 02 · DISTRIBUIÇÃO</span>
+      <h3>Anel de Foco</h3>
+      <p>Donut interativo que revela o equilíbrio (ou desequilíbrio) do tempo entre matérias.</p>
+      <span class="go">Ver protótipo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="index-card" href="#design-3">
+      <span class="num">DESIGN 03 · COMPARAÇÃO</span>
+      <h3>Ranking Vivo</h3>
+      <p>Barras ordenáveis com pódio, acertos e tendência. Ideal para priorizar e motivar.</p>
+      <span class="go">Ver protótipo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="index-card" href="#design-4">
+      <span class="num">DESIGN 04 · EVOLUÇÃO</span>
+      <h3>Curva de Ritmo</h3>
+      <p>Linha suave do tempo por dia com meta e média. Mostra tendência, não só o instante.</p>
+      <span class="go">Ver protótipo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </nav>
+
+  <!-- ============ DESIGN 01 : MAPA DE ATIVIDADE ============ -->
+  <section class="design d1 reveal" id="design-1">
+    <div class="design-head">
+      <div class="design-num">01</div>
+      <div class="design-head-main">
+        <div class="tags"><span class="tag">Mapa de atividade</span><span class="tag soft">Heatmap · calendário</span></div>
+        <h2>Mapa de Calor</h2>
+        <p>Uma grade de dias onde a cor mostra a intensidade do estudo. O cérebro reconhece padrões — semanas produtivas, fins de semana em queda, sequências longas — sem ler nenhum número.</p>
+      </div>
+      <div class="design-meta"><b>Quando usar</b>Dashboard inicial e tela de “Meu ritmo”. Responde: <i>“Estou sendo constante?”</i></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <h3>Atividade diária</h3>
+        <div class="spacer"></div>
+        <div class="control-group">
+          <span class="seg-label">Período</span>
+          <div class="seg" id="heatPeriod" role="group" aria-label="Período do mapa">
+            <button type="button" data-period="30">30 dias</button>
+            <button type="button" data-period="90" class="active">90 dias</button>
+            <button type="button" data-period="180">180 dias</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="seg-label">Métrica</span>
+          <div class="seg" id="heatMetric" role="group" aria-label="Métrica do mapa">
+            <button type="button" data-metric="minutes" class="active">Tempo</button>
+            <button type="button" data-metric="questions">Questões</button>
+            <button type="button" data-metric="flashcards">Flashcards</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Total no período</div><div class="k-value" id="heatTotal">—</div><div class="k-sub" id="heatTotalSub">—</div></div>
+          <div class="kpi"><div class="k-label">Dias ativos</div><div class="k-value" id="heatActive">—</div><div class="k-sub" id="heatActiveSub">—</div></div>
+          <div class="kpi"><div class="k-label">Sequência atual</div><div class="k-value" id="heatStreak">—</div><div class="k-sub">dias seguidos estudando</div></div>
+          <div class="kpi"><div class="k-label">Média por dia</div><div class="k-value" id="heatAvg">—</div><div class="k-sub" id="heatAvgSub">—</div></div>
+        </div>
+
+        <div class="heat-scroll" id="heatScroll">
+          <div class="heat-inner">
+            <div class="heat-weekdays" aria-hidden="true">
+              <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+            </div>
+            <div class="heat-main">
+              <div class="heat-months" id="heatMonths"></div>
+              <div class="heat-weeks" id="heatWeeks"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="heat-legend">
+          <span>Menos</span>
+          <span class="sw"></span><span class="sw lv1"></span><span class="sw lv2"></span><span class="sw lv3"></span><span class="sw lv4"></span>
+          <span>Mais</span>
+          <span style="margin-left:auto" id="heatRangeLabel"></span>
+        </div>
+
+        <div class="day-detail" id="dayDetail">
+          <div>
+            <div class="dd-date" id="ddDate">—</div>
+            <div class="dd-stats" id="ddStats">—</div>
+          </div>
+          <div class="dd-msg" id="ddMsg">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note"><b>O que comunica</b><p>Constância e hábito. Buracos brancos = dias sem estudo; blocos densos = semanas fortes.</p></div>
+      <div class="note"><b>Ideal para</b><p>Motivação diária e revisão semanal. Funciona bem em telas pequenas com rolagem horizontal.</p></div>
+      <div class="note"><b>Atenção</b><p>Definir escala fixa (ex.: 3h = nível máximo) para comparar meses sem distorção.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN 02 : DISTRIBUIÇÃO ============ -->
+  <section class="design d2 reveal" id="design-2">
+    <div class="design-head">
+      <div class="design-num">02</div>
+      <div class="design-head-main">
+        <div class="tags"><span class="tag">Distribuição</span><span class="tag soft">Donut · tempo / questões</span></div>
+        <h2>Anel de Foco</h2>
+        <p>Um anel proporcional por matéria com o total no centro. Passe o mouse para inspecionar cada fatia e troque a métrica para ver se o tempo está virando questões, flashcards ou revisões.</p>
+      </div>
+      <div class="design-meta"><b>Quando usar</b>Tela de matérias e revisão semanal. Responde: <i>“Onde meu tempo está indo?”</i></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <h3>Distribuição por matéria</h3>
+        <div class="spacer"></div>
+        <div class="control-group">
+          <span class="seg-label">Métrica</span>
+          <div class="seg" id="donutMetric" role="group" aria-label="Métrica do anel">
+            <button type="button" data-metric="timeH" class="active">Tempo</button>
+            <button type="button" data-metric="questions">Questões</button>
+            <button type="button" data-metric="flashcards">Flashcards</button>
+            <button type="button" data-metric="reviews">Revisões</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="donut-layout">
+          <div class="donut-box">
+            <svg viewBox="0 0 280 280" role="img" aria-label="Gráfico de anel com distribuição por matéria">
+              <circle class="donut-track" cx="140" cy="140" r="104"></circle>
+              <g id="donutSegs"></g>
+            </svg>
+            <div class="donut-center">
+              <div class="dc-value" id="dcValue">—</div>
+              <div class="dc-label" id="dcLabel">Total</div>
+              <div class="dc-sub" id="dcSub">últimos 30 dias</div>
+            </div>
+          </div>
+          <ul class="donut-legend" id="donutLegend"></ul>
+        </div>
+        <div class="insight-bar">
+          <span class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          </span>
+          <p id="donutInsight">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note"><b>O que comunica</b><p>Proporção e equilíbrio. Uma fatia gigante sinaliza negligência das demais matérias.</p></div>
+      <div class="note"><b>Ideal para</b><p>Planejamento semanal e ajuste de rotina. A legenda sincronizada ajuda quem lê por lista.</p></div>
+      <div class="note"><b>Atenção</b><p>Limitar a 6–7 matérias; acima disso, agrupar o restante em “Outras”.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN 03 : RANKING ============ -->
+  <section class="design d3 reveal" id="design-3">
+    <div class="design-head">
+      <div class="design-num">03</div>
+      <div class="design-head-main">
+        <div class="tags"><span class="tag">Comparação · ranking</span><span class="tag soft">Barras ordenáveis</span></div>
+        <h2>Ranking Vivo</h2>
+        <p>Uma tabela de barras com pódio para as três primeiras, acertos e tendência. Ordene por tempo, questões ou aproveitamento — e clique em uma matéria para abrir seus assuntos.</p>
+      </div>
+      <div class="design-meta"><b>Quando usar</b>Visão de matérias e priorização. Responde: <i>“O que está forte, o que precisa de atenção?”</i></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <h3>Ranking de matérias</h3>
+        <div class="spacer"></div>
+        <div class="rank-tools">
+          <label class="search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="search" id="rankSearch" placeholder="Buscar matéria…" aria-label="Buscar matéria">
+          </label>
+          <div class="control-group">
+            <span class="seg-label">Ordenar por</span>
+            <div class="seg" id="rankSort" role="group" aria-label="Ordenar ranking">
+              <button type="button" data-sort="timeH" class="active">Tempo</button>
+              <button type="button" data-sort="questions">Questões</button>
+              <button type="button" data-sort="correctRate">% Acertos</button>
+              <button type="button" data-sort="flashcards">Flashcards</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="rank-list" id="rankList"></div>
+        <div class="insight-bar">
+          <span class="icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          </span>
+          <p id="rankInsight">—</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note"><b>O que comunica</b><p>Comparação direta e hierarquia. O pódio cria motivação; a tendência mostra direção.</p></div>
+      <div class="note"><b>Ideal para</b><p>Decidir onde investir a próxima semana e acompanhar evolução por assunto.</p></div>
+      <div class="note"><b>Atenção</b><p>Evitar ordenar só por tempo — combine com % de acertos para não premiar volume vazio.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN 04 : EVOLUÇÃO ============ -->
+  <section class="design d4 reveal" id="design-4">
+    <div class="design-head">
+      <div class="design-num">04</div>
+      <div class="design-head-main">
+        <div class="tags"><span class="tag">Evolução no tempo</span><span class="tag soft">Linha · meta diária</span></div>
+        <h2>Curva de Ritmo</h2>
+        <p>Uma linha suave do tempo estudado por dia, com média e meta de 3h. Mostra se o ritmo está subindo, estável ou caindo — e em quais dias a meta foi batida.</p>
+      </div>
+      <div class="design-meta"><b>Quando usar</b>Dashboard e relatórios semanais. Responde: <i>“Meu ritmo está evoluindo?”</i></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <h3>Evolução do tempo de estudo</h3>
+        <div class="spacer"></div>
+        <div class="control-group">
+          <span class="seg-label">Período</span>
+          <div class="seg" id="linePeriod" role="group" aria-label="Período da curva">
+            <button type="button" data-period="7">7 dias</button>
+            <button type="button" data-period="14" class="active">14 dias</button>
+            <button type="button" data-period="30">30 dias</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <button type="button" class="toggle-btn active" id="toggleGoal" aria-pressed="true">Meta 3h</button>
+          <button type="button" class="toggle-btn active" id="toggleAvg" aria-pressed="true">Média</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="kpis">
+          <div class="kpi"><div class="k-label">Média diária</div><div class="k-value" id="lineAvg">—</div><div class="k-sub" id="lineAvgSub">—</div></div>
+          <div class="kpi"><div class="k-label">Melhor dia</div><div class="k-value" id="lineBest">—</div><div class="k-sub" id="lineBestSub">—</div></div>
+          <div class="kpi"><div class="k-label">Meta atingida</div><div class="k-value" id="lineGoal">—</div><div class="k-sub">dias com 3h ou mais</div></div>
+          <div class="kpi"><div class="k-label">Tendência</div><div class="k-value" id="lineTrend">—</div><div class="k-sub">2ª metade vs. 1ª metade</div></div>
+        </div>
+
+        <div class="line-wrap" id="lineWrap">
+          <svg id="lineSvg" viewBox="0 0 800 320" role="img" aria-label="Gráfico de linha com evolução do tempo de estudo">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" style="stop-color:var(--accent);stop-opacity:.28"></stop>
+                <stop offset="100%" style="stop-color:var(--accent);stop-opacity:0"></stop>
+              </linearGradient>
+            </defs>
+            <g id="lineGrid"></g>
+            <path id="lineArea"></path>
+            <path id="linePath"></path>
+            <line id="goalLine" class="goal-line" x1="0" x2="800" y1="0" y2="0"></line>
+            <line id="avgLine" class="avg-line" x1="0" x2="800" y1="0" y2="0"></line>
+            <line id="hoverLine" stroke="var(--border-strong)" stroke-width="1" y1="12" y2="288" hidden></line>
+            <g id="lineDots"></g>
+            <circle id="hoverDot" r="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="3" hidden></circle>
+            <rect id="lineHit" x="0" y="0" width="800" height="320" fill="transparent"></rect>
+          </svg>
+          <div class="line-tip" id="lineTip" hidden></div>
+        </div>
+
+        <div class="line-legend">
+          <span><span class="ln"></span> Tempo por dia</span>
+          <span><span class="ln goal"></span> Meta · 3h/dia</span>
+          <span><span class="ln avg"></span> Média do período</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note"><b>O que comunica</b><p>Tendência e regularidade. Picos isolados valem menos que uma linha consistentemente acima da média.</p></div>
+      <div class="note"><b>Ideal para</b><p>Relatórios semanais e metas pessoais. A área preenchida dá sensação de “volume” de esforço.</p></div>
+      <div class="note"><b>Atenção</b><p>Não esconder dias zerados — eles contam a história dos tropeços e das retomadas.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARATIVO ============ -->
+  <section class="compare reveal" id="comparativo">
+    <div class="tags"><span class="tag soft">Síntese</span></div>
+    <h2>Comparativo rápido</h2>
+    <p>Os quatro designs respondem perguntas diferentes. A tabela abaixo resume quando escolher cada um.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Design</th><th>Categoria</th><th>Melhor para</th><th>Leitura</th><th>Complexidade</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>01 · Mapa de Calor</b></td>
+            <td>Mapa de atividade</td>
+            <td>Ver constância, pausas e sequências de estudo</td>
+            <td>Imediata — padrões visuais</td>
+            <td>Baixa</td>
+          </tr>
+          <tr>
+            <td><b>02 · Anel de Foco</b></td>
+            <td>Distribuição</td>
+            <td>Ver equilíbrio do tempo/questões entre matérias</td>
+            <td>Rápida — proporção</td>
+            <td>Baixa</td>
+          </tr>
+          <tr>
+            <td><b>03 · Ranking Vivo</b></td>
+            <td>Comparação / ranking</td>
+            <td>Priorizar matérias e acompanhar acertos e tendência</td>
+            <td>Detalhada — números + barras</td>
+            <td>Média</td>
+          </tr>
+          <tr>
+            <td><b>04 · Curva de Ritmo</b></td>
+            <td>Evolução no tempo</td>
+            <td>Acompanhar tendência e cumprimento da meta diária</td>
+            <td>Média — tendência</td>
+            <td>Média</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="rec">
+      <span class="icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+      </span>
+      <div>
+        <h3>Recomendação para o EstudoPro</h3>
+        <p>Combine <b>01 + 02 + 04</b> no dashboard inicial (constância, equilíbrio e tendência) e reserve o <b>03</b> para a tela de matérias, onde a comparação e o detalhe por assunto importam mais. Todos os quatro compartilham as mesmas métricas — tempo, questões, flashcards e revisões — então a troca entre eles é natural.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span><b style="color:var(--text)">EstudoPro</b> · Propostas de design para gráficos de estudo</span>
+    <span>Arquivo único · 100% offline · Sem dependências externas · Dados simulados para demonstração</span>
+  </div>
+</footer>
+
+<div class="heat-tip" id="heatTip" role="tooltip"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Tema Claro / Escuro ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var themeIcon = document.getElementById('themeIcon');
+  var themeLabel = document.getElementById('themeLabel');
+  var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function setTheme(t){
+    root.setAttribute('data-theme', t);
+    themeIcon.innerHTML = t === 'dark' ? SUN : MOON;
+    themeLabel.textContent = t === 'dark' ? 'Claro' : 'Escuro';
+    try{ localStorage.setItem('estudopro-theme', t); }catch(e){}
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem('estudopro-theme'); }catch(e){}
+  setTheme(saved === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ---------- Dados ---------- */
+  var SUBJECTS = [
+    {id:'mat', name:'Matemática', color:'#6366F1', timeH:18.4, questions:342, correctRate:78, flashcards:124, reviews:86, trend:12,
+     assuntos:[['Álgebra e funções',82],['Cálculo diferencial',64],['Geometria e trigonometria',71]]},
+    {id:'por', name:'Português', color:'#F59E0B', timeH:14.2, questions:286, correctRate:84, flashcards:98, reviews:72, trend:4,
+     assuntos:[['Interpretação de texto',88],['Gramática e sintaxe',76],['Redação e coesão',69]]},
+    {id:'fis', name:'Física', color:'#06B6D4', timeH:11.8, questions:198, correctRate:71, flashcards:76, reviews:54, trend:18,
+     assuntos:[['Mecânica clássica',74],['Eletricidade e magnetismo',66],['Óptica e ondas',58]]},
+    {id:'qui', name:'Química', color:'#EC4899', timeH:9.6, questions:164, correctRate:69, flashcards:88, reviews:61, trend:-3,
+     assuntos:[['Estequiometria',72],['Química orgânica',61],['Equilíbrio químico',55]]},
+    {id:'bio', name:'Biologia', color:'#10B981', timeH:8.9, questions:152, correctRate:82, flashcards:142, reviews:94, trend:7,
+     assuntos:[['Citologia',86],['Genética',79],['Ecologia',81]]},
+    {id:'his', name:'História', color:'#F97316', timeH:6.4, questions:98, correctRate:76, flashcards:64, reviews:41, trend:2,
+     assuntos:[['Brasil colônia',78],['História moderna',73],['História contemporânea',68]]},
+    {id:'ing', name:'Inglês', color:'#8B5CF6', timeH:5.7, questions:87, correctRate:88, flashcards:112, reviews:58, trend:9,
+     assuntos:[['Vocabulário',91],['Gramática',84],['Listening',77]]}
+  ];
+
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var rand = mulberry32(20240607);
+  var DAILY = [];
+  (function(){
+    var today = new Date(); today.setHours(0,0,0,0);
+    var factors = {0:0.62, 1:1.08, 2:1.18, 3:1.12, 4:1.05, 5:0.88, 6:0.78};
+    for(var i=179;i>=0;i--){
+      var d = new Date(today); d.setDate(d.getDate()-i);
+      var dow = d.getDay();
+      var base = 118 * factors[dow];
+      var growth = (179-i) * 0.35;
+      var noise = (rand()-0.32) * 95;
+      var minutes = Math.max(0, Math.round(base + growth + noise));
+      if(rand() < 0.07) minutes = 0;
+      var questions = minutes === 0 ? 0 : Math.round(minutes/4.5 + rand()*6);
+      var flashcards = minutes === 0 ? 0 : Math.round(minutes/12 + rand()*4);
+      var reviews = minutes === 0 ? 0 : Math.round(minutes/15 + rand()*3);
+      DAILY.push({date:d, minutes:minutes, questions:questions, flashcards:flashcards, reviews:reviews});
+    }
+  })();
+
+  function fmtMin(m){
+    if(m < 60) return m + ' min';
+    var h = Math.floor(m/60), r = m % 60;
+    return r ? h + 'h ' + r + 'min' : h + 'h';
+  }
+  function fmtNum(n){ return n.toLocaleString('pt-BR'); }
+  function fmtHours(h){ return h.toLocaleString('pt-BR',{minimumFractionDigits:1, maximumFractionDigits:1}) + ' h'; }
+  function fmtDate(d){ return d.toLocaleDateString('pt-BR',{day:'2-digit', month:'short'}); }
+  function fmtDateFull(d){ return d.toLocaleDateString('pt-BR',{weekday:'short', day:'2-digit', month:'short'}); }
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* =====================================================
+     DESIGN 01 — Mapa de Calor
+     ===================================================== */
+  var heatState = {period:90, metric:'minutes', selectedIndex:-1};
+  var heatWeeksEl = document.getElementById('heatWeeks');
+  var heatMonthsEl = document.getElementById('heatMonths');
+  var heatTip = document.getElementById('heatTip');
+  var METRIC_LABEL = {minutes:'de estudo', questions:'questões', flashcards:'flashcards'};
+
+  function heatLevel(v, max){
+    if(v <= 0 || max <= 0) return 0;
+    var r = v / max;
+    if(r < 0.25) return 1;
+    if(r < 0.5) return 2;
+    if(r < 0.75) return 3;
+    return 4;
+  }
+  function heatValueLabel(day, metric){
+    if(metric === 'minutes') return fmtMin(day.minutes);
+    if(metric === 'questions') return fmtNum(day.questions) + ' questões';
+    return fmtNum(day.flashcards) + ' flashcards';
+  }
+  function renderHeatmap(){
+    var days = DAILY.slice(-heatState.period);
+    var metric = heatState.metric;
+    var max = 0, total = 0, active = 0;
+    days.forEach(function(d){ max = Math.max(max, d[metric]); total += d[metric]; if(d[metric] > 0) active++; });
+
+    var firstDow = (days[0].date.getDay() + 6) % 7;
+    var padded = [];
+    for(var p=0;p<firstDow;p++) padded.push(null);
+    days.forEach(function(d){ padded.push(d); });
+    var weeks = [];
+    for(var i=0;i<padded.length;i+=7) weeks.push(padded.slice(i,i+7));
+
+    heatWeeksEl.innerHTML = '';
+    heatMonthsEl.innerHTML = '';
+    var prevMonth = -1;
+    weeks.forEach(function(week){
+      var col = document.createElement('div'); col.className = 'heat-week';
+      var label = document.createElement('span');
+      var firstReal = null;
+      week.forEach(function(d){ if(d && !firstReal) firstReal = d; });
+      if(firstReal){
+        var m = firstReal.date.getMonth();
+        if(m !== prevMonth){
+          label.textContent = firstReal.date.toLocaleDateString('pt-BR',{month:'short'}).replace('.','');
+          prevMonth = m;
+        }
+      }
+      heatMonthsEl.appendChild(label);
+      week.forEach(function(d){
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'heat-cell';
+        if(!d){ cell.disabled = true; cell.style.visibility = 'hidden'; col.appendChild(cell); return; }
+        var idx = DAILY.indexOf(d);
+        var lv = heatLevel(d[metric], max);
+        cell.classList.add('lv' + lv);
+        cell.setAttribute('aria-label', fmtDateFull(d.date) + ' — ' + heatValueLabel(d, metric));
+        if(idx === heatState.selectedIndex) cell.classList.add('selected');
+        cell.addEventListener('mouseenter', function(e){ showHeatTip(d, e); });
+        cell.addEventListener('mousemove', function(e){ moveHeatTip(e); });
+        cell.addEventListener('mouseleave', hideHeatTip);
+        cell.addEventListener('focus', function(){ showHeatTip(d, null, cell); });
+        cell.addEventListener('blur', hideHeatTip);
+        cell.addEventListener('click', function(){ heatState.selectedIndex = idx; renderHeatmap(); });
+        col.appendChild(cell);
+      });
+      heatWeeksEl.appendChild(col);
+    });
+
+    // KPIs
+    var totalLabel = metric === 'minutes' ? fmtMin(total) : fmtNum(total);
+    document.getElementById('heatTotal').textContent = totalLabel;
+    document.getElementById('heatTotalSub').textContent = 'de ' + METRIC_LABEL[metric] + ' no período';
+    document.getElementById('heatActive').textContent = active + ' / ' + days.length;
+    document.getElementById('heatActiveSub').textContent = Math.round(active/days.length*100) + '% dos dias com atividade';
+    var streak = 0;
+    for(var s=DAILY.length-1;s>=0;s--){ if(DAILY[s][metric] > 0) streak++; else break; }
+    document.getElementById('heatStreak').textContent = streak + (streak === 1 ? ' dia' : ' dias');
+    var avg = total / days.length;
+    document.getElementById('heatAvg').textContent = metric === 'minutes' ? fmtMin(Math.round(avg)) : fmtNum(Math.round(avg));
+    document.getElementById('heatAvgSub').textContent = 'média ' + METRIC_LABEL[metric] + ' por dia';
+    document.getElementById('heatRangeLabel').textContent = 'Escala até ' + (metric === 'minutes' ? fmtMin(max) : fmtNum(max));
+
+    // Detalhe do dia selecionado
+    var selIdx = heatState.selectedIndex >= 0 ? heatState.selectedIndex : DAILY.length - 1;
+    var sel = DAILY[selIdx];
+    document.getElementById('ddDate').textContent = fmtDateFull(sel.date);
+    document.getElementById('ddStats').textContent =
+      fmtMin(sel.minutes) + ' de estudo · ' + fmtNum(sel.questions) + ' questões · ' + fmtNum(sel.flashcards) + ' flashcards · ' + fmtNum(sel.reviews) + ' revisões';
+    var msg;
+    if(sel.minutes === 0) msg = 'Dia de pausa — retome hoje.';
+    else if(sel.minutes < 60) msg = 'Bom começo. Um pouco todo dia vence.';
+    else if(sel.minutes < 150) msg = 'Ritmo sólido. Continue assim.';
+    else msg = 'Dia forte! Excelente constância.';
+    document.getElementById('ddMsg').textContent = msg;
+
+    // Rolagem para o fim (dias recentes)
+    var sc = document.getElementById('heatScroll');
+    sc.scrollLeft = sc.scrollWidth;
+  }
+  function showHeatTip(d, e, anchor){
+    heatTip.innerHTML = '<b>' + fmtDateFull(d.date) + '</b><span>' + fmtMin(d.minutes) + ' · ' + fmtNum(d.questions) + ' questões · ' + fmtNum(d.flashcards) + ' flashcards</span>';
+    heatTip.classList.add('show');
+    if(e) moveHeatTip(e);
+    else if(anchor){
+      var r = anchor.getBoundingClientRect();
+      heatTip.style.left = (r.left + r.width/2) + 'px';
+      heatTip.style.top = (r.top - 8) + 'px';
+      heatTip.style.transform = 'translate(-50%,-100%)';
+    }
+  }
+  function moveHeatTip(e){
+    heatTip.style.left = e.clientX + 'px';
+    heatTip.style.top = (e.clientY - 14) + 'px';
+    heatTip.style.transform = 'translate(-50%,-100%)';
+  }
+  function hideHeatTip(){ heatTip.classList.remove('show'); }
+
+  document.querySelectorAll('#heatPeriod button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#heatPeriod button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      heatState.period = parseInt(btn.getAttribute('data-period'), 10);
+      renderHeatmap();
+    });
+  });
+  document.querySelectorAll('#heatMetric button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#heatMetric button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      heatState.metric = btn.getAttribute('data-metric');
+      renderHeatmap();
+    });
+  });
+  renderHeatmap();
+
+  /* =====================================================
+     DESIGN 02 — Anel de Foco (Donut)
+     ===================================================== */
+  var donutState = {metric:'timeH', pinned:null, hover:null};
+  var donutSegs = document.getElementById('donutSegs');
+  var donutLegend = document.getElementById('donutLegend');
+  var DONUT_META = {
+    timeH:{label:'Tempo total', unit:'h', fmt:function(v){ return fmtHours(v); }},
+    questions:{label:'Questões resolvidas', unit:'questões', fmt:function(v){ return fmtNum(v); }},
+    flashcards:{label:'Flashcards revisados', unit:'flashcards', fmt:function(v){ return fmtNum(v); }},
+    reviews:{label:'Revisões feitas', unit:'revisões', fmt:function(v){ return fmtNum(v); }}
+  };
+  var R = 104, C = 2 * Math.PI * R;
+
+  function donutValues(){
+    return SUBJECTS.map(function(s){ return {s:s, v:s[donutState.metric]}; });
+  }
+  function updateDonutActive(){
+    var activeId = donutState.hover || donutState.pinned;
+    var meta = DONUT_META[donutState.metric];
+    var items = donutValues();
+    var total = items.reduce(function(a,b){ return a + b.v; }, 0);
+    donutSegs.querySelectorAll('.donut-seg').forEach(function(c){
+      var id = c.getAttribute('data-id');
+      c.classList.toggle('active', !!activeId && id === activeId);
+      c.classList.toggle('dim', !!activeId && id !== activeId);
+    });
+    donutLegend.querySelectorAll('.donut-item').forEach(function(li){
+      li.classList.toggle('active', !!activeId && li.getAttribute('data-id') === activeId);
+    });
+    if(activeId){
+      var act = SUBJECTS.filter(function(s){ return s.id === activeId; })[0];
+      var actV = act[donutState.metric];
+      var actFrac = total > 0 ? actV/total : 0;
+      document.getElementById('dcValue').textContent = meta.fmt(actV);
+      document.getElementById('dcLabel').textContent = act.name;
+      document.getElementById('dcSub').textContent = (actFrac*100).toFixed(0) + '% do total · ' + act.correctRate + '% de acertos';
+    } else {
+      document.getElementById('dcValue').textContent = meta.fmt(total);
+      document.getElementById('dcLabel').textContent = meta.label;
+      document.getElementById('dcSub').textContent = 'últimos 30 dias · 7 matérias';
+    }
+  }
+  function renderDonut(){
+    var meta = DONUT_META[donutState.metric];
+    var items = donutValues();
+    var total = items.reduce(function(a,b){ return a + b.v; }, 0);
+    donutSegs.innerHTML = '';
+    donutLegend.innerHTML = '';
+    var offset = 0;
+    var activeId = donutState.hover || donutState.pinned;
+
+    items.forEach(function(it){
+      var frac = total > 0 ? it.v / total : 0;
+      var len = frac * C;
+      var gap = items.length > 1 ? 3 : 0;
+      var circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      circle.setAttribute('cx','140'); circle.setAttribute('cy','140'); circle.setAttribute('r',R);
+      circle.setAttribute('class','donut-seg');
+      circle.setAttribute('stroke', it.s.color);
+      circle.setAttribute('stroke-dasharray', Math.max(len - gap, 0.1) + ' ' + (C - len + gap));
+      circle.setAttribute('stroke-dashoffset', -offset);
+      circle.setAttribute('transform','rotate(-90 140 140)');
+      circle.setAttribute('data-id', it.s.id);
+      if(activeId){
+        if(it.s.id === activeId) circle.classList.add('active');
+        else circle.classList.add('dim');
+      }
+      circle.addEventListener('mouseenter', function(){ donutState.hover = it.s.id; updateDonutActive(); });
+      circle.addEventListener('mouseleave', function(){ donutState.hover = null; updateDonutActive(); });
+      circle.addEventListener('click', function(){
+        donutState.pinned = donutState.pinned === it.s.id ? null : it.s.id;
+        updateDonutActive();
+      });
+      donutSegs.appendChild(circle);
+      offset += len;
+
+      var li = document.createElement('li');
+      li.className = 'donut-item' + (activeId === it.s.id ? ' active' : '');
+      li.setAttribute('data-id', it.s.id);
+      li.innerHTML =
+        '<span class="sw" style="background:' + it.s.color + '"></span>' +
+        '<span class="nm">' + it.s.name + '</span>' +
+        '<span class="vl">' + meta.fmt(it.v) + '</span>' +
+        '<span class="pc">' + (frac*100).toFixed(0) + '%</span>';
+      li.addEventListener('mouseenter', function(){ donutState.hover = it.s.id; updateDonutActive(); });
+      li.addEventListener('mouseleave', function(){ donutState.hover = null; updateDonutActive(); });
+      li.addEventListener('click', function(){
+        donutState.pinned = donutState.pinned === it.s.id ? null : it.s.id;
+        updateDonutActive();
+      });
+      donutLegend.appendChild(li);
+    });
+
+    // Centro
+    if(activeId){
+      var act = SUBJECTS.filter(function(s){ return s.id === activeId; })[0];
+      var actV = act[donutState.metric];
+      var actFrac = total > 0 ? actV/total : 0;
+      document.getElementById('dcValue').textContent = meta.fmt(actV);
+      document.getElementById('dcLabel').textContent = act.name;
+      document.getElementById('dcSub').textContent = (actFrac*100).toFixed(0) + '% do total · ' + act.correctRate + '% de acertos';
+    } else {
+      document.getElementById('dcValue').textContent = meta.fmt(total);
+      document.getElementById('dcLabel').textContent = meta.label;
+      document.getElementById('dcSub').textContent = 'últimos 30 dias · 7 matérias';
+    }
+
+    // Insight dinâmico
+    var sorted = items.slice().sort(function(a,b){ return b.v - a.v; });
+    var top = sorted[0], second = sorted[1];
+    var topFrac = total > 0 ? top.v/total : 0;
+    var insight;
+    if(donutState.metric === 'timeH'){
+      insight = '<b>' + top.s.name + '</b> concentra <b>' + (topFrac*100).toFixed(0) + '%</b> do tempo (' + fmtHours(top.v) + '). ' +
+        'A segunda matéria, <b>' + second.s.name + '</b>, fica com ' + fmtHours(second.v) + ' — considere equilibrar na próxima semana.';
+    } else if(donutState.metric === 'questions'){
+      insight = 'Em questões, <b>' + top.s.name + '</b> lidera com <b>' + fmtNum(top.v) + '</b> resolvidas. ' +
+        'Compare com o tempo: volume alto com poucos acertos pede revisão de teoria antes de mais questões.';
+    } else if(donutState.metric === 'flashcards'){
+      insight = '<b>' + top.s.name + '</b> lidera em flashcards (' + fmtNum(top.v) + '), sinal de boa manutenção de memória. ' +
+        'Matérias com poucos flashcards podem acumular esquecimento.';
+    } else {
+      insight = '<b>' + top.s.name + '</b> tem mais revisões (' + fmtNum(top.v) + '), o que protege contra o esquecimento. ' +
+        'Priorize revisar o que está com menos revisões e mais tempo sem prática.';
+    }
+    document.getElementById('donutInsight').innerHTML = insight;
+  }
+  document.querySelectorAll('#donutMetric button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#donutMetric button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      donutState.metric = btn.getAttribute('data-metric');
+      donutState.pinned = null;
+      renderDonut();
+    });
+  });
+  renderDonut();
+
+  /* =====================================================
+     DESIGN 03 — Ranking Vivo
+     ===================================================== */
+  var rankState = {sort:'timeH', query:'', open:null};
+  var rankList = document.getElementById('rankList');
+  var RANK_META = {
+    timeH:{label:'de estudo', fmt:function(s){ return fmtHours(s.timeH); }},
+    questions:{label:'questões', fmt:function(s){ return fmtNum(s.questions); }},
+    correctRate:{label:'de acertos', fmt:function(s){ return s.correctRate + '%'; }},
+    flashcards:{label:'flashcards', fmt:function(s){ return fmtNum(s.flashcards); }}
+  };
+  function renderRanking(){
+    var meta = RANK_META[rankState.sort];
+    var q = rankState.query.trim().toLowerCase();
+    var list = SUBJECTS.filter(function(s){ return !q || s.name.toLowerCase().indexOf(q) !== -1; });
+    list = list.slice().sort(function(a,b){ return b[rankState.sort] - a[rankState.sort]; });
+    var max = list.length ? Math.max.apply(null, list.map(function(s){ return s[rankState.sort]; })) : 1;
+    rankList.innerHTML = '';
+    if(!list.length){
+      rankList.innerHTML = '<div class="rank-empty">Nenhuma matéria encontrada para “' + rankState.query + '”.</div>';
+      document.getElementById('rankInsight').textContent = 'Ajuste a busca ou limpe o filtro para ver todas as matérias.';
+      return;
+    }
+    list.forEach(function(s, i){
+      var pct = max > 0 ? (s[rankState.sort] / max) * 100 : 0;
+      var row = document.createElement('div');
+      row.className = 'rank-row' + (i < 3 ? ' podium p' + (i+1) : '') + (rankState.open === s.id ? ' open' : '');
+      var trendCls = s.trend >= 0 ? 'up' : 'down';
+      var trendTxt = (s.trend >= 0 ? '+' : '') + s.trend + '%';
+      var trendArrow = s.trend >= 0
+        ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>'
+        : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M14 17h7v-7"/></svg>';
+      var assuntosHtml = s.assuntos.map(function(a){
+        return '<div class="assunto"><span class="an">' + a[0] + '</span><span class="ap">' + a[1] + '% concluído</span>' +
+          '<div class="assunto-track"><div class="assunto-fill" style="width:' + a[1] + '%;background:' + s.color + '"></div></div></div>';
+      }).join('');
+      row.innerHTML =
+        '<div class="rank-main">' +
+          '<div class="rank-pos">' + (i+1) + '</div>' +
+          '<div>' +
+            '<div class="rank-name"><span class="sw" style="background:' + s.color + '"></span>' + s.name +
+              '<span class="trend ' + trendCls + '">' + trendArrow + trendTxt + '</span></div>' +
+            '<div class="rank-meta">' + s.correctRate + '% de acertos · ' + fmtNum(s.questions) + ' questões · ' + fmtNum(s.flashcards) + ' flashcards · ' + fmtNum(s.reviews) + ' revisões</div>' +
+            '<div class="rank-bar-track"><div class="rank-bar-fill" data-w="' + pct + '" style="background:' + s.color + '"></div></div>' +
+          '</div>' +
+          '<div class="rank-side"><div class="rv">' + meta.fmt(s) + '</div><div class="rl">' + meta.label + '</div></div>' +
+        '</div>' +
+        '<div class="rank-detail"><div class="seg-label" style="margin-bottom:2px">Assuntos · progresso</div>' + assuntosHtml + '</div>';
+      row.addEventListener('click', function(){
+        rankState.open = rankState.open === s.id ? null : s.id;
+        renderRanking();
+      });
+      rankList.appendChild(row);
+    });
+    // Anima barras
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        rankList.querySelectorAll('.rank-bar-fill').forEach(function(bar){
+          bar.style.width = bar.getAttribute('data-w') + '%';
+        });
+      });
+    });
+
+    var top = list[0];
+    var fastest = SUBJECTS.slice().sort(function(a,b){ return b.trend - a.trend; })[0];
+    document.getElementById('rankInsight').innerHTML =
+      'Líder em <b>' + meta.label + '</b>: <b>' + top.name + '</b> (' + meta.fmt(top) + '). ' +
+      'Maior crescimento da semana: <b>' + fastest.name + '</b> com <b>+' + fastest.trend + '%</b>. Clique em uma matéria para ver os assuntos.';
+  }
+  document.querySelectorAll('#rankSort button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#rankSort button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      rankState.sort = btn.getAttribute('data-sort');
+      renderRanking();
+    });
+  });
+  document.getElementById('rankSearch').addEventListener('input', function(e){
+    rankState.query = e.target.value;
+    renderRanking();
+  });
+  renderRanking();
+
+  /* =====================================================
+     DESIGN 04 — Curva de Ritmo (Linha)
+     ===================================================== */
+  var lineState = {period:14, showGoal:true, showAvg:true};
+  var GOAL = 180; // 3h
+  var PAD = {l:52, r:16, t:16, b:36};
+  var W = 800, H = 320;
+  var lineGrid = document.getElementById('lineGrid');
+  var linePath = document.getElementById('linePath');
+  var lineArea = document.getElementById('lineArea');
+  var lineDots = document.getElementById('lineDots');
+  var goalLine = document.getElementById('goalLine');
+  var avgLine = document.getElementById('avgLine');
+  var hoverLine = document.getElementById('hoverLine');
+  var hoverDot = document.getElementById('hoverDot');
+  var lineTip = document.getElementById('lineTip');
+  var lineHit = document.getElementById('lineHit');
+  var linePts = [];
+
+  function smoothPath(pts){
+    if(pts.length < 2) return '';
+    var d = 'M ' + pts[0].x + ' ' + pts[0].y;
+    for(var i=0;i<pts.length-1;i++){
+      var p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
+      var c1x = p1.x + (p2.x - p0.x)/6, c1y = p1.y + (p2.y - p0.y)/6;
+      var c2x = p2.x - (p3.x - p1.x)/6, c2y = p2.y - (p3.y - p1.y)/6;
+      d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+    }
+    return d;
+  }
+  function renderLine(){
+    var days = DAILY.slice(-lineState.period);
+    var values = days.map(function(d){ return d.minutes; });
+    var maxV = Math.max.apply(null, values.concat([GOAL]));
+    var yMax = Math.ceil((maxV * 1.15) / 60) * 60;
+    var plotW = W - PAD.l - PAD.r, plotH = H - PAD.t - PAD.b;
+    function X(i){ return PAD.l + (days.length === 1 ? plotW/2 : (i/(days.length-1)) * plotW); }
+    function Y(v){ return PAD.t + plotH - (v / yMax) * plotH; }
+
+    // Grid — linhas a cada 1h para rótulos sempre inteiros
+    lineGrid.innerHTML = '';
+    var steps = Math.max(1, Math.round(yMax / 60));
+    for(var g=0; g<=steps; g++){
+      var gv = g * 60;
+      var gy = Y(gv);
+      var ln = document.createElementNS('http://www.w3.org/2000/svg','line');
+      ln.setAttribute('x1', PAD.l); ln.setAttribute('x2', W - PAD.r);
+      ln.setAttribute('y1', gy); ln.setAttribute('y2', gy);
+      ln.setAttribute('class','grid-line');
+      lineGrid.appendChild(ln);
+      var tx = document.createElementNS('http://www.w3.org/2000/svg','text');
+      tx.setAttribute('x', PAD.l - 10); tx.setAttribute('y', gy + 4);
+      tx.setAttribute('text-anchor','end');
+      tx.setAttribute('class','axis-label');
+      tx.textContent = gv === 0 ? '0' : (gv/60) + 'h';
+      lineGrid.appendChild(tx);
+    }
+    // Rótulos X (amostrados)
+    var labelEvery = days.length > 20 ? 5 : (days.length > 10 ? 3 : 1);
+    days.forEach(function(d, i){
+      if(i % labelEvery !== 0 && i !== days.length - 1) return;
+      var tx = document.createElementNS('http://www.w3.org/2000/svg','text');
+      tx.setAttribute('x', X(i)); tx.setAttribute('y', H - 12);
+      tx.setAttribute('text-anchor','middle');
+      tx.setAttribute('class','axis-label');
+      tx.textContent = fmtDate(d.date);
+      lineGrid.appendChild(tx);
+    });
+
+    linePts = days.map(function(d, i){ return {x:X(i), y:Y(d.minutes), d:d}; });
+    var pathD = smoothPath(linePts);
+    linePath.setAttribute('d', pathD);
+    var baseY = Y(0);
+    lineArea.setAttribute('d', pathD + ' L ' + linePts[linePts.length-1].x + ' ' + baseY + ' L ' + linePts[0].x + ' ' + baseY + ' Z');
+
+    // Meta e média
+    var avg = values.reduce(function(a,b){ return a+b; }, 0) / values.length;
+    goalLine.setAttribute('y1', Y(GOAL)); goalLine.setAttribute('y2', Y(GOAL));
+    goalLine.setAttribute('x1', PAD.l); goalLine.setAttribute('x2', W - PAD.r);
+    goalLine.style.display = lineState.showGoal ? '' : 'none';
+    avgLine.setAttribute('y1', Y(avg)); avgLine.setAttribute('y2', Y(avg));
+    avgLine.setAttribute('x1', PAD.l); avgLine.setAttribute('x2', W - PAD.r);
+    avgLine.style.display = lineState.showAvg ? '' : 'none';
+
+    // Pontos
+    lineDots.innerHTML = '';
+    linePts.forEach(function(p){
+      var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.setAttribute('r', 4);
+      c.setAttribute('class','line-dot');
+      c.addEventListener('mouseenter', function(){ showLineTip(p); });
+      c.addEventListener('mouseleave', hideLineTip);
+      lineDots.appendChild(c);
+    });
+
+    // KPIs
+    var bestIdx = values.indexOf(Math.max.apply(null, values));
+    var goalDays = values.filter(function(v){ return v >= GOAL; }).length;
+    var half = Math.floor(values.length/2);
+    var firstAvg = values.slice(0, half).reduce(function(a,b){ return a+b; },0) / Math.max(half,1);
+    var secondAvg = values.slice(half).reduce(function(a,b){ return a+b; },0) / Math.max(values.length-half,1);
+    var trendPct = firstAvg > 0 ? Math.round((secondAvg - firstAvg)/firstAvg * 100) : 0;
+
+    document.getElementById('lineAvg').textContent = fmtMin(Math.round(avg));
+    document.getElementById('lineAvgSub').textContent = 'por dia · total ' + fmtMin(values.reduce(function(a,b){ return a+b; },0));
+    document.getElementById('lineBest').textContent = fmtMin(values[bestIdx]);
+    document.getElementById('lineBestSub').textContent = fmtDateFull(days[bestIdx].date);
+    document.getElementById('lineGoal').textContent = goalDays + ' / ' + values.length;
+    var trendEl = document.getElementById('lineTrend');
+    trendEl.textContent = (trendPct >= 0 ? '+' : '') + trendPct + '%';
+    trendEl.style.color = trendPct >= 0 ? 'var(--green)' : 'var(--red)';
+  }
+  function showLineTip(p){
+    hoverLine.hidden = false; hoverDot.hidden = false;
+    hoverLine.setAttribute('x1', p.x); hoverLine.setAttribute('x2', p.x);
+    hoverDot.setAttribute('cx', p.x); hoverDot.setAttribute('cy', p.y);
+    lineTip.hidden = false;
+    lineTip.innerHTML = '<b>' + fmtDateFull(p.d.date) + '</b><span>' + fmtMin(p.d.minutes) + ' · ' + fmtNum(p.d.questions) + ' questões</span>';
+    lineTip.style.left = (p.x / W * 100) + '%';
+    lineTip.style.top = (p.y / H * 100) + '%';
+  }
+  function hideLineTip(){
+    hoverLine.hidden = true; hoverDot.hidden = true; lineTip.hidden = true;
+  }
+  lineHit.addEventListener('mousemove', function(e){
+    var rect = document.getElementById('lineSvg').getBoundingClientRect();
+    var mx = (e.clientX - rect.left) / rect.width * W;
+    var best = null, bestDist = Infinity;
+    linePts.forEach(function(p){
+      var dist = Math.abs(p.x - mx);
+      if(dist < bestDist){ bestDist = dist; best = p; }
+    });
+    if(best) showLineTip(best);
+  });
+  lineHit.addEventListener('mouseleave', hideLineTip);
+
+  document.querySelectorAll('#linePeriod button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#linePeriod button').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      lineState.period = parseInt(btn.getAttribute('data-period'), 10);
+      renderLine();
+    });
+  });
+  document.getElementById('toggleGoal').addEventListener('click', function(){
+    lineState.showGoal = !lineState.showGoal;
+    this.classList.toggle('active', lineState.showGoal);
+    this.setAttribute('aria-pressed', String(lineState.showGoal));
+    renderLine();
+  });
+  document.getElementById('toggleAvg').addEventListener('click', function(){
+    lineState.showAvg = !lineState.showAvg;
+    this.classList.toggle('active', lineState.showAvg);
+    this.setAttribute('aria-pressed', String(lineState.showAvg));
+    renderLine();
+  });
+  renderLine();
+
+})();
+</script>
+</body>
+</html>

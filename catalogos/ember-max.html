@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Catálogo · EstudoPro</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --primary:#E85D2F; --primary-hover:#F06A35; --primary-active:#C94A1F; --primary-soft:rgba(232,93,47,.14); --primary-text:#FFFFFF;
+  --success:#3FB68B; --warning:#E9B44C; --danger:#E85D5D; --info:#5B9BD5; --violet:#9B7EDE;
+  --radius:14px; --radius-sm:9px;
+  --font: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+[data-theme="dark"]{
+  --bg:#171613; --bg-2:#1F1E1A; --surface:#23221E; --surface-2:#2A2924; --surface-3:#33322C; --card:#26251F;
+  --border:#33322C; --border-strong:#4A4840; --input-bg:#1F1E1A; --input-border:#3A3933;
+  --text:#F2F0E9; --text-2:#A8A59C; --text-3:#7A776E; --text-disabled:#5E5C55; --text-inverse:#171613;
+  --demo-bg:#1B1A17; --header-bg:rgba(23,22,19,.88); --shadow:0 12px 32px rgba(0,0,0,.35);
+  --selection:#E85D2F; --success-bg:rgba(63,182,139,.12); --warning-bg:rgba(233,180,76,.12); --danger-bg:rgba(232,93,93,.12); --info-bg:rgba(91,155,213,.12);
+}
+[data-theme="light"]{
+  --bg:#F7F5F0; --bg-2:#FFFFFF; --surface:#FFFFFF; --surface-2:#F1EFE8; --surface-3:#E9E6DC; --card:#FFFFFF;
+  --border:#E3E0D6; --border-strong:#C9C5B8; --input-bg:#FFFFFF; --input-border:#D8D4C8;
+  --text:#1C1B18; --text-2:#5C5A54; --text-3:#8A877F; --text-disabled:#B0AEA6; --text-inverse:#FFFFFF;
+  --demo-bg:#FBFAF7; --header-bg:rgba(247,245,240,.9); --shadow:0 12px 32px rgba(28,27,24,.10);
+  --selection:#FDE8DD; --success-bg:rgba(26,127,90,.10); --warning-bg:rgba(154,107,18,.10); --danger-bg:rgba(201,58,58,.08); --info-bg:rgba(47,111,173,.10);
+  --primary:#C94A1F; --primary-hover:#B03E16; --primary-active:#9A3511; --primary-soft:rgba(201,74,31,.10);
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:6px}
+::selection{background:var(--selection);color:var(--text-inverse)}
+[data-theme="light"] ::selection{color:var(--text)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:60;background:var(--header-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.header-inner{max-width:1120px;margin:0 auto;padding:14px 20px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.02em;flex:none}
+.brand h1{font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.brand .sub{font-size:12.5px;color:var(--text-2);margin-top:3px}
+.brand .sub code{font-family:var(--mono);font-size:11px;background:var(--surface-2);padding:1px 6px;border-radius:5px;color:var(--text-2)}
+.header-actions{display:flex;gap:8px;align-items:center;flex:none}
+.menu-bar{max-width:1120px;margin:0 auto;padding:0 20px 10px}
+.menu{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.menu a{flex:none;font-size:12.5px;font-weight:600;color:var(--text-2);padding:6px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.menu a:hover{color:var(--text);background:var(--surface-2);text-decoration:none}
+.menu a.active{color:var(--primary);background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.menu a .n{font-family:var(--mono);font-size:10px;opacity:.65;margin-right:4px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;justify-content:center;border:1px solid transparent;border-radius:9px;font-weight:600;font-size:13.5px;padding:8px 14px;background:var(--surface-2);color:var(--text);transition:background .15s,border-color .15s,transform .05s;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-secondary{background:var(--surface-2);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--surface-3)}
+.btn-subtle{background:transparent;color:var(--text-2)}
+.btn-subtle:hover{background:var(--surface-2);color:var(--text)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text-2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--border-strong)}
+.btn-soft{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.btn-success{background:var(--success);color:#0F241C}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger-soft{background:var(--danger-bg);color:var(--danger)}
+.btn-xs{padding:4px 9px;font-size:12px;border-radius:7px}
+.btn-sm{padding:6px 11px;font-size:12.5px}
+.btn-lg{padding:11px 18px;font-size:14.5px;border-radius:11px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.btn .spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.icon-btn{width:34px;height:34px;padding:0;border-radius:9px;display:inline-grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2)}
+.icon-btn:hover{color:var(--text);background:var(--surface-3)}
+.icon-btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+svg.ic{width:18px;height:18px;flex:none}
+
+/* Layout */
+main{max-width:1120px;margin:0 auto;padding:8px 20px 40px}
+.intro{padding:22px 0 6px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.intro p{color:var(--text-2);max-width:680px;font-size:13.5px}
+.intro .meta{font-family:var(--mono);font-size:11.5px;color:var(--text-3);text-align:right}
+section{scroll-margin-top:148px;padding:26px 0 6px;border-top:1px solid var(--border);margin-top:22px}
+section:first-of-type{border-top:none}
+.sec-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
+.sec-title{display:flex;gap:10px;align-items:baseline}
+.sec-title .idx{font-family:var(--mono);font-size:12px;color:var(--primary);font-weight:700}
+.sec-title h2{font-size:17px;letter-spacing:-.01em}
+.sec-desc{font-size:13px;color:var(--text-2);margin-top:3px}
+.sec-meta{font-family:var(--mono);font-size:11px;color:var(--text-3);background:var(--surface-2);border:1px solid var(--border);padding:4px 9px;border-radius:999px}
+
+/* Sample */
+.sample{border:1px solid var(--border);border-radius:16px;background:var(--surface);overflow:hidden;margin-bottom:18px}
+.sample-head{padding:13px 18px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sample-head .comp{font-family:var(--mono);font-size:11.5px;color:var(--text-3)}
+.sample-head .prop{font-weight:700;font-size:14.5px}
+.origin{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.01em}
+.origin.impl{background:var(--success-bg);color:var(--success);border:1px solid color-mix(in srgb,var(--success) 35%,transparent)}
+.origin.insp{background:var(--info-bg);color:var(--info);border:1px solid color-mix(in srgb,var(--info) 35%,transparent)}
+.origin.autoral{background:var(--primary-soft);color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)}
+.doc-link{margin-left:auto;font-size:12.5px;font-weight:600;display:inline-flex;gap:5px;align-items:center}
+.sample-body{padding:20px;background:var(--demo-bg)}
+.sample-foot{padding:12px 18px;border-top:1px dashed var(--border);font-size:13px;color:var(--text-2);display:flex;gap:10px}
+.sample-foot strong{color:var(--text);flex:none}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compare-col{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:16px;min-width:0}
+.compare-col .col-label{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;display:flex;justify-content:space-between;gap:8px}
+.compare-col.proposal{border-color:color-mix(in srgb,var(--primary) 45%,var(--border))}
+.demo-label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin:16px 0 8px}
+.demo-label:first-child{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stack{display:grid;gap:10px}
+.note{font-size:12.5px;color:var(--text-3);font-style:italic;padding:14px 16px;border:1px dashed var(--border-strong);border-radius:12px}
+
+/* Colors */
+.swatch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.swatch{text-align:left;padding:0;border:1px solid var(--border);border-radius:11px;overflow:hidden;background:var(--surface);color:var(--text)}
+.swatch:hover{border-color:var(--border-strong)}
+.swatch .c{height:52px;display:block}
+.swatch .meta{padding:8px 10px 9px;display:block}
+.swatch .nm{font-size:12px;font-weight:700;display:block}
+.swatch .tk{font-family:var(--mono);font-size:10.5px;color:var(--text-3);display:block;margin-top:1px}
+.swatch .hx{font-family:var(--mono);font-size:11.5px;font-weight:700;display:block;margin-top:3px}
+
+/* Icons */
+.icon-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.icon-cell{border:1px solid var(--border);border-radius:11px;background:var(--surface);padding:12px 6px 9px;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--text)}
+.icon-cell:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.icon-cell span{font-size:11px;color:var(--text-2);font-family:var(--mono)}
+.icon-cell svg{width:20px;height:20px}
+
+/* Charts */
+.chart-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.chart-card{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:16px}
+.chart-card h4{font-size:13px;margin-bottom:4px}
+.chart-card .sub{font-size:11.5px;color:var(--text-3);margin-bottom:12px}
+.heatmap{display:grid;grid-template-columns:repeat(26,1fr);gap:3px}
+.heatmap i{aspect-ratio:1;border-radius:2px;background:var(--surface-3);display:block}
+.heatmap i.l1{background:color-mix(in srgb,var(--success) 35%,var(--surface-3))}
+.heatmap i.l2{background:color-mix(in srgb,var(--success) 65%,var(--surface-3))}
+.heatmap i.l3{background:var(--success)}
+.heatmap i.l4{background:var(--primary)}
+.legend{display:flex;gap:12px;align-items:center;font-size:11px;color:var(--text-3);margin-top:10px;flex-wrap:wrap}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;vertical-align:-1px;margin-right:4px}
+.donut-wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.donut-legend{display:grid;gap:6px;font-size:12px;flex:1;min-width:150px}
+.donut-legend div{display:flex;align-items:center;gap:7px}
+.donut-legend i{width:9px;height:9px;border-radius:50%;flex:none}
+.donut-legend b{margin-left:auto;font-family:var(--mono);font-size:12px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;font-size:11.5px;margin-bottom:7px}
+.bar-track{height:12px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px}
+.bar-row b{font-family:var(--mono);text-align:right}
+
+/* Approved */
+.approved-banner{display:flex;gap:10px;align-items:flex-start;background:var(--warning-bg);border:1px solid color-mix(in srgb,var(--warning) 40%,transparent);border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:14px}
+.approved-banner strong{flex:none}
+.appr-table{width:100%;border-collapse:collapse;font-size:13px}
+.appr-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);padding:8px 10px;border-bottom:1px solid var(--border)}
+.appr-table td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.appr-table tr:last-child td{border-bottom:none}
+.appr-table code{font-family:var(--mono);font-size:12px}
+.status{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.status.ok{background:var(--success-bg);color:var(--success)}
+.status.wait{background:var(--primary-soft);color:var(--primary);border:1px dashed color-mix(in srgb,var(--primary) 50%,transparent)}
+
+/* Chips / Toolbar */
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip .x{opacity:.7;font-size:14px;line-height:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px}
+.toolbar .spacer{flex:1}
+.search-mock{display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:9px;padding:6px 10px;color:var(--text-3);font-size:12.5px;background:var(--input-bg);min-width:170px}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;line-height:1.3}
+.badge.neutral{background:var(--surface-3);color:var(--text-2)}
+.badge.brand{background:var(--primary);color:#fff}
+.badge.success{background:var(--success-bg);color:var(--success);border:1px solid color-mix(in srgb,var(--success) 35%,transparent)}
+.badge.warning{background:var(--warning-bg);color:var(--warning);border:1px solid color-mix(in srgb,var(--warning) 40%,transparent)}
+.badge.danger{background:var(--danger-bg);color:var(--danger);border:1px solid color-mix(in srgb,var(--danger) 35%,transparent)}
+.badge.info{background:var(--info-bg);color:var(--info);border:1px solid color-mix(in srgb,var(--info) 35%,transparent)}
+.badge.violet{background:rgba(155,126,222,.14);color:var(--violet);border:1px solid rgba(155,126,222,.35)}
+.badge.lg{font-size:12px;padding:5px 12px}
+.section-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);display:flex;align-items:center;gap:8px}
+.section-label::after{content:"";flex:1;height:1px;background:var(--border)}
+
+/* Panels */
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{border-radius:12px;padding:16px;border:1px solid var(--border)}
+.panel h4{font-size:13.5px}
+.panel p{font-size:12.5px;color:var(--text-2);margin-top:3px}
+.panel.default{background:var(--surface);border-color:var(--border-strong)}
+.panel.soft{background:var(--surface-2)}
+.panel.sunken{background:var(--bg-2);box-shadow:inset 0 1px 4px rgba(0,0,0,.18)}
+.panel.flat{background:transparent;border-style:dashed}
+
+/* Alerts */
+.alert{display:flex;gap:11px;align-items:flex-start;border-radius:12px;padding:13px 14px;border:1px solid;font-size:13.5px}
+.alert svg{width:18px;height:18px;flex:none;margin-top:1px}
+.alert .ttl{font-weight:700}
+.alert .desc{color:var(--text-2);font-size:12.5px;margin-top:1px}
+.alert .close{margin-left:auto;background:none;border:none;color:var(--text-3);font-size:16px;line-height:1;padding:2px 4px}
+.alert.info{background:var(--info-bg);border-color:color-mix(in srgb,var(--info) 35%,transparent);color:var(--info)}
+.alert.success{background:var(--success-bg);border-color:color-mix(in srgb,var(--success) 35%,transparent);color:var(--success)}
+.alert.warning{background:var(--warning-bg);border-color:color-mix(in srgb,var(--warning) 40%,transparent);color:var(--warning)}
+.alert.error{background:var(--danger-bg);border-color:color-mix(in srgb,var(--danger) 35%,transparent);color:var(--danger)}
+.alert .body{color:var(--text)}
+
+/* Forms */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-size:12.5px;font-weight:700}
+.field .hint{font-size:11.5px;color:var(--text-3)}
+.field .err-msg{font-size:11.5px;color:var(--danger);font-weight:600}
+.input,select.input,textarea.input{width:100%;background:var(--input-bg);border:1px solid var(--input-border);color:var(--text);border-radius:9px;padding:9px 11px;font-size:13.5px;font-family:inherit}
+.input:focus{border-color:var(--primary);outline:2px solid var(--primary-soft)}
+.input.error{border-color:var(--danger)}
+textarea.input{min-height:74px;resize:vertical}
+.switch-row,.check-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.switch-row:last-child,.check-row:last-child{border-bottom:none}
+.switch-row .desc,.check-row .desc{font-size:11.5px;color:var(--text-3);display:block}
+.switch{position:relative;width:42px;height:24px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch .track{position:absolute;inset:0;background:var(--surface-3);border-radius:99px;transition:background .15s;pointer-events:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked + .track{background:var(--primary)}
+.switch input:checked + .track::after{transform:translateX(18px)}
+.switch input:focus-visible + .track{outline:2px solid var(--primary);outline-offset:2px}
+.check{position:relative;width:20px;height:20px;flex:none}
+.check input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.check .box{position:absolute;inset:0;border:1.5px solid var(--border-strong);border-radius:6px;background:var(--input-bg);display:grid;place-items:center;color:#fff;font-size:12px;pointer-events:none}
+.check input:checked + .box{background:var(--primary);border-color:var(--primary)}
+.check input:focus-visible + .box{outline:2px solid var(--primary);outline-offset:2px}
+
+/* Tabs */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-2);font-weight:600;font-size:13.5px;padding:10px 14px;white-space:nowrap;margin-bottom:-1px}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--primary);border-bottom-color:var(--primary)}
+.tab .cnt{background:var(--surface-3);color:var(--text-2);border-radius:99px;font-size:11px;padding:1px 7px;margin-left:6px}
+.tab-panel{padding:16px 4px 4px;font-size:13.5px;color:var(--text-2)}
+.segmented{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
+.segmented button{background:none;border:none;color:var(--text-2);font-weight:600;font-size:12.5px;padding:6px 13px;border-radius:7px}
+.segmented button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+
+/* Stats */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{border:1px solid var(--border);border-radius:13px;background:var(--surface);padding:15px}
+.stat .top{display:flex;justify-content:space-between;align-items:center}
+.stat .lbl{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3)}
+.stat .ic-box{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary)}
+.stat .val{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.stat .delta{font-size:11.5px;font-weight:700;margin-top:2px}
+.delta.up{color:var(--success)} .delta.down{color:var(--danger)} .delta.flat{color:var(--text-3)}
+
+/* Feedback */
+.spinner{border-radius:50%;border:3px solid var(--surface-3);border-top-color:var(--primary);animation:rot .8s linear infinite;display:inline-block}
+.spinner.sm{width:16px;height:16px;border-width:2px}
+.spinner.md{width:24px;height:24px}
+.spinner.lg{width:36px;height:36px;border-width:4px}
+.spinner.green{border-top-color:var(--success)}
+.empty{text-align:center;padding:28px 16px;border:1px dashed var(--border-strong);border-radius:13px;background:var(--surface)}
+.empty .ic-box{width:48px;height:48px;border-radius:13px;background:var(--surface-2);display:grid;place-items:center;margin:0 auto 10px;color:var(--text-3)}
+.empty h4{font-size:14.5px}
+.empty p{font-size:12.5px;color:var(--text-2);margin:4px 0 12px}
+
+/* Modal */
+.modal-mock{max-width:520px;margin:0 auto;border:1px solid var(--border-strong);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.modal-mock .m-head{padding:16px 18px 0}
+.modal-mock .m-head h4{font-size:15.5px}
+.modal-mock .m-body{padding:8px 18px 16px;font-size:13.5px;color:var(--text-2)}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:13px 16px;background:var(--surface-2);border-top:1px solid var(--border);flex-wrap:wrap}
+.modal-footer .left{margin-right:auto;font-size:12px;color:var(--text-3);align-self:center}
+
+/* Pills */
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;border:1px solid transparent}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.pill.gray{background:var(--surface-3);color:var(--text-2)}
+.pill.blue{background:var(--info-bg);color:var(--info)}
+.pill.violet{background:rgba(155,126,222,.14);color:var(--violet)}
+.pill.green{background:var(--success-bg);color:var(--success)}
+.pill.action{background:var(--surface);border-color:var(--border-strong);color:var(--text)}
+.pill.action:hover{border-color:var(--primary);color:var(--primary)}
+.pill.action.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pill.action.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+
+/* Alternatives */
+.alt-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.alt-filters button{background:var(--surface);border:1px solid var(--border);color:var(--text-2);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.alt-filters button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.alt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.alt-card{border:1px solid var(--border);border-radius:13px;background:var(--surface);padding:15px;display:flex;flex-direction:column;gap:7px}
+.alt-card[hidden]{display:none}
+.alt-card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.alt-card h4{font-size:14px}
+.alt-card .cat{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);background:var(--surface-2);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.alt-card p{font-size:12.5px;color:var(--text-2);flex:1}
+.alt-card .atual{font-size:11.5px;color:var(--text-3);border-top:1px dashed var(--border);padding-top:8px}
+.alt-card a{font-size:12.5px;font-weight:600}
+
+footer.site{border-top:1px solid var(--border);margin-top:34px;padding:22px 0 30px;color:var(--text-3);font-size:12.5px}
+footer.site .inner{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .swatch-grid{grid-template-columns:repeat(3,1fr)}
+  .icon-grid{grid-template-columns:repeat(5,1fr)}
+  .chart-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .alt-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .compare,.panel-grid,.form-grid{grid-template-columns:1fr}
+  .swatch-grid{grid-template-columns:repeat(2,1fr)}
+  .icon-grid{grid-template-columns:repeat(4,1fr)}
+  .alt-grid{grid-template-columns:1fr}
+  .brand h1{font-size:17px}
+  .sample-body{padding:16px}
+  .appr-table th:nth-child(2),.appr-table td:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .spinner,.btn .spin{animation-duration:2s}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">EP</div>
+      <div>
+        <h1>Design System — Catálogo</h1>
+        <p class="sub">EstudoPro · Propostas por <strong>Claude Spark 1.0</strong> · <code>design-system-catalog-claude-spark.html</code> · HTML autocontido, sem dependências externas</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" id="downloadBtn" type="button">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar HTML
+      </button>
+      <button class="btn btn-secondary btn-sm" id="themeBtn" type="button" aria-pressed="false">
+        <span id="themeIcon" aria-hidden="true">☀</span><span id="themeLabel">Claro</span>
+      </button>
+    </div>
+  </div>
+  <div class="menu-bar">
+    <nav class="menu" aria-label="Seções do catálogo" id="mainMenu">
+      <a href="#colors"><span class="n">01</span>Cores</a>
+      <a href="#icons"><span class="n">02</span>Ícones</a>
+      <a href="#charts"><span class="n">03</span>Gráficos</a>
+      <a href="#approved"><span class="n">04</span>Aprovados</a>
+      <a href="#buttons"><span class="n">05</span>Botões</a>
+      <a href="#chips"><span class="n">06</span>Chips</a>
+      <a href="#badges"><span class="n">07</span>Badges</a>
+      <a href="#panels"><span class="n">08</span>Painéis</a>
+      <a href="#alerts"><span class="n">09</span>Alertas</a>
+      <a href="#forms"><span class="n">10</span>Forms</a>
+      <a href="#nav"><span class="n">11</span>Nav / Tabs</a>
+      <a href="#stats"><span class="n">12</span>Stats</a>
+      <a href="#feedback"><span class="n">13</span>Feedback</a>
+      <a href="#modal"><span class="n">14</span>Modal Footer</a>
+      <a href="#pills"><span class="n">15</span>Pills</a>
+      <a href="#alternatives"><span class="n">16</span>Alternativas</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <p>Propostas visuais e de interação para os componentes já existentes do Design System do EstudoPro. Cada amostra segue o mesmo formato — <strong>título e origem</strong>, <strong>demonstração isolada</strong> e <strong>melhoria</strong> — com dados fictícios. As propostas aguardam avaliação do Conselho.</p>
+    <p class="meta">16 seções · 2 temas<br>clique nos tokens para copiar o HEX</p>
+  </div>
+
+  <!-- 01 CORES -->
+  <section id="colors" aria-labelledby="t-colors">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">01</span><h2 id="t-colors">Cores</h2></div><p class="sec-desc">Marca, fundos, superfícies, texto, bordas, seleção e estados semânticos</p></div>
+      <span class="sec-meta">tokens · CSS variables</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">--color-*</span><span class="prop">Paleta Dual-Tone</span><span class="origin autoral">Design autoral</span><a class="doc-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener">Documentação ↗</a></div>
+      <div class="sample-body">
+        <p class="demo-label">Tokens — clique para copiar o HEX (atualiza com o tema)</p>
+        <div class="swatch-grid" id="swatchGrid"></div>
+        <p class="demo-label">Estados semânticos</p>
+        <div class="row">
+          <span class="badge success">Sucesso</span><span class="badge warning">Aviso</span><span class="badge danger">Erro</span><span class="badge info">Informação</span><span class="badge violet">Destaque</span>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>A proposta organiza as superfícies em três níveis de elevação com bordas progressivas, o que ajuda a distinguir fundo, painel e cartão em telas densas sem depender só de sombra.</span></div>
+    </article>
+  </section>
+
+  <!-- 02 ICONES -->
+  <section id="icons" aria-labelledby="t-icons">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">02</span><h2 id="t-icons">Ícones</h2></div><p class="sec-desc">Ações como buscar, editar, salvar e excluir</p></div>
+      <span class="sec-meta">Lucide · MIT</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">lucide-react</span><span class="prop">Ícones com alvo de toque e rótulo</span><span class="origin impl">Implementado com Lucide</span><a class="doc-link" href="https://lucide.dev" target="_blank" rel="noopener">lucide.dev ↗</a></div>
+      <div class="sample-body">
+        <div class="icon-grid" id="iconGrid"></div>
+        <p class="demo-label">Tamanhos — 16 · 20 · 24 · 32</p>
+        <div class="row" style="gap:18px;align-items:flex-end">
+          <span style="display:grid;justify-items:center;gap:4px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><small>16</small></span>
+          <span style="display:grid;justify-items:center;gap:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><small>20</small></span>
+          <span style="display:grid;justify-items:center;gap:4px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><small>24</small></span>
+          <span style="display:grid;justify-items:center;gap:4px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><small>32</small></span>
+          <span style="margin-left:auto" class="row"><button class="icon-btn" type="button" aria-label="Buscar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button><button class="icon-btn" type="button" aria-label="Editar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button><button class="icon-btn" type="button" aria-label="Excluir"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button></span>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Ícones sempre acompanhados de rótulo textual nas amostras e área de toque mínima de 34px, o que ajuda quem navega só por teclado ou com leitor de tela a identificar a ação sem depender da forma.</span></div>
+    </article>
+  </section>
+
+  <!-- 03 GRAFICOS -->
+  <section id="charts" aria-labelledby="t-charts">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">03</span><h2 id="t-charts">Gráficos</h2></div><p class="sec-desc">Linha, barras, rosca e mapa de atividade</p></div>
+      <span class="sec-meta">Recharts · dados fictícios</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">Recharts</span><span class="prop">Gráficos com valores rotulados</span><span class="origin insp">Inspirado em Recharts</span><a class="doc-link" href="https://recharts.org" target="_blank" rel="noopener">recharts.org ↗</a></div>
+      <div class="sample-body">
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h4>Mapa de atividade de estudo</h4><p class="sub">Últimas 26 semanas · 2026</p>
+            <div class="heatmap" id="heatmap" role="img" aria-label="Mapa de calor com atividade de estudo nas últimas 26 semanas"></div>
+            <div class="legend"><span>Menos</span><span><i style="background:var(--surface-3)"></i></span><span><i style="background:color-mix(in srgb,var(--success) 35%,var(--surface-3))"></i></span><span><i style="background:color-mix(in srgb,var(--success) 65%,var(--surface-3))"></i></span><span><i style="background:var(--success)"></i></span><span><i style="background:var(--primary)"></i> Mais</span></div>
+          </div>
+          <div class="chart-card">
+            <h4>Distribuição por matéria</h4><p class="sub">Total de cards · 319</p>
+            <div class="donut-wrap">
+              <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Gráfico de rosca: distribuição por matéria">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="var(--surface-3)" stroke-width="16"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#E85D2F" stroke-width="16" stroke-dasharray="115.7 173.3" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#3FB68B" stroke-width="16" stroke-dasharray="43.5 245.5" stroke-dashoffset="-115.7" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#5B9BD5" stroke-width="16" stroke-dasharray="43.5 245.5" stroke-dashoffset="-159.2" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#E9B44C" stroke-width="16" stroke-dasharray="26.2 262.8" stroke-dashoffset="-202.7" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#E85D8A" stroke-width="16" stroke-dasharray="26.2 262.8" stroke-dashoffset="-228.9" transform="rotate(-90 60 60)"/>
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#9B7EDE" stroke-width="16" stroke-dasharray="14.5 274.5" stroke-dashoffset="-255.1" transform="rotate(-90 60 60)"/>
+                <text x="60" y="58" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="800">319</text>
+                <text x="60" y="74" text-anchor="middle" fill="var(--text-3)" font-size="9">cards</text>
+              </svg>
+              <div class="donut-legend">
+                <div><i style="background:#E85D2F"></i>Dir. Material e Regional <b>128</b></div>
+                <div><i style="background:#3FB68B"></i>Dir. Civil <b>48</b></div>
+                <div><i style="background:#5B9BD5"></i>Dir. Constitucional <b>48</b></div>
+                <div><i style="background:#E9B44C"></i>Leg. Tributária <b>29</b></div>
+                <div><i style="background:#E85D8A"></i>Dir. Administrativo <b>29</b></div>
+                <div><i style="background:#9B7EDE"></i>Outros <b>37</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-grid" style="margin-top:16px">
+          <div class="chart-card">
+            <h4>Barras por legislação</h4><p class="sub">Cards por norma · valores no fim da barra</p>
+            <div class="bar-row"><span>Normas (CF)</span><span class="bar-track"><span class="bar-fill" style="width:92%;background:var(--success);display:block"></span></span><b>92</b></div>
+            <div class="bar-row"><span>Lei 8.112</span><span class="bar-track"><span class="bar-fill" style="width:64%;background:var(--info);display:block"></span></span><b>64</b></div>
+            <div class="bar-row"><span>Lei 9.784</span><span class="bar-track"><span class="bar-fill" style="width:48%;background:var(--warning);display:block"></span></span><b>48</b></div>
+            <div class="bar-row"><span>Lei 13.105</span><span class="bar-track"><span class="bar-fill" style="width:36%;background:#E85D8A;display:block"></span></span><b>36</b></div>
+            <div class="bar-row"><span>Outras</span><span class="bar-track"><span class="bar-fill" style="width:22%;background:var(--violet);display:block"></span></span><b>22</b></div>
+          </div>
+          <div class="chart-card">
+            <h4>Linha — evolução semanal</h4><p class="sub">Cards concluídos por semana</p>
+            <svg viewBox="0 0 320 110" width="100%" height="110" role="img" aria-label="Gráfico de linha com evolução semanal de cards concluídos">
+              <line x1="0" y1="90" x2="320" y2="90" stroke="var(--border)"/>
+              <polyline points="0,78 40,66 80,70 120,48 160,54 200,34 240,40 280,22 320,28" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="var(--surface)"><circle cx="0" cy="78" r="4" stroke="var(--primary)" stroke-width="2"/><circle cx="80" cy="70" r="4" stroke="var(--primary)" stroke-width="2"/><circle cx="160" cy="54" r="4" stroke="var(--primary)" stroke-width="2"/><circle cx="240" cy="40" r="4" stroke="var(--primary)" stroke-width="2"/><circle cx="320" cy="28" r="4" stroke="var(--primary)" stroke-width="2"/></g>
+              <text x="0" y="106" fill="var(--text-3)" font-size="10">S1</text><text x="150" y="106" fill="var(--text-3)" font-size="10">S5</text><text x="300" y="106" fill="var(--text-3)" font-size="10">S9</text>
+            </svg>
+            <p style="font-size:12px;color:var(--text-2)">Tendência de alta nas últimas 4 semanas (+18%).</p>
+          </div>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Valores impressos na legenda e no fim das barras, o que ajuda a comparar matérias e normas sem estimar proporções apenas pela cor ou pelo comprimento.</span></div>
+    </article>
+  </section>
+
+  <!-- 04 APROVADOS -->
+  <section id="approved" aria-labelledby="t-approved">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">04</span><h2 id="t-approved">Componentes aprovados pelo Conselho</h2></div><p class="sec-desc">Indique que as propostas da IA aguardam avaliação</p></div>
+      <span class="sec-meta">status · governança</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">Ds*</span><span class="prop">Quadro de status</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <div class="approved-banner"><strong>⚠ Aguardando avaliação</strong><span>As propostas deste catálogo (Claude Spark 1.0) <strong>aguardam avaliação do Conselho</strong> e não alteram o status dos componentes aprovados abaixo até deliberação.</span></div>
+        <table class="appr-table">
+          <thead><tr><th>Componente</th><th>Origem</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>DsButton</code> · <code>DsIconButton</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>DsBadge</code> · <code>SectionLabel</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>DsPanel</code> · <code>DsAlert</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>DsInput</code> · <code>DsTextarea</code> · <code>DsSwitch</code> · <code>DsCheckbox</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>TabNavBar</code> · <code>TabNavButton</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>DsStatCard</code> · <code>DsStatCardGrid</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>Spinner</code> · <code>EmptyState</code> · <code>ModalFooter</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>StudyStatusPill</code> · <code>StudyActionPill</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td><code>Chips</code> · <code>Toolbar</code></td><td>Design System</td><td><span class="status ok">Aprovado</span></td></tr>
+            <tr><td>Propostas deste catálogo (16 famílias)</td><td>Claude Spark 1.0</td><td><span class="status wait">Aguardando avaliação</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Um quadro único de status separa o que já está aprovado do que é proposta, o que ajuda o Conselho a revisar cada família sem confundir amostra com decisão.</span></div>
+    </article>
+  </section>
+
+  <!-- 05 BOTOES -->
+  <section id="buttons" aria-labelledby="t-buttons">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">05</span><h2 id="t-buttons">Botões</h2></div><p class="sec-desc">DsButton / DsIconButton · Botões de ação e botões só com ícone</p></div>
+      <span class="sec-meta">variantes · tamanhos · estados</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">DsButton / DsIconButton</span><span class="prop">Hierarquia reforçada</span><span class="origin autoral">Design autoral</span><a class="doc-link" href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" target="_blank" rel="noopener">WAI-ARIA ↗</a></div>
+      <div class="sample-body">
+        <div class="compare">
+          <div class="compare-col"><p class="col-label"><span>Referência</span><span>amostra</span></p>
+            <div class="row"><button class="btn btn-primary" type="button">Salvar</button><button class="btn btn-secondary" type="button">Cancelar</button></div>
+            <p style="font-size:12px;color:var(--text-3);margin-top:10px">Mesmos rótulos e dados da proposta.</p>
+          </div>
+          <div class="compare-col proposal"><p class="col-label"><span>Proposta</span><span>Claude Spark</span></p>
+            <div class="row"><button class="btn btn-primary" type="button" data-load>Salvar alterações</button><button class="btn btn-ghost" type="button">Cancelar</button></div>
+            <p style="font-size:12px;color:var(--text-3);margin-top:10px">Ação primária com estado de carregamento ao clicar.</p>
+          </div>
+        </div>
+        <p class="demo-label">Variantes</p>
+        <div class="row">
+          <button class="btn btn-primary" type="button">Primary</button>
+          <button class="btn btn-secondary" type="button">Secondary</button>
+          <button class="btn btn-subtle" type="button">Subtle</button>
+          <button class="btn btn-ghost" type="button">Ghost</button>
+          <button class="btn btn-soft" type="button">Brand-soft</button>
+          <button class="btn btn-success" type="button">Success</button>
+          <button class="btn btn-danger" type="button">Danger</button>
+        </div>
+        <p class="demo-label">Tamanhos</p>
+        <div class="row" style="align-items:center">
+          <button class="btn btn-primary btn-xs" type="button">XS</button>
+          <button class="btn btn-primary btn-sm" type="button">SM</button>
+          <button class="btn btn-primary" type="button">MD</button>
+          <button class="btn btn-primary btn-lg" type="button">LG</button>
+          <button class="btn btn-primary" type="button" disabled>Desabilitado</button>
+          <button class="btn btn-primary" type="button" data-load>Carregar</button>
+        </div>
+        <p class="demo-label">DsIconButton</p>
+        <div class="row">
+          <button class="icon-btn primary" type="button" aria-label="Adicionar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Buscar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Editar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Salvar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button>
+          <button class="icon-btn" type="button" aria-label="Excluir"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Separação mais nítida entre ação primária, secundária e fantasma, o que ajuda a identificar a ação principal de um formulário ou modal à primeira leitura.</span></div>
+    </article>
+  </section>
+
+  <!-- 06 CHIPS -->
+  <section id="chips" aria-labelledby="t-chips">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">06</span><h2 id="t-chips">Chips</h2></div><p class="sec-desc">Chips / Toolbar · Chips de filtro e de ação, além de barras de ferramentas</p></div>
+      <span class="sec-meta">filtro · removível · toolbar</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">Chips / Toolbar</span><span class="prop">Estado selecionado explícito</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <p class="demo-label">Chips de filtro — clique para alternar</p>
+        <div class="row" id="filterChips">
+          <button class="chip" type="button" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" aria-pressed="false">Pendentes</button>
+          <button class="chip" type="button" aria-pressed="false">Concluídos</button>
+          <button class="chip" type="button" aria-pressed="false">Favoritos</button>
+        </div>
+        <p class="demo-label">Chips removíveis</p>
+        <div class="row">
+          <span class="chip">Ciclo #3 <button class="x" type="button" aria-label="Remover Ciclo 3">×</button></span>
+          <span class="chip">EPL 3.2 <button class="x" type="button" aria-label="Remover EPL 3.2">×</button></span>
+          <span class="chip">Cartório <button class="x" type="button" aria-label="Remover Cartório">×</button></span>
+        </div>
+        <p class="demo-label">Toolbar</p>
+        <div class="toolbar">
+          <button class="btn btn-primary btn-sm" type="button">＋ Importar</button>
+          <button class="btn btn-secondary btn-sm" type="button">Exportar</button>
+          <button class="btn btn-ghost btn-sm" type="button">Selecionar</button>
+          <span class="spacer"></span>
+          <span class="search-mock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Buscar cards…</span>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Chips selecionados usam preenchimento sólido em vez de apenas contorno, o que ajuda a ver o filtro ativo mesmo em listas longas e com muitos chips.</span></div>
+    </article>
+  </section>
+
+  <!-- 07 BADGES -->
+  <section id="badges" aria-labelledby="t-badges">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">07</span><h2 id="t-badges">Badges</h2></div><p class="sec-desc">DsBadge / SectionLabel · Badges e rótulos de seção</p></div>
+      <span class="sec-meta">variantes · tamanhos</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">DsBadge / SectionLabel</span><span class="prop">Contraste AA com ícone opcional</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <p class="demo-label">Variantes</p>
+        <div class="row">
+          <span class="badge neutral">Neutral</span><span class="badge brand">Brand</span><span class="badge success">✓ Success</span><span class="badge warning">⚠ Warning</span><span class="badge danger">Danger</span><span class="badge info">ℹ Info</span><span class="badge violet">Violet</span>
+        </div>
+        <p class="demo-label">Tamanhos</p>
+        <div class="row"><span class="badge neutral">SM</span><span class="badge brand lg">LG · com mais destaque</span></div>
+        <p class="demo-label">SectionLabel</p>
+        <div class="stack">
+          <p class="section-label">Visão geral</p>
+          <p class="section-label">Conteúdo da aba aprovada</p>
+          <p class="section-label">Configurações avançadas</p>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Badges semânticos ganham borda fina além da cor de fundo, o que ajuda a distinguir sucesso, aviso e erro quando a cor não é percebida com a mesma intensidade.</span></div>
+    </article>
+  </section>
+
+  <!-- 08 PAINEIS -->
+  <section id="panels" aria-labelledby="t-panels">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">08</span><h2 id="t-panels">Painéis</h2></div><p class="sec-desc">DsPanel · Superfícies que agrupam conteúdo</p></div>
+      <span class="sec-meta">tons · elevação</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">DsPanel</span><span class="prop">Elevação em camadas</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <div class="panel-grid">
+          <div class="panel default"><h4>tone="default"</h4><p>Painel padrão de seção. Agrupa conteúdo principal com borda forte.</p></div>
+          <div class="panel soft"><h4>tone="soft"</h4><p>Blocos de conteúdo / listas. Fundo levemente elevado.</p></div>
+          <div class="panel sunken"><h4>tone="sunken"</h4><p>Áreas embutidas / forma interna. Recuo visual para campos.</p></div>
+          <div class="panel flat"><h4>tone="flat"</h4><p>Superfície plana sem elevação. Para agrupamento discreto.</p></div>
+        </div>
+        <p class="demo-label">Painel aninhado</p>
+        <div class="panel default"><h4>Visão Geral</h4><p style="margin-bottom:10px">Conteúdo da aba — use TabNavPanel para o mesmo fundo da barra.</p><div class="panel soft"><h4>Detalhe interno</h4><p>Painéis aninhados mantêm hierarquia por tom, não por sombra.</p></div></div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Quatro tons nomeados tornam explícita a relação entre painel e conteúdo, o que ajuda a aninhar superfícies sem criar novas sombras a cada tela.</span></div>
+    </article>
+  </section>
+
+  <!-- 09 ALERTAS -->
+  <section id="alerts" aria-labelledby="t-alerts">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">09</span><h2 id="t-alerts">Alertas</h2></div><p class="sec-desc">DsAlert · Alertas informativos, de sucesso, aviso e erro</p></div>
+      <span class="sec-meta">4 tipos · ação · fechar</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">DsAlert</span><span class="prop">Com ação e fechamento</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <div class="stack" id="alertStack">
+          <div class="alert info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div class="body"><span class="ttl">Informação:</span> <span class="desc">análise pronta para revisão.</span></div><button class="close" type="button" aria-label="Fechar alerta">×</button></div>
+          <div class="alert success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div class="body"><span class="ttl">Sucesso:</span> <span class="desc">cards importados.</span> <button class="btn btn-soft btn-xs" type="button" style="margin-left:6px">Ver importados</button></div><button class="close" type="button" aria-label="Fechar alerta">×</button></div>
+          <div class="alert warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg><div class="body"><span class="ttl">Atenção:</span> <span class="desc">há duplicatas possíveis.</span></div><button class="close" type="button" aria-label="Fechar alerta">×</button></div>
+          <div class="alert error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><div class="body"><span class="ttl">Erro:</span> <span class="desc">falha ao salvar o baralho.</span></div><button class="close" type="button" aria-label="Fechar alerta">×</button></div>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Cada alerta combina ícone, título e ação opcional, o que ajuda a transformar uma mensagem em próximo passo sem abrir outro painel.</span></div>
+    </article>
+  </section>
+
+  <!-- 10 FORMS -->
+  <section id="forms" aria-labelledby="t-forms">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">10</span><h2 id="t-forms">Forms</h2></div><p class="sec-desc">Forms (Field, Input, Switch, Checkbox) · Campos, textarea, dropdown, switches e checkboxes</p></div>
+      <span class="sec-meta">Field · Input · Switch · Checkbox</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">Field / Input / Switch / Checkbox</span><span class="prop">Ajuda contextual e erro inline</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <div class="form-grid">
+          <div class="field"><label for="f1">Título do estudo</label><input class="input" id="f1" type="text" placeholder="Ex.: Direito Constitucional — Art. 5º" value="Direito Constitucional — Art. 5º"><span class="hint">Campo de texto padrão</span></div>
+          <div class="field"><label for="f2">Disciplina</label><select class="input" id="f2"><option>Direito Constitucional</option><option>Direito Civil</option><option>Direito Administrativo</option></select><span class="hint">Dropdown nativo, acessível por teclado</span></div>
+          <div class="field"><label for="f3">E-mail</label><input class="input error" id="f3" type="email" value="ana@" aria-invalid="true" aria-describedby="f3err"><span class="err-msg" id="f3err">Informe um e-mail válido.</span></div>
+          <div class="field"><label for="f4">Observações</label><textarea class="input" id="f4" placeholder="Observações…"></textarea><span class="hint">Textarea com altura mínima</span></div>
+        </div>
+        <p class="demo-label">Switches</p>
+        <div class="switch-row"><span class="switch"><input type="checkbox" id="sw1" checked><span class="track"></span></span><label for="sw1">Notificações por e-mail<span class="desc" id="sw1state">Ativado</span></label></div>
+        <div class="switch-row"><span class="switch"><input type="checkbox" id="sw2"><span class="track"></span></span><label for="sw2">Modo foco contínuo<span class="desc" id="sw2state">Desativado</span></label></div>
+        <p class="demo-label">Checkboxes</p>
+        <div class="check-row"><span class="check"><input type="checkbox" id="ck1" checked><span class="box">✓</span></span><label for="ck1">Sincronizar dados do ciclo #3</label></div>
+        <div class="check-row"><span class="check"><input type="checkbox" id="ck2"><span class="box">✓</span></span><label for="ck2">Incluir duplicatas possíveis</label></div>
+        <div class="check-row"><span class="check"><input type="checkbox" id="ck3" disabled><span class="box">✓</span></span><label for="ck3" style="color:var(--text-disabled)">Opção indisponível</label></div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Rótulo, dica e erro ocupam linhas próprias abaixo do campo, o que ajuda a ler o que preencher e o que corrigir sem depender da cor da borda.</span></div>
+    </article>
+  </section>
+
+  <!-- 11 NAV -->
+  <section id="nav" aria-labelledby="t-nav">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">11</span><h2 id="t-nav">Nav / Tabs</h2></div><p class="sec-desc">TabNavBar / TabNavButton · Navegação, abas, subabas e controles segmentados</p></div>
+      <span class="sec-meta">abas · subabas · segmentado</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">TabNavBar / TabNavButton</span><span class="prop">Indicador deslizante</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <div class="tabs" role="tablist" aria-label="Exemplo de abas" data-tabs>
+          <button class="tab" role="tab" aria-selected="true" type="button">Visão Geral</button>
+          <button class="tab" role="tab" aria-selected="false" type="button">Dados<span class="cnt">12</span></button>
+          <button class="tab" role="tab" aria-selected="false" type="button">Config</button>
+        </div>
+        <div class="tab-panel" data-panel>Conteúdo da aba <strong>Visão Geral</strong> — resumo do estudo com os principais indicadores.</div>
+        <div class="tab-panel" data-panel hidden>Conteúdo da aba <strong>Dados</strong> — tabela de cards importados e exportados.</div>
+        <div class="tab-panel" data-panel hidden>Conteúdo da aba <strong>Config</strong> — preferências de sincronização e notificações.</div>
+        <p class="demo-label">Subabas — controle segmentado</p>
+        <div class="segmented" role="group" aria-label="Período" data-segmented>
+          <button type="button" aria-pressed="true">Semana</button>
+          <button type="button" aria-pressed="false">Mês</button>
+          <button type="button" aria-pressed="false">Ano</button>
+        </div>
+        <p class="demo-label">TabNavButton — variantes</p>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" type="button">Ativa</button>
+          <button class="btn btn-ghost btn-sm" type="button">Inativa</button>
+          <button class="btn btn-ghost btn-sm" type="button">Com contador <span class="badge neutral">4</span></button>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>A aba ativa usa cor e sublinhado, e o painel troca no mesmo clique, o que ajuda a manter contexto ao alternar entre Visão Geral, Dados e Config.</span></div>
+    </article>
+  </section>
+
+  <!-- 12 STATS -->
+  <section id="stats" aria-labelledby="t-stats">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">12</span><h2 id="t-stats">Stats</h2></div><p class="sec-desc">DsStatCard / DsStatCardGrid · Cartões de métricas</p></div>
+      <span class="sec-meta">grid · tendência</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">DsStatCard / DsStatCardGrid</span><span class="prop">Tendência ao lado do valor</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <div class="stat-grid">
+          <div class="stat"><div class="top"><span class="lbl">Ofensiva</span><span class="ic-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span></div><p class="val">12</p><p class="delta up">▲ 2 dias vs. semana passada</p></div>
+          <div class="stat"><div class="top"><span class="lbl">Aprendidos</span><span class="ic-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span></div><p class="val">248</p><p class="delta up">▲ 18 esta semana</p></div>
+          <div class="stat"><div class="top"><span class="lbl">Horas</span><span class="ic-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span></div><p class="val">36,5</p><p class="delta flat">— estável</p></div>
+          <div class="stat"><div class="top"><span class="lbl">Maestria</span><span class="ic-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span></div><p class="val">68%</p><p class="delta down">▼ 3 p.p. no mês</p></div>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Cada cartão mostra rótulo, valor e variação na mesma leitura, o que ajuda a saber se a métrica está subindo ou caindo sem abrir o gráfico.</span></div>
+    </article>
+  </section>
+
+  <!-- 13 FEEDBACK -->
+  <section id="feedback" aria-labelledby="t-feedback">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">13</span><h2 id="t-feedback">Feedback</h2></div><p class="sec-desc">Spinner / EmptyState · Indicadores de carregamento e estados vazios</p></div>
+      <span class="sec-meta">loading · vazio</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">Spinner / EmptyState</span><span class="prop">Mensagem orientadora</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <p class="demo-label">Spinner</p>
+        <div class="row" style="gap:22px;align-items:center">
+          <span class="spinner sm" role="status" aria-label="Carregando"></span>
+          <span class="spinner md" role="status" aria-label="Carregando"></span>
+          <span class="spinner lg" role="status" aria-label="Carregando"></span>
+          <span class="spinner md green" role="status" aria-label="Carregando"></span>
+          <button class="btn btn-primary btn-sm" type="button" data-load><span>ButtonSpinner</span></button>
+        </div>
+        <p class="demo-label">EmptyState</p>
+        <div class="empty">
+          <span class="ic-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+          <h4>Nenhum dado ainda</h4>
+          <p>Registre sessões para ver o gráfico.</p>
+          <button class="btn btn-primary btn-sm" type="button">Registrar sessão</button>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>O estado vazio explica o próximo passo e oferece a ação, o que ajuda quem chega a uma tela sem dados a saber o que fazer em vez de apenas ver um espaço em branco.</span></div>
+    </article>
+  </section>
+
+  <!-- 14 MODAL -->
+  <section id="modal" aria-labelledby="t-modal">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">14</span><h2 id="t-modal">Modal Footer</h2></div><p class="sec-desc">ModalFooter · Rodapé com ações de modal</p></div>
+      <span class="sec-meta">ações · hierarquia</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">ModalFooter</span><span class="prop">Hierarquia de ações</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <div class="modal-mock" role="group" aria-label="Exemplo de rodapé de modal">
+          <div class="m-head"><h4>Exemplo de rodapé de modal</h4></div>
+          <div class="m-body">Use sempre estes botões no footer — não monte ghost/primary na mão. A ação destrutiva fica separada à esquerda quando existir.</div>
+          <div class="modal-footer">
+            <span class="left">3 alterações não salvas</span>
+            <button class="btn btn-danger-soft btn-sm" type="button" data-toast="Exclusão solicitada — aguardando confirmação">Excluir</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-toast="Modal fechado">Cancelar</button>
+            <button class="btn btn-primary btn-sm" type="button" data-toast="Alterações salvas ✓">Salvar</button>
+          </div>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Ação destrutiva isolada à esquerda e primária à direita seguem a mesma ordem em todos os modais, o que ajuda a confirmar ou cancelar sem procurar o botão.</span></div>
+    </article>
+  </section>
+
+  <!-- 15 PILLS -->
+  <section id="pills" aria-labelledby="t-pills">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">15</span><h2 id="t-pills">Pills</h2></div><p class="sec-desc">StudyStatusPill / StudyActionPill · Pílulas de estado e de ação</p></div>
+      <span class="sec-meta">estado · ação</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">StudyStatusPill / StudyActionPill</span><span class="prop">Ponto + texto</span><span class="origin autoral">Design autoral</span></div>
+      <div class="sample-body">
+        <p class="demo-label">StudyStatusPill</p>
+        <div class="row">
+          <span class="pill gray"><span class="dot"></span>Rascunho</span>
+          <span class="pill blue"><span class="dot"></span>Coletando</span>
+          <span class="pill violet"><span class="dot"></span>Colaboração</span>
+          <span class="pill green"><span class="dot"></span>Concluído</span>
+        </div>
+        <p class="demo-label">StudyActionPill — clique para testar</p>
+        <div class="row">
+          <button class="pill action primary" type="button" data-toast="Estudo iniciado">▶ Iniciar</button>
+          <button class="pill action" type="button" data-toast="Cobertura aberta">Cobertura</button>
+          <button class="pill action" type="button" data-toast="Confirmado">Confirmar</button>
+          <button class="pill action" type="button" data-toast="Prós e contras abertos">Prós/Cons</button>
+          <button class="pill action danger" type="button" data-toast="Remoção solicitada">Remover</button>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Estado combina ponto colorido e texto, o que ajuda a ler o status do estudo sem depender só da cor da pílula.</span></div>
+    </article>
+  </section>
+
+  <!-- 16 ALTERNATIVAS -->
+  <section id="alternatives" aria-labelledby="t-alt">
+    <div class="sec-head">
+      <div><div class="sec-title"><span class="idx">16</span><h2 id="t-alt">Bibliotecas e alternativas</h2></div><p class="sec-desc">Referências e documentação das propostas</p></div>
+      <span class="sec-meta">referências · links oficiais</span>
+    </div>
+    <article class="sample">
+      <div class="sample-head"><span class="comp">Alternativas</span><span class="prop">Mapa de referências por categoria</span><span class="origin insp">Inspirado em documentação oficial</span></div>
+      <div class="sample-body">
+        <div class="alt-filters" role="group" aria-label="Filtrar alternativas" id="altFilters">
+          <button type="button" aria-pressed="true" data-filter="all">Todas</button>
+          <button type="button" aria-pressed="false" data-filter="primitivos">Primitivos / Headless</button>
+          <button type="button" aria-pressed="false" data-filter="completas">Bibliotecas completas</button>
+          <button type="button" aria-pressed="false" data-filter="icones">Ícones</button>
+          <button type="button" aria-pressed="false" data-filter="graficos">Gráficos</button>
+          <button type="button" aria-pressed="false" data-filter="animacoes">Animações</button>
+          <button type="button" aria-pressed="false" data-filter="fontes">Fontes</button>
+        </div>
+        <div class="alt-grid" id="altGrid">
+          <div class="alt-card" data-cat="primitivos"><div class="top"><h4>Base UI</h4><span class="cat">Primitivos</span></div><p>Primitivos acessíveis sem estilo, para montar Switch, Dropdown e Checkbox com o visual do DS.</p><span class="atual">Atual no EstudoPro: componentes próprios</span><a href="https://base-ui.com" target="_blank" rel="noopener">base-ui.com ↗</a></div>
+          <div class="alt-card" data-cat="primitivos"><div class="top"><h4>React Aria Components</h4><span class="cat">Primitivos</span></div><p>Componentes com acessibilidade e internacionalização, baseados em React Spectrum.</p><span class="atual">Atual: componentes próprios</span><a href="https://react-spectrum.adobe.com/react-aria" target="_blank" rel="noopener">react-spectrum.adobe.com ↗</a></div>
+          <div class="alt-card" data-cat="primitivos"><div class="top"><h4>Headless UI</h4><span class="cat">Primitivos</span></div><p>Componentes sem estilo para React e Vue, com foco e navegação por teclado.</p><span class="atual">Atual: componentes próprios</span><a href="https://headlessui.com" target="_blank" rel="noopener">headlessui.com ↗</a></div>
+          <div class="alt-card" data-cat="primitivos"><div class="top"><h4>Ark UI</h4><span class="cat">Primitivos</span></div><p>Primitivos gerados por máquinas de estado (Zag.js), com suporte a React, Vue e Solid.</p><span class="atual">Atual: componentes próprios</span><a href="https://ark-ui.com" target="_blank" rel="noopener">ark-ui.com ↗</a></div>
+          <div class="alt-card" data-cat="primitivos"><div class="top"><h4>shadcn/ui</h4><span class="cat">Primitivos</span></div><p>Componentes que você copia para o projeto, baseados em Radix + Tailwind CSS.</p><span class="atual">Referência de composição</span><a href="https://ui.shadcn.com" target="_blank" rel="noopener">ui.shadcn.com ↗</a></div>
+          <div class="alt-card" data-cat="completas"><div class="top"><h4>Mantine</h4><span class="cat">Completas</span></div><p>Mais de 100 componentes, temas acessíveis e hooks, prontos para produção.</p><span class="atual">Atual: DS próprio</span><a href="https://mantine.dev" target="_blank" rel="noopener">mantine.dev ↗</a></div>
+          <div class="alt-card" data-cat="completas"><div class="top"><h4>HeroUI (NextUI)</h4><span class="cat">Completas</span></div><p>Componentes bonitos e acessíveis baseados em Tailwind CSS.</p><span class="atual">Atual: DS próprio</span><a href="https://www.heroui.com" target="_blank" rel="noopener">heroui.com ↗</a></div>
+          <div class="alt-card" data-cat="completas"><div class="top"><h4>DaisyUI</h4><span class="cat">Completas</span></div><p>Componentes Tailwind com temas claro/escuro e suporte a RTL.</p><span class="atual">Atual: DS próprio</span><a href="https://daisyui.com" target="_blank" rel="noopener">daisyui.com ↗</a></div>
+          <div class="alt-card" data-cat="completas"><div class="top"><h4>Chakra UI</h4><span class="cat">Completas</span></div><p>Componentes acessíveis sobre Ark UI, com tokens e sistema de temas.</p><span class="atual">Atual: DS próprio</span><a href="https://chakra-ui.com" target="_blank" rel="noopener">chakra-ui.com ↗</a></div>
+          <div class="alt-card" data-cat="completas"><div class="top"><h4>MUI (Material UI)</h4><span class="cat">Completas</span></div><p>Componentes com tabelas, date pickers e grande catálogo de ícones.</p><span class="atual">Atual: DS próprio</span><a href="https://mui.com" target="_blank" rel="noopener">mui.com ↗</a></div>
+          <div class="alt-card" data-cat="completas"><div class="top"><h4>Ant Design</h4><span class="cat">Completas</span></div><p>Design system completo com componentes empresariais e i18n.</p><span class="atual">Atual: DS próprio</span><a href="https://ant.design" target="_blank" rel="noopener">ant.design ↗</a></div>
+          <div class="alt-card" data-cat="icones"><div class="top"><h4>Phosphor Icons</h4><span class="cat">Ícones</span></div><p>Suporte a thin, light, regular, bold e duotone no mesmo pacote.</p><span class="atual">Atual: Lucide</span><a href="https://phosphoricons.com" target="_blank" rel="noopener">phosphoricons.com ↗</a></div>
+          <div class="alt-card" data-cat="icones"><div class="top"><h4>Tabler Icons</h4><span class="cat">Ícones</span></div><p>Mais de 5.000 ícones desenhados em grade de 24px, para dashboards.</p><span class="atual">Atual: Lucide</span><a href="https://tabler.io/icons" target="_blank" rel="noopener">tabler.io/icons ↗</a></div>
+          <div class="alt-card" data-cat="icones"><div class="top"><h4>Heroicons</h4><span class="cat">Ícones</span></div><p>Conjunto compacto e equilibrado desenhado pelos criadores do Tailwind CSS.</p><span class="atual">Atual: Lucide</span><a href="https://heroicons.com" target="_blank" rel="noopener">heroicons.com ↗</a></div>
+          <div class="alt-card" data-cat="graficos"><div class="top"><h4>Tremor</h4><span class="cat">Gráficos</span></div><p>Blocos prontos de KPI e gráficos para dashboards, desenhados sobre Recharts.</p><span class="atual">Atual: Recharts</span><a href="https://tremor.so" target="_blank" rel="noopener">tremor.so ↗</a></div>
+          <div class="alt-card" data-cat="graficos"><div class="top"><h4>Apache ECharts</h4><span class="cat">Gráficos</span></div><p>Muito forte em grandes volumes de dados, heatmaps e mapas.</p><span class="atual">Atual: Recharts</span><a href="https://echarts.apache.org" target="_blank" rel="noopener">echarts.apache.org ↗</a></div>
+          <div class="alt-card" data-cat="graficos"><div class="top"><h4>Chart.js</h4><span class="cat">Gráficos</span></div><p>Leve e direto para barras, linhas e rosca simples via React.</p><span class="atual">Atual: Recharts</span><a href="https://www.chartjs.org" target="_blank" rel="noopener">chartjs.org ↗</a></div>
+          <div class="alt-card" data-cat="graficos"><div class="top"><h4>Nivo</h4><span class="cat">Gráficos</span></div><p>Gráficos imersivos em React com animações, temas e renderização.</p><span class="atual">Atual: Recharts</span><a href="https://nivo.rocks" target="_blank" rel="noopener">nivo.rocks ↗</a></div>
+          <div class="alt-card" data-cat="graficos"><div class="top"><h4>Visx</h4><span class="cat">Gráficos</span></div><p>Primitivos composables em React sobre D3 para visualizações sob medida.</p><span class="atual">Atual: Recharts</span><a href="https://airbnb.io/visx" target="_blank" rel="noopener">airbnb.io/visx ↗</a></div>
+          <div class="alt-card" data-cat="animacoes"><div class="top"><h4>React Spring</h4><span class="cat">Animações</span></div><p>Animações baseadas em física natural, ótimas para gestos e interações.</p><span class="atual">Atual: Motion</span><a href="https://react-spring.dev" target="_blank" rel="noopener">react-spring.dev ↗</a></div>
+          <div class="alt-card" data-cat="animacoes"><div class="top"><h4>GSAP</h4><span class="cat">Animações</span></div><p>Motor de alta performance para animações complexas, scroll e SVG.</p><span class="atual">Atual: Motion</span><a href="https://gsap.com" target="_blank" rel="noopener">gsap.com ↗</a></div>
+          <div class="alt-card" data-cat="animacoes"><div class="top"><h4>AutoAnimate</h4><span class="cat">Animações</span></div><p>Um único hook para animar inserções, remoções e reordenação de listas.</p><span class="atual">Atual: Motion</span><a href="https://auto-animate.com" target="_blank" rel="noopener">auto-animate.com ↗</a></div>
+          <div class="alt-card" data-cat="fontes"><div class="top"><h4>Inter</h4><span class="cat">Fontes</span></div><p>Padrão de interfaces modernas, com excelente legibilidade em tamanhos pequenos.</p><span class="atual">Atual: Inter</span><a href="https://rsms.me/inter" target="_blank" rel="noopener">rsms.me/inter ↗</a></div>
+          <div class="alt-card" data-cat="fontes"><div class="top"><h4>Geist</h4><span class="cat">Fontes</span></div><p>Por Vercel (Geist Sans e Geist Mono), muito popular em dashboards.</p><span class="atual">Alternativa à Inter</span><a href="https://vercel.com/font" target="_blank" rel="noopener">vercel.com/font ↗</a></div>
+          <div class="alt-card" data-cat="fontes"><div class="top"><h4>Plus Jakarta Sans</h4><span class="cat">Fontes</span></div><p>Muito usada em interfaces com boa leitura em cards, estatísticas e tabelas.</p><span class="atual">Alternativa à Inter</span><a href="https://fonts.google.com/specimen/Plus+Jakarta+Sans" target="_blank" rel="noopener">fonts.google.com ↗</a></div>
+          <div class="alt-card" data-cat="fontes"><div class="top"><h4>IBM Plex</h4><span class="cat">Fontes</span></div><p>Família completa de alta personalidade, ótima para combinar texto longo e código.</p><span class="atual">Alternativa à Inter</span><a href="https://www.ibm.com/plex" target="_blank" rel="noopener">ibm.com/plex ↗</a></div>
+        </div>
+      </div>
+      <div class="sample-foot"><strong>Melhoria —</strong><span>Referências agrupadas por categoria com o que já é usado no EstudoPro, o que ajuda a avaliar uma troca de biblioteca sem perder o contexto da stack atual.</span></div>
+    </article>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="inner">
+    <span>Design System — Catálogo · EstudoPro · Propostas por Claude Spark 1.0 · <code>design-system-catalog-claude-spark.html</code></span>
+    <span>HTML autocontido · abre offline · dados fictícios · propostas aguardam avaliação do Conselho</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement, toast=document.getElementById('toast'), toastTimer;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show')},2200); }
+
+  /* Theme */
+  var themeBtn=document.getElementById('themeBtn'), themeLabel=document.getElementById('themeLabel'), themeIcon=document.getElementById('themeIcon');
+  function setTheme(t){
+    root.setAttribute('data-theme',t);
+    var dark=t==='dark';
+    themeLabel.textContent=dark?'Claro':'Escuro';
+    themeIcon.textContent=dark?'☀':'☾';
+    themeBtn.setAttribute('aria-pressed', dark?'false':'true');
+    try{localStorage.setItem('ep-theme',t)}catch(e){}
+    updateSwatches();
+  }
+  themeBtn.addEventListener('click',function(){ setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'); showToast(root.getAttribute('data-theme')==='dark'?'Tema escuro ativado':'Tema claro ativado'); });
+  try{ var saved=localStorage.getItem('ep-theme'); if(saved) setTheme(saved); }catch(e){}
+
+  /* Colors */
+  var tokens=[
+    ['Marca','--color-primary','#E85D2F','#C94A1F'],
+    ['Marca hover','--color-primary-hover','#F06A35','#B03E16'],
+    ['Fundo','--color-bg','#171613','#F7F5F0'],
+    ['Fundo ativo','--color-bg-active','#1F1E1A','#FFFFFF'],
+    ['Painel','--color-panel-bg','#23221E','#FFFFFF'],
+    ['Superfície elevada','--color-surface-raised','#2A2924','#FFFFFF'],
+    ['Texto principal','--color-text-primary','#F2F0E9','#1C1B18'],
+    ['Texto secundário','--color-text-secondary','#A8A59C','#5C5A54'],
+    ['Texto terciário','--color-text-tertiary','#7A776E','#8A877F'],
+    ['Texto discreto','--color-text-disabled','#5E5C55','#B0AEA6'],
+    ['Texto inverso','--color-text-inverse','#171613','#FFFFFF'],
+    ['Borda','--color-border','#33322C','#E3E0D6'],
+    ['Borda forte','--color-border-strong','#4A4840','#C9C5B8'],
+    ['Campo','--color-input-bg','#1F1E1A','#FFFFFF'],
+    ['Borda de campo','--color-input-border','#3A3933','#D8D4C8'],
+    ['Superfície do cartão','--color-surface-card','#26251F','#FFFFFF'],
+    ['Superfície de campo','--color-surface-input','#1F1E1A','#FFFFFF'],
+    ['Seleção','--color-selection','#E85D2F','#FDE8DD'],
+    ['Sucesso','--color-success','#3FB68B','#1A7F5A'],
+    ['Aviso','--color-warning','#E9B44C','#9A6B12'],
+    ['Erro','--color-danger','#E85D5D','#C93A3A'],
+    ['Informação','--color-info','#5B9BD5','#2F6FAD']
+  ];
+  var grid=document.getElementById('swatchGrid');
+  tokens.forEach(function(t){
+    var b=document.createElement('button'); b.type='button'; b.className='swatch'; b.dataset.dark=t[2]; b.dataset.light=t[3];
+    b.setAttribute('aria-label','Copiar '+t[0]+' '+t[2]);
+    b.innerHTML='<span class="c"></span><span class="meta"><span class="nm">'+t[0]+'</span><span class="tk">'+t[1]+'</span><span class="hx"></span></span>';
+    b.addEventListener('click',function(){
+      var hex=b.querySelector('.hx').textContent;
+      if(navigator.clipboard){ navigator.clipboard.writeText(hex).then(function(){showToast('Copiado '+hex)}).catch(function(){showToast(hex)}); } else { showToast(hex); }
+    });
+    grid.appendChild(b);
+  });
+  function updateSwatches(){
+    if(!grid) return;
+    var dark=root.getAttribute('data-theme')==='dark';
+    grid.querySelectorAll('.swatch').forEach(function(b){
+      var hex=dark?b.dataset.dark:b.dataset.light;
+      b.querySelector('.c').style.background=hex;
+      b.querySelector('.hx').textContent=hex;
+      b.setAttribute('aria-label','Copiar '+b.querySelector('.nm').textContent+' '+hex);
+    });
+  }
+  updateSwatches();
+
+  /* Icons */
+  var icons=[
+    ['Plus','<path d="M12 5v14M5 12h14"/>'],
+    ['Pencil','<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>'],
+    ['Save','<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>'],
+    ['Trash2','<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'],
+    ['Upload','<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>'],
+    ['BookOpen','<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'],
+    ['Library','<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>'],
+    ['Sparkles','<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>'],
+    ['CheckCircle2','<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'],
+    ['AlertCircle','<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'],
+    ['AlertTriangle','<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/>'],
+    ['Info','<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'],
+    ['Sun','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'],
+    ['Moon','<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>']
+  ];
+  var ig=document.getElementById('iconGrid');
+  icons.forEach(function(ic){
+    var b=document.createElement('button'); b.type='button'; b.className='icon-cell';
+    b.setAttribute('aria-label','Ícone '+ic[0]);
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[1]+'</svg><span>'+ic[0]+'</span>';
+    b.addEventListener('click',function(){showToast('Ícone '+ic[0]+' · Lucide')});
+    ig.appendChild(b);
+  });
+
+  /* Heatmap deterministic */
+  var hm=document.getElementById('heatmap');
+  var seed=42; function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+  for(var i=0;i<182;i++){ var c=document.createElement('i'); var r=rnd(); if(r>0.92)c.className='l4'; else if(r>0.72)c.className='l3'; else if(r>0.5)c.className='l2'; else if(r>0.32)c.className='l1'; hm.appendChild(c); }
+
+  /* Chips toggle */
+  document.querySelectorAll('#filterChips .chip').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      document.querySelectorAll('#filterChips .chip').forEach(function(o){o.setAttribute('aria-pressed','false')});
+      ch.setAttribute('aria-pressed','true'); showToast('Filtro: '+ch.textContent.trim());
+    });
+  });
+  document.querySelectorAll('.chip .x').forEach(function(x){ x.addEventListener('click',function(e){ e.stopPropagation(); var chip=x.closest('.chip'); chip.style.opacity='.35'; showToast('Chip removido (demonstração)'); }); });
+
+  /* Alerts close */
+  document.querySelectorAll('#alertStack .close').forEach(function(b){ b.addEventListener('click',function(){ b.closest('.alert').remove(); showToast('Alerta fechado'); }); });
+
+  /* Tabs */
+  document.querySelectorAll('[data-tabs]').forEach(function(list){
+    var tabs=list.querySelectorAll('.tab'); var panels=list.parentElement.querySelectorAll('[data-panel]');
+    tabs.forEach(function(tab,idx){
+      tab.addEventListener('click',function(){
+        tabs.forEach(function(t){t.setAttribute('aria-selected','false')}); tab.setAttribute('aria-selected','true');
+        panels.forEach(function(p,i){ p.hidden=i!==idx; });
+      });
+    });
+  });
+
+  /* Segmented */
+  document.querySelectorAll('[data-segmented]').forEach(function(seg){
+    seg.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ seg.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); showToast('Período: '+b.textContent.trim()); }); });
+  });
+
+  /* Switches state */
+  [['sw1','sw1state'],['sw2','sw2state']].forEach(function(pair){
+    var inp=document.getElementById(pair[0]), out=document.getElementById(pair[1]);
+    if(inp) inp.addEventListener('change',function(){ out.textContent=inp.checked?'Ativado':'Desativado'; });
+  });
+
+  /* Loading buttons */
+  document.querySelectorAll('[data-load]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.disabled) return;
+      var original=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="spin" aria-hidden="true"></span> Carregando…';
+      setTimeout(function(){ btn.disabled=false; btn.innerHTML=original; showToast('Concluído ✓'); },1300);
+    });
+  });
+
+  /* Toast buttons */
+  document.querySelectorAll('[data-toast]').forEach(function(b){ b.addEventListener('click',function(){ showToast(b.getAttribute('data-toast')); }); });
+
+  /* Alternatives filter */
+  var filters=document.getElementById('altFilters'), cards=document.querySelectorAll('#altGrid .alt-card');
+  filters.querySelectorAll('button').forEach(function(f){
+    f.addEventListener('click',function(){
+      filters.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed','false')}); f.setAttribute('aria-pressed','true');
+      var cat=f.getAttribute('data-filter');
+      cards.forEach(function(c){ c.hidden = !(cat==='all'||c.getAttribute('data-cat')===cat); });
+    });
+  });
+
+  /* Active menu */
+  var menuLinks=document.querySelectorAll('#mainMenu a');
+  var sections=Array.prototype.map.call(menuLinks,function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          menuLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+en.target.id); });
+        }
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    sections.forEach(function(s){ if(s) obs.observe(s); });
+  }
+
+  /* Download */
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob); var a=document.createElement('a');
+    a.href=url; a.download='design-system-catalog-claude-spark.html'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);
+    showToast('Download iniciado: design-system-catalog-claude-spark.html');
+  });
+})();
+</script>
+</body>
+</html>

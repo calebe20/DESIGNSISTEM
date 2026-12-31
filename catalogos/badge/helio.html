@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstudoPro — Badges e Rótulos</title>
+  <style>
+    /* ==========================================================================
+       Tokens de Design — Paleta Neutra e Acentos de Alto Contraste
+       100% Offline: apenas system-ui / sans-serif e SVGs inline
+       ========================================================================== */
+    :root {
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      /* Modo Claro */
+      --bg-page: #F6F6F4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFEFED;
+      --bg-hover: #E7E7E4;
+
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+
+      --border-hairline: rgba(0, 0, 0, 0.06);
+      --border-subtle: rgba(0, 0, 0, 0.1);
+      --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-tactile: 0 2px 6px rgba(0, 0, 0, 0.055), 0 0 1px rgba(0, 0, 0, 0.06);
+
+      /* Acentos Sóbrios (Alto Contraste) */
+      --emerald-text: #166534;
+      --emerald-dot: #15803D;
+      --emerald-bg: rgba(22, 101, 52, 0.09);
+
+      --amber-text: #92400E;
+      --amber-dot: #B45309;
+      --amber-bg: rgba(146, 64, 14, 0.095);
+
+      --terracotta-text: #9A3412;
+      --terracotta-dot: #C2410C;
+      --terracotta-bg: rgba(154, 52, 18, 0.09);
+
+      --teal-text: #115E59;
+      --teal-dot: #0F766E;
+      --teal-bg: rgba(17, 94, 89, 0.09);
+
+      --slate-text: #3F3F46;
+      --slate-dot: #71717A;
+      --slate-bg: rgba(63, 63, 70, 0.075);
+
+      --focus-ring: #115E59;
+    }
+
+    [data-theme="dark"] {
+      /* Modo Escuro — Grafite Neutro Puro (Sem azul-marinho) */
+      --bg-page: #131314;
+      --bg-surface: #1C1C1E;
+      --bg-subtle: #242426;
+      --bg-hover: #2C2C2E;
+
+      --text-primary: #F2F2F0;
+      --text-secondary: #A1A1AA;
+      --text-muted: #84848D;
+
+      --border-hairline: rgba(255, 255, 255, 0.07);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-tactile: 0 3px 10px rgba(0, 0, 0, 0.35), 0 0 1px rgba(255, 255, 255, 0.08);
+
+      /* Acentos no Modo Escuro */
+      --emerald-text: #4ADE80;
+      --emerald-dot: #4ADE80;
+      --emerald-bg: rgba(74, 222, 128, 0.12);
+
+      --amber-text: #FBBF24;
+      --amber-dot: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+
+      --terracotta-text: #FB923C;
+      --terracotta-dot: #FB923C;
+      --terracotta-bg: rgba(251, 146, 60, 0.13);
+
+      --teal-text: #2DD4BF;
+      --teal-dot: #2DD4BF;
+      --teal-bg: rgba(45, 212, 191, 0.12);
+
+      --slate-text: #D4D4D8;
+      --slate-dot: #A1A1AA;
+      --slate-bg: rgba(212, 212, 216, 0.1);
+
+      --focus-ring: #2DD4BF;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 64px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       Cabeçalho Compacto e Discreto
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-text);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .filter-btn {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 11px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    /* ==========================================================================
+       Grade de Propostas (1 coluna mobile, 2 colunas desktop)
+       Hierarquia plana: 1 nível de superfície por proposta
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    @media (min-width: 900px) {
+      .main-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .main-grid.single-view {
+        grid-template-columns: minmax(0, 720px);
+        justify-content: center;
+      }
+    }
+
+    .proposal-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .proposal-panel[hidden] {
+      display: none;
+    }
+
+    .proposal-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .proposal-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .proposal-index {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       PROPOSTA 1: Indicador Linear
+       ========================================================================== */
+    .p1-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .p1-section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .p1-section-title::before {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background-color: var(--teal-dot);
+      border-radius: 1px;
+    }
+
+    .p1-section-count {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p1-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p1-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 13px 6px;
+      margin: 0 -6px;
+      border-radius: 6px;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.15s ease;
+      text-align: left;
+      width: calc(100% + 12px);
+    }
+
+    .p1-row:last-child {
+      border-bottom: none;
+    }
+
+    .p1-row:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .p1-subject {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 150px;
+    }
+
+    .p1-subject-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .p1-counters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p1-sep {
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+
+    .p1-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .p1-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .p1-status[data-state="dominado"] { color: var(--emerald-text); }
+    .p1-status[data-state="dominado"] .p1-dot { background-color: var(--emerald-dot); }
+
+    .p1-status[data-state="revisao"] { color: var(--amber-text); }
+    .p1-status[data-state="revisao"] .p1-dot { background-color: var(--amber-dot); }
+
+    .p1-status[data-state="atencao"] { color: var(--terracotta-text); }
+    .p1-status[data-state="atencao"] .p1-dot { background-color: var(--terracotta-dot); }
+
+    .p1-status[data-state="nao-iniciado"] { color: var(--slate-text); }
+    .p1-status[data-state="nao-iniciado"] .p1-dot { background-color: var(--slate-dot); }
+
+    /* ==========================================================================
+       PROPOSTA 2: Pílula Tonal
+       ========================================================================== */
+    .p2-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p2-section-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .p2-section-left svg {
+      color: var(--text-secondary);
+    }
+
+    .p2-section-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .p2-summary-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p2-link-btn {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--teal-text);
+      padding: 3px 6px;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    .p2-link-btn:hover {
+      background-color: var(--teal-bg);
+    }
+
+    .p2-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .p2-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .p2-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      transition: opacity 0.2s ease, background-color 0.15s ease;
+    }
+
+    .p2-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .p2-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .p2-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .p2-badge[data-state="dominado"] {
+      color: var(--emerald-text);
+      background-color: var(--emerald-bg);
+    }
+    .p2-badge[data-state="revisao"] {
+      color: var(--amber-text);
+      background-color: var(--amber-bg);
+    }
+    .p2-badge[data-state="pendente"] {
+      color: var(--terracotta-text);
+      background-color: var(--terracotta-bg);
+    }
+    .p2-badge[data-state="novo"] {
+      color: var(--teal-text);
+      background-color: var(--teal-bg);
+    }
+
+    .p2-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p2-count {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p2-action-btn {
+      margin-top: 2px;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 5px 10px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .p2-action-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .p2-action-btn:disabled {
+      color: var(--emerald-text);
+      border-color: transparent;
+      background-color: var(--emerald-bg);
+      cursor: default;
+    }
+
+    /* ==========================================================================
+       PROPOSTA 3: Etiqueta Tipográfica
+       ========================================================================== */
+    .p3-section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .p3-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .p3-rule {
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-hairline);
+    }
+
+    .p3-section-count {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .p3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .p3-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .p3-row:last-child {
+      border-bottom: none;
+    }
+
+    .p3-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 180px;
+    }
+
+    .p3-topic {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .p3-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p3-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px 2px 6px;
+      border-radius: 4px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-left: 2px solid var(--slate-dot);
+    }
+
+    .p3-tag[data-state="dominado"] {
+      border-left-color: var(--emerald-dot);
+      color: var(--emerald-text);
+    }
+    .p3-tag[data-state="progredindo"] {
+      border-left-color: var(--teal-dot);
+      color: var(--teal-text);
+    }
+    .p3-tag[data-state="revisar"] {
+      border-left-color: var(--terracotta-dot);
+      color: var(--terracotta-text);
+    }
+
+    .p3-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .p3-fraction {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      min-width: 96px;
+      text-align: right;
+    }
+
+    .p3-inc-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 4px 9px;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.15s ease;
+    }
+
+    .p3-inc-btn:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .p3-inc-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    /* ==========================================================================
+       PROPOSTA 4: Superfície Tátil
+       ========================================================================== */
+    .p4-section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 2px;
+    }
+
+    .p4-section-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p4-section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .p4-section-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p4-progress-track {
+      width: 100%;
+      height: 2px;
+      background-color: var(--bg-subtle);
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    .p4-progress-fill {
+      height: 100%;
+      background-color: var(--emerald-dot);
+      border-radius: 1px;
+      transition: width 0.25s ease;
+    }
+
+    .p4-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .p4-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .p4-filter-pill:hover {
+      color: var(--text-primary);
+    }
+
+    .p4-filter-pill[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-tactile);
+      border-color: var(--border-hairline);
+    }
+
+    .p4-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p4-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      transition: opacity 0.15s ease;
+    }
+
+    .p4-row[hidden] {
+      display: none;
+    }
+
+    .p4-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+    }
+
+    .p4-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .p4-capsules {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p4-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      padding: 3px 8px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p4-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      padding: 5px 10px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-tactile);
+      white-space: nowrap;
+    }
+
+    .p4-status-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .p4-status-badge[data-state="dominado"] .p4-status-icon {
+      background-color: var(--emerald-bg);
+      color: var(--emerald-dot);
+    }
+    .p4-status-badge[data-state="ativo"] .p4-status-icon {
+      background-color: var(--teal-bg);
+      color: var(--teal-dot);
+    }
+    .p4-status-badge[data-state="atrasado"] .p4-status-icon {
+      background-color: var(--terracotta-bg);
+      color: var(--terracotta-dot);
+    }
+    .p4-status-badge[data-state="agendado"] .p4-status-icon {
+      background-color: var(--slate-bg);
+      color: var(--slate-dot);
+    }
+
+    /* Footer discreto */
+    .footer-note {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho compacto -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span>EstudoPro — Badges e Rótulos</span>
+      </div>
+
+      <div class="header-controls">
+        <nav class="filter-group" aria-label="Filtrar por proposta">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todas</button>
+          <button class="filter-btn" type="button" data-filter="p1" aria-pressed="false">Indicador Linear</button>
+          <button class="filter-btn" type="button" data-filter="p2" aria-pressed="false">Pílula Tonal</button>
+          <button class="filter-btn" type="button" data-filter="p3" aria-pressed="false">Etiqueta Tipográfica</button>
+          <button class="filter-btn" type="button" data-filter="p4" aria-pressed="false">Superfície Tátil</button>
+        </nav>
+
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro ou escuro">
+          <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabel">Escuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-grid" id="proposalsGrid">
+
+      <!-- ================================================================
+           PROPOSTA 1: Indicador Linear
+           ================================================================ -->
+      <section class="proposal-panel" id="panel-p1" data-proposal="p1" aria-labelledby="heading-p1">
+        <div class="proposal-heading">
+          <h2 class="proposal-name" id="heading-p1">Indicador Linear</h2>
+          <span class="proposal-index">01</span>
+        </div>
+
+        <div class="p1-section-label">
+          <h3 class="p1-section-title">Matérias em andamento</h3>
+          <span class="p1-section-count" id="p1Summary">4 matérias · 1 dominada</span>
+        </div>
+
+        <div class="p1-list" id="p1List" role="list">
+          <button type="button" class="p1-row" data-id="0" data-state="revisao" data-questions="42" data-reviews="18" data-cards-done="124" data-cards-total="150">
+            <div class="p1-subject">
+              <span class="p1-subject-name">Direito Constitucional</span>
+              <div class="p1-counters">
+                <span>42 questões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>18 revisões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>124/150 cards</span>
+              </div>
+            </div>
+            <span class="p1-status" data-state="revisao">
+              <span class="p1-dot" aria-hidden="true"></span>
+              <span class="p1-status-text">Em revisão</span>
+            </span>
+          </button>
+
+          <button type="button" class="p1-row" data-id="1" data-state="dominado" data-questions="68" data-reviews="9" data-cards-done="90" data-cards-total="90">
+            <div class="p1-subject">
+              <span class="p1-subject-name">Cálculo II</span>
+              <div class="p1-counters">
+                <span>68 questões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>9 revisões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>90/90 cards</span>
+              </div>
+            </div>
+            <span class="p1-status" data-state="dominado">
+              <span class="p1-dot" aria-hidden="true"></span>
+              <span class="p1-status-text">Dominado</span>
+            </span>
+          </button>
+
+          <button type="button" class="p1-row" data-id="2" data-state="atencao" data-questions="27" data-reviews="24" data-cards-done="52" data-cards-total="120">
+            <div class="p1-subject">
+              <span class="p1-subject-name">Bioquímica</span>
+              <div class="p1-counters">
+                <span>27 questões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>24 revisões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>52/120 cards</span>
+              </div>
+            </div>
+            <span class="p1-status" data-state="atencao">
+              <span class="p1-dot" aria-hidden="true"></span>
+              <span class="p1-status-text">Atenção</span>
+            </span>
+          </button>
+
+          <button type="button" class="p1-row" data-id="3" data-state="nao-iniciado" data-questions="0" data-reviews="0" data-cards-done="0" data-cards-total="80">
+            <div class="p1-subject">
+              <span class="p1-subject-name">Estatística Aplicada</span>
+              <div class="p1-counters">
+                <span>0 questões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>0 revisões</span>
+                <span class="p1-sep" aria-hidden="true">·</span>
+                <span>0/80 cards</span>
+              </div>
+            </div>
+            <span class="p1-status" data-state="nao-iniciado">
+              <span class="p1-dot" aria-hidden="true"></span>
+              <span class="p1-status-text">Não iniciado</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PROPOSTA 2: Pílula Tonal
+           ================================================================ -->
+      <section class="proposal-panel" id="panel-p2" data-proposal="p2" aria-labelledby="heading-p2">
+        <div class="proposal-heading">
+          <h2 class="proposal-name" id="heading-p2">Pílula Tonal</h2>
+          <span class="proposal-index">02</span>
+        </div>
+
+        <div class="p2-section-label">
+          <div class="p2-section-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Revisões de hoje</span>
+          </div>
+          <div class="p2-section-right">
+            <span class="p2-summary-badge" id="p2Summary">3 pendentes</span>
+            <button type="button" class="p2-link-btn" id="p2ResetBtn">Ver tudo</button>
+          </div>
+        </div>
+
+        <div class="p2-grid" id="p2Grid">
+          <article class="p2-item" data-id="0" data-done="false">
+            <div>
+              <div class="p2-item-top">
+                <h4 class="p2-item-title">Controle de Constitucionalidade</h4>
+                <span class="p2-badge" data-state="pendente">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span>Pendente</span>
+                </span>
+              </div>
+              <div class="p2-item-meta" style="margin-top: 10px;">
+                <span class="p2-count">18 para revisar</span>
+                <span class="p2-count">65 questões</span>
+                <span class="p2-count">78%</span>
+              </div>
+            </div>
+            <button type="button" class="p2-action-btn" data-action="complete">Concluir revisão</button>
+          </article>
+
+          <article class="p2-item" data-id="1" data-done="false">
+            <div>
+              <div class="p2-item-top">
+                <h4 class="p2-item-title">Derivadas Parciais</h4>
+                <span class="p2-badge" data-state="revisao">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                  <span>Em revisão</span>
+                </span>
+              </div>
+              <div class="p2-item-meta" style="margin-top: 10px;">
+                <span class="p2-count">12 para revisar</span>
+                <span class="p2-count">40 questões</span>
+                <span class="p2-count">86%</span>
+              </div>
+            </div>
+            <button type="button" class="p2-action-btn" data-action="complete">Concluir revisão</button>
+          </article>
+
+          <article class="p2-item" data-id="2" data-done="false">
+            <div>
+              <div class="p2-item-top">
+                <h4 class="p2-item-title">Ciclo de Krebs</h4>
+                <span class="p2-badge" data-state="novo">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                  </svg>
+                  <span>Novo</span>
+                </span>
+              </div>
+              <div class="p2-item-meta" style="margin-top: 10px;">
+                <span class="p2-count">22 para revisar</span>
+                <span class="p2-count">15 questões</span>
+                <span class="p2-count">60%</span>
+              </div>
+            </div>
+            <button type="button" class="p2-action-btn" data-action="complete">Concluir revisão</button>
+          </article>
+
+          <article class="p2-item" data-id="3" data-done="true">
+            <div>
+              <div class="p2-item-top">
+                <h4 class="p2-item-title">Direitos Fundamentais</h4>
+                <span class="p2-badge" data-state="dominado">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Dominado</span>
+                </span>
+              </div>
+              <div class="p2-item-meta" style="margin-top: 10px;">
+                <span class="p2-count">0 para revisar</span>
+                <span class="p2-count">82 questões</span>
+                <span class="p2-count">94%</span>
+              </div>
+            </div>
+            <button type="button" class="p2-action-btn" data-action="complete" disabled>Concluído</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PROPOSTA 3: Etiqueta Tipográfica
+           ================================================================ -->
+      <section class="proposal-panel" id="panel-p3" data-proposal="p3" aria-labelledby="heading-p3">
+        <div class="proposal-heading">
+          <h2 class="proposal-name" id="heading-p3">Etiqueta Tipográfica</h2>
+          <span class="proposal-index">03</span>
+        </div>
+
+        <div class="p3-section-label">
+          <span class="p3-section-title">Fila de tópicos</span>
+          <span class="p3-rule" aria-hidden="true"></span>
+          <span class="p3-section-count" id="p3Summary">132 / 180 questões</span>
+        </div>
+
+        <div class="p3-list" id="p3List">
+          <div class="p3-row" data-done="38" data-total="50" data-cards="12" data-pending="3">
+            <div class="p3-info">
+              <span class="p3-topic">Controle de Constitucionalidade</span>
+              <div class="p3-meta">
+                <span class="p3-tag" data-state="progredindo">Progredindo</span>
+                <span>12 cards</span>
+                <span>3 pendentes</span>
+              </div>
+            </div>
+            <div class="p3-right">
+              <span class="p3-fraction">38 / 50 questões</span>
+              <button type="button" class="p3-inc-btn" aria-label="Adicionar 1 questão resolvida em Controle de Constitucionalidade">+1</button>
+            </div>
+          </div>
+
+          <div class="p3-row" data-done="49" data-total="50" data-cards="18" data-pending="0">
+            <div class="p3-info">
+              <span class="p3-topic">Derivadas Parciais</span>
+              <div class="p3-meta">
+                <span class="p3-tag" data-state="dominado">Dominado</span>
+                <span>18 cards</span>
+                <span>0 pendentes</span>
+              </div>
+            </div>
+            <div class="p3-right">
+              <span class="p3-fraction">49 / 50 questões</span>
+              <button type="button" class="p3-inc-btn" aria-label="Adicionar 1 questão resolvida em Derivadas Parciais">+1</button>
+            </div>
+          </div>
+
+          <div class="p3-row" data-done="14" data-total="40" data-cards="20" data-pending="6">
+            <div class="p3-info">
+              <span class="p3-topic">Enzimas e Cinética</span>
+              <div class="p3-meta">
+                <span class="p3-tag" data-state="revisar">Revisar</span>
+                <span>20 cards</span>
+                <span>6 pendentes</span>
+              </div>
+            </div>
+            <div class="p3-right">
+              <span class="p3-fraction">14 / 40 questões</span>
+              <button type="button" class="p3-inc-btn" aria-label="Adicionar 1 questão resolvida em Enzimas e Cinética">+1</button>
+            </div>
+          </div>
+
+          <div class="p3-row" data-done="31" data-total="40" data-cards="10" data-pending="1">
+            <div class="p3-info">
+              <span class="p3-topic">Distribuição Normal</span>
+              <div class="p3-meta">
+                <span class="p3-tag" data-state="progredindo">Progredindo</span>
+                <span>10 cards</span>
+                <span>1 pendente</span>
+              </div>
+            </div>
+            <div class="p3-right">
+              <span class="p3-fraction">31 / 40 questões</span>
+              <button type="button" class="p3-inc-btn" aria-label="Adicionar 1 questão resolvida em Distribuição Normal">+1</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PROPOSTA 4: Superfície Tátil
+           ================================================================ -->
+      <section class="proposal-panel" id="panel-p4" data-proposal="p4" aria-labelledby="heading-p4">
+        <div class="proposal-heading">
+          <h2 class="proposal-name" id="heading-p4">Superfície Tátil</h2>
+          <span class="proposal-index">04</span>
+        </div>
+
+        <div class="p4-section-header">
+          <div class="p4-section-top">
+            <h3 class="p4-section-title">Sessão de hoje</h3>
+            <span class="p4-section-meta" id="p4Meta">4 blocos · 25% concluído</span>
+          </div>
+          <div class="p4-progress-track" aria-hidden="true">
+            <div class="p4-progress-fill" style="width: 25%;"></div>
+          </div>
+        </div>
+
+        <div class="p4-filters" role="group" aria-label="Filtrar sessão por status">
+          <button type="button" class="p4-filter-pill" data-p4-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="p4-filter-pill" data-p4-filter="ativo" aria-pressed="false">Ativo</button>
+          <button type="button" class="p4-filter-pill" data-p4-filter="atrasado" aria-pressed="false">Atrasado</button>
+          <button type="button" class="p4-filter-pill" data-p4-filter="dominado" aria-pressed="false">Dominado</button>
+        </div>
+
+        <div class="p4-list" id="p4List">
+          <div class="p4-row" data-status="ativo">
+            <div class="p4-left">
+              <span class="p4-title">Princípios Orçamentários</span>
+              <div class="p4-capsules">
+                <span class="p4-capsule">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M2 10h20"></path>
+                  </svg>
+                  24 cards
+                </span>
+                <span class="p4-capsule">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                  </svg>
+                  8 revisões
+                </span>
+              </div>
+            </div>
+            <span class="p4-status-badge" data-state="ativo">
+              <span class="p4-status-icon" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="6"></circle>
+                </svg>
+              </span>
+              <span>Ativo</span>
+            </span>
+          </div>
+
+          <div class="p4-row" data-status="atrasado">
+            <div class="p4-left">
+              <span class="p4-title">Equações Diferenciais</span>
+              <div class="p4-capsules">
+                <span class="p4-capsule">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  32 questões
+                </span>
+                <span class="p4-capsule">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  14 revisões
+                </span>
+              </div>
+            </div>
+            <span class="p4-status-badge" data-state="atrasado">
+              <span class="p4-status-icon" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                  <line x1="12" y1="6" x2="12" y2="14"></line>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </span>
+              <span>Atrasado</span>
+            </span>
+          </div>
+
+          <div class="p4-row" data-status="dominado">
+            <div class="p4-left">
+              <span class="p4-title">Interpretação de Texto</span>
+              <div class="p4-capsules">
+                <span class="p4-capsule">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  150 questões
+                </span>
+              </div>
+            </div>
+            <span class="p4-status-badge" data-state="dominado">
+              <span class="p4-status-icon" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span>Dominado</span>
+            </span>
+          </div>
+
+          <div class="p4-row" data-status="agendado">
+            <div class="p4-left">
+              <span class="p4-title">Termodinâmica Aplicada</span>
+              <div class="p4-capsules">
+                <span class="p4-capsule">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="M2 10h20"></path>
+                  </svg>
+                  18 cards
+                </span>
+              </div>
+            </div>
+            <span class="p4-status-badge" data-state="agendado">
+              <span class="p4-status-icon" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="8"></circle>
+                </svg>
+              </span>
+              <span>Agendado</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <p class="footer-note">EstudoPro · Propostas visuais de Badges e Rótulos de Seção</p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         Alternância de Tema Claro / Escuro
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+
+      const sunSVG = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      const moonSVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          themeLabel.textContent = 'Claro';
+          themeIcon.innerHTML = sunSVG;
+        } else {
+          themeLabel.textContent = 'Escuro';
+          themeIcon.innerHTML = moonSVG;
+        }
+      }
+
+      themeToggle.addEventListener('click', function () {
+        const current = htmlEl.getAttribute('data-theme');
+        setTheme(current === 'light' ? 'dark' : 'light');
+      });
+
+      /* ----------------------------------------------------------------------
+         Filtro rápido por proposta no cabeçalho
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const panels = document.querySelectorAll('.proposal-panel');
+      const proposalsGrid = document.getElementById('proposalsGrid');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          if (target === 'all') {
+            proposalsGrid.classList.remove('single-view');
+            panels.forEach(function (p) { p.hidden = false; });
+          } else {
+            proposalsGrid.classList.add('single-view');
+            panels.forEach(function (p) {
+              p.hidden = p.getAttribute('data-proposal') !== target;
+            });
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         Proposta 1: Indicador Linear — Alternar status ao clicar na matéria
+         ---------------------------------------------------------------------- */
+      const p1States = [
+        { key: 'revisao', label: 'Em revisão' },
+        { key: 'atencao', label: 'Atenção' },
+        { key: 'dominado', label: 'Dominado' },
+        { key: 'nao-iniciado', label: 'Não iniciado' }
+      ];
+
+      const p1List = document.getElementById('p1List');
+      const p1Summary = document.getElementById('p1Summary');
+
+      function updateP1Summary() {
+        const rows = p1List.querySelectorAll('.p1-row');
+        let mastered = 0;
+        rows.forEach(function (r) {
+          if (r.getAttribute('data-state') === 'dominado') mastered++;
+        });
+        const label = mastered === 1 ? 'dominada' : 'dominadas';
+        p1Summary.textContent = rows.length + ' matérias · ' + mastered + ' ' + label;
+      }
+
+      p1List.addEventListener('click', function (e) {
+        const row = e.target.closest('.p1-row');
+        if (!row) return;
+
+        const currentState = row.getAttribute('data-state');
+        const idx = p1States.findIndex(function (s) { return s.key === currentState; });
+        const next = p1States[(idx + 1) % p1States.length];
+
+        row.setAttribute('data-state', next.key);
+        const statusEl = row.querySelector('.p1-status');
+        statusEl.setAttribute('data-state', next.key);
+        statusEl.querySelector('.p1-status-text').textContent = next.label;
+
+        updateP1Summary();
+      });
+
+      /* ----------------------------------------------------------------------
+         Proposta 2: Pílula Tonal — Concluir revisão em tempo real
+         ---------------------------------------------------------------------- */
+      const p2Grid = document.getElementById('p2Grid');
+      const p2Summary = document.getElementById('p2Summary');
+      const p2ResetBtn = document.getElementById('p2ResetBtn');
+      const checkIconSVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+      const p2InitialHTML = p2Grid.innerHTML;
+
+      function updateP2Summary() {
+        const pending = p2Grid.querySelectorAll('.p2-item[data-done="false"]').length;
+        if (pending === 0) {
+          p2Summary.textContent = 'Tudo concluído';
+        } else {
+          p2Summary.textContent = pending + (pending === 1 ? ' pendente' : ' pendentes');
+        }
+      }
+
+      p2Grid.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-action="complete"]');
+        if (!btn || btn.disabled) return;
+
+        const item = btn.closest('.p2-item');
+        item.setAttribute('data-done', 'true');
+
+        const badge = item.querySelector('.p2-badge');
+        badge.setAttribute('data-state', 'dominado');
+        badge.innerHTML = checkIconSVG + '<span>Dominado</span>';
+
+        const countBadges = item.querySelectorAll('.p2-count');
+        if (countBadges[0]) {
+          countBadges[0].textContent = '0 para revisar';
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Concluído';
+
+        updateP2Summary();
+      });
+
+      p2ResetBtn.addEventListener('click', function () {
+        p2Grid.innerHTML = p2InitialHTML;
+        updateP2Summary();
+      });
+
+      /* ----------------------------------------------------------------------
+         Proposta 3: Etiqueta Tipográfica — Incrementar questões (+1)
+         ---------------------------------------------------------------------- */
+      const p3List = document.getElementById('p3List');
+      const p3Summary = document.getElementById('p3Summary');
+
+      function updateP3Summary() {
+        let totalDone = 0;
+        let totalAll = 0;
+        p3List.querySelectorAll('.p3-row').forEach(function (row) {
+          totalDone += parseInt(row.getAttribute('data-done'), 10);
+          totalAll += parseInt(row.getAttribute('data-total'), 10);
+        });
+        p3Summary.textContent = totalDone + ' / ' + totalAll + ' questões';
+      }
+
+      p3List.addEventListener('click', function (e) {
+        const btn = e.target.closest('.p3-inc-btn');
+        if (!btn || btn.disabled) return;
+
+        const row = btn.closest('.p3-row');
+        let done = parseInt(row.getAttribute('data-done'), 10);
+        const total = parseInt(row.getAttribute('data-total'), 10);
+
+        if (done >= total) return;
+        done += 1;
+        row.setAttribute('data-done', String(done));
+        row.querySelector('.p3-fraction').textContent = done + ' / ' + total + ' questões';
+
+        const ratio = done / total;
+        const tag = row.querySelector('.p3-tag');
+        if (ratio >= 0.85) {
+          tag.setAttribute('data-state', 'dominado');
+          tag.textContent = 'Dominado';
+        } else if (ratio >= 0.5) {
+          tag.setAttribute('data-state', 'progredindo');
+          tag.textContent = 'Progredindo';
+        } else {
+          tag.setAttribute('data-state', 'revisar');
+          tag.textContent = 'Revisar';
+        }
+
+        if (done >= total) {
+          btn.disabled = true;
+        }
+
+        updateP3Summary();
+      });
+
+      /* ----------------------------------------------------------------------
+         Proposta 4: Superfície Tátil — Filtrar sessão por status
+         ---------------------------------------------------------------------- */
+      const p4FilterBtns = document.querySelectorAll('.p4-filter-pill');
+      const p4Rows = document.querySelectorAll('#p4List .p4-row');
+      const p4Meta = document.getElementById('p4Meta');
+
+      p4FilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const status = btn.getAttribute('data-p4-filter');
+
+          p4FilterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          let visibleCount = 0;
+          p4Rows.forEach(function (row) {
+            const match = status === 'todos' || row.getAttribute('data-status') === status;
+            row.hidden = !match;
+            if (match) visibleCount++;
+          });
+
+          const word = visibleCount === 1 ? 'bloco' : 'blocos';
+          p4Meta.textContent = visibleCount + ' ' + word + ' · 25% concluído';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

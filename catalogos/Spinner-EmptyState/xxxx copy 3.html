@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EstudoPro — Carregamento e estados vazios</title>
+<style>
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  html[data-theme="light"]{
+    color-scheme:light;
+    --page-bg:#E9E8E3; --page-surface:#FFFFFF; --page-text:#1C1917; --page-muted:#5E5952; --page-line:#DDDAD1;
+    --focus:#0E6B5C;
+    --strong-green:#2E7D65; --strong-amber:#B47B24; --strong-slate:#64748B; --strong-clay:#B65A35;
+    --good:#177245;
+    --tint-green-bg:#E3EFEB; --tint-green-tx:#146C5E;
+    --tint-amber-bg:#FBEED3; --tint-amber-tx:#8A5A12;
+    --tint-slate-bg:#E8ECEF; --tint-slate-tx:#4B5B6B;
+  }
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --page-bg:#121314; --page-surface:#1E1F20; --page-text:#F1EFE9; --page-muted:#AFABA3; --page-line:#2E2F30;
+    --focus:#8FD0BE;
+    --strong-green:#7FBFA9; --strong-amber:#E4B96E; --strong-slate:#9DB4C9; --strong-clay:#E09A78;
+    --good:#8FD0A8;
+    --tint-green-bg:#233B36; --tint-green-tx:#8FD0BE;
+    --tint-amber-bg:#3A2F1D; --tint-amber-tx:#EAC27E;
+    --tint-slate-bg:#2B333B; --tint-slate-tx:#AEC2D4;
+  }
+  body{
+    margin:0; background:var(--page-bg); color:var(--page-text);
+    font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    transition:background .25s ease,color .25s ease;
+  }
+  :focus-visible{outline:2px solid var(--focus); outline-offset:2px; border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  button{font:inherit}
+  svg{display:block}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50; height:60px;
+    background:var(--page-bg); border-bottom:1px solid var(--page-line);
+    transition:background .25s ease;
+  }
+  .topbar-in{max-width:1180px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--page-text);text-decoration:none;font-weight:700;font-size:16px}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:#0E6B5C;color:#fff;display:grid;place-items:center;flex:none}
+  .brand-mark svg{width:18px;height:18px}
+  .topnav{display:flex;gap:6px}
+  .topnav a{color:var(--page-muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+  .topnav a:hover{color:var(--page-text);background:var(--page-surface)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 44px}
+
+  /* ---------- page head + controls ---------- */
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+  .page-head h1{margin:0;font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:750}
+  .page-head p{margin:8px 0 0;color:var(--page-muted);font-size:15px;line-height:1.5;max-width:560px}
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn-page{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--page-line);background:var(--page-surface);color:var(--page-text);
+    font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease,border-color .2s ease;
+  }
+  .btn-page:hover{border-color:var(--page-muted)}
+  .btn-page svg{width:16px;height:16px}
+  .segmented{display:flex;gap:3px;background:var(--page-surface);border:1px solid var(--page-line);border-radius:11px;padding:3px}
+  .segmented button{
+    display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border:0;border-radius:8px;
+    background:transparent;color:var(--page-muted);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease,color .2s ease;
+  }
+  .segmented button svg{width:16px;height:16px}
+  .segmented button.is-active{background:var(--page-text);color:var(--page-bg)}
+
+  .foot-note{margin-top:26px;text-align:center;color:var(--page-muted);font-size:13px;line-height:1.6}
+
+  /* ---------- design sections (shared) ---------- */
+  .design{
+    margin-top:28px;padding:24px;border-radius:18px;scroll-margin-top:82px;
+    background:var(--d-bg);color:var(--d-text);
+    transition:background .25s ease,color .25s ease;
+  }
+  .design-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .design-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .design-num{color:var(--d-muted);font-size:13px;font-weight:700}
+  .design-head h2{margin:0;font-size:22px;font-weight:750;letter-spacing:-.01em}
+  .design-head p{margin:4px 0 0;color:var(--d-muted);font-size:14px;line-height:1.5}
+  .palette{display:flex;gap:7px;padding-top:6px}
+  .palette span{width:15px;height:15px;border-radius:50%;border:1px solid var(--d-control)}
+  .panels{display:grid;grid-template-columns:1.12fr .92fr .96fr;gap:16px;align-items:stretch}
+  .panel{
+    background:var(--d-surface);border-radius:var(--d-radius);padding:20px;
+    box-shadow:var(--d-shadow);
+    display:flex;flex-direction:column;
+    transition:background .25s ease,box-shadow .25s ease,outline-color .2s ease;
+    outline:2px solid transparent;outline-offset:2px;
+  }
+  .panel.flash{outline-color:var(--d-accent)}
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .panel-head h3{margin:0;font-size:15px;font-weight:700;line-height:1.3}
+  .panel-head p{margin:3px 0 0;color:var(--d-muted);font-size:13px;line-height:1.45}
+  .panel-body{flex:1;display:flex;flex-direction:column;min-width:0}
+  .mini-btn{
+    display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;flex:none;
+    border-radius:var(--btn-radius);border:1px solid var(--d-control);background:var(--d-surface-2);
+    color:var(--d-muted);font-size:13px;font-weight:600;cursor:pointer;transition:color .2s ease,background .2s ease;
+  }
+  .mini-btn:hover{color:var(--d-text)}
+  .mini-btn svg{width:15px;height:15px}
+  .inner-title{margin:0 0 12px;font-size:15px;font-weight:700}
+  .reveal{animation:reveal .38s ease both}
+  @keyframes reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  /* ---------- skeleton ---------- */
+  .sk{position:relative;overflow:hidden;background:var(--d-skel);border-radius:6px;flex:none}
+  .sk::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,transparent 20%,var(--d-skel-hi) 50%,transparent 80%);
+    transform:translateX(-100%);animation:shimmer 1.55s ease-in-out infinite;
+  }
+  @keyframes shimmer{to{transform:translateX(100%)}}
+  .sk-track{height:6px;border-radius:999px}
+
+  /* ---------- generic buttons inside designs ---------- */
+  .btn{
+    position:relative;overflow:hidden;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:44px;padding:0 18px;border-radius:var(--btn-radius);
+    border:1px solid transparent;font-size:14px;font-weight:650;cursor:pointer;
+    transition:filter .18s ease,background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .btn-primary{background:var(--d-btn);color:var(--d-on-btn)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-secondary{background:var(--d-surface);color:var(--d-text);border-color:var(--d-control)}
+  .btn-secondary:hover{background:var(--d-surface-2)}
+  .btn-ghost{background:transparent;color:var(--d-accent);border-color:transparent;min-height:40px}
+  .btn-ghost:hover{background:var(--d-accent-soft)}
+  .btn:disabled{cursor:wait}
+  .btn .spinner,.btn .check-icon,.btn .btn-ic{position:relative;z-index:1;display:none;flex:none}
+  .btn .btn-ic{display:inline-flex}
+  .btn .btn-ic svg{width:17px;height:17px}
+  .btn .btn-label{position:relative;z-index:1}
+  .spinner{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .btn.is-loading .spinner{display:block}
+  .btn.is-loading .btn-ic{display:none}
+  .check-icon svg{width:17px;height:17px}
+  .btn.is-success .check-icon{display:inline-flex}
+  .btn.is-success .spinner,.btn.is-success .btn-ic{display:none}
+  .import-fill{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--d-accent);transition:width .12s linear}
+  .action-status{display:flex;align-items:center;gap:8px;min-height:20px;margin-top:14px;color:var(--d-muted);font-size:13px;line-height:1.45}
+  .action-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--d-accent);opacity:.65;flex:none}
+  .btn-row{display:flex;gap:10px}
+  .btn-row .btn{flex:1}
+
+  /* ---------- shared list / chart pieces ---------- */
+  .track{height:6px;border-radius:999px;background:var(--d-surface-2);overflow:hidden}
+  .track > span{display:block;height:100%;border-radius:999px}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:108px}
+  .bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+  .bar{width:min(26px,100%);background:var(--d-accent);border-radius:5px 5px 3px 3px}
+  .bar-lab{font-size:11px;color:var(--d-muted)}
+  .chart-skel{display:flex;align-items:flex-end;gap:10px;height:88px}
+  .chart-skel .sk{flex:1;border-radius:5px 5px 3px 3px}
+  .chart-lab-skel{display:flex;gap:10px;margin-top:10px}
+  .chart-lab-skel .sk{flex:1;height:8px}
+  .fill-green{background:var(--strong-green)} .fill-amber{background:var(--strong-amber)}
+  .fill-slate{background:var(--strong-slate)} .fill-clay{background:var(--strong-clay)}
+
+  /* ================================================================
+     DESIGN 1 — CALMA
+  ================================================================ */
+  html[data-theme="light"] .design-calma{
+    --d-bg:#F3F2ED; --d-surface:#FFFFFF; --d-surface-2:#F5F3EE;
+    --d-text:#202723; --d-muted:#5A655F;
+    --d-accent:#0E6B5C; --d-btn:#0E6655; --d-on-btn:#FFFFFF; --d-accent-soft:#E4EFEA;
+    --d-line:#E8E5DD; --d-control:#D8D2C4; --d-skel:#E4E1D8; --d-skel-hi:#F6F4EE;
+    --d-radius:14px; --btn-radius:10px;
+    --d-shadow:0 1px 2px rgba(32,39,35,.04),0 14px 30px rgba(32,39,35,.06);
+  }
+  html[data-theme="dark"] .design-calma{
+    --d-bg:#191B1A; --d-surface:#222524; --d-surface-2:#1C1F1E;
+    --d-text:#EEF3F0; --d-muted:#A9B4AE;
+    --d-accent:#7AC7B2; --d-btn:#6FBFA8; --d-on-btn:#0B1F19; --d-accent-soft:#263A35;
+    --d-line:#2E332F; --d-control:#404842; --d-skel:#2D322F; --d-skel-hi:#3E4540;
+    --d-radius:14px; --btn-radius:10px;
+    --d-shadow:0 14px 30px rgba(0,0,0,.24);
+  }
+  .subject-row{display:flex;gap:14px;align-items:flex-start;padding:13px 0}
+  .subject-row + .subject-row{border-top:1px solid var(--d-line)}
+  .subject-row:first-child{padding-top:2px}
+  .sk-avatar{width:40px;height:40px;border-radius:11px}
+  .subject-tile{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:750;font-size:15px;flex:none}
+  .tint-green{background:var(--tint-green-bg);color:var(--tint-green-tx)}
+  .tint-amber{background:var(--tint-amber-bg);color:var(--tint-amber-tx)}
+  .tint-slate{background:var(--tint-slate-bg);color:var(--tint-slate-tx)}
+  .subject-main{flex:1;min-width:0}
+  .subject-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .subject-top strong{font-size:15px;font-weight:700}
+  .subject-top span{font-size:13px;color:var(--d-muted);font-variant-numeric:tabular-nums;flex:none}
+  .subject-main p{margin:3px 0 9px;color:var(--d-muted);font-size:13px;line-height:1.45}
+  .chart-note{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 0 10px}
+  .chart-note strong{font-size:14px;font-weight:700}
+  .chart-note span{font-size:12px;color:var(--good);font-weight:650}
+  .field-mock{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    background:var(--d-surface-2);border-radius:10px;padding:13px 16px;font-size:14px;
+  }
+  .field-mock span:last-child{color:var(--d-muted);font-size:13px;flex:none}
+  .action-stack{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+  .field-block{margin-bottom:18px}
+  .empty-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 4px}
+  .icon-tile{width:62px;height:62px;border-radius:16px;background:var(--d-accent-soft);color:var(--d-accent);display:grid;place-items:center;margin-bottom:18px}
+  .icon-tile svg{width:30px;height:30px}
+  .empty-center h4,.empty-left h4{margin:0;font-size:17px;font-weight:750;line-height:1.3}
+  .empty-center p{margin:9px 0 0;color:var(--d-muted);font-size:14px;line-height:1.6;max-width:300px}
+  .empty-ctas{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .empty-ctas .btn{min-width:220px}
+
+  /* ================================================================
+     DESIGN 2 — CADERNO
+  ================================================================ */
+  html[data-theme="light"] .design-caderno{
+    --d-bg:#F8F3E7; --d-surface:#FFFDF6; --d-surface-2:#F3ECDB;
+    --d-text:#2C2117; --d-muted:#6E5F4E;
+    --d-accent:#9A3412; --d-btn:#8F2F10; --d-on-btn:#FFF7ED; --d-accent-soft:#F6E7DA;
+    --d-line:#EAE0CB; --d-control:#D8C8A8; --d-skel:#E8DCC2; --d-skel-hi:#F7F0DC;
+    --d-radius:8px; --btn-radius:7px;
+    --d-shadow:0 1px 2px rgba(74,52,30,.05),0 14px 28px rgba(74,52,30,.07);
+  }
+  html[data-theme="dark"] .design-caderno{
+    --d-bg:#1F1A16; --d-surface:#292119; --d-surface-2:#231C16;
+    --d-text:#F7EFE2; --d-muted:#C4B198;
+    --d-accent:#F0A97E; --d-btn:#EEA97E; --d-on-btn:#2B1406; --d-accent-soft:#3E2A1D;
+    --d-line:#3A2E24; --d-control:#594839; --d-skel:#3A3026; --d-skel-hi:#4B3F32;
+    --d-radius:8px; --btn-radius:7px;
+    --d-shadow:0 14px 30px rgba(0,0,0,.26);
+  }
+  .design-caderno{font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .design-caderno h2,.design-caderno .serif{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  .design-caderno .field-mock{background:transparent;border-bottom:1px solid var(--d-control);border-radius:0;padding:4px 2px 12px}
+  .design-caderno .action-status{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px}
+  .task-row{display:flex;align-items:center;gap:12px;padding:11px 0}
+  .task-row + .task-row{border-top:1px solid var(--d-line)}
+  .task-row:first-child{padding-top:2px}
+  .check-box{width:21px;height:21px;border-radius:6px;border:1.5px solid var(--d-control);display:grid;place-items:center;flex:none;color:#fff}
+  .check-box.is-checked{background:var(--d-accent);border-color:var(--d-accent)}
+  .check-box svg{width:12px;height:12px}
+  .sk-check{width:21px;height:21px;border-radius:6px}
+  .task-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .task-main strong{font-size:14.5px;font-weight:650}
+  .task-main small{color:var(--d-muted);font-size:12.5px}
+  .task-time{font-size:13px;color:var(--d-muted);font-variant-numeric:tabular-nums;flex:none}
+  .hbar-row{display:grid;grid-template-columns:78px 1fr 36px;gap:12px;align-items:center;padding:7px 0;font-size:13px}
+  .hbar-row .track{height:7px}
+  .hbar-row .pct{text-align:right;color:var(--d-muted);font-variant-numeric:tabular-nums}
+  .empty-illo{width:124px;height:auto;margin-bottom:16px}
+  .illo-paper{fill:var(--d-surface-2);stroke:var(--d-control);stroke-width:1.6}
+  .illo-line{stroke:var(--d-muted);stroke-width:2.4;stroke-linecap:round;opacity:.55}
+  .illo-dot{fill:var(--d-accent)}
+  .illo-clock{fill:var(--d-surface);stroke:var(--d-accent);stroke-width:2}
+  .illo-hands{stroke:var(--d-accent);stroke-width:2;stroke-linecap:round;fill:none}
+  .design-caderno .empty-center h4{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:600}
+
+  /* ================================================================
+     DESIGN 3 — GRAFITE
+  ================================================================ */
+  html[data-theme="light"] .design-grafite{
+    --d-bg:#ECECE9; --d-surface:#FFFFFF; --d-surface-2:#F4F4F1;
+    --d-text:#19191B; --d-muted:#5D5D60;
+    --d-accent:#B45309; --d-btn:#1D1D20; --d-on-btn:#FFFFFF; --d-accent-soft:#FAEDD4;
+    --d-line:#E5E5DF; --d-control:#D2D2CB; --d-skel:#E3E3DE; --d-skel-hi:#F4F4F0;
+    --d-bar:#434348;
+    --d-radius:10px; --btn-radius:8px;
+    --d-shadow:0 1px 2px rgba(20,20,20,.04),0 12px 26px rgba(20,20,20,.06);
+  }
+  html[data-theme="dark"] .design-grafite{
+    --d-bg:#161616; --d-surface:#212121; --d-surface-2:#1B1B1B;
+    --d-text:#F3F3F0; --d-muted:#ACACA6;
+    --d-accent:#F0B84A; --d-btn:#ECECE8; --d-on-btn:#171717; --d-accent-soft:#37301F;
+    --d-line:#2E2E2E; --d-control:#464646; --d-skel:#2E2E2E; --d-skel-hi:#3F3F3F;
+    --d-bar:#9A9A94;
+    --d-radius:10px; --btn-radius:8px;
+    --d-shadow:0 14px 30px rgba(0,0,0,.28);
+  }
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  .stat-v{font-size:21px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.15}
+  .stat-l{font-size:12px;color:var(--d-muted);margin-top:3px}
+  .stat-d{font-size:12px;font-weight:650;color:var(--good)}
+  .t-head,.t-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(52px,.8fr) 38px;gap:12px;align-items:center}
+  .t-head{font-size:12px;color:var(--d-muted);padding-bottom:9px;border-bottom:1px solid var(--d-line)}
+  .t-row{padding:11px 0;border-bottom:1px solid var(--d-line);font-size:14px}
+  .t-row:last-child{border-bottom:0}
+  .t-row strong{font-weight:650}
+  .t-sub{color:var(--d-muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-row strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-prog{display:flex;align-items:center;gap:8px;min-width:0}
+  .t-prog .track{flex:1;height:6px}
+  .t-pct{font-size:12px;color:var(--d-muted);font-variant-numeric:tabular-nums;width:30px;flex:none}
+  .design-grafite .bar{background:var(--d-bar);border-radius:3px}
+  .design-grafite .bar.is-max{background:var(--d-accent)}
+  .design-grafite .chart-skel .sk{border-radius:3px}
+  .mini-fields{display:grid;grid-template-columns:1.3fr .7fr;gap:10px;margin-bottom:18px}
+  .mini-field{background:var(--d-surface-2);border-radius:8px;padding:10px 13px;min-width:0}
+  .mini-field small{display:block;font-size:12px;color:var(--d-muted);margin-bottom:3px}
+  .mini-field strong{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .empty-grid{display:flex;gap:16px;align-items:flex-start}
+  .icon-tile-sm{width:48px;height:48px;border-radius:10px;background:var(--d-surface-2);border:1px solid var(--d-line);color:var(--d-text);display:grid;place-items:center;flex:none}
+  .icon-tile-sm svg{width:24px;height:24px}
+  .empty-left p{margin:7px 0 0;color:var(--d-muted);font-size:14px;line-height:1.6;max-width:320px}
+  .empty-left .btn-row{justify-content:flex-start;margin-top:22px}
+  .empty-left .btn-row .btn{flex:none}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:80;
+    max-width:min(92vw,460px);padding:13px 18px;border-radius:11px;
+    background:var(--page-text);color:var(--page-bg);font-size:14px;font-weight:600;line-height:1.45;text-align:center;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+    box-shadow:0 16px 36px rgba(0,0,0,.28);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .panels{grid-template-columns:1fr 1fr}
+    .loading-panel{grid-column:1 / -1}
+  }
+  @media (max-width:680px){
+    .topnav{display:none}
+    .wrap{padding:22px 14px 36px}
+    .design{padding:18px 14px}
+    .panels{grid-template-columns:1fr}
+    .panel{padding:18px 16px}
+    .btn-row{flex-direction:column}
+    .empty-left .btn-row{flex-direction:row;flex-wrap:wrap}
+    .empty-ctas .btn{min-width:0;width:100%}
+    .t-head,.t-row{grid-template-columns:minmax(0,1fr) minmax(64px,.8fr) 36px}
+    .hide-sm{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .sk::after{display:none}
+    .spinner{animation-duration:1.4s}
+    .reveal{animation:none}
+    .toast,.btn,.panel{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="EstudoPro">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+      </span>
+      <span>EstudoPro</span>
+    </a>
+    <nav class="topnav" aria-label="Direções de design">
+      <a href="#calma">Calma</a>
+      <a href="#caderno">Caderno</a>
+      <a href="#grafite">Grafite</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="page-head">
+    <div>
+      <h1>Carregamento e estados vazios</h1>
+      <p>Três direções visuais para matérias, salvamento e o início da rotina de estudo.</p>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn-page" id="replayAll">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        Repetir carregamentos
+      </button>
+      <div class="segmented" role="group" aria-label="Alternar tema">
+        <button type="button" data-set-theme="light" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          Claro
+        </button>
+        <button type="button" data-set-theme="dark" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Escuro
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DESIGN 1 · CALMA ================= -->
+  <section class="design design-calma" id="calma" aria-labelledby="calma-nome">
+    <div class="design-head">
+      <div>
+        <div class="design-title"><span class="design-num">01</span><h2 id="calma-nome">Calma</h2></div>
+        <p>Verde profundo, respiro amplo e leitura tranquila.</p>
+      </div>
+      <div class="palette" aria-hidden="true">
+        <span style="background:#0E6B5C"></span><span style="background:#E4E1D8"></span><span style="background:#232625"></span>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <!-- 1.1 carregando matérias / gráfico -->
+      <article class="panel loading-panel" aria-busy="true">
+        <div class="panel-head">
+          <div>
+            <h3>Carregando matérias</h3>
+            <p>Lista de matérias e gráfico da semana</p>
+          </div>
+          <button type="button" class="mini-btn js-replay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Rever
+          </button>
+        </div>
+        <div class="panel-body">
+          <div data-stage="skeleton" aria-hidden="true">
+            <div class="subject-row">
+              <div class="sk sk-avatar"></div>
+              <div class="subject-main">
+                <div class="sk" style="width:44%;height:11px"></div>
+                <div class="sk" style="width:70%;height:8px;margin-top:9px"></div>
+                <div class="sk sk-track" style="width:84%;margin-top:11px"></div>
+              </div>
+              <div class="sk" style="width:34px;height:10px;margin-top:3px"></div>
+            </div>
+            <div class="subject-row">
+              <div class="sk sk-avatar"></div>
+              <div class="subject-main">
+                <div class="sk" style="width:36%;height:11px"></div>
+                <div class="sk" style="width:58%;height:8px;margin-top:9px"></div>
+                <div class="sk sk-track" style="width:72%;margin-top:11px"></div>
+              </div>
+              <div class="sk" style="width:34px;height:10px;margin-top:3px"></div>
+            </div>
+            <div class="subject-row">
+              <div class="sk sk-avatar"></div>
+              <div class="subject-main">
+                <div class="sk" style="width:48%;height:11px"></div>
+                <div class="sk" style="width:64%;height:8px;margin-top:9px"></div>
+                <div class="sk sk-track" style="width:78%;margin-top:11px"></div>
+              </div>
+              <div class="sk" style="width:34px;height:10px;margin-top:3px"></div>
+            </div>
+            <div class="chart-note"><span class="sk" style="width:120px;height:10px"></span></div>
+            <div class="chart-skel">
+              <div class="sk" style="height:44%"></div><div class="sk" style="height:68%"></div>
+              <div class="sk" style="height:54%"></div><div class="sk" style="height:86%"></div>
+              <div class="sk" style="height:62%"></div><div class="sk" style="height:76%"></div>
+              <div class="sk" style="height:48%"></div>
+            </div>
+            <div class="chart-lab-skel">
+              <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+              <div class="sk"></div><div class="sk"></div><div class="sk"></div>
+            </div>
+          </div>
+
+          <div data-stage="content" hidden>
+            <div class="subject-row">
+              <div class="subject-tile tint-green">M</div>
+              <div class="subject-main">
+                <div class="subject-top"><strong>Matemática</strong><span>6,5 h</span></div>
+                <p>Funções e equações · 12 questões</p>
+                <div class="track"><span class="fill-green" style="width:68%"></span></div>
+              </div>
+            </div>
+            <div class="subject-row">
+              <div class="subject-tile tint-amber">B</div>
+              <div class="subject-main">
+                <div class="subject-top"><strong>Biologia</strong><span>4,2 h</span></div>
+                <p>Citologia · revisão de hoje</p>
+                <div class="track"><span class="fill-amber" style="width:54%"></span></div>
+              </div>
+            </div>
+            <div class="subject-row">
+              <div class="subject-tile tint-slate">H</div>
+              <div class="subject-main">
+                <div class="subject-top"><strong>História</strong><span>3,1 h</span></div>
+                <p>Brasil Colônia · 8 assuntos</p>
+                <div class="track"><span class="fill-slate" style="width:41%"></span></div>
+              </div>
+            </div>
+            <div class="chart-note"><strong>Minutos por dia</strong><span>+18% na semana</span></div>
+            <div class="bars" aria-hidden="true">
+              <div class="bar-wrap"><span class="bar" style="height:38px;opacity:.35"></span><span class="bar-lab">Seg</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:58px;opacity:.55"></span><span class="bar-lab">Ter</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:46px;opacity:.45"></span><span class="bar-lab">Qua</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:74px"></span><span class="bar-lab">Qui</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:54px;opacity:.65"></span><span class="bar-lab">Sex</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:66px;opacity:.8"></span><span class="bar-lab">Sáb</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:42px;opacity:.4"></span><span class="bar-lab">Dom</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1.2 botão salvando / importando -->
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Salvando e importando</h3>
+            <p>Ação principal e importação de planilha</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="field-block">
+            <div class="field-mock"><span>Matemática · Funções</span><span>25 min</span></div>
+          </div>
+          <div class="action-stack">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary js-save">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Salvar sessão</span>
+              </button>
+              <button type="button" class="btn btn-secondary js-import">
+                <span class="import-fill" aria-hidden="true"></span>
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+                <span class="btn-label">Importar planilha</span>
+              </button>
+            </div>
+            <p class="action-status" role="status">Pronto para salvar ou importar.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1.3 estado vazio -->
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Estado vazio</h3>
+            <p>Quando não há sessões registradas</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="empty-center">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4M12 13v5M9.5 15.5h5"/></svg>
+            </div>
+            <h4>Nenhuma sessão por aqui ainda</h4>
+            <p>Quando você estudar, suas sessões aparecem aqui com matéria, assunto e tempo.</p>
+            <div class="empty-ctas">
+              <button type="button" class="btn btn-primary js-empty-main">Registrar primeira sessão</button>
+              <button type="button" class="btn btn-ghost js-empty-import">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Importar histórico
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= DESIGN 2 · CADERNO ================= -->
+  <section class="design design-caderno" id="caderno" aria-labelledby="caderno-nome">
+    <div class="design-head">
+      <div>
+        <div class="design-title"><span class="design-num">02</span><h2 id="caderno-nome">Caderno</h2></div>
+        <p>Papéis quentes, títulos serifados e ritmo de caderno.</p>
+      </div>
+      <div class="palette" aria-hidden="true">
+        <span style="background:#9A3412"></span><span style="background:#E9DFCB"></span><span style="background:#2B2118"></span>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <article class="panel loading-panel" aria-busy="true">
+        <div class="panel-head">
+          <div>
+            <h3>Carregando assuntos</h3>
+            <p>Revisões do dia e progresso por matéria</p>
+          </div>
+          <button type="button" class="mini-btn js-replay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Rever
+          </button>
+        </div>
+        <div class="panel-body">
+          <div data-stage="skeleton" aria-hidden="true">
+            <div class="task-row">
+              <div class="sk sk-check"></div>
+              <div class="task-main"><div class="sk" style="width:56%;height:10px"></div><div class="sk" style="width:38%;height:8px;margin-top:7px"></div></div>
+              <div class="sk" style="width:38px;height:9px"></div>
+            </div>
+            <div class="task-row">
+              <div class="sk sk-check"></div>
+              <div class="task-main"><div class="sk" style="width:44%;height:10px"></div><div class="sk" style="width:34%;height:8px;margin-top:7px"></div></div>
+              <div class="sk" style="width:38px;height:9px"></div>
+            </div>
+            <div class="task-row">
+              <div class="sk sk-check"></div>
+              <div class="task-main"><div class="sk" style="width:62%;height:10px"></div><div class="sk" style="width:40%;height:8px;margin-top:7px"></div></div>
+              <div class="sk" style="width:38px;height:9px"></div>
+            </div>
+            <div class="task-row">
+              <div class="sk sk-check"></div>
+              <div class="task-main"><div class="sk" style="width:38%;height:10px"></div><div class="sk" style="width:30%;height:8px;margin-top:7px"></div></div>
+              <div class="sk" style="width:38px;height:9px"></div>
+            </div>
+            <div class="sk" style="width:150px;height:11px;margin:22px 0 12px"></div>
+            <div class="hbar-row"><div class="sk" style="height:9px"></div><div class="sk sk-track"></div><div class="sk" style="height:9px"></div></div>
+            <div class="hbar-row"><div class="sk" style="height:9px"></div><div class="sk sk-track"></div><div class="sk" style="height:9px"></div></div>
+            <div class="hbar-row"><div class="sk" style="height:9px"></div><div class="sk sk-track"></div><div class="sk" style="height:9px"></div></div>
+          </div>
+
+          <div data-stage="content" hidden>
+            <div class="task-row">
+              <span class="check-box is-checked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="task-main"><strong>Equações do 2º grau</strong><small>Matemática · Funções</small></span>
+              <span class="task-time">25 min</span>
+            </div>
+            <div class="task-row">
+              <span class="check-box is-checked" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="task-main"><strong>Fotossíntese</strong><small>Biologia · Citologia</small></span>
+              <span class="task-time">20 min</span>
+            </div>
+            <div class="task-row">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="task-main"><strong>Revolução Francesa</strong><small>História · Idade Moderna</small></span>
+              <span class="task-time">30 min</span>
+            </div>
+            <div class="task-row">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="task-main"><strong>Cartografia</strong><small>Geografia · Mapas</small></span>
+              <span class="task-time">15 min</span>
+            </div>
+            <h4 class="inner-title serif" style="margin-top:22px">Progresso por matéria</h4>
+            <div class="hbar-row"><span>Matemática</span><div class="track"><span class="fill-clay" style="width:72%"></span></div><span class="pct">72%</span></div>
+            <div class="hbar-row"><span>Biologia</span><div class="track"><span class="fill-green" style="width:54%"></span></div><span class="pct">54%</span></div>
+            <div class="hbar-row"><span>História</span><div class="track"><span class="fill-amber" style="width:38%"></span></div><span class="pct">38%</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Salvando e importando</h3>
+            <p>Registro de revisão e importação de CSV</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="field-block">
+            <div class="field-mock"><span>Biologia · Citologia</span><span>25 min</span></div>
+          </div>
+          <div class="action-stack">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary js-save">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Salvar revisão</span>
+              </button>
+              <button type="button" class="btn btn-secondary js-import">
+                <span class="import-fill" aria-hidden="true"></span>
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+                <span class="btn-label">Importar CSV</span>
+              </button>
+            </div>
+            <p class="action-status" role="status">Pronto para salvar ou importar.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Estado vazio</h3>
+            <p>Quando não há sessões registradas</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="empty-center">
+            <svg class="empty-illo" viewBox="0 0 120 78" fill="none" aria-hidden="true">
+              <rect class="illo-paper" x="22" y="8" width="62" height="62" rx="6"/>
+              <circle class="illo-dot" cx="30" cy="19" r="2.2"/><circle class="illo-dot" cx="30" cy="31" r="2.2"/>
+              <circle class="illo-dot" cx="30" cy="43" r="2.2"/><circle class="illo-dot" cx="30" cy="55" r="2.2"/>
+              <path class="illo-line" d="M40 24h32M40 34h24M40 44h28M40 54h17"/>
+              <circle class="illo-clock" cx="89" cy="57" r="13"/>
+              <path class="illo-hands" d="M89 50v7l5 3"/>
+            </svg>
+            <h4>Sua rotina começa aqui</h4>
+            <p>Registre a primeira sessão para ver revisões e minutos neste espaço.</p>
+            <div class="empty-ctas">
+              <button type="button" class="btn btn-primary js-empty-main">Criar primeira sessão</button>
+              <button type="button" class="btn btn-ghost js-empty-import">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Importar histórico
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= DESIGN 3 · GRAFITE ================= -->
+  <section class="design design-grafite" id="grafite" aria-labelledby="grafite-nome">
+    <div class="design-head">
+      <div>
+        <div class="design-title"><span class="design-num">03</span><h2 id="grafite-nome">Grafite</h2></div>
+        <p>Contraste direto, tabela compacta e números em destaque.</p>
+      </div>
+      <div class="palette" aria-hidden="true">
+        <span style="background:#1D1D20"></span><span style="background:#B45309"></span><span style="background:#E3E3DE"></span>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <article class="panel loading-panel" aria-busy="true">
+        <div class="panel-head">
+          <div>
+            <h3>Carregando matérias</h3>
+            <p>Resumo, tabela de progresso e gráfico</p>
+          </div>
+          <button type="button" class="mini-btn js-replay">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Rever
+          </button>
+        </div>
+        <div class="panel-body">
+          <div data-stage="skeleton" aria-hidden="true">
+            <div class="stats-row">
+              <div><div class="sk" style="width:58%;height:8px"></div><div class="sk" style="width:76%;height:17px;margin-top:9px"></div></div>
+              <div><div class="sk" style="width:58%;height:8px"></div><div class="sk" style="width:70%;height:17px;margin-top:9px"></div></div>
+              <div><div class="sk" style="width:58%;height:8px"></div><div class="sk" style="width:64%;height:17px;margin-top:9px"></div></div>
+            </div>
+            <div class="t-head">
+              <div class="sk" style="width:70%;height:8px"></div>
+              <div class="sk hide-sm" style="width:70%;height:8px"></div>
+              <div class="sk" style="width:80%;height:8px"></div>
+              <div class="sk" style="width:30px;height:8px;justify-self:end"></div>
+            </div>
+            <div class="t-row">
+              <div class="sk" style="width:72%;height:10px"></div>
+              <div class="sk hide-sm" style="width:64%;height:9px"></div>
+              <div class="sk sk-track"></div>
+              <div class="sk" style="width:26px;height:9px;justify-self:end"></div>
+            </div>
+            <div class="t-row">
+              <div class="sk" style="width:58%;height:10px"></div>
+              <div class="sk hide-sm" style="width:52%;height:9px"></div>
+              <div class="sk sk-track"></div>
+              <div class="sk" style="width:26px;height:9px;justify-self:end"></div>
+            </div>
+            <div class="t-row">
+              <div class="sk" style="width:66%;height:10px"></div>
+              <div class="sk hide-sm" style="width:70%;height:9px"></div>
+              <div class="sk sk-track"></div>
+              <div class="sk" style="width:26px;height:9px;justify-self:end"></div>
+            </div>
+            <div class="sk" style="width:120px;height:10px;margin:20px 0 10px"></div>
+            <div class="chart-skel">
+              <div class="sk" style="height:46%"></div><div class="sk" style="height:70%"></div>
+              <div class="sk" style="height:56%"></div><div class="sk" style="height:88%"></div>
+              <div class="sk" style="height:64%"></div><div class="sk" style="height:78%"></div>
+              <div class="sk" style="height:50%"></div>
+            </div>
+            <div class="chart-lab-skel">
+              <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+              <div class="sk"></div><div class="sk"></div><div class="sk"></div>
+            </div>
+          </div>
+
+          <div data-stage="content" hidden>
+            <div class="stats-row">
+              <div><div class="stat-v">1h35</div><div class="stat-l">Hoje</div></div>
+              <div><div class="stat-v">6h20</div><div class="stat-l">Semana · <span class="stat-d">+12%</span></div></div>
+              <div><div class="stat-v">84</div><div class="stat-l">Questões</div></div>
+            </div>
+            <div class="t-head"><span>Matéria</span><span class="hide-sm">Assunto</span><span>Progresso</span><span style="text-align:right">Total</span></div>
+            <div class="t-row">
+              <strong>Matemática</strong><span class="t-sub hide-sm">Funções</span>
+              <span class="t-prog"><span class="track"><span class="fill-green" style="width:68%"></span></span></span><span class="t-pct">68%</span>
+            </div>
+            <div class="t-row">
+              <strong>Biologia</strong><span class="t-sub hide-sm">Citologia</span>
+              <span class="t-prog"><span class="track"><span class="fill-amber" style="width:54%"></span></span></span><span class="t-pct">54%</span>
+            </div>
+            <div class="t-row">
+              <strong>História</strong><span class="t-sub hide-sm">Brasil Colônia</span>
+              <span class="t-prog"><span class="track"><span class="fill-slate" style="width:41%"></span></span></span><span class="t-pct">41%</span>
+            </div>
+            <h4 class="inner-title" style="margin-top:20px">Minutos por dia</h4>
+            <div class="bars" aria-hidden="true">
+              <div class="bar-wrap"><span class="bar" style="height:40px"></span><span class="bar-lab">Seg</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:60px"></span><span class="bar-lab">Ter</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:48px"></span><span class="bar-lab">Qua</span></div>
+              <div class="bar-wrap"><span class="bar is-max" style="height:76px"></span><span class="bar-lab">Qui</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:56px"></span><span class="bar-lab">Sex</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:68px"></span><span class="bar-lab">Sáb</span></div>
+              <div class="bar-wrap"><span class="bar" style="height:44px"></span><span class="bar-lab">Dom</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Salvando e importando</h3>
+            <p>Salvar sessão e importar planilha</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="field-block">
+            <div class="mini-fields">
+              <div class="mini-field"><small>Matéria</small><strong>Matemática</strong></div>
+              <div class="mini-field"><small>Tempo</small><strong>25 min</strong></div>
+            </div>
+          </div>
+          <div class="action-stack">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary js-save">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Salvar sessão</span>
+              </button>
+              <button type="button" class="btn btn-secondary js-import">
+                <span class="import-fill" aria-hidden="true"></span>
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+                <span class="btn-label">Importar</span>
+              </button>
+            </div>
+            <p class="action-status" role="status">Pronto para salvar ou importar.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Estado vazio</h3>
+            <p>Quando não há sessões registradas</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="empty-left" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+            <div class="empty-grid">
+              <div class="icon-tile-sm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 20v-5M12 20V6M17 20v-8"/></svg>
+              </div>
+              <div>
+                <h4>Sem sessões registradas</h4>
+                <p>Suas próximas sessões vão preencher esta rotina, o gráfico e o total da semana.</p>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary js-empty-main">Registrar sessão</button>
+              <button type="button" class="btn btn-secondary js-empty-import">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Importar planilha
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <p class="foot-note">Alterne o tema, repita os carregamentos e toque em importar para ver cada estado em movimento.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- tema claro / escuro ---------- */
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-set-theme]"));
+  function setTheme(t, save){
+    root.setAttribute("data-theme", t);
+    themeBtns.forEach(function(b){
+      var active = b.getAttribute("data-set-theme") === t;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if(save){ try{ localStorage.setItem("estudopro-theme", t); }catch(e){} }
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem("estudopro-theme"); }catch(e){}
+  setTheme(saved === "dark" ? "dark" : "light", false);
+  themeBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setTheme(b.getAttribute("data-set-theme"), true); });
+  });
+
+  /* ---------- toast ---------- */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------- carregamento (skeleton -> conteúdo) ---------- */
+  var loadingPanels = Array.prototype.slice.call(document.querySelectorAll(".loading-panel"));
+  function showContent(panel){
+    panel.setAttribute("aria-busy", "false");
+    var sk = panel.querySelector('[data-stage="skeleton"]');
+    var ct = panel.querySelector('[data-stage="content"]');
+    if(sk) sk.hidden = true;
+    if(ct){
+      ct.hidden = false;
+      ct.classList.remove("reveal"); void ct.offsetWidth; ct.classList.add("reveal");
+    }
+  }
+  function showSkeleton(panel, delay){
+    clearTimeout(panel._timer);
+    panel.setAttribute("aria-busy", "true");
+    var sk = panel.querySelector('[data-stage="skeleton"]');
+    var ct = panel.querySelector('[data-stage="content"]');
+    if(sk) sk.hidden = false;
+    if(ct) ct.hidden = true;
+    panel._timer = setTimeout(function(){ showContent(panel); }, delay);
+  }
+  loadingPanels.forEach(function(p, i){
+    showSkeleton(p, reduceMotion ? 700 : 2100 + i * 450);
+  });
+  document.querySelectorAll(".js-replay").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = btn.closest(".loading-panel");
+      if(panel) showSkeleton(panel, reduceMotion ? 700 : 2600);
+    });
+  });
+  document.getElementById("replayAll").addEventListener("click", function(){
+    loadingPanels.forEach(function(p, i){
+      showSkeleton(p, reduceMotion ? 700 : 2300 + i * 350);
+    });
+    document.querySelectorAll(".js-import").forEach(function(b, i){
+      if(!b.classList.contains("is-loading") && !b.classList.contains("is-success")){
+        setTimeout(function(){ startImport(b); }, 500 + i * 250);
+      }
+    });
+  });
+
+  /* ---------- botões: salvar / importar ---------- */
+  function setStatus(btn, msg){
+    var panel = btn.closest(".panel");
+    var s = panel ? panel.querySelector(".action-status") : null;
+    if(s) s.textContent = msg;
+  }
+  function originalLabel(btn){
+    var lab = btn.querySelector(".btn-label");
+    if(!btn._label && lab) btn._label = lab.textContent;
+    return btn._label;
+  }
+  function revertButton(btn){
+    var lab = btn.querySelector(".btn-label");
+    btn.classList.remove("is-loading");
+    btn.classList.remove("is-success");
+    btn.disabled = false;
+    if(lab) lab.textContent = originalLabel(btn);
+    var fill = btn.querySelector(".import-fill");
+    if(fill) fill.style.width = "0%";
+    setStatus(btn, "Pronto para salvar ou importar.");
+  }
+  function startSave(btn){
+    if(btn.classList.contains("is-loading") || btn.classList.contains("is-success")) return;
+    clearTimeout(btn._timer);
+    var lab = btn.querySelector(".btn-label");
+    btn.classList.add("is-loading");
+    btn.disabled = true;
+    if(lab) lab.textContent = "Salvando…";
+    setStatus(btn, "Salvando sessão…");
+    btn._timer = setTimeout(function(){
+      btn.classList.remove("is-loading");
+      btn.classList.add("is-success");
+      if(lab) lab.textContent = "Salvo";
+      setStatus(btn, "Sessão salva.");
+      btn._timer = setTimeout(function(){ revertButton(btn); }, 2000);
+    }, reduceMotion ? 600 : 1700);
+  }
+  function startImport(btn){
+    if(btn.classList.contains("is-loading") || btn.classList.contains("is-success")) return;
+    clearTimeout(btn._timer); clearTimeout(btn._int);
+    var lab = btn.querySelector(".btn-label");
+    var fill = btn.querySelector(".import-fill");
+    btn.classList.add("is-loading");
+    btn.disabled = true;
+    var p = 0;
+    function finish(){
+      btn.classList.remove("is-loading");
+      btn.classList.add("is-success");
+      if(lab) lab.textContent = "Importado";
+      setStatus(btn, "Planilha importada. 24 sessões adicionadas.");
+      btn._timer = setTimeout(function(){ revertButton(btn); }, 2100);
+    }
+    function step(){
+      p += Math.random() * 9 + 5;
+      if(p >= 100){
+        p = 100;
+        if(fill) fill.style.width = "100%";
+        if(lab) lab.textContent = "Importando 100%";
+        setStatus(btn, "Importando planilha… 100%");
+        finish();
+        return;
+      }
+      var pc = Math.floor(p);
+      if(fill) fill.style.width = pc + "%";
+      if(lab) lab.textContent = "Importando " + pc + "%";
+      setStatus(btn, "Importando planilha… " + pc + "%");
+      btn._int = setTimeout(step, reduceMotion ? 30 : 95);
+    }
+    step();
+  }
+  document.querySelectorAll(".js-save").forEach(function(b){
+    b.addEventListener("click", function(){ startSave(b); });
+  });
+  document.querySelectorAll(".js-import").forEach(function(b){
+    b.addEventListener("click", function(){ startImport(b); });
+  });
+  /* uma importação automática ao abrir, para o estado ser visto sem clique */
+  document.querySelectorAll(".js-import").forEach(function(b, i){
+    setTimeout(function(){ startImport(b); }, reduceMotion ? 300 : 1000 + i * 350);
+  });
+
+  /* ---------- CTAs do estado vazio ---------- */
+  document.querySelectorAll(".js-empty-main").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var design = btn.closest(".design");
+      var saveBtn = design ? design.querySelector(".js-save") : null;
+      showToast("Rascunho criado — complete a sessão e toque em Salvar.");
+      if(saveBtn){
+        var panel = saveBtn.closest(".panel");
+        if(panel){
+          panel.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "center"});
+          panel.classList.add("flash");
+          setTimeout(function(){ panel.classList.remove("flash"); }, 1500);
+        }
+        setTimeout(function(){ saveBtn.focus({preventScroll: true}); }, reduceMotion ? 60 : 500);
+      }
+    });
+  });
+  document.querySelectorAll(".js-empty-import").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var design = btn.closest(".design");
+      var imp = design ? design.querySelector(".js-import") : null;
+      if(imp){
+        if(imp.classList.contains("is-loading") || imp.classList.contains("is-success")){
+          showToast("Importação em andamento.");
+        } else {
+          startImport(imp);
+        }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

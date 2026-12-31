@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EstudoPro — Pills de status e ação de estudo</title>
+<style>
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+
+  html[data-theme="light"]{
+    color-scheme:light;
+    --page-bg:#E9E8E3; --page-surface:#FFFFFF; --page-text:#1C1917; --page-muted:#5E5952; --page-line:#DDDAD1;
+    --focus:#0E6B5C;
+    --st-green-bg:#DDEFE3; --st-green-tx:#145C3A; --st-green-dot:#1E7A4C; --st-green-bd:#C2DCCB;
+    --st-amber-bg:#FBEED0; --st-amber-tx:#855507; --st-amber-dot:#AD7A1F; --st-amber-bd:#EAD9AE;
+    --st-clay-bg:#FBE4D9;  --st-clay-tx:#963A20;  --st-clay-dot:#B9542E;  --st-clay-bd:#F0C9B4;
+    --st-slate-bg:#E5EBEF; --st-slate-tx:#3E5468; --st-slate-dot:#5F7A8F; --st-slate-bd:#CBD6DF;
+    --st-neutral-bg:#ECEAE3; --st-neutral-tx:#55524C; --st-neutral-dot:#8A857B; --st-neutral-bd:#DDD9CE;
+    --danger-tx:#963A20;
+  }
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --page-bg:#121314; --page-surface:#1E1F20; --page-text:#F1EFE9; --page-muted:#AFABA3; --page-line:#2E2F30;
+    --focus:#8FD0BE;
+    --st-green-bg:#1E3A2D; --st-green-tx:#9ADBB8; --st-green-dot:#74C69B; --st-green-bd:#2E5543;
+    --st-amber-bg:#3C2E16; --st-amber-tx:#F0C87E; --st-amber-dot:#E3B96A; --st-amber-bd:#5A4622;
+    --st-clay-bg:#3E2720;  --st-clay-tx:#F3A98E;  --st-clay-dot:#DE7D5B;  --st-clay-bd:#5D3A2E;
+    --st-slate-bg:#26323D; --st-slate-tx:#B7C9D9; --st-slate-dot:#96AEC4; --st-slate-bd:#3A4A59;
+    --st-neutral-bg:#2C2C2A; --st-neutral-tx:#CFCBC1; --st-neutral-dot:#A09B8F; --st-neutral-bd:#42423E;
+    --danger-tx:#F2A48C;
+  }
+
+  body{
+    margin:0;background:var(--page-bg);color:var(--page-text);
+    font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    transition:background .25s ease,color .25s ease;
+  }
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  .design :focus-visible{outline-color:var(--d-accent)}
+  button{font:inherit}
+  svg{display:block}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;height:60px;background:var(--page-bg);border-bottom:1px solid var(--page-line);transition:background .25s ease}
+  .topbar-in{max-width:1180px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:inline-flex;align-items:center;gap:10px;color:var(--page-text);text-decoration:none;font-weight:700;font-size:16px}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:#0E6B5C;color:#fff;display:grid;place-items:center;flex:none}
+  .brand-mark svg{width:18px;height:18px}
+  .topnav{display:flex;gap:6px}
+  .topnav a{color:var(--page-muted);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+  .topnav a:hover{color:var(--page-text);background:var(--page-surface)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 44px}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+  .page-head h1{margin:0;font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:750}
+  .page-head p{margin:8px 0 0;color:var(--page-muted);font-size:15px;line-height:1.5;max-width:560px}
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn-page{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;
+    border-radius:10px;border:1px solid var(--page-line);background:var(--page-surface);color:var(--page-text);
+    font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s ease;
+  }
+  .btn-page:hover{border-color:var(--page-muted)}
+  .btn-page svg{width:16px;height:16px}
+  .segmented{display:flex;gap:3px;background:var(--page-surface);border:1px solid var(--page-line);border-radius:11px;padding:3px}
+  .segmented button{
+    display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px;border:0;border-radius:8px;
+    background:transparent;color:var(--page-muted);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease,color .2s ease;
+  }
+  .segmented button svg{width:16px;height:16px}
+  .segmented button.is-active{background:var(--page-text);color:var(--page-bg)}
+  .foot-note{margin-top:26px;text-align:center;color:var(--page-muted);font-size:13px;line-height:1.6}
+
+  /* ---------- design sections ---------- */
+  .design{margin-top:28px;padding:24px;border-radius:18px;scroll-margin-top:82px;background:var(--d-bg);color:var(--d-text);transition:background .25s ease,color .25s ease}
+  .design-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .design-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .design-num{color:var(--d-muted);font-size:13px;font-weight:700}
+  .design-head h2{margin:0;font-size:22px;font-weight:750;letter-spacing:-.01em}
+  .design-head p{margin:4px 0 0;color:var(--d-muted);font-size:14px;line-height:1.5}
+  .palette{display:flex;gap:7px;padding-top:6px}
+  .palette span{width:15px;height:15px;border-radius:50%;border:1px solid var(--d-control)}
+  .panels{display:grid;grid-template-columns:1.14fr .92fr .94fr;gap:16px;align-items:stretch}
+  .panel{
+    background:var(--d-surface);border-radius:var(--d-radius);padding:20px;box-shadow:var(--d-shadow);
+    display:flex;flex-direction:column;min-width:0;
+    transition:background .25s ease,box-shadow .25s ease;
+  }
+  .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .panel-head h3{margin:0;font-size:15px;font-weight:700;line-height:1.3}
+  .panel-head p{margin:3px 0 0;color:var(--d-muted);font-size:13px;line-height:1.45}
+  .panel-body{flex:1;display:flex;flex-direction:column;min-width:0}
+  .mini-btn{
+    display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;flex:none;
+    border-radius:var(--btn-radius-sm);border:1px solid var(--d-control);background:var(--d-surface-2);
+    color:var(--d-muted);font-size:13px;font-weight:600;cursor:pointer;transition:color .2s ease;
+  }
+  .mini-btn:hover{color:var(--d-text)}
+  .mini-btn svg{width:15px;height:15px}
+  .reveal{animation:reveal .32s ease both}
+  @keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- status pill ---------- */
+  .status-pill{
+    --pill-bg:var(--st-neutral-bg); --pill-tx:var(--st-neutral-tx); --pill-dot:var(--st-neutral-dot); --pill-bd:var(--st-neutral-bd);
+    display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;flex:none;
+    border-radius:999px;border:1px solid var(--pill-bd);background:var(--pill-bg);color:var(--pill-tx);
+    font-size:13px;font-weight:650;line-height:1;white-space:nowrap;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .st-dot{width:7px;height:7px;border-radius:50%;background:var(--pill-dot);flex:none}
+  .st-check{display:none;flex:none}
+  .st-check svg{width:12px;height:12px}
+  .st-done{--pill-bg:var(--st-green-bg);--pill-tx:var(--st-green-tx);--pill-dot:var(--st-green-dot);--pill-bd:var(--st-green-bd)}
+  .st-today{--pill-bg:var(--st-amber-bg);--pill-tx:var(--st-amber-tx);--pill-dot:var(--st-amber-dot);--pill-bd:var(--st-amber-bd)}
+  .st-late{--pill-bg:var(--st-clay-bg);--pill-tx:var(--st-clay-tx);--pill-dot:var(--st-clay-dot);--pill-bd:var(--st-clay-bd)}
+  .st-doing{--pill-bg:var(--st-slate-bg);--pill-tx:var(--st-slate-tx);--pill-dot:var(--st-slate-dot);--pill-bd:var(--st-slate-bd)}
+  .st-todo{--pill-bg:var(--st-neutral-bg);--pill-tx:var(--st-neutral-tx);--pill-dot:var(--st-neutral-dot);--pill-bd:var(--st-neutral-bd)}
+  .st-done .st-dot{display:none}
+  .st-done .st-check{display:inline-flex}
+
+  /* ---------- action pill ---------- */
+  .action-pill{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:36px;padding:0 15px;border-radius:999px;border:1px solid transparent;
+    font-size:13.5px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;
+    background:transparent;color:var(--d-text);
+    transition:filter .18s ease,background .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease;
+  }
+  .action-primary{background:var(--d-btn);color:var(--d-on-btn)}
+  .action-primary:hover{filter:brightness(1.07)}
+  .action-secondary{background:var(--d-surface);border-color:var(--d-control)}
+  .action-secondary:hover{background:var(--d-surface-2)}
+  .action-danger{background:transparent;color:var(--danger-tx)}
+  .action-danger:hover{background:var(--st-clay-bg)}
+  .action-pill:disabled{cursor:default}
+  .action-pill.is-done-pill{background:var(--d-accent-soft);color:var(--d-accent);border-color:transparent}
+  .icon-only{width:36px;padding:0;flex:none}
+  .action-sm{min-height:32px;padding:0 12px;font-size:13px}
+  .btn-block{width:100%}
+
+  .ic{display:inline-flex;flex:none}
+  .ic svg{width:15px;height:15px}
+  .ic-check,.ic-x,.ic-pause{display:none}
+  .spinner{display:none;width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;flex:none;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .is-busy .spinner{display:block}
+  .is-busy .ic{display:none}
+  .is-doing .ic-default,.is-done .ic-default,.is-done-pill .ic-default{display:none}
+  .is-doing .ic-check,.is-done .ic-check,.is-done-pill .ic-check{display:inline-flex}
+  .is-running .ic-pause{display:inline-flex}
+  .is-running .ic-play{display:none}
+  .is-done .ic-play{display:none}
+  .action-danger.is-done .ic-check,.action-danger.is-done-pill .ic-check{display:none}
+  .action-danger.is-done .ic-x,.action-danger.is-done-pill .ic-x{display:inline-flex}
+
+  /* ---------- study rows ---------- */
+  .study-row{display:flex;flex-direction:column;gap:12px;padding:16px 0;transition:opacity .22s ease,transform .22s ease}
+  .study-row + .study-row{border-top:1px solid var(--d-line)}
+  .study-row:first-child{padding-top:10px}
+  .study-row.is-removing{opacity:0;transform:translateY(4px)}
+  .study-row.is-removed{display:none !important}
+  .study-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-width:0}
+  .study-title{font-size:15px;font-weight:700;line-height:1.3}
+  .study-row.is-done .study-title{color:var(--d-muted)}
+  .study-time{font-size:13px;color:var(--d-muted);font-variant-numeric:tabular-nums;flex:none}
+  .study-sub{margin:3px 0 0;color:var(--d-muted);font-size:13px;line-height:1.5}
+  .study-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .study-controls .spacer{flex:1}
+
+  /* ---------- specimen panel ---------- */
+  .spec-label{margin:16px 0 10px;color:var(--d-muted);font-size:13px;font-weight:650}
+  .spec-label:first-child{margin-top:8px}
+  .spec-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .spec-note{margin:18px 0 0;color:var(--d-muted);font-size:12.5px;line-height:1.5}
+
+  /* ---------- extra: shared bits ---------- */
+  .action-status{display:flex;align-items:center;gap:8px;min-height:20px;margin-top:14px;color:var(--d-muted);font-size:13px;line-height:1.5}
+  .action-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--d-accent);opacity:.65;flex:none}
+  .track{height:6px;border-radius:999px;background:var(--d-surface-2);overflow:hidden}
+  .track > span{display:block;height:100%;border-radius:999px;background:var(--d-accent);transition:width .3s linear}
+
+  /* extra 1: reagendar */
+  .choice-group{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+  .choice-pill{
+    min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--d-control);background:var(--d-surface);color:var(--d-muted);
+    font-size:13.5px;font-weight:600;transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .choice-pill:hover{color:var(--d-text)}
+  .choice-pill.is-active{background:var(--d-accent-soft);color:var(--d-accent);border-color:transparent}
+  .extra-target{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px}
+  .extra-target small{color:var(--d-muted);font-size:12.5px}
+  .extra-target strong{font-size:14.5px;font-weight:700;text-align:right}
+  .schedule-result{margin-top:16px}
+
+  /* extra 2: temporizador */
+  .timer-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:12px}
+  .timer-time{font-size:44px;font-weight:750;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;margin:18px 0 14px}
+  .timer-track{width:100%;max-width:280px}
+  .timer-adjust{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .timer-controls{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+  /* extra 3: flashcard */
+  .flash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+  .flash-subject{color:var(--d-muted);font-size:13px}
+  .flash-area{
+    margin-top:14px;background:var(--d-surface-2);border-radius:10px;padding:24px 18px;min-height:140px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;
+  }
+  .flash-kicker{color:var(--d-muted);font-size:12.5px}
+  .flash-q{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.5;color:var(--d-text)}
+  .flash-actions{display:flex;justify-content:center;margin-top:16px}
+  .rate-label{margin:20px 0 10px;text-align:center;color:var(--d-muted);font-size:13px;font-weight:650}
+  .rate-group{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .rate-bad{background:var(--st-clay-bg);color:var(--st-clay-tx)}
+  .rate-diff{background:var(--st-amber-bg);color:var(--st-amber-tx)}
+  .rate-easy{background:var(--st-green-bg);color:var(--st-green-tx)}
+  .rate-pill:disabled{opacity:.45;cursor:not-allowed}
+  .rate-pill:not(:disabled):hover{filter:brightness(1.05)}
+  .flash-flip{animation:flip .3s ease}
+  @keyframes flip{from{opacity:.35;transform:rotateX(8deg)}to{opacity:1;transform:none}}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:80;
+    display:flex;align-items:center;gap:14px;
+    max-width:min(92vw,520px);padding:13px 14px 13px 18px;border-radius:11px;
+    background:var(--page-text);color:var(--page-bg);font-size:14px;font-weight:600;line-height:1.45;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+    box-shadow:0 16px 36px rgba(0,0,0,.28);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{
+    flex:none;padding:7px 13px;border:0;border-radius:999px;cursor:pointer;
+    background:var(--page-bg);color:var(--page-text);font-size:13px;font-weight:700;
+  }
+
+  /* ================================================================
+     DESIGN 1 — RITMO
+  ================================================================ */
+  html[data-theme="light"] .design-ritmo{
+    --d-bg:#F3F2ED; --d-surface:#FFFFFF; --d-surface-2:#F5F3EE;
+    --d-text:#202723; --d-muted:#5A655F;
+    --d-accent:#0E6B5C; --d-btn:#0E6655; --d-on-btn:#FFFFFF; --d-accent-soft:#E4EFEA;
+    --d-line:#E8E5DD; --d-control:#D8D2C4; --d-radius:14px; --btn-radius-sm:9px;
+    --d-shadow:0 1px 2px rgba(32,39,35,.04),0 14px 30px rgba(32,39,35,.06);
+  }
+  html[data-theme="dark"] .design-ritmo{
+    --d-bg:#191B1A; --d-surface:#222524; --d-surface-2:#1C1F1E;
+    --d-text:#EEF3F0; --d-muted:#A9B4AE;
+    --d-accent:#7AC7B2; --d-btn:#6FBFA8; --d-on-btn:#0B1F19; --d-accent-soft:#263A35;
+    --d-line:#2E332F; --d-control:#404842; --d-radius:14px; --btn-radius-sm:9px;
+    --d-shadow:0 14px 30px rgba(0,0,0,.24);
+  }
+  .design-ritmo .status-pill{border-color:transparent;font-weight:650}
+  .design-ritmo .action-pill{min-height:38px;padding:0 17px;font-size:14px}
+  .design-ritmo .icon-only{width:38px}
+  .design-ritmo .study-row{padding:17px 0}
+
+  /* ================================================================
+     DESIGN 2 — PRECISO
+  ================================================================ */
+  html[data-theme="light"] .design-preciso{
+    --d-bg:#ECECE9; --d-surface:#FFFFFF; --d-surface-2:#F4F4F1;
+    --d-text:#19191B; --d-muted:#5D5D60;
+    --d-accent:#B45309; --d-btn:#1D1D20; --d-on-btn:#FFFFFF; --d-accent-soft:#FAEDD4;
+    --d-line:#E5E5DF; --d-control:#CFCFC8; --d-radius:10px; --btn-radius-sm:8px;
+    --d-shadow:0 1px 2px rgba(20,20,20,.04),0 12px 26px rgba(20,20,20,.06);
+  }
+  html[data-theme="dark"] .design-preciso{
+    --d-bg:#161616; --d-surface:#212121; --d-surface-2:#1B1B1B;
+    --d-text:#F3F3F0; --d-muted:#ACACA6;
+    --d-accent:#F0B84A; --d-btn:#ECECE8; --d-on-btn:#171717; --d-accent-soft:#37301F;
+    --d-line:#2E2E2E; --d-control:#464646; --d-radius:10px; --btn-radius-sm:8px;
+    --d-shadow:0 14px 30px rgba(0,0,0,.28);
+  }
+  .design-preciso .status-pill{
+    height:26px;padding:0 10px;gap:7px;font-size:12.5px;font-weight:600;
+    background:var(--d-surface-2);color:var(--d-text);border-color:var(--d-control);
+  }
+  .design-preciso .st-dot{width:6px;height:6px;border-radius:2px}
+  .design-preciso .st-done{color:var(--pill-tx)}
+  .design-preciso .st-done .st-check{color:var(--pill-dot)}
+  .design-preciso .action-pill{min-height:33px;padding:0 13px;font-size:13px}
+  .design-preciso .icon-only{width:33px}
+  .design-preciso .study-row{padding:13px 0}
+  .design-preciso .study-title{font-size:14.5px}
+  .design-preciso .timer-time{font-weight:700}
+
+  /* ================================================================
+     DESIGN 3 — CADERNO
+  ================================================================ */
+  html[data-theme="light"] .design-caderno{
+    --d-bg:#F8F3E7; --d-surface:#FFFDF6; --d-surface-2:#F3ECDB;
+    --d-text:#2C2117; --d-muted:#6E5F4E;
+    --d-accent:#9A3412; --d-btn:#8F2F10; --d-on-btn:#FFF7ED; --d-accent-soft:#F6E7DA;
+    --d-line:#EAE0CB; --d-control:#D8C8A8; --d-radius:8px; --btn-radius-sm:7px;
+    --d-shadow:0 1px 2px rgba(74,52,30,.05),0 14px 28px rgba(74,52,30,.07);
+  }
+  html[data-theme="dark"] .design-caderno{
+    --d-bg:#1F1A16; --d-surface:#292119; --d-surface-2:#231C16;
+    --d-text:#F7EFE2; --d-muted:#C4B198;
+    --d-accent:#F0A97E; --d-btn:#EEA97E; --d-on-btn:#2B1406; --d-accent-soft:#3E2A1D;
+    --d-line:#3A2E24; --d-control:#594839; --d-radius:8px; --btn-radius-sm:7px;
+    --d-shadow:0 14px 30px rgba(0,0,0,.26);
+  }
+  .design-caderno h2,.design-caderno .panel-head h3,.design-caderno .serif{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  .design-caderno .status-pill{
+    height:29px;padding:0 11px;gap:7px;background:transparent;
+    font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px;font-weight:600;
+  }
+  .design-caderno .action-pill{min-height:36px;padding:0 15px;border-radius:10px;font-size:14px}
+  .design-caderno .icon-only{width:36px;border-radius:10px}
+  .design-caderno .study-row{padding:15px 0}
+  .design-caderno .action-status{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .panels{grid-template-columns:1fr 1fr}
+    .list-panel{grid-column:1 / -1}
+  }
+  @media (max-width:680px){
+    .topnav{display:none}
+    .wrap{padding:22px 14px 36px}
+    .design{padding:18px 14px}
+    .panels{grid-template-columns:1fr}
+    .panel{padding:18px 16px}
+    .study-controls .spacer{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal,.flash-flip{animation:none}
+    .spinner{animation-duration:1.4s}
+    .toast,.action-pill,.status-pill,.panel,.study-row{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="EstudoPro">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+      </span>
+      <span>EstudoPro</span>
+    </a>
+    <nav class="topnav" aria-label="Direções de design">
+      <a href="#ritmo">Ritmo</a>
+      <a href="#preciso">Preciso</a>
+      <a href="#caderno">Caderno</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="page-head">
+    <div>
+      <h1>Pills de status e ação de estudo</h1>
+      <p>Três direções visuais para indicar o estado de matérias e revisões e empurrar a próxima ação.</p>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn-page" id="resetAll">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        Reiniciar demonstrações
+      </button>
+      <div class="segmented" role="group" aria-label="Alternar tema">
+        <button type="button" data-set-theme="light" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          Claro
+        </button>
+        <button type="button" data-set-theme="dark" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Escuro
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DESIGN 1 · RITMO ================= -->
+  <section class="design design-ritmo" id="ritmo" aria-labelledby="ritmo-nome">
+    <div class="design-head">
+      <div>
+        <div class="design-title"><span class="design-num">01</span><h2 id="ritmo-nome">Ritmo</h2></div>
+        <p>Pílulas macias, com ponto de cor e ação principal em destaque.</p>
+      </div>
+      <div class="palette" aria-hidden="true">
+        <span style="background:#0E6B5C"></span><span style="background:#E4E1D8"></span><span style="background:#232625"></span>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <article class="panel list-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Status e ação na lista</h3>
+            <p>Matérias e revisões de hoje</p>
+          </div>
+          <button type="button" class="mini-btn js-reset-list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Reiniciar
+          </button>
+        </div>
+        <div class="panel-body">
+          <div class="study-row">
+            <div>
+              <div class="study-top"><span class="study-title">Matemática</span><span class="study-time">25 min</span></div>
+              <p class="study-sub">Funções e equações · 12 questões</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-doing"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Em andamento</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Continuar</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Matemática">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="study-row">
+            <div>
+              <div class="study-top"><span class="study-title">Biologia</span><span class="study-time">20 min</span></div>
+              <p class="study-sub">Citologia · revisão de 20 flashcards</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-today"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Revisão hoje</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Revisar</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Biologia">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="study-row">
+            <div>
+              <div class="study-top"><span class="study-title">História</span><span class="study-time">30 min</span></div>
+              <p class="study-sub">Brasil Colônia · 8 assuntos pendentes</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-late"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Atrasada</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Retomar</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover História">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Variações das pílulas</h3>
+            <p>Status e ações em diferentes estados</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <p class="spec-label">Status</p>
+          <div class="spec-group">
+            <span class="status-pill st-late"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Atrasada</span></span>
+            <span class="status-pill st-today"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Revisão hoje</span></span>
+            <span class="status-pill st-doing"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Em andamento</span></span>
+            <span class="status-pill st-done"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Concluída</span></span>
+          </div>
+          <p class="spec-label">Ação</p>
+          <div class="spec-group">
+            <button type="button" class="action-pill action-primary js-demo" data-demo="cycle">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Iniciar</span>
+            </button>
+            <button type="button" class="action-pill action-secondary js-demo" data-demo="action" data-done-label="Revisado">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Revisar</span>
+            </button>
+          </div>
+          <div class="spec-group" style="margin-top:8px">
+            <button type="button" class="action-pill action-primary js-demo" data-demo="action" data-done-label="Confirmado">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Confirmar</span>
+            </button>
+            <button type="button" class="action-pill action-danger js-demo" data-demo="action" data-done-label="Removido">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="ic ic-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+              <span class="btn-label">Remover</span>
+            </button>
+            <button type="button" class="action-pill is-done-pill" disabled>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Concluído</span>
+            </button>
+          </div>
+          <p class="spec-note">Toque em Iniciar para ver a pílula virar Concluir e depois Concluído.</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Opção extra: adiar revisão</h3>
+            <p>Reagendar sem perder o histórico</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="extra-target"><small>Revisão</small><strong>Biologia · Citologia</strong></div>
+          <div class="choice-group" role="group" aria-label="Nova data da revisão" id="scheduleChoices">
+            <button type="button" class="choice-pill is-active" data-when="amanhã" aria-pressed="true">Amanhã</button>
+            <button type="button" class="choice-pill" data-when="daqui a 3 dias" aria-pressed="false">Em 3 dias</button>
+            <button type="button" class="choice-pill" data-when="semana que vem" aria-pressed="false">Semana que vem</button>
+          </div>
+          <div class="schedule-result">
+            <span class="status-pill st-today" id="scheduleStatus"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label" id="scheduleStatusLabel">Agendada para hoje</span></span>
+          </div>
+          <div style="margin-top:auto">
+            <button type="button" class="action-pill action-primary btn-block" id="scheduleConfirm" style="margin-top:18px">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg></span>
+              Confirmar novo dia
+            </button>
+            <p class="action-status" id="scheduleNote" role="status">Escolha o novo dia e confirme.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= DESIGN 2 · PRECISO ================= -->
+  <section class="design design-preciso" id="preciso" aria-labelledby="preciso-nome">
+    <div class="design-head">
+      <div>
+        <div class="design-title"><span class="design-num">02</span><h2 id="preciso-nome">Preciso</h2></div>
+        <p>Pílulas compactas e neutras; a cor fica no indicador.</p>
+      </div>
+      <div class="palette" aria-hidden="true">
+        <span style="background:#1D1D20"></span><span style="background:#B45309"></span><span style="background:#E3E3DE"></span>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <article class="panel list-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Status e ação na lista</h3>
+            <p>Matérias e revisões de hoje</p>
+          </div>
+          <button type="button" class="mini-btn js-reset-list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Reiniciar
+          </button>
+        </div>
+        <div class="panel-body">
+          <div class="study-row">
+            <div>
+              <div class="study-top"><span class="study-title">Física</span><span class="study-time">40 min</span></div>
+              <p class="study-sub">Cinemática · 18 questões</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-today"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Hoje</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Iniciar</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Física">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="study-row">
+            <div>
+              <div class="study-top"><span class="study-title">Inglês</span><span class="study-time">15 min</span></div>
+              <p class="study-sub">Verbos irregulares · 15 flashcards</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-late"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Atrasada</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Revisar</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Inglês">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="study-row is-done">
+            <div>
+              <div class="study-top"><span class="study-title">Geografia</span><span class="study-time">20 min</span></div>
+              <p class="study-sub">Cartografia · 10 questões</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-done"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Concluída</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action is-done is-done-pill" disabled>
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Concluído</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Geografia">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Variações das pílulas</h3>
+            <p>Status e ações em diferentes estados</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <p class="spec-label">Status</p>
+          <div class="spec-group">
+            <span class="status-pill st-late"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Atrasada</span></span>
+            <span class="status-pill st-today"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Hoje</span></span>
+            <span class="status-pill st-doing"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Em andamento</span></span>
+            <span class="status-pill st-done"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Concluída</span></span>
+          </div>
+          <p class="spec-label">Ação</p>
+          <div class="spec-group">
+            <button type="button" class="action-pill action-primary js-demo" data-demo="cycle">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Iniciar</span>
+            </button>
+            <button type="button" class="action-pill action-secondary js-demo" data-demo="action" data-done-label="Revisado">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Revisar</span>
+            </button>
+          </div>
+          <div class="spec-group" style="margin-top:8px">
+            <button type="button" class="action-pill action-primary js-demo" data-demo="action" data-done-label="Confirmado">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Confirmar</span>
+            </button>
+            <button type="button" class="action-pill action-danger js-demo" data-demo="action" data-done-label="Removido">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="ic ic-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+              <span class="btn-label">Remover</span>
+            </button>
+            <button type="button" class="action-pill is-done-pill" disabled>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Concluído</span>
+            </button>
+          </div>
+          <p class="spec-note">A cor semântica fica só no indicador; o texto permanece neutro e legível.</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Opção extra: foco</h3>
+            <p>Temporizador integrado à sessão</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="timer-wrap">
+            <span class="status-pill st-todo" id="timerStatus"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label" id="timerStatusLabel">Pronto para focar</span></span>
+            <div class="timer-time" id="timerTime" role="timer" aria-label="Tempo restante">25:00</div>
+            <div class="track timer-track" role="progressbar" aria-label="Progresso do foco" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="timerBarWrap"><span id="timerFill" style="width:0%"></span></div>
+            <div class="timer-adjust">
+              <button type="button" class="action-pill action-secondary action-sm js-time-adjust" data-delta="-5" aria-label="Diminuir 5 minutos">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                5 min
+              </button>
+              <button type="button" class="action-pill action-secondary action-sm js-time-adjust" data-delta="5" aria-label="Aumentar 5 minutos">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+                5 min
+              </button>
+            </div>
+            <div class="timer-controls">
+              <button type="button" class="action-pill action-primary" id="timerToggle">
+                <span class="ic ic-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                <span class="ic ic-pause" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label" id="timerToggleLabel">Iniciar foco</span>
+              </button>
+              <button type="button" class="action-pill action-secondary" id="timerReset">
+                <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+                Reiniciar
+              </button>
+            </div>
+            <p class="action-status" id="timerNote" role="status" style="text-align:left">Sessão de Física · Cinemática</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= DESIGN 3 · CADERNO ================= -->
+  <section class="design design-caderno" id="caderno" aria-labelledby="caderno-nome">
+    <div class="design-head">
+      <div>
+        <div class="design-title"><span class="design-num">03</span><h2 id="caderno-nome">Caderno</h2></div>
+        <p>Pílulas discretas em papel quente, com ícones pequenos.</p>
+      </div>
+      <div class="palette" aria-hidden="true">
+        <span style="background:#9A3412"></span><span style="background:#E9DFCB"></span><span style="background:#2B2118"></span>
+      </div>
+    </div>
+
+    <div class="panels">
+
+      <article class="panel list-panel">
+        <div class="panel-head">
+          <div>
+            <h3>Status e ação na lista</h3>
+            <p>Matérias e revisões de hoje</p>
+          </div>
+          <button type="button" class="mini-btn js-reset-list">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Reiniciar
+          </button>
+        </div>
+        <div class="panel-body">
+          <div class="study-row">
+            <div>
+              <div class="study-top"><span class="study-title">Literatura</span><span class="study-time">20 min</span></div>
+              <p class="study-sub">Romantismo · 10 questões</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-todo"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">A fazer</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Iniciar</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Literatura">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="study-row">
+            <div>
+              <div class="study-top"><span class="study-title">Química</span><span class="study-time">25 min</span></div>
+              <p class="study-sub">Ligações químicas · revisão espaçada</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-today"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Revisão hoje</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Revisar</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Química">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="study-row is-done">
+            <div>
+              <div class="study-top"><span class="study-title">Matemática</span><span class="study-time">30 min</span></div>
+              <p class="study-sub">Geometria · 14 questões</p>
+            </div>
+            <div class="study-controls">
+              <span class="status-pill st-done"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Concluída</span></span>
+              <span class="spacer"></span>
+              <button type="button" class="action-pill action-primary js-primary-action is-done is-done-pill" disabled>
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+                <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="btn-label">Concluído</span>
+              </button>
+              <button type="button" class="action-pill action-danger icon-only js-remove" aria-label="Remover Matemática">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Variações das pílulas</h3>
+            <p>Status e ações em diferentes estados</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <p class="spec-label">Status</p>
+          <div class="spec-group">
+            <span class="status-pill st-late"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Atrasada</span></span>
+            <span class="status-pill st-today"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Revisão hoje</span></span>
+            <span class="status-pill st-doing"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Em andamento</span></span>
+            <span class="status-pill st-done"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label">Concluída</span></span>
+          </div>
+          <p class="spec-label">Ação</p>
+          <div class="spec-group">
+            <button type="button" class="action-pill action-primary js-demo" data-demo="cycle">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Iniciar</span>
+            </button>
+            <button type="button" class="action-pill action-secondary js-demo" data-demo="action" data-done-label="Revisado">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Revisar</span>
+            </button>
+          </div>
+          <div class="spec-group" style="margin-top:8px">
+            <button type="button" class="action-pill action-primary js-demo" data-demo="action" data-done-label="Confirmado">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Confirmar</span>
+            </button>
+            <button type="button" class="action-pill action-danger js-demo" data-demo="action" data-done-label="Removido">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="ic ic-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+              <span class="btn-label">Remover</span>
+            </button>
+            <button type="button" class="action-pill is-done-pill" disabled>
+              <span class="ic ic-default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
+              <span class="ic ic-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="btn-label">Concluído</span>
+            </button>
+          </div>
+          <p class="spec-note">Status vazado, com o texto em serifada itálica e a cor no ponto.</p>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Opção extra: avaliar flashcard</h3>
+            <p>A resposta dá lugar à sua avaliação</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="flash-top">
+            <span class="status-pill st-todo" id="fcStatus"><span class="st-dot"></span><span class="st-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="st-label" id="fcStatusLabel">Cartão 1 de 3</span></span>
+            <span class="flash-subject">Biologia · Citologia</span>
+          </div>
+          <div class="flash-area" id="flashArea">
+            <span class="flash-kicker" id="fcKicker">Pergunta</span>
+            <span class="flash-q" id="fcText">Qual organela produz ATP?</span>
+          </div>
+          <div class="flash-actions">
+            <button type="button" class="action-pill action-secondary" id="fcFlip">
+              <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+              <span class="btn-label" id="fcFlipLabel">Virar cartão</span>
+            </button>
+          </div>
+          <p class="rate-label">Como foi?</p>
+          <div class="rate-group">
+            <button type="button" class="action-pill rate-pill rate-bad js-rate" data-rate="bad" disabled>Errei</button>
+            <button type="button" class="action-pill rate-pill rate-diff js-rate" data-rate="diff" disabled>Difícil</button>
+            <button type="button" class="action-pill rate-pill rate-easy js-rate" data-rate="easy" disabled>Fácil</button>
+          </div>
+          <p class="action-status" id="fcNote" role="status">Vire o cartão para avaliar.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <p class="foot-note">Toque nas ações das listas para ver as pílulas mudarem de estado.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastMsg"></span>
+  <button type="button" id="toastAction" hidden>Desfazer</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- tema claro / escuro ---------- */
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-set-theme]"));
+  function setTheme(t, save){
+    root.setAttribute("data-theme", t);
+    themeBtns.forEach(function(b){
+      var active = b.getAttribute("data-set-theme") === t;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if(save){ try{ localStorage.setItem("estudopro-pills-theme", t); }catch(e){} }
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem("estudopro-pills-theme"); }catch(e){}
+  setTheme(saved === "dark" ? "dark" : "light", false);
+  themeBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setTheme(b.getAttribute("data-set-theme"), true); });
+  });
+
+  /* ---------- toast com desfazer ---------- */
+  var toast = document.getElementById("toast");
+  var toastMsg = document.getElementById("toastMsg");
+  var toastAction = document.getElementById("toastAction");
+  var toastTimer = null, undoFn = null;
+  function hideToast(){
+    toast.classList.remove("show");
+    clearTimeout(toastTimer);
+    undoFn = null;
+  }
+  function showToast(msg, onUndo){
+    toastMsg.textContent = msg;
+    undoFn = onUndo || null;
+    toastAction.hidden = !undoFn;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, undoFn ? 5200 : 3200);
+  }
+  toastAction.addEventListener("click", function(){
+    if(undoFn){ var fn = undoFn; hideToast(); fn(); }
+  });
+
+  /* ---------- lista: status + ação ---------- */
+  function setRowStatus(row, cls, label){
+    var pill = row.querySelector(".status-pill");
+    if(!pill) return;
+    pill.className = "status-pill " + cls;
+    var lab = pill.querySelector(".st-label");
+    if(lab) lab.textContent = label;
+  }
+  function setBtnLabel(btn, text){
+    var lab = btn.querySelector(".btn-label");
+    if(lab) lab.textContent = text;
+  }
+  function captureRow(row){
+    var pill = row.querySelector(".status-pill");
+    var btn = row.querySelector(".js-primary-action");
+    var statusCls = "st-todo", statusLabel = "";
+    if(pill){
+      pill.classList.forEach(function(c){ if(c.indexOf("st-") === 0) statusCls = c; });
+      var lab = pill.querySelector(".st-label");
+      if(lab) statusLabel = lab.textContent;
+    }
+    row._orig = {
+      statusCls: statusCls,
+      statusLabel: statusLabel,
+      btnLabel: btn ? btn.querySelector(".btn-label").textContent : "",
+      btnDisabled: btn ? btn.disabled : false,
+      stage: (btn && btn.disabled) ? "done" : "todo"
+    };
+  }
+  function resetRow(row){
+    if(!row._orig) captureRow(row);
+    var o = row._orig;
+    var btn = row.querySelector(".js-primary-action");
+    clearTimeout(row._removeTimer);
+    if(btn) clearTimeout(btn._timer);
+    row.classList.remove("is-removing", "is-removed", "is-done");
+    setRowStatus(row, o.statusCls, o.statusLabel);
+    if(btn){
+      btn.classList.remove("is-busy", "is-doing", "is-done", "is-done-pill");
+      btn.disabled = o.btnDisabled;
+      btn.dataset.stage = o.stage;
+      setBtnLabel(btn, o.btnLabel);
+      if(o.stage === "done"){
+        btn.classList.add("is-done", "is-done-pill");
+        row.classList.add("is-done");
+      }
+    }
+    row.classList.remove("reveal"); void row.offsetWidth; row.classList.add("reveal");
+  }
+  document.querySelectorAll(".study-row").forEach(function(row){
+    captureRow(row);
+    var btn = row.querySelector(".js-primary-action");
+    if(btn) btn.dataset.stage = row._orig.stage;
+  });
+
+  function startPrimary(btn){
+    if(btn.classList.contains("is-busy") || btn.disabled) return;
+    var row = btn.closest(".study-row");
+    var stage = btn.dataset.stage || "todo";
+    var titleEl = row ? row.querySelector(".study-title") : null;
+    var title = titleEl ? titleEl.textContent : "Sessão";
+    clearTimeout(btn._timer);
+    btn.classList.add("is-busy");
+    btn.disabled = true;
+    if(stage === "todo"){
+      setBtnLabel(btn, "Iniciando…");
+      btn._timer = setTimeout(function(){
+        btn.classList.remove("is-busy");
+        btn.disabled = false;
+        btn.classList.add("is-doing");
+        btn.dataset.stage = "doing";
+        setBtnLabel(btn, "Concluir");
+        if(row) setRowStatus(row, "st-doing", "Em andamento");
+      }, reduceMotion ? 200 : 650);
+    } else if(stage === "doing"){
+      setBtnLabel(btn, "Concluindo…");
+      btn._timer = setTimeout(function(){
+        btn.classList.remove("is-busy", "is-doing");
+        btn.classList.add("is-done", "is-done-pill");
+        btn.disabled = true;
+        btn.dataset.stage = "done";
+        setBtnLabel(btn, "Concluído");
+        if(row){
+          setRowStatus(row, "st-done", "Concluída");
+          row.classList.add("is-done");
+          showToast(title + " marcada como concluída.", function(){ resetRow(row); });
+        }
+      }, reduceMotion ? 200 : 550);
+    }
+  }
+  document.querySelectorAll(".js-primary-action").forEach(function(btn){
+    btn.addEventListener("click", function(){ startPrimary(btn); });
+  });
+
+  document.querySelectorAll(".js-remove").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var row = btn.closest(".study-row");
+      if(!row || row.classList.contains("is-removed")) return;
+      var titleEl = row.querySelector(".study-title");
+      var title = titleEl ? titleEl.textContent : "Item";
+      row.classList.add("is-removing");
+      clearTimeout(row._removeTimer);
+      row._removeTimer = setTimeout(function(){
+        row.classList.remove("is-removing");
+        row.classList.add("is-removed");
+      }, reduceMotion ? 30 : 230);
+      showToast(title + " removido da lista.", function(){
+        clearTimeout(row._removeTimer);
+        row.classList.remove("is-removed", "is-removing");
+        row.classList.remove("reveal"); void row.offsetWidth; row.classList.add("reveal");
+      });
+    });
+  });
+
+  document.querySelectorAll(".js-reset-list").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = btn.closest(".panel");
+      if(!panel) return;
+      panel.querySelectorAll(".study-row").forEach(resetRow);
+    });
+  });
+
+  /* ---------- variações (specimen) ---------- */
+  document.querySelectorAll(".js-demo").forEach(function(btn){
+    var lab = btn.querySelector(".btn-label");
+    btn._origLabel = lab ? lab.textContent : btn.textContent;
+    btn.dataset.stage = "default";
+  });
+  function resetDemo(btn){
+    clearTimeout(btn._timer);
+    btn.classList.remove("is-busy", "is-doing", "is-done", "is-done-pill");
+    btn.disabled = false;
+    btn.dataset.stage = "default";
+    setBtnLabel(btn, btn._origLabel);
+  }
+  document.querySelectorAll(".js-demo").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.classList.contains("is-busy") || btn.disabled) return;
+      var kind = btn.dataset.demo;
+      clearTimeout(btn._timer);
+      btn.classList.add("is-busy");
+      btn.disabled = true;
+      if(kind === "cycle" && btn.dataset.stage === "doing"){
+        setBtnLabel(btn, "Concluindo…");
+        btn._timer = setTimeout(function(){
+          btn.classList.remove("is-busy", "is-doing");
+          btn.classList.add("is-done", "is-done-pill");
+          setBtnLabel(btn, "Concluído");
+          btn.dataset.stage = "done";
+          btn._timer = setTimeout(function(){ resetDemo(btn); }, 2400);
+        }, reduceMotion ? 200 : 550);
+        return;
+      }
+      btn._timer = setTimeout(function(){
+        btn.classList.remove("is-busy");
+        if(kind === "cycle"){
+          btn.disabled = false;
+          btn.classList.add("is-doing");
+          btn.dataset.stage = "doing";
+          setBtnLabel(btn, "Concluir");
+        } else {
+          btn.classList.add("is-done", "is-done-pill");
+          setBtnLabel(btn, btn.dataset.doneLabel || "Feito");
+          btn.dataset.stage = "done";
+          btn._timer = setTimeout(function(){ resetDemo(btn); }, 2100);
+        }
+      }, reduceMotion ? 200 : 600);
+    });
+  });
+
+  /* ---------- extra 1: adiar revisão ---------- */
+  var scheduleWhen = "amanhã";
+  var scheduleChoices = document.querySelectorAll("#scheduleChoices .choice-pill");
+  scheduleChoices.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      scheduleChoices.forEach(function(c){
+        c.classList.remove("is-active");
+        c.setAttribute("aria-pressed", "false");
+      });
+      ch.classList.add("is-active");
+      ch.setAttribute("aria-pressed", "true");
+      scheduleWhen = ch.dataset.when;
+    });
+  });
+  var scheduleStatus = document.getElementById("scheduleStatus");
+  var scheduleStatusLabel = document.getElementById("scheduleStatusLabel");
+  var scheduleNote = document.getElementById("scheduleNote");
+  document.getElementById("scheduleConfirm").addEventListener("click", function(){
+    scheduleStatus.className = "status-pill st-doing";
+    scheduleStatusLabel.textContent = "Nova data: " + scheduleWhen;
+    scheduleNote.textContent = "Revisão de Biologia reagendada para " + scheduleWhen + ".";
+  });
+  function resetSchedule(){
+    scheduleChoices.forEach(function(c, i){
+      c.classList.toggle("is-active", i === 0);
+      c.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    });
+    scheduleWhen = "amanhã";
+    scheduleStatus.className = "status-pill st-today";
+    scheduleStatusLabel.textContent = "Agendada para hoje";
+    scheduleNote.textContent = "Escolha o novo dia e confirme.";
+  }
+
+  /* ---------- extra 2: temporizador de foco ---------- */
+  var timerTime = document.getElementById("timerTime");
+  var timerFill = document.getElementById("timerFill");
+  var timerBarWrap = document.getElementById("timerBarWrap");
+  var timerStatus = document.getElementById("timerStatus");
+  var timerStatusLabel = document.getElementById("timerStatusLabel");
+  var timerToggle = document.getElementById("timerToggle");
+  var timerToggleLabel = document.getElementById("timerToggleLabel");
+  var timerNote = document.getElementById("timerNote");
+  var timer = { total: 25 * 60, remaining: 25 * 60, running: false, int: null };
+
+  function fmt(sec){
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function renderTimer(){
+    timerTime.textContent = fmt(Math.max(0, timer.remaining));
+    var pct = timer.total > 0 ? Math.round(((timer.total - timer.remaining) / timer.total) * 100) : 0;
+    timerFill.style.width = pct + "%";
+    timerBarWrap.setAttribute("aria-valuenow", String(pct));
+  }
+  function setTimerStatus(cls, label){ timerStatus.className = "status-pill " + cls; timerStatusLabel.textContent = label; }
+  function stopTimer(){
+    timer.running = false;
+    clearInterval(timer.int);
+    timerToggle.classList.remove("is-running");
+  }
+  function finishTimer(){
+    stopTimer();
+    timerToggle.classList.remove("is-done-pill");
+    timerToggle.classList.add("is-done", "is-done-pill");
+    timerToggle.disabled = true;
+    timerToggleLabel.textContent = "Concluído";
+    setTimerStatus("st-done", "Foco concluído");
+    timerNote.textContent = "Foco concluído. Hora de registrar a sessão.";
+  }
+  timerToggle.addEventListener("click", function(){
+    if(timer.running){
+      stopTimer();
+      timerToggleLabel.textContent = "Retomar";
+      setTimerStatus("st-today", "Pausado");
+      timerNote.textContent = "Pausado. Retome quando quiser.";
+      return;
+    }
+    if(timer.remaining <= 0) return;
+    timer.running = true;
+    timerToggle.classList.add("is-running");
+    timerToggleLabel.textContent = "Pausar";
+    setTimerStatus("st-doing", "Focando");
+    timerNote.textContent = "Foco em andamento — Física · Cinemática";
+    clearInterval(timer.int);
+    timer.int = setInterval(function(){
+      timer.remaining -= 1;
+      if(timer.remaining <= 0){
+        timer.remaining = 0;
+        renderTimer();
+        finishTimer();
+        return;
+      }
+      renderTimer();
+    }, 1000);
+  });
+  document.querySelectorAll(".js-time-adjust").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var delta = parseInt(btn.dataset.delta, 10) * 60;
+      timer.total = Math.min(60 * 60, Math.max(5 * 60, timer.total + delta));
+      if(timerToggle.disabled){
+        timer.remaining = timer.total;
+      } else if(timer.running){
+        timer.remaining = Math.max(0, timer.remaining + delta);
+        if(timer.remaining === 0){ renderTimer(); finishTimer(); return; }
+      } else {
+        timer.remaining = timer.total;
+      }
+      renderTimer();
+    });
+  });
+  function resetTimer(){
+    stopTimer();
+    timer.total = 25 * 60;
+    timer.remaining = 25 * 60;
+    timerToggle.classList.remove("is-done", "is-done-pill", "is-running");
+    timerToggle.disabled = false;
+    timerToggleLabel.textContent = "Iniciar foco";
+    setTimerStatus("st-todo", "Pronto para focar");
+    timerNote.textContent = "Sessão de Física · Cinemática";
+    renderTimer();
+  }
+  document.getElementById("timerReset").addEventListener("click", resetTimer);
+  renderTimer();
+
+  /* ---------- extra 3: flashcard ---------- */
+  var cards = [
+    { q: "Qual organela produz ATP?", a: "A mitocôndria, na respiração celular." },
+    { q: "O que é fotossíntese?", a: "O processo em que plantas convertem luz, água e CO₂ em glicose e oxigênio." },
+    { q: "O que é o DNA?", a: "A molécula que guarda as instruções genéticas da célula." }
+  ];
+  var fc = { idx: 0, side: "front" };
+  var fcText = document.getElementById("fcText");
+  var fcKicker = document.getElementById("fcKicker");
+  var fcArea = document.getElementById("flashArea");
+  var fcFlipLabel = document.getElementById("fcFlipLabel");
+  var fcStatusLabel = document.getElementById("fcStatusLabel");
+  var fcNote = document.getElementById("fcNote");
+  var rateBtns = Array.prototype.slice.call(document.querySelectorAll(".js-rate"));
+  var rateMessages = {
+    bad: "Voltará em 10 minutos.",
+    diff: "Voltará amanhã.",
+    easy: "Próxima revisão em 7 dias."
+  };
+  function renderCard(){
+    var card = cards[fc.idx];
+    fcKicker.textContent = fc.side === "front" ? "Pergunta" : "Resposta";
+    fcText.textContent = fc.side === "front" ? card.q : card.a;
+    fcStatusLabel.textContent = "Cartão " + (fc.idx + 1) + " de " + cards.length;
+    fcFlipLabel.textContent = fc.side === "front" ? "Virar cartão" : "Ver pergunta";
+    rateBtns.forEach(function(b){ b.disabled = fc.side !== "back"; });
+    fcArea.classList.remove("flash-flip"); void fcArea.offsetWidth; fcArea.classList.add("flash-flip");
+  }
+  document.getElementById("fcFlip").addEventListener("click", function(){
+    fc.side = fc.side === "front" ? "back" : "front";
+    renderCard();
+    if(fc.side === "back") fcNote.textContent = "Como foi lembrar disso?";
+  });
+  rateBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(fc.side !== "back") return;
+      var msg = rateMessages[btn.dataset.rate] || "";
+      var wasLast = fc.idx === cards.length - 1;
+      fc.idx = (fc.idx + 1) % cards.length;
+      fc.side = "front";
+      renderCard();
+      fcNote.textContent = wasLast ? "Baralho concluído. " + msg : msg;
+    });
+  });
+  function resetFlashcards(){
+    fc.idx = 0; fc.side = "front";
+    fcNote.textContent = "Vire o cartão para avaliar.";
+    renderCard();
+  }
+  renderCard();
+
+  /* ---------- reiniciar tudo ---------- */
+  document.getElementById("resetAll").addEventListener("click", function(){
+    document.querySelectorAll(".study-row").forEach(resetRow);
+    document.querySelectorAll(".js-demo").forEach(resetDemo);
+    resetSchedule();
+    resetTimer();
+    resetFlashcards();
+    hideToast();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>EstudoPro — Propostas de chips e barra de ferramentas</title>
+  <style>
+    :root {
+      --page-bg: #ebece7;
+      --page-surface: #f7f7f3;
+      --page-text: #1f2420;
+      --page-muted: #5c655d;
+      --page-line: #e3e5e0;
+      --page-hover: #e0e3dc;
+      --header-bg: rgba(247, 247, 243, .95);
+      --focus: #245e46;
+
+      --c1-toolbar: #ebe5d8;
+      --c1-surface: #fbf8f0;
+      --c1-text: #22251f;
+      --c1-muted: #60665b;
+      --c1-line: #e7e2d7;
+      --c1-accent: #245d46;
+      --c1-accent-text: #ffffff;
+      --c1-rust: #8e3c23;
+
+      --c2-toolbar: #252825;
+      --c2-toolbar-text: #f4f6f1;
+      --c2-toolbar-muted: #bcc5bc;
+      --c2-toolbar-line: #343a34;
+      --c2-rail: #e9ece7;
+      --c2-surface: #f8f9f6;
+      --c2-col-bg: #f0f2ee;
+      --c2-text: #202620;
+      --c2-muted: #5e675f;
+      --c2-line: #e2e6e0;
+      --c2-accent: #b24e23;
+      --c2-accent-text: #ffffff;
+      --c2-active-rail: #242a25;
+
+      --c3-rail: #2c3227;
+      --c3-rail-text: #f2f5ec;
+      --c3-surface: #f7f6ee;
+      --c3-toolbar: #ffffff;
+      --c3-chipbar: #ecefe4;
+      --c3-text: #232820;
+      --c3-muted: #626b5e;
+      --c3-line: #e4e8de;
+      --c3-accent: #4d6c35;
+      --c3-accent-text: #ffffff;
+      --c3-warm: #b45237;
+    }
+
+    body[data-theme="dark"] {
+      --page-bg: #171816;
+      --page-surface: #20221f;
+      --page-text: #eff1ea;
+      --page-muted: #aeb6ab;
+      --page-line: #2b2e2a;
+      --page-hover: #2b2e2a;
+      --header-bg: rgba(32, 34, 31, .95);
+      --focus: #8ec7a5;
+
+      --c1-toolbar: #292b25;
+      --c1-surface: #22241f;
+      --c1-text: #f0efe7;
+      --c1-muted: #b2b5a9;
+      --c1-line: #34362f;
+      --c1-accent: #85c19d;
+      --c1-accent-text: #16241b;
+      --c1-rust: #df9272;
+
+      --c2-toolbar: #171917;
+      --c2-toolbar-text: #f0f2ec;
+      --c2-toolbar-muted: #adb7ad;
+      --c2-toolbar-line: #2c322c;
+      --c2-rail: #1d201d;
+      --c2-surface: #252824;
+      --c2-col-bg: #2b2f2a;
+      --c2-text: #eef0e9;
+      --c2-muted: #aeb6ac;
+      --c2-line: #333833;
+      --c2-accent: #df7949;
+      --c2-accent-text: #1f150f;
+      --c2-active-rail: #141715;
+
+      --c3-rail: #161a15;
+      --c3-rail-text: #edf0e7;
+      --c3-surface: #222520;
+      --c3-toolbar: #292d27;
+      --c3-chipbar: #1e221c;
+      --c3-text: #eff1e9;
+      --c3-muted: #b1b9ad;
+      --c3-line: #343a31;
+      --c3-accent: #96b972;
+      --c3-accent-text: #172114;
+      --c3-warm: #e18a70;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--page-text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    svg { width: 18px; height: 18px; flex: none; }
+    .icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    /* Estrutura geral da apresentação */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--page-line);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .site-brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 170px; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: #245c46;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+    }
+    body[data-theme="dark"] .brand-mark { background: #8cc5a3; color: #15251b; }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .site-brand strong { display: block; font-size: 15px; line-height: 1.15; letter-spacing: -.02em; }
+    .site-brand span { display: block; font-size: 11px; color: var(--page-muted); margin-top: 2px; }
+    .concept-nav { display: flex; align-items: center; gap: 4px; padding: 3px; background: var(--page-hover); border-radius: 8px; }
+    .concept-nav button {
+      border: 0;
+      background: transparent;
+      color: var(--page-muted);
+      padding: 7px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background .16s ease, color .16s ease;
+    }
+    .concept-nav button:hover { color: var(--page-text); }
+    .concept-nav button.active { background: var(--page-surface); color: var(--page-text); }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--page-surface);
+      color: var(--page-text);
+      border: 1px solid var(--page-line);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 650;
+      min-width: 95px;
+      justify-content: center;
+    }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle:hover { background: var(--page-hover); }
+
+    .page { max-width: 1320px; margin: 0 auto; padding: 0 24px 64px; }
+    .intro {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px 0 14px;
+      border-bottom: 1px solid var(--page-line);
+      margin-bottom: 44px;
+    }
+    .intro h1 { margin: 0 0 6px; font-size: clamp(1.45rem, 2.1vw, 1.85rem); letter-spacing: -.035em; line-height: 1.2; }
+    .intro p { margin: 0; color: var(--page-muted); max-width: 620px; font-size: 13.5px; }
+    .intro-meta { display: flex; gap: 22px; color: var(--page-muted); font-size: 12px; white-space: nowrap; padding-bottom: 3px; }
+    .intro-meta strong { color: var(--page-text); font-weight: 700; }
+
+    .proposal { margin-bottom: 76px; scroll-margin-top: 92px; }
+    .proposal-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 18px;
+    }
+    .proposal-index { display: block; font-size: 11px; font-weight: 700; color: var(--page-muted); margin-bottom: 3px; }
+    .proposal-head h2 { margin: 0; font-size: 25px; line-height: 1.15; letter-spacing: -.03em; }
+    .proposal-summary { margin: 0; max-width: 520px; color: var(--page-muted); font-size: 13px; line-height: 1.5; }
+    .proposal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 12px 2px 0;
+      color: var(--page-muted);
+      font-size: 12px;
+    }
+    .proposal-foot strong { color: var(--page-text); font-weight: 650; }
+    .site-footer { border-top: 1px solid var(--page-line); padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--page-muted); font-size: 12px; }
+
+    .app-shell { width: 100%; overflow: hidden; border-radius: 10px; border: 1px solid var(--page-line); box-shadow: 0 2px 8px rgba(25, 30, 24, .045); }
+    .filter-control { position: relative; display: grid; gap: 4px; min-width: 0; }
+    .filter-control > span { font-size: 11px; font-weight: 600; line-height: 1.2; }
+    .filter-select { position: relative; display: flex; align-items: center; }
+    .filter-select select {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      border-radius: 0;
+      padding: 5px 22px 5px 0;
+      background: transparent;
+      color: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-overflow: ellipsis;
+    }
+    .filter-select select option { color: #1f2420; background: #f8f8f4; }
+    body[data-theme="dark"] .filter-select select option { color: #eff1ea; background: #262925; }
+    .filter-select svg { position: absolute; right: 2px; width: 14px; height: 14px; pointer-events: none; opacity: .72; }
+    .reset-link { border: 0; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-size: 12px; font-weight: 650; padding: 4px 2px; }
+    .empty-state { padding: 36px 16px; text-align: center; color: var(--page-muted); }
+    .empty-state strong { display: block; color: var(--page-text); font-size: 14px; margin-bottom: 4px; }
+    .empty-state button { margin-top: 12px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--page-line); background: transparent; color: var(--page-text); font-weight: 600; }
+
+    /* Proposta 01 — Índice */
+    .shell-indice { background: var(--c1-surface); color: var(--c1-text); border-color: var(--c1-line); }
+    .indice-toolbar { background: var(--c1-toolbar); border-bottom: 1px solid var(--c1-line); }
+    .indice-toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 26px 14px;
+    }
+    .indice-brand { display: flex; align-items: center; gap: 12px; }
+    .indice-emblem { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 7px; background: var(--c1-accent); color: var(--c1-accent-text); }
+    .indice-emblem svg { width: 20px; height: 20px; }
+    .indice-brand strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 700; line-height: 1.15; }
+    .indice-brand span { display: block; color: var(--c1-muted); font-size: 11.5px; margin-top: 2px; }
+    .indice-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .indice-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 6px; padding: 8px 13px; font-size: 12.5px; font-weight: 650; border: 1px solid var(--c1-line); transition: transform .15s ease, background .15s ease; }
+    .indice-btn:active { transform: translateY(1px); }
+    .indice-btn svg { width: 15px; height: 15px; }
+    .indice-btn--ghost { background: transparent; color: var(--c1-text); }
+    .indice-btn--ghost:hover { background: rgba(110, 100, 80, .11); }
+    .indice-btn--primary { background: var(--c1-accent); color: var(--c1-accent-text); border-color: var(--c1-accent); }
+    .indice-btn--primary:hover { filter: brightness(1.08); }
+    .indice-filters {
+      display: flex;
+      align-items: end;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding: 10px 26px 13px;
+      border-top: 1px solid var(--c1-line);
+    }
+    .indice-filters .filter-control { width: clamp(125px, 15vw, 176px); }
+    .indice-filters .filter-control:first-child { width: clamp(155px, 18vw, 215px); }
+    .indice-filters .filter-control > span { color: var(--c1-muted); font-weight: 550; }
+    .indice-filters .filter-select { border-bottom: 1px solid var(--c1-line); }
+    .indice-filters .filter-select:focus-within { border-bottom-color: var(--c1-accent); }
+    .indice-filters .reset-link { color: var(--c1-rust); margin-left: auto; }
+
+    .indice-chips {
+      display: flex;
+      align-items: end;
+      gap: 5px;
+      padding: 14px 26px 0;
+      background: var(--c1-toolbar);
+      border-bottom: 1px solid var(--c1-line);
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .indice-chip {
+      border: 1px solid var(--c1-line);
+      border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      color: var(--c1-muted);
+      padding: 9px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 650;
+      position: relative;
+      top: 1px;
+      transition: background .15s ease, color .15s ease;
+    }
+    .indice-chip:hover { color: var(--c1-text); background: rgba(110, 100, 80, .08); }
+    .indice-chip[aria-selected="true"] {
+      background: var(--c1-surface);
+      color: var(--c1-text);
+      border-top: 3px solid var(--c1-accent);
+      padding-top: 7px;
+      z-index: 1;
+    }
+    .indice-chip .chip-count { font-size: 11px; font-weight: 700; opacity: .72; font-variant-numeric: tabular-nums; }
+    .indice-content {
+      padding: 22px 26px 26px;
+      background-color: var(--c1-surface);
+      background-image: linear-gradient(to bottom, transparent 43px, rgba(120, 112, 96, .08) 44px);
+      background-image: linear-gradient(to bottom, transparent 43px, color-mix(in srgb, var(--c1-line) 30%, transparent) 44px);
+      background-size: 100% 45px;
+      min-height: 352px;
+    }
+    .indice-content-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
+    .indice-content-head h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 21px; line-height: 1.2; }
+    .indice-content-head p { margin: 3px 0 0; font-size: 12px; color: var(--c1-muted); }
+    .indice-progress { min-width: 145px; text-align: right; }
+    .indice-progress span { display: block; font-size: 11.5px; font-weight: 650; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .progress-track { height: 5px; background: var(--c1-line); border-radius: 99px; overflow: hidden; }
+    .progress-fill { display: block; height: 100%; background: var(--c1-accent); border-radius: 99px; transition: width .25s ease; }
+    .indice-table-head, .indice-row {
+      display: grid;
+      grid-template-columns: minmax(225px, 2.3fr) minmax(95px, 1fr) minmax(108px, .95fr) minmax(94px, .9fr) minmax(100px, 1.05fr) 38px;
+      align-items: center;
+      gap: 12px;
+    }
+    .indice-table-head {
+      padding: 0 6px 9px;
+      border-bottom: 1px solid var(--c1-line);
+      color: var(--c1-muted);
+      font-size: 11px;
+      font-weight: 650;
+    }
+    .indice-row { padding: 13px 6px; border-bottom: 1px solid var(--c1-line); min-height: 62px; transition: background .15s ease; }
+    .indice-row:hover { background: rgba(128, 116, 94, .09); }
+    .indice-row:hover { background: color-mix(in srgb, var(--c1-toolbar) 52%, transparent); }
+    .indice-row:last-child { border-bottom: 0; }
+    .indice-topic { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .subject-stripe { width: 3px; height: 28px; border-radius: 2px; flex: none; }
+    .indice-topic strong { display: block; font-size: 13px; font-weight: 650; line-height: 1.3; }
+    .indice-row.is-done .indice-topic strong { text-decoration: line-through; opacity: .58; }
+    .indice-topic small { display: block; color: var(--c1-muted); font-size: 11px; margin-top: 2px; }
+    .indice-subject { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; }
+    .subject-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .indice-status { display: flex; align-items: center; gap: 6px; color: var(--c1-muted); font-size: 12px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+    .status-todo { background: #858980; }
+    .status-doing { background: #c07634; }
+    .status-done { background: #2d7855; }
+    body[data-theme="dark"] .status-todo { background: #a3a89d; }
+    body[data-theme="dark"] .status-doing { background: #e2a05e; }
+    body[data-theme="dark"] .status-done { background: #7ec49a; }
+    .indice-period { font-size: 12px; color: var(--c1-muted); }
+    .indice-inline-progress { display: flex; align-items: center; gap: 8px; }
+    .indice-inline-progress .progress-track { flex: 1; background: var(--c1-line); }
+    .indice-inline-progress span { font-size: 11px; color: var(--c1-muted); font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
+    .row-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      border: 1px solid var(--c1-line);
+      background: transparent;
+      color: var(--c1-muted);
+      display: grid;
+      place-items: center;
+      transition: background .15s ease, color .15s ease;
+    }
+    .row-check:hover { border-color: var(--c1-accent); color: var(--c1-accent); }
+    .row-check.checked { background: var(--c1-accent); border-color: var(--c1-accent); color: var(--c1-accent-text); }
+    .row-check svg { width: 15px; height: 15px; }
+
+    /* Proposta 02 — Trilha */
+    .shell-trilha { background: var(--c2-surface); color: var(--c2-text); border-color: var(--c2-line); }
+    .trilha-topbar { background: var(--c2-toolbar); color: var(--c2-toolbar-text); }
+    .trilha-topbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 22px;
+    }
+    .trilha-brand { display: flex; align-items: center; gap: 11px; }
+    .trilha-mark { width: 34px; height: 34px; border-radius: 6px; background: var(--c2-accent); color: var(--c2-accent-text); display: grid; place-items: center; }
+    .trilha-mark svg { width: 18px; height: 18px; }
+    .trilha-brand strong { display: block; font-size: 15px; line-height: 1.2; }
+    .trilha-brand span { display: block; color: var(--c2-toolbar-muted); font-size: 11px; margin-top: 2px; }
+    .trilha-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .trilha-btn { display: inline-flex; align-items: center; gap: 7px; border-radius: 5px; padding: 8px 12px; font-size: 12px; font-weight: 650; }
+    .trilha-btn svg { width: 15px; height: 15px; }
+    .trilha-btn--ghost { background: transparent; color: var(--c2-toolbar-text); border: 1px solid var(--c2-toolbar-line); }
+    .trilha-btn--ghost:hover { background: rgba(255, 255, 255, .09); }
+    .trilha-btn--primary { background: var(--c2-accent); color: var(--c2-accent-text); border: 1px solid var(--c2-accent); }
+    .trilha-btn--primary:hover { filter: brightness(1.08); }
+    .trilha-filters {
+      display: flex;
+      align-items: end;
+      gap: 18px;
+      padding: 11px 22px 13px;
+      border-top: 1px solid var(--c2-toolbar-line);
+      flex-wrap: wrap;
+    }
+    .trilha-filters .filter-control { width: clamp(120px, 15vw, 172px); }
+    .trilha-filters .filter-control:first-child { width: clamp(150px, 17vw, 200px); }
+    .trilha-filters .filter-control > span { color: var(--c2-toolbar-muted); font-size: 11px; }
+    .trilha-filters .filter-select { border-bottom: 1px solid var(--c2-toolbar-line); }
+    .trilha-filters .filter-select:focus-within { border-bottom-color: var(--c2-accent); }
+    .trilha-filters .reset-link { color: #f0a47e; margin-left: auto; }
+    .trilha-body { display: grid; grid-template-columns: 188px minmax(0, 1fr); min-height: 505px; }
+    .trilha-rail {
+      background: var(--c2-rail);
+      border-right: 1px solid var(--c2-line);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .trilha-rail-title { padding: 0 10px 12px; font-size: 12px; font-weight: 700; color: var(--c2-muted); }
+    .trilha-chip-list { display: flex; flex-direction: column; gap: 4px; }
+    .trilha-chip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--c2-text);
+      padding: 10px 10px;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background .15s ease;
+    }
+    .trilha-chip:hover { background: var(--c2-col-bg); }
+    .trilha-chip[aria-selected="true"] { background: var(--c2-active-rail); color: #f5f6f1; border-left-color: var(--c2-accent); }
+    body[data-theme="dark"] .trilha-chip[aria-selected="true"] { color: #f2f3ed; }
+    .trilha-chip .chip-count { font-size: 11px; opacity: .72; font-variant-numeric: tabular-nums; }
+    .trilha-rail-footer { margin-top: auto; padding: 14px 10px 4px; border-top: 1px solid var(--c2-line); }
+    .trilha-rail-footer span { display: block; color: var(--c2-muted); font-size: 11px; }
+    .trilha-rail-footer strong { display: block; margin: 4px 0 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .trilha-rail-footer .progress-track { background: var(--c2-line); }
+    .trilha-rail-footer .progress-fill { background: var(--c2-accent); }
+    .trilha-board { padding: 20px 20px 22px; min-width: 0; background: var(--c2-surface); }
+    .trilha-board-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .trilha-board-head h3 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
+    .trilha-board-head p { margin: 3px 0 0; color: var(--c2-muted); font-size: 12px; }
+    .trilha-total { font-size: 12px; font-weight: 650; color: var(--c2-muted); white-space: nowrap; }
+    .trilha-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .trilha-column { background: var(--c2-col-bg); border-radius: 6px; border-top: 3px solid var(--c2-line); min-height: 355px; overflow: hidden; }
+    .trilha-column[data-status="todo"] { border-top-color: #858b82; }
+    .trilha-column[data-status="doing"] { border-top-color: var(--c2-accent); }
+    .trilha-column[data-status="done"] { border-top-color: #3a835c; }
+    body[data-theme="dark"] .trilha-column[data-status="done"] { border-top-color: #78bc92; }
+    .trilha-column-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-bottom: 1px solid var(--c2-line); }
+    .trilha-column-head strong { font-size: 12.5px; }
+    .trilha-column-head span { font-size: 11.5px; color: var(--c2-muted); font-variant-numeric: tabular-nums; }
+    .trilha-task-list { min-height: 78px; }
+    .trilha-task { padding: 13px 14px 12px; border-bottom: 1px solid var(--c2-line); background: var(--c2-surface); }
+    .trilha-task:last-child { border-bottom: 0; }
+    .trilha-task-subject { display: flex; align-items: center; gap: 6px; color: var(--c2-muted); font-size: 11px; font-weight: 600; margin-bottom: 5px; }
+    .trilha-task h4 { margin: 0 0 7px; font-size: 12.5px; line-height: 1.35; font-weight: 650; }
+    .trilha-task.is-done h4 { text-decoration: line-through; opacity: .62; }
+    .trilha-task-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--c2-muted); font-size: 11px; }
+    .trilha-task-meta span { white-space: nowrap; }
+    .trilha-move {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--c2-accent);
+      padding: 2px 0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .trilha-move:hover { text-decoration: underline; text-underline-offset: 2px; }
+    .trilha-move.is-reopen { color: var(--c2-muted); }
+    .trilha-move svg { width: 13px; height: 13px; }
+    .trilha-column-empty { padding: 24px 14px; font-size: 11.5px; color: var(--c2-muted); }
+    .trilha-empty { grid-column: 1 / -1; padding: 24px; background: var(--c2-col-bg); border-radius: 6px; text-align: center; color: var(--c2-muted); font-size: 12.5px; }
+
+    /* Proposta 03 — Ritmo */
+    .shell-ritmo { display: grid; grid-template-columns: 88px minmax(0, 1fr); background: var(--c3-surface); color: var(--c3-text); border-color: var(--c3-line); min-height: 555px; }
+    .ritmo-rail { background: var(--c3-rail); color: var(--c3-rail-text); padding: 16px 8px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .ritmo-logo { width: 42px; height: 42px; border-radius: 7px; background: var(--c3-accent); color: var(--c3-accent-text); display: grid; place-items: center; }
+    .ritmo-logo svg { width: 22px; height: 22px; }
+    .ritmo-rail-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
+    .ritmo-rail-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 4px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .07);
+      color: var(--c3-rail-text);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .ritmo-rail-btn:first-child { background: var(--c3-accent); color: var(--c3-accent-text); border-color: var(--c3-accent); }
+    .ritmo-rail-btn svg { width: 17px; height: 17px; }
+    .ritmo-rail-btn:hover { filter: brightness(1.1); }
+    .ritmo-rail-bottom { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 5px; color: rgba(242, 245, 236, .72); font-size: 10px; text-align: center; }
+    .ritmo-rail-bottom svg { width: 17px; height: 17px; }
+    .ritmo-main { min-width: 0; display: flex; flex-direction: column; }
+    .ritmo-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px 16px;
+      background: var(--c3-toolbar);
+      border-bottom: 1px solid var(--c3-line);
+      flex-wrap: wrap;
+    }
+    .ritmo-header-title p { margin: 0 0 2px; color: var(--c3-muted); font-size: 11px; }
+    .ritmo-header-title h3 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
+    .ritmo-filters { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; }
+    .ritmo-filters .filter-control { width: 130px; }
+    .ritmo-filters .filter-control:first-child { width: 156px; }
+    .ritmo-filters .filter-control > span { color: var(--c3-muted); font-size: 11px; }
+    .ritmo-filters .filter-select { border-bottom: 1px solid var(--c3-line); }
+    .ritmo-filters .filter-select:focus-within { border-bottom-color: var(--c3-accent); }
+    .ritmo-filters .reset-link { color: var(--c3-warm); margin-bottom: 4px; }
+    .ritmo-chip-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 22px;
+      background: var(--c3-chipbar);
+      border-bottom: 1px solid var(--c3-line);
+    }
+    .ritmo-chip-label { font-size: 11.5px; font-weight: 700; color: var(--c3-muted); white-space: nowrap; }
+    .ritmo-chips { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: thin; padding: 1px 0; }
+    .ritmo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--c3-line);
+      border-radius: 6px;
+      background: var(--c3-toolbar);
+      color: var(--c3-text);
+      padding: 8px 12px;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .ritmo-chip:hover { border-color: var(--c3-accent); }
+    .ritmo-chip[aria-selected="true"] { background: var(--c3-accent); border-color: var(--c3-accent); color: var(--c3-accent-text); }
+    .ritmo-chip .chip-count { font-size: 11px; opacity: .76; font-variant-numeric: tabular-nums; }
+    .ritmo-week { display: grid; grid-template-columns: repeat(5, minmax(155px, 1fr)); flex: 1; overflow-x: auto; }
+    .ritmo-day { display: flex; flex-direction: column; border-right: 1px solid var(--c3-line); min-width: 0; }
+    .ritmo-day:last-child { border-right: 0; }
+    .ritmo-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 14px 13px 11px; border-bottom: 1px solid var(--c3-line); }
+    .ritmo-day-head strong { font-size: 13px; }
+    .ritmo-day-head span { font-size: 11px; color: var(--c3-muted); font-variant-numeric: tabular-nums; }
+    .ritmo-day-items { display: flex; flex-direction: column; }
+    .ritmo-event { position: relative; text-align: left; width: 100%; border: 0; border-bottom: 1px solid var(--c3-line); background: transparent; color: var(--c3-text); padding: 12px 12px 12px 15px; transition: background .15s ease; }
+    .ritmo-event::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 2px; background: var(--event-color, var(--c3-accent)); }
+    .ritmo-event:hover { background: rgba(118, 138, 96, .11); }
+    .ritmo-event:hover { background: color-mix(in srgb, var(--c3-chipbar) 75%, transparent); }
+    .ritmo-event-time { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 10.5px; font-weight: 700; color: var(--c3-muted); margin-bottom: 5px; }
+    .ritmo-event-subject { font-size: 10.5px; font-weight: 700; color: var(--c3-text); opacity: .85; }
+    .ritmo-event strong { display: block; font-size: 12px; line-height: 1.35; margin-bottom: 7px; }
+    .ritmo-event.is-done strong { text-decoration: line-through; opacity: .55; }
+    .ritmo-event-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; color: var(--c3-muted); }
+    .ritmo-event-foot .mini-bar { width: 44px; height: 4px; background: var(--c3-line); border-radius: 99px; overflow: hidden; }
+    .ritmo-event-foot .mini-bar i { display: block; height: 100%; background: var(--c3-accent); }
+    .ritmo-empty-day { padding: 18px 12px; font-size: 11px; color: var(--c3-muted); }
+    .ritmo-empty-all { grid-column: 1 / -1; padding: 54px 20px; text-align: center; }
+    .ritmo-empty-all strong { display: block; margin-bottom: 5px; font-size: 14px; }
+    .ritmo-empty-all button { margin-top: 12px; padding: 7px 12px; border-radius: 5px; border: 1px solid var(--c3-line); background: var(--c3-toolbar); color: var(--c3-text); font-size: 12px; font-weight: 650; }
+
+    /* Modal e aviso */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 18, 15, .62);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .modal {
+      width: min(480px, 100%);
+      background: var(--page-surface);
+      color: var(--page-text);
+      border: 1px solid var(--page-line);
+      border-radius: 9px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+      overflow: hidden;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 18px 20px 15px; border-bottom: 1px solid var(--page-line); }
+    .modal-head p { margin: 0 0 2px; color: var(--page-muted); font-size: 11.5px; }
+    .modal-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+    .modal-close { border: 1px solid var(--page-line); background: transparent; color: var(--page-text); width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center; }
+    .modal-close svg { width: 15px; height: 15px; }
+    .modal-form { padding: 18px 20px 20px; display: grid; gap: 15px; }
+    .field { display: grid; gap: 6px; }
+    .field label, .color-fieldset legend { font-size: 12px; font-weight: 650; color: var(--page-text); }
+    .field input, .modal-form textarea {
+      width: 100%;
+      border: 1px solid var(--page-line);
+      border-radius: 6px;
+      background: var(--page-bg);
+      color: var(--page-text);
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+    .field input::placeholder, .modal-form textarea::placeholder { color: var(--page-muted); opacity: .82; }
+    .modal-form textarea { resize: vertical; min-height: 105px; line-height: 1.45; }
+    .color-fieldset { border: 0; padding: 0; margin: 0; }
+    .color-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .color-option { border: 1px solid var(--page-line); background: var(--page-bg); border-radius: 5px; padding: 6px 9px; display: inline-flex; align-items: center; gap: 7px; color: var(--page-text); font-size: 11.5px; font-weight: 600; }
+    .color-option[aria-pressed="true"] { border-color: var(--page-text); box-shadow: inset 0 0 0 1px var(--page-text); }
+    .color-swatch { width: 11px; height: 11px; border-radius: 50%; }
+    .modal-hint { margin: 0; color: var(--page-muted); font-size: 12px; }
+    .modal-hint code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: var(--page-hover); padding: 2px 5px; border-radius: 4px; color: var(--page-text); font-size: 11px; }
+    .import-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .file-pick { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--page-line); border-radius: 5px; padding: 7px 10px; background: var(--page-bg); color: var(--page-text); font-size: 12px; font-weight: 650; cursor: pointer; }
+    .file-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .file-pick svg { width: 14px; height: 14px; }
+    .example-btn { border: 1px solid var(--page-line); background: transparent; color: var(--page-text); border-radius: 5px; padding: 7px 10px; font-size: 12px; font-weight: 600; }
+    .import-feedback { margin: -7px 0 0; color: var(--page-muted); font-size: 11.5px; min-height: 16px; }
+    .modal-actions { display: flex; justify-content: end; gap: 8px; padding-top: 4px; }
+    .modal-actions button { border-radius: 6px; padding: 8px 14px; font-size: 12.5px; font-weight: 650; border: 1px solid var(--page-line); }
+    .modal-actions .secondary { background: transparent; color: var(--page-text); }
+    .modal-actions .primary { background: var(--c1-accent); border-color: var(--c1-accent); color: var(--c1-accent-text); }
+    body[data-theme="dark"] .modal-actions .primary { background: #8cc5a3; border-color: #8cc5a3; color: #15251b; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 70; background: var(--page-text); color: var(--page-surface); border-radius: 6px; padding: 10px 14px; font-size: 12.5px; font-weight: 600; box-shadow: 0 5px 16px rgba(0,0,0,.16); max-width: min(360px, calc(100vw - 40px)); }
+
+    @media (max-width: 1020px) {
+      .trilha-body { grid-template-columns: 160px minmax(0, 1fr); }
+      .trilha-columns { grid-template-columns: repeat(3, minmax(185px, 1fr)); overflow-x: auto; padding-bottom: 4px; }
+      .indice-table-head, .indice-row { grid-template-columns: minmax(175px, 2fr) minmax(85px, .9fr) minmax(90px, .85fr) minmax(85px, .8fr) minmax(72px, .8fr) 32px; gap: 8px; }
+      .indice-inline-progress span { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { padding: 10px 16px; gap: 10px; }
+      .site-brand { min-width: 0; }
+      .concept-nav { order: 3; width: 100%; overflow-x: auto; }
+      .concept-nav button { flex: 1; white-space: nowrap; }
+      .page { padding: 0 16px 44px; }
+      .intro { display: block; margin-bottom: 30px; padding-top: 22px; }
+      .intro-meta { margin-top: 10px; gap: 14px; }
+      .proposal { margin-bottom: 54px; scroll-margin-top: 112px; }
+      .proposal-head { display: block; }
+      .proposal-summary { margin-top: 7px; }
+      .indice-toolbar-top { padding: 14px 16px; align-items: start; flex-direction: column; }
+      .indice-filters { padding: 10px 16px 13px; gap: 12px; }
+      .indice-filters .filter-control, .indice-filters .filter-control:first-child { width: calc(50% - 6px); }
+      .indice-chips { padding: 12px 16px 0; }
+      .indice-content { padding: 18px 16px 20px; min-height: 0; }
+      .indice-content-head { align-items: start; flex-direction: column; gap: 12px; }
+      .indice-progress { text-align: left; width: 100%; }
+      .indice-table-head { display: none; }
+      .indice-row { grid-template-columns: minmax(0, 1fr) 32px; gap: 9px 12px; padding: 14px 2px; }
+      .indice-topic { grid-column: 1; grid-row: 1; }
+      .indice-subject { grid-column: 1; grid-row: 2; }
+      .indice-subject::before { content: "Matéria: "; color: var(--c1-muted); font-weight: 500; }
+      .indice-status { grid-column: 1; grid-row: 3; }
+      .indice-status::before { content: "Status: "; color: var(--c1-muted); }
+      .indice-period { grid-column: 1; grid-row: 4; }
+      .indice-period::before { content: "Período: "; color: var(--c1-muted); }
+      .indice-inline-progress { grid-column: 1; grid-row: 5; max-width: 210px; }
+      .indice-inline-progress::before { content: "Progresso"; color: var(--c1-muted); font-size: 11px; }
+      .row-check { grid-column: 2; grid-row: 1 / 3; align-self: start; }
+
+      .trilha-topbar-top { padding: 14px 16px; align-items: start; flex-direction: column; }
+      .trilha-filters { padding: 11px 16px 13px; gap: 12px; }
+      .trilha-filters .filter-control, .trilha-filters .filter-control:first-child { width: calc(50% - 6px); }
+      .trilha-body { display: block; }
+      .trilha-rail { border-right: 0; border-bottom: 1px solid var(--c2-line); padding: 12px 14px; }
+      .trilha-rail-title { padding: 0 0 8px; }
+      .trilha-chip-list { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
+      .trilha-chip { width: auto; white-space: nowrap; padding: 8px 11px; border: 1px solid var(--c2-line); border-left-width: 3px; }
+      .trilha-chip[aria-selected="true"] { border-color: var(--c2-active-rail); border-left-color: var(--c2-accent); }
+      .trilha-rail-footer { display: none; }
+      .trilha-board { padding: 16px; }
+      .trilha-board-head { align-items: start; flex-direction: column; gap: 6px; }
+      .trilha-columns { grid-template-columns: repeat(3, minmax(230px, 1fr)); }
+
+      .shell-ritmo { display: block; }
+      .ritmo-rail { flex-direction: row; justify-content: space-between; align-items: center; padding: 10px 14px; gap: 10px; }
+      .ritmo-logo { width: 36px; height: 36px; }
+      .ritmo-rail-actions { flex-direction: row; width: auto; }
+      .ritmo-rail-btn { flex-direction: row; padding: 8px 11px; gap: 6px; }
+      .ritmo-rail-bottom { display: none; }
+      .ritmo-header { padding: 16px; }
+      .ritmo-filters { width: 100%; gap: 10px; }
+      .ritmo-filters .filter-control, .ritmo-filters .filter-control:first-child { flex: 1 1 125px; width: auto; }
+      .ritmo-chip-bar { padding: 11px 16px; align-items: start; flex-direction: column; gap: 8px; }
+      .ritmo-chips { width: 100%; }
+      .ritmo-week { grid-template-columns: repeat(5, minmax(185px, 1fr)); }
+    }
+
+    @media (max-width: 460px) {
+      .intro-meta { flex-wrap: wrap; }
+      .indice-filters .filter-control, .indice-filters .filter-control:first-child,
+      .trilha-filters .filter-control, .trilha-filters .filter-control:first-child { width: 100%; }
+      .indice-actions, .trilha-actions { width: 100%; }
+      .indice-actions .indice-btn, .trilha-actions .trilha-btn { flex: 1; }
+      .ritmo-rail-btn span { font-size: 10px; }
+    }
+
+    /* Refinamento: densidade e bordas sutis */
+    .site-header { border-bottom-color: var(--page-line); }
+    .header-inner { padding: 8px 20px; gap: 14px; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 6px; }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .site-brand strong { font-size: 14px; }
+    .site-brand span { font-size: 10.5px; margin-top: 1px; }
+    .concept-nav { padding: 2px; gap: 2px; }
+    .concept-nav button { padding: 6px 10px; font-size: 11.5px; }
+    .theme-toggle { padding: 6px 10px; font-size: 11.5px; min-width: 88px; border-radius: 6px; }
+    .page { padding: 0 20px 40px; }
+    .intro { padding: 18px 0 10px; margin-bottom: 24px; gap: 16px; }
+    .intro h1 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); margin-bottom: 4px; }
+    .intro p { font-size: 12.5px; max-width: 520px; }
+    .intro-meta { gap: 14px; font-size: 11.5px; }
+    .proposal { margin-bottom: 40px; scroll-margin-top: 76px; }
+    .proposal-head { gap: 16px; margin-bottom: 10px; align-items: center; }
+    .proposal-index { font-size: 10.5px; margin-bottom: 2px; }
+    .proposal-head h2 { font-size: 21px; }
+    .proposal-summary { font-size: 12px; line-height: 1.4; max-width: 460px; }
+    .proposal-foot { display: none; }
+    .site-footer { padding-top: 12px; font-size: 11.5px; border-top-color: var(--page-line); }
+    .app-shell { border-radius: 8px; border-color: var(--page-line); box-shadow: 0 1px 2px rgba(25, 30, 24, .03); }
+    .filter-control { gap: 3px; }
+    .filter-control > span { font-size: 10.5px; }
+    .filter-select select { padding: 4px 20px 4px 0; font-size: 12px; }
+    .reset-link { font-size: 11.5px; padding: 3px 2px; }
+    .empty-state { padding: 24px 14px; }
+    .empty-state strong { font-size: 13px; }
+    .empty-state button { margin-top: 8px; padding: 6px 10px; font-size: 12px; }
+
+    .indice-toolbar-top { padding: 12px 18px 10px; gap: 12px; }
+    .indice-brand { gap: 10px; }
+    .indice-emblem { width: 32px; height: 32px; border-radius: 6px; }
+    .indice-emblem svg { width: 17px; height: 17px; }
+    .indice-brand strong { font-size: 17px; }
+    .indice-brand span { font-size: 10.5px; margin-top: 1px; }
+    .indice-actions { gap: 6px; }
+    .indice-btn { padding: 6px 11px; font-size: 12px; gap: 6px; border-radius: 5px; }
+    .indice-btn svg { width: 14px; height: 14px; }
+    .indice-filters { gap: 14px; padding: 8px 18px 10px; border-top-color: var(--c1-line); }
+    .indice-filters .filter-control { width: clamp(118px, 14vw, 165px); }
+    .indice-filters .filter-control:first-child { width: clamp(145px, 17vw, 200px); }
+    .indice-chips { gap: 4px; padding: 10px 18px 0; border-bottom-color: var(--c1-line); }
+    .indice-chip { padding: 7px 12px; gap: 7px; font-size: 12px; border-color: var(--c1-line); }
+    .indice-chip[aria-selected="true"] { padding-top: 5px; border-top-width: 2px; }
+    .indice-content { padding: 16px 18px 18px; min-height: 300px; background-image: linear-gradient(to bottom, transparent 51px, rgba(120, 112, 96, .08) 52px); background-size: 100% 53px; }
+    .indice-content-head { gap: 12px; margin-bottom: 12px; }
+    .indice-content-head h3 { font-size: 19px; }
+    .indice-content-head p { font-size: 11.5px; margin-top: 2px; }
+    .indice-progress { min-width: 130px; }
+    .indice-progress span { font-size: 11px; margin-bottom: 4px; }
+    .indice-table-head { padding: 0 6px 7px; font-size: 10.5px; border-bottom-color: var(--c1-line); }
+    .indice-row { padding: 10px 6px; min-height: 52px; border-bottom-color: var(--c1-line); }
+    .indice-topic { gap: 8px; }
+    .indice-topic strong { font-size: 12.5px; }
+    .indice-topic small { font-size: 10.5px; margin-top: 1px; }
+    .indice-subject, .indice-status, .indice-period { font-size: 11.5px; }
+    .indice-inline-progress span { font-size: 10.5px; min-width: 26px; }
+    .row-check { width: 26px; height: 26px; }
+    .row-check svg { width: 14px; height: 14px; }
+
+    .trilha-topbar-top { padding: 12px 18px; gap: 12px; }
+    .trilha-brand { gap: 9px; }
+    .trilha-mark { width: 30px; height: 30px; border-radius: 6px; }
+    .trilha-mark svg { width: 16px; height: 16px; }
+    .trilha-brand strong { font-size: 14px; }
+    .trilha-brand span { font-size: 10.5px; margin-top: 1px; }
+    .trilha-actions { gap: 6px; }
+    .trilha-btn { padding: 6px 10px; font-size: 11.5px; gap: 6px; }
+    .trilha-btn svg { width: 14px; height: 14px; }
+    .trilha-filters { gap: 14px; padding: 8px 18px 10px; border-top-color: var(--c2-toolbar-line); }
+    .trilha-filters .filter-control { width: clamp(118px, 14vw, 165px); }
+    .trilha-filters .filter-control:first-child { width: clamp(145px, 17vw, 200px); }
+    .trilha-body { grid-template-columns: 172px minmax(0, 1fr); min-height: 430px; }
+    .trilha-rail { padding: 14px 10px; }
+    .trilha-rail-title { padding: 0 8px 9px; font-size: 11.5px; }
+    .trilha-chip-list { gap: 3px; }
+    .trilha-chip { padding: 8px 9px; font-size: 12px; }
+    .trilha-rail-footer { padding: 10px 8px 2px; border-top-color: var(--c2-line); }
+    .trilha-rail-footer span { font-size: 10.5px; }
+    .trilha-rail-footer strong { font-size: 12px; margin: 3px 0 6px; }
+    .trilha-board { padding: 16px; }
+    .trilha-board-head { gap: 12px; margin-bottom: 12px; }
+    .trilha-board-head h3 { font-size: 18px; }
+    .trilha-board-head p { font-size: 11.5px; margin-top: 2px; }
+    .trilha-total { font-size: 11.5px; }
+    .trilha-columns { gap: 10px; }
+    .trilha-column { min-height: 300px; border-top-width: 2px; }
+    .trilha-column-head { padding: 10px 12px; border-bottom-color: var(--c2-line); }
+    .trilha-column-head strong { font-size: 12px; }
+    .trilha-column-head span { font-size: 11px; }
+    .trilha-task-list { min-height: 64px; }
+    .trilha-task { padding: 10px 12px; border-bottom-color: var(--c2-line); }
+    .trilha-task-subject { font-size: 10.5px; margin-bottom: 4px; }
+    .trilha-task h4 { font-size: 12px; margin-bottom: 6px; }
+    .trilha-task-meta { font-size: 10.5px; }
+    .trilha-move { font-size: 10.5px; }
+    .trilha-column-empty { padding: 18px 12px; font-size: 11px; }
+    .trilha-empty { padding: 18px; font-size: 12px; }
+
+    .shell-ritmo { grid-template-columns: 76px minmax(0, 1fr); min-height: 470px; }
+    .ritmo-rail { padding: 12px 6px; gap: 14px; }
+    .ritmo-logo { width: 36px; height: 36px; border-radius: 6px; }
+    .ritmo-logo svg { width: 19px; height: 19px; }
+    .ritmo-rail-actions { gap: 6px; }
+    .ritmo-rail-btn { padding: 8px 3px; font-size: 10px; gap: 4px; border-radius: 5px; }
+    .ritmo-rail-btn svg { width: 15px; height: 15px; }
+    .ritmo-rail-bottom { font-size: 9.5px; gap: 4px; }
+    .ritmo-rail-bottom svg { width: 15px; height: 15px; }
+    .ritmo-header { padding: 14px 18px 12px; gap: 12px; border-bottom-color: var(--c3-line); }
+    .ritmo-header-title p { font-size: 10.5px; margin-bottom: 1px; }
+    .ritmo-header-title h3 { font-size: 18px; }
+    .ritmo-filters { gap: 12px; }
+    .ritmo-filters .filter-control { width: 122px; }
+    .ritmo-filters .filter-control:first-child { width: 148px; }
+    .ritmo-chip-bar { gap: 12px; padding: 9px 18px; border-bottom-color: var(--c3-line); }
+    .ritmo-chip-label { font-size: 11px; }
+    .ritmo-chips { gap: 6px; }
+    .ritmo-chip { padding: 6px 10px; gap: 6px; font-size: 11.5px; border-color: var(--c3-line); }
+    .ritmo-week { grid-template-columns: repeat(5, minmax(150px, 1fr)); }
+    .ritmo-day { border-right-color: var(--c3-line); }
+    .ritmo-day-head { padding: 11px 12px 9px; border-bottom-color: var(--c3-line); }
+    .ritmo-day-head strong { font-size: 12px; }
+    .ritmo-day-head span { font-size: 10.5px; }
+    .ritmo-event { padding: 10px 10px 10px 13px; border-bottom-color: var(--c3-line); }
+    .ritmo-event::before { top: 10px; bottom: 10px; }
+    .ritmo-event-time { font-size: 10px; margin-bottom: 4px; }
+    .ritmo-event-subject { font-size: 10px; }
+    .ritmo-event strong { font-size: 11.5px; margin-bottom: 6px; }
+    .ritmo-event-foot { font-size: 10px; gap: 6px; }
+    .ritmo-event-foot .mini-bar { width: 38px; height: 3px; }
+    .ritmo-empty-day { padding: 14px 10px; font-size: 10.5px; }
+    .ritmo-empty-all { padding: 36px 16px; }
+    .ritmo-empty-all strong { font-size: 13px; }
+    .ritmo-empty-all button { margin-top: 8px; padding: 6px 10px; font-size: 11.5px; }
+
+    .modal-backdrop { padding: 14px; }
+    .modal { width: min(440px, 100%); border-radius: 8px; border-color: var(--page-line); box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
+    .modal-head { padding: 14px 16px 12px; border-bottom-color: var(--page-line); }
+    .modal-head p { font-size: 11px; }
+    .modal-head h2 { font-size: 16px; }
+    .modal-close { width: 28px; height: 28px; border-color: var(--page-line); }
+    .modal-form { padding: 14px 16px 16px; gap: 12px; }
+    .field { gap: 5px; }
+    .field label, .color-fieldset legend { font-size: 11.5px; }
+    .field input, .modal-form textarea { padding: 8px 10px; font-size: 12.5px; border-color: var(--page-line); }
+    .modal-form textarea { min-height: 92px; }
+    .color-options { gap: 6px; margin-top: 6px; }
+    .color-option { padding: 5px 8px; font-size: 11px; border-color: var(--page-line); }
+    .modal-hint { font-size: 11.5px; }
+    .import-tools { gap: 6px; }
+    .file-pick { padding: 6px 9px; font-size: 11.5px; border-color: var(--page-line); }
+    .example-btn { padding: 6px 9px; font-size: 11.5px; border-color: var(--page-line); }
+    .import-feedback { font-size: 11px; min-height: 14px; }
+    .modal-actions { gap: 6px; padding-top: 2px; }
+    .modal-actions button { padding: 7px 12px; font-size: 12px; border-color: var(--page-line); }
+    .toast { right: 16px; bottom: 16px; padding: 8px 12px; font-size: 12px; }
+
+    @media (max-width: 1020px) {
+      .trilha-body { grid-template-columns: 156px minmax(0, 1fr); }
+      .indice-table-head, .indice-row { grid-template-columns: minmax(165px, 2fr) minmax(80px, .9fr) minmax(85px, .85fr) minmax(80px, .8fr) minmax(68px, .8fr) 30px; gap: 7px; }
+    }
+    @media (max-width: 760px) {
+      .header-inner { padding: 8px 14px; gap: 8px; }
+      .page { padding: 0 14px 32px; }
+      .intro { padding-top: 14px; margin-bottom: 20px; }
+      .intro-meta { margin-top: 8px; gap: 12px; }
+      .proposal { margin-bottom: 32px; scroll-margin-top: 96px; }
+      .proposal-head { display: block; margin-bottom: 8px; }
+      .proposal-summary { margin-top: 4px; }
+      .indice-toolbar-top { padding: 12px 14px; }
+      .indice-filters { padding: 8px 14px 10px; gap: 10px; }
+      .indice-filters .filter-control, .indice-filters .filter-control:first-child { width: calc(50% - 5px); }
+      .indice-chips { padding: 8px 14px 0; }
+      .indice-content { padding: 14px; min-height: 0; }
+      .indice-content-head { gap: 10px; }
+      .indice-row { padding: 10px 2px; gap: 7px 10px; }
+      .trilha-topbar-top { padding: 12px 14px; }
+      .trilha-filters { padding: 8px 14px 10px; gap: 10px; }
+      .trilha-filters .filter-control, .trilha-filters .filter-control:first-child { width: calc(50% - 5px); }
+      .trilha-rail { padding: 10px 12px; }
+      .trilha-rail-title { padding: 0 0 6px; }
+      .trilha-chip { padding: 7px 10px; }
+      .trilha-board { padding: 14px; }
+      .trilha-board-head { gap: 4px; }
+      .trilha-columns { grid-template-columns: repeat(3, minmax(220px, 1fr)); }
+      .ritmo-rail { padding: 8px 12px; gap: 8px; }
+      .ritmo-logo { width: 32px; height: 32px; }
+      .ritmo-rail-btn { padding: 7px 10px; }
+      .ritmo-header { padding: 12px 14px; }
+      .ritmo-filters { gap: 8px; }
+      .ritmo-filters .filter-control, .ritmo-filters .filter-control:first-child { flex: 1 1 115px; width: auto; }
+      .ritmo-chip-bar { padding: 8px 14px; gap: 6px; }
+      .ritmo-week { grid-template-columns: repeat(5, minmax(175px, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      .indice-filters .filter-control, .indice-filters .filter-control:first-child,
+      .trilha-filters .filter-control, .trilha-filters .filter-control:first-child { width: 100%; }
+      .indice-actions .indice-btn, .trilha-actions .trilha-btn { padding: 6px 8px; }
+      .ritmo-rail-btn span { font-size: 9.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7.5h8M8 11.5h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2.5 12h2m15 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="9.5" y="4" width="5" height="12" rx="1"/><rect x="16" y="4" width="5" height="14" rx="1"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5 4.1 10 2.5-5H21"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z"/><path d="M13 3v7h7"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="site-brand">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-book"></use></svg></span>
+        <div><strong>EstudoPro</strong><span>Interface</span></div>
+      </div>
+      <nav class="concept-nav" aria-label="Propostas de design">
+        <button type="button" class="active" data-jump="design-indice">01 Índice</button>
+        <button type="button" data-jump="design-trilha">02 Trilha</button>
+        <button type="button" data-jump="design-ritmo">03 Ritmo</button>
+      </nav>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Alternar para modo escuro" aria-pressed="false">
+        <svg><use href="#i-moon"></use></svg><span>Modo escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <div>
+        <h1>Chips e barra de ferramentas</h1>
+        <p>Três direções para filtrar, organizar e criar conteúdo.</p>
+      </div>
+      <div class="intro-meta"><span><strong>3 propostas</strong> · dados compartilhados</span></div>
+    </div>
+
+    <!-- PROPOSTA 01 -->
+    <section id="design-indice" class="proposal" aria-labelledby="title-indice">
+      <div class="proposal-head">
+        <div><span class="proposal-index">01</span><h2 id="title-indice">Índice</h2></div>
+        <p class="proposal-summary">Guias de caderno, filtros em linha e ações no topo.</p>
+      </div>
+      <div class="app-shell shell-indice">
+        <div class="indice-toolbar">
+          <div class="indice-toolbar-top">
+            <div class="indice-brand">
+              <span class="indice-emblem" aria-hidden="true"><svg><use href="#i-book"></use></svg></span>
+              <div><strong>Área de estudos</strong><span>Semana 14</span></div>
+            </div>
+            <div class="indice-actions">
+              <button type="button" class="indice-btn indice-btn--ghost" data-open-import="indice"><svg><use href="#i-upload"></use></svg>Importar</button>
+              <button type="button" class="indice-btn indice-btn--primary" data-open-add="indice"><svg><use href="#i-plus"></use></svg>Nova matéria</button>
+            </div>
+          </div>
+          <div class="indice-filters" role="group" aria-label="Filtros da proposta Índice">
+            <label class="filter-control"><span>Matéria</span><span class="filter-select"><select data-filter="subject" data-concept="indice"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+            <label class="filter-control"><span>Status</span><span class="filter-select"><select data-filter="status" data-concept="indice"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+            <label class="filter-control"><span>Período</span><span class="filter-select"><select data-filter="period" data-concept="indice"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+            <button type="button" class="reset-link" data-reset="indice" hidden>Limpar filtros</button>
+          </div>
+        </div>
+        <div id="indice-chips" class="indice-chips" role="tablist" aria-label="Listas de estudo da proposta Índice"></div>
+        <div id="indice-content" class="indice-content" role="tabpanel">
+          <div class="indice-content-head">
+            <div><h3 id="indice-list-title">Hoje</h3><p id="indice-list-subtitle">Sessão de hoje</p></div>
+            <div class="indice-progress"><span id="indice-progress-text">0 de 0 concluídos</span><div class="progress-track"><span id="indice-progress-fill" class="progress-fill" style="width:0%"></span></div></div>
+          </div>
+          <div class="indice-table-head" aria-hidden="true"><span>Assunto</span><span>Matéria</span><span>Status</span><span>Período</span><span>Progresso</span><span></span></div>
+          <div id="indice-rows" class="indice-rows"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PROPOSTA 02 -->
+    <section id="design-trilha" class="proposal" aria-labelledby="title-trilha">
+      <div class="proposal-head">
+        <div><span class="proposal-index">02</span><h2 id="title-trilha">Trilha</h2></div>
+        <p class="proposal-summary">Barra em grafite, chips laterais e colunas por etapa.</p>
+      </div>
+      <div class="app-shell shell-trilha">
+        <header class="trilha-topbar">
+          <div class="trilha-topbar-top">
+            <div class="trilha-brand">
+              <span class="trilha-mark" aria-hidden="true"><svg><use href="#i-columns"></use></svg></span>
+              <div><strong>Trilhas de estudo</strong><span>Por etapas</span></div>
+            </div>
+            <div class="trilha-actions">
+              <button type="button" class="trilha-btn trilha-btn--ghost" data-open-import="trilha"><svg><use href="#i-upload"></use></svg>Importar</button>
+              <button type="button" class="trilha-btn trilha-btn--primary" data-open-add="trilha"><svg><use href="#i-plus"></use></svg>Nova matéria</button>
+            </div>
+          </div>
+          <div class="trilha-filters" role="group" aria-label="Filtros da proposta Trilha">
+            <label class="filter-control"><span>Matéria</span><span class="filter-select"><select data-filter="subject" data-concept="trilha"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+            <label class="filter-control"><span>Status</span><span class="filter-select"><select data-filter="status" data-concept="trilha"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+            <label class="filter-control"><span>Período</span><span class="filter-select"><select data-filter="period" data-concept="trilha"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+            <button type="button" class="reset-link" data-reset="trilha" hidden>Limpar filtros</button>
+          </div>
+        </header>
+        <div class="trilha-body">
+          <aside class="trilha-rail" aria-label="Listas de estudo da proposta Trilha">
+            <div class="trilha-rail-title">Listas de estudo</div>
+            <div id="trilha-chips" class="trilha-chip-list" role="tablist"></div>
+            <div class="trilha-rail-footer">
+              <span>Progresso da lista</span>
+              <strong id="trilha-progress-label">0 de 0 concluídos</strong>
+              <div class="progress-track"><span id="trilha-progress-fill" class="progress-fill" style="width:0%"></span></div>
+            </div>
+          </aside>
+          <div id="trilha-board" class="trilha-board" role="tabpanel">
+            <div class="trilha-board-head">
+              <div><h3 id="trilha-list-title">Hoje</h3><p id="trilha-count-text">0 itens visíveis</p></div>
+              <span id="trilha-total-time" class="trilha-total"></span>
+            </div>
+            <div id="trilha-columns" class="trilha-columns">
+              <div class="trilha-column" data-status="todo"><div class="trilha-column-head"><strong>A fazer</strong><span data-col-count="todo">0</span></div><div class="trilha-task-list" data-task-status="todo"></div></div>
+              <div class="trilha-column" data-status="doing"><div class="trilha-column-head"><strong>Em andamento</strong><span data-col-count="doing">0</span></div><div class="trilha-task-list" data-task-status="doing"></div></div>
+              <div class="trilha-column" data-status="done"><div class="trilha-column-head"><strong>Concluídas</strong><span data-col-count="done">0</span></div><div class="trilha-task-list" data-task-status="done"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PROPOSTA 03 -->
+    <section id="design-ritmo" class="proposal" aria-labelledby="title-ritmo">
+      <div class="proposal-head">
+        <div><span class="proposal-index">03</span><h2 id="title-ritmo">Ritmo</h2></div>
+        <p class="proposal-summary">Ações no trilho, filtros no cabeçalho e rotina semanal.</p>
+      </div>
+      <div class="app-shell shell-ritmo">
+        <aside class="ritmo-rail" aria-label="Ações rápidas da proposta Ritmo">
+          <div class="ritmo-logo" aria-hidden="true"><svg><use href="#i-pulse"></use></svg></div>
+          <div class="ritmo-rail-actions">
+            <button type="button" class="ritmo-rail-btn" data-open-add="ritmo"><svg><use href="#i-plus"></use></svg><span>Matéria</span></button>
+            <button type="button" class="ritmo-rail-btn" data-open-import="ritmo"><svg><use href="#i-upload"></use></svg><span>Importar</span></button>
+          </div>
+          <div class="ritmo-rail-bottom"><svg aria-hidden="true"><use href="#i-calendar"></use></svg><span>Semana 14</span></div>
+        </aside>
+        <div class="ritmo-main">
+          <header class="ritmo-header">
+            <div class="ritmo-header-title"><p>Rotina</p><h3>Segunda a sexta</h3></div>
+            <div class="ritmo-filters" role="group" aria-label="Filtros da proposta Ritmo">
+              <label class="filter-control"><span>Matéria</span><span class="filter-select"><select data-filter="subject" data-concept="ritmo"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+              <label class="filter-control"><span>Status</span><span class="filter-select"><select data-filter="status" data-concept="ritmo"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+              <label class="filter-control"><span>Período</span><span class="filter-select"><select data-filter="period" data-concept="ritmo"></select><svg aria-hidden="true"><use href="#i-chevron"></use></svg></span></label>
+              <button type="button" class="reset-link" data-reset="ritmo" hidden>Limpar</button>
+            </div>
+          </header>
+          <div class="ritmo-chip-bar">
+            <span class="ritmo-chip-label">Lista ativa</span>
+            <div id="ritmo-chips" class="ritmo-chips" role="tablist" aria-label="Listas de estudo da proposta Ritmo"></div>
+          </div>
+          <div id="ritmo-week" class="ritmo-week" role="tabpanel"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="site-footer"><span>EstudoPro · arquivo único offline · dados compartilhados</span></footer>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div><p id="modalEyebrow">Ação rápida</p><h2 id="modalTitle">Nova matéria</h2></div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fechar janela"><svg><use href="#i-close"></use></svg></button>
+      </div>
+      <form id="addSubjectForm" class="modal-form" hidden>
+        <div class="field"><label for="subjectName">Nome da matéria</label><input id="subjectName" type="text" maxlength="32" required placeholder="Ex.: Química" autocomplete="off"></div>
+        <div class="field"><label for="subjectTopic">Primeiro assunto (opcional)</label><input id="subjectTopic" type="text" maxlength="70" placeholder="Ex.: Estequiometria" autocomplete="off"></div>
+        <fieldset class="color-fieldset"><legend>Cor na lista</legend><div id="colorOptions" class="color-options"></div></fieldset>
+        <div class="modal-actions"><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="submit" class="primary">Criar matéria</button></div>
+      </form>
+      <form id="importForm" class="modal-form" hidden>
+        <p class="modal-hint">Uma linha por item: <code>Matéria | Assunto | Lista</code>. Ou importe .txt/.csv.</p>
+        <div class="import-tools">
+          <label class="file-pick"><svg><use href="#i-file"></use></svg><span id="filePickLabel">Arquivo</span><input id="importFile" type="file" accept=".txt,.csv,text/plain,text/csv"></label>
+          <button type="button" id="fillExample" class="example-btn">Exemplo</button>
+        </div>
+        <textarea id="importText" placeholder="Química | Estequiometria | Hoje&#10;Geografia | Cartografia e escalas | Questões&#10;Física | Ondas mecânicas | Revisões"></textarea>
+        <p id="importFeedback" class="import-feedback" role="status"></p>
+        <div class="modal-actions"><button type="button" class="secondary" data-close-modal>Cancelar</button><button type="submit" class="primary">Importar itens</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      const LIST_META = [
+        { id: 'hoje', label: 'Hoje', description: 'Sessão de hoje' },
+        { id: 'revisao', label: 'Revisões', description: 'Revisão espaçada' },
+        { id: 'questoes', label: 'Questões', description: 'Exercícios e simulados' },
+        { id: 'flashcards', label: 'Flashcards', description: 'Cartões de fixação' },
+        { id: 'concluidas', label: 'Concluídas', description: 'Itens concluídos' }
+      ];
+      const WEEK_DAYS = [
+        { name: 'Segunda', short: 'Seg' },
+        { name: 'Terça', short: 'Ter' },
+        { name: 'Quarta', short: 'Qua' },
+        { name: 'Quinta', short: 'Qui' },
+        { name: 'Sexta', short: 'Sex' }
+      ];
+      const COLOR_CHOICES = ['#a64c34', '#2d6e55', '#9a6b23', '#4f6e8a', '#66734a', '#8c5346'];
+      const STATUS_LABEL = { todo: 'A fazer', doing: 'Em andamento', done: 'Concluído' };
+      const PERIODS = ['Hoje', 'Esta semana', 'Próxima semana'];
+
+      let subjects = [
+        { id: 'mat', name: 'Matemática', color: '#a64c34' },
+        { id: 'fis', name: 'Física', color: '#2d6e55' },
+        { id: 'por', name: 'Português', color: '#9a6b23' },
+        { id: 'bio', name: 'Biologia', color: '#4f756d' },
+        { id: 'his', name: 'História', color: '#7b5d4d' }
+      ];
+      let tasks = [
+        { id: 't1', subjectId: 'mat', title: 'Funções quadráticas · vértice e raízes', list: 'hoje', status: 'doing', period: 'Hoje', time: '09:00', day: 0, total: 16, done: 10, format: 'Questões' },
+        { id: 't2', subjectId: 'fis', title: 'Leis de Newton · exercícios de força', list: 'hoje', status: 'todo', period: 'Hoje', time: '11:00', day: 0, total: 12, done: 0, format: 'Lista' },
+        { id: 't3', subjectId: 'por', title: 'Interpretação de texto · inferência', list: 'hoje', status: 'done', period: 'Hoje', time: '14:30', day: 0, total: 10, done: 10, format: 'Leitura' },
+        { id: 't4', subjectId: 'bio', title: 'Genética · heredogramas', list: 'hoje', status: 'todo', period: 'Esta semana', time: '10:00', day: 1, total: 18, done: 0, format: 'Videoaula' },
+        { id: 't5', subjectId: 'mat', title: 'Trigonometria · identidades', list: 'revisao', status: 'doing', period: 'Esta semana', time: '08:30', day: 1, total: 20, done: 12, format: 'Revisão' },
+        { id: 't6', subjectId: 'fis', title: 'Termodinâmica · ciclos térmicos', list: 'revisao', status: 'todo', period: 'Esta semana', time: '15:00', day: 2, total: 14, done: 4, format: 'Resumo' },
+        { id: 't7', subjectId: 'his', title: 'Brasil República · crise de 1929', list: 'revisao', status: 'todo', period: 'Próxima semana', time: '11:30', day: 3, total: 12, done: 0, format: 'Mapa mental' },
+        { id: 't8', subjectId: 'mat', title: 'Probabilidade · exercícios ENEM', list: 'questoes', status: 'doing', period: 'Hoje', time: '13:30', day: 2, total: 24, done: 14, format: 'Questões' },
+        { id: 't9', subjectId: 'bio', title: 'Ecologia · ciclos biogeoquímicos', list: 'questoes', status: 'todo', period: 'Esta semana', time: '17:00', day: 3, total: 15, done: 0, format: 'Simulado' },
+        { id: 't10', subjectId: 'por', title: 'Literatura · características do modernismo', list: 'questoes', status: 'todo', period: 'Próxima semana', time: '09:30', day: 4, total: 18, done: 0, format: 'Questões' },
+        { id: 't11', subjectId: 'fis', title: 'Eletricidade · cargas elétricas', list: 'flashcards', status: 'doing', period: 'Hoje', time: '16:00', day: 1, total: 30, done: 18, format: 'Cartões' },
+        { id: 't12', subjectId: 'his', title: 'Revolução Industrial · conceitos-chave', list: 'flashcards', status: 'todo', period: 'Esta semana', time: '10:30', day: 3, total: 24, done: 0, format: 'Cartões' },
+        { id: 't13', subjectId: 'por', title: 'Sintaxe · orações coordenadas', list: 'flashcards', status: 'todo', period: 'Próxima semana', time: '14:00', day: 4, total: 20, done: 0, format: 'Cartões' },
+        { id: 't14', subjectId: 'mat', title: 'Progressões aritméticas · revisão', list: 'revisao', status: 'done', period: 'Hoje', time: '08:00', day: 0, total: 12, done: 12, format: 'Revisão' },
+        { id: 't15', subjectId: 'bio', title: 'Citologia · organelas celulares', list: 'flashcards', status: 'done', period: 'Esta semana', time: '11:00', day: 2, total: 16, done: 16, format: 'Cartões' }
+      ];
+
+      const ui = {
+        indice: { list: 'hoje', subject: 'all', status: 'all', period: 'all' },
+        trilha: { list: 'hoje', subject: 'all', status: 'all', period: 'all' },
+        ritmo: { list: 'hoje', subject: 'all', status: 'all', period: 'all' }
+      };
+
+      let activeColor = COLOR_CHOICES[0];
+      let modalContext = { type: 'add', concept: 'indice' };
+      let lastFocusedElement = null;
+      let subjectOptionsDirty = true;
+      let toastTimer = null;
+      let nextId = 100;
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const icon = (name) => `<svg aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+      const normalize = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      const subjectById = (id) => subjects.find((item) => item.id === id) || subjects[0];
+
+      function getListTasks(listId, concept, ignoreStatus = false) {
+        const state = ui[concept];
+        return tasks.filter((task) => {
+          const listMatch = listId === 'concluidas' ? task.status === 'done' : task.list === listId;
+          return listMatch &&
+            (state.subject === 'all' || task.subjectId === state.subject) &&
+            (ignoreStatus || state.status === 'all' || task.status === state.status) &&
+            (state.period === 'all' || task.period === state.period);
+        });
+      }
+
+      function getProgress(items) {
+        const total = items.reduce((sum, item) => sum + (item.total || 10), 0);
+        const done = items.reduce((sum, item) => sum + (item.status === 'done' ? item.total : item.done), 0);
+        const percent = total ? Math.round((done / total) * 100) : 0;
+        const completed = items.filter((item) => item.status === 'done').length;
+        return { total, done, percent, completed };
+      }
+
+      function populateSelects() {
+        if (subjectOptionsDirty) {
+          $$('select[data-filter="subject"]').forEach((select) => {
+            select.innerHTML = '<option value="all">Todas as matérias</option>' + subjects.map((subject) =>
+              `<option value="${subject.id}">${escapeHtml(subject.name)}</option>`
+            ).join('');
+          });
+          subjectOptionsDirty = false;
+        }
+        $$('select[data-filter="subject"]').forEach((select) => {
+          const current = ui[select.dataset.concept].subject;
+          select.value = subjects.some((s) => s.id === current) ? current : 'all';
+        });
+        const statusOptions = [
+          ['all', 'Todos os status'],
+          ['todo', 'A fazer'],
+          ['doing', 'Em andamento'],
+          ['done', 'Concluído']
+        ];
+        const periodOptions = [
+          ['all', 'Todos os períodos'],
+          ...PERIODS.map((period) => [period, period])
+        ];
+        $$('select[data-filter="status"]').forEach((select) => {
+          if (!select.options.length) select.innerHTML = statusOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+          select.value = ui[select.dataset.concept].status;
+        });
+        $$('select[data-filter="period"]').forEach((select) => {
+          if (!select.options.length) select.innerHTML = periodOptions.map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+          select.value = ui[select.dataset.concept].period;
+        });
+      }
+
+      function renderChips(concept) {
+        const container = $(`#${concept}-chips`);
+        const previousScroll = container.scrollLeft;
+        const state = ui[concept];
+        container.innerHTML = LIST_META.map((list) => {
+          const count = getListTasks(list.id, concept).length;
+          const active = state.list === list.id;
+          return `<button type="button" class="${concept}-chip" role="tab" aria-selected="${active}" aria-controls="${concept}-${concept === 'trilha' ? 'board' : concept === 'indice' ? 'content' : 'week'}" data-list="${list.id}"><span>${list.label}</span><span class="chip-count">${count}</span></button>`;
+        }).join('');
+        container.scrollLeft = previousScroll;
+        const reset = $(`[data-reset="${concept}"]`);
+        if (reset) reset.hidden = state.subject === 'all' && state.status === 'all' && state.period === 'all';
+      }
+
+      function renderIndice() {
+        renderChips('indice');
+        const state = ui.indice;
+        const meta = LIST_META.find((item) => item.id === state.list);
+        const items = getListTasks(state.list, 'indice');
+        const progress = getProgress(items);
+        $('#indice-list-title').textContent = meta.label;
+        $('#indice-list-subtitle').textContent = meta.description;
+        $('#indice-progress-text').textContent = `${progress.completed} de ${items.length} concluídos`;
+        $('#indice-progress-fill').style.width = `${progress.percent}%`;
+        const rows = $('#indice-rows');
+        if (!items.length) {
+          rows.innerHTML = `<div class="empty-state"><strong>Nenhum item nesta lista</strong><span>Ajuste os filtros ou crie uma matéria.</span><div><button type="button" data-reset="indice">Limpar filtros</button></div></div>`;
+          return;
+        }
+        rows.innerHTML = items.map((task) => {
+          const subject = subjectById(task.subjectId);
+          const isDone = task.status === 'done';
+          const pct = isDone ? 100 : Math.round((task.done / task.total) * 100);
+          return `<div class="indice-row ${isDone ? 'is-done' : ''}">
+            <div class="indice-topic"><span class="subject-stripe" style="background:${subject.color}" aria-hidden="true"></span><div><strong>${escapeHtml(task.title)}</strong><small>${escapeHtml(task.format)} · ${escapeHtml(task.time)}</small></div></div>
+            <div class="indice-subject"><span class="subject-dot" style="background:${subject.color}" aria-hidden="true"></span>${escapeHtml(subject.name)}</div>
+            <div class="indice-status"><span class="status-dot status-${task.status}" aria-hidden="true"></span>${STATUS_LABEL[task.status]}</div>
+            <div class="indice-period">${escapeHtml(task.period)}</div>
+            <div class="indice-inline-progress"><div class="progress-track"><span class="progress-fill" style="width:${pct}%"></span></div><span>${pct}%</span></div>
+            <button type="button" class="row-check ${isDone ? 'checked' : ''}" data-toggle-task="${task.id}" aria-label="${isDone ? 'Reabrir' : 'Concluir'} ${escapeHtml(task.title)}" title="${isDone ? 'Reabrir item' : 'Marcar como concluído'}">${icon('check')}</button>
+          </div>`;
+        }).join('');
+      }
+
+      function renderTrilha() {
+        renderChips('trilha');
+        const state = ui.trilha;
+        const meta = LIST_META.find((item) => item.id === state.list);
+        const items = getListTasks(state.list, 'trilha');
+        const progress = getProgress(items);
+        $('#trilha-list-title').textContent = meta.label;
+        $('#trilha-count-text').textContent = `${items.length} ${items.length === 1 ? 'item visível' : 'itens visíveis'}`;
+        $('#trilha-progress-label').textContent = `${progress.completed} de ${items.length} concluídos`;
+        $('#trilha-progress-fill').style.width = `${progress.percent}%`;
+        const totalMinutes = items.reduce((sum, item) => sum + (item.total || 10) * 3, 0);
+        $('#trilha-total-time').textContent = items.length ? `${Math.floor(totalMinutes / 60)}h ${String(totalMinutes % 60).padStart(2, '0')}min previstos` : 'Sem tempo previsto';
+        const columns = $('#trilha-columns');
+        const columnsScroll = columns.scrollLeft;
+        if (!items.length) {
+          columns.innerHTML = '<div class="trilha-empty">Nenhum item com esses filtros.</div>';
+          return;
+        }
+        columns.innerHTML = [
+          { id: 'todo', label: 'A fazer' },
+          { id: 'doing', label: 'Em andamento' },
+          { id: 'done', label: 'Concluídas' }
+        ].map((column) => {
+          const columnItems = items.filter((task) => task.status === column.id);
+          const htmlItems = columnItems.length ? columnItems.map((task) => {
+            const subject = subjectById(task.subjectId);
+            const actionLabel = task.status === 'todo' ? 'Iniciar' : task.status === 'doing' ? 'Concluir' : 'Reabrir';
+            const actionIcon = task.status === 'done' ? 'undo' : 'arrow';
+            return `<div class="trilha-task ${task.status === 'done' ? 'is-done' : ''}">
+              <div class="trilha-task-subject"><span class="subject-dot" style="background:${subject.color}" aria-hidden="true"></span>${escapeHtml(subject.name)} · ${escapeHtml(task.format)}</div>
+              <h4>${escapeHtml(task.title)}</h4>
+              <div class="trilha-task-meta"><span>${escapeHtml(task.period)} · ${escapeHtml(task.time)}</span><button type="button" class="trilha-move ${task.status === 'done' ? 'is-reopen' : ''}" data-move-task="${task.id}">${actionLabel}${icon(actionIcon)}</button></div>
+            </div>`;
+          }).join('') : '<div class="trilha-column-empty">Nenhum item nesta etapa.</div>';
+          return `<div class="trilha-column" data-status="${column.id}"><div class="trilha-column-head"><strong>${column.label}</strong><span>${columnItems.length}</span></div><div class="trilha-task-list">${htmlItems}</div></div>`;
+        }).join('');
+        columns.scrollLeft = columnsScroll;
+      }
+
+      function renderRitmo() {
+        renderChips('ritmo');
+        const items = getListTasks(ui.ritmo.list, 'ritmo');
+        const week = $('#ritmo-week');
+        const weekScroll = week.scrollLeft;
+        if (!items.length) {
+          week.innerHTML = '<div class="ritmo-empty-all"><strong>Nenhum item nesta lista</strong><span>Troque a lista ou limpe os filtros.</span><div><button type="button" data-reset="ritmo">Limpar filtros</button></div></div>';
+          return;
+        }
+        week.innerHTML = WEEK_DAYS.map((day, index) => {
+          const dayItems = items.filter((task) => task.day === index).sort((a, b) => a.time.localeCompare(b.time));
+          const eventHtml = dayItems.length ? dayItems.map((task) => {
+            const subject = subjectById(task.subjectId);
+            const pct = task.status === 'done' ? 100 : Math.round((task.done / task.total) * 100);
+            return `<button type="button" class="ritmo-event ${task.status === 'done' ? 'is-done' : ''}" style="--event-color:${subject.color}" data-toggle-task="${task.id}" aria-label="${task.status === 'done' ? 'Reabrir' : 'Concluir'} ${escapeHtml(task.title)}">
+              <span class="ritmo-event-time"><span>${escapeHtml(task.time)}</span><span class="ritmo-event-subject">${escapeHtml(subject.name)}</span></span>
+              <strong>${escapeHtml(task.title)}</strong>
+              <span class="ritmo-event-foot"><span>${escapeHtml(task.period)}</span><span class="mini-bar" aria-label="${pct}% concluído"><i style="width:${pct}%"></i></span></span>
+            </button>`;
+          }).join('') : '<div class="ritmo-empty-day">Sem itens neste dia.</div>';
+          return `<div class="ritmo-day"><div class="ritmo-day-head"><strong>${day.name}</strong><span>${dayItems.length} ${dayItems.length === 1 ? 'item' : 'itens'}</span></div><div class="ritmo-day-items">${eventHtml}</div></div>`;
+        }).join('');
+        week.scrollLeft = weekScroll;
+      }
+
+      function renderAll() {
+        populateSelects();
+        renderIndice();
+        renderTrilha();
+        renderRitmo();
+      }
+
+      function setFilter(concept, key, value) {
+        ui[concept][key] = value;
+        renderAll();
+      }
+
+      function toggleTask(taskId) {
+        const task = tasks.find((item) => item.id === taskId);
+        if (!task) return;
+        if (task.status === 'done') {
+          task.status = 'todo';
+          task.done = 0;
+        } else {
+          task.status = 'done';
+          task.done = task.total;
+        }
+        renderAll();
+        showToast(task.status === 'done' ? 'Item concluído.' : 'Item reaberto.');
+      }
+
+      function moveTask(taskId) {
+        const task = tasks.find((item) => item.id === taskId);
+        if (!task) return;
+        const order = ['todo', 'doing', 'done'];
+        const next = order[(order.indexOf(task.status) + 1) % order.length];
+        task.status = next;
+        if (next === 'done') task.done = task.total;
+        if (next === 'todo') task.done = 0;
+        if (next === 'doing' && task.done === 0) task.done = Math.ceil(task.total / 3);
+        renderAll();
+        showToast(`Movido para ${STATUS_LABEL[next].toLowerCase()}.`);
+      }
+
+      function showToast(message) {
+        const toast = $('#toast');
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3000);
+      }
+
+      function setTheme(theme, persist = true) {
+        document.body.dataset.theme = theme;
+        const button = $('#themeToggle');
+        const dark = theme === 'dark';
+        button.setAttribute('aria-pressed', String(dark));
+        button.setAttribute('aria-label', dark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+        button.innerHTML = `${icon(dark ? 'sun' : 'moon')}<span>${dark ? 'Modo claro' : 'Modo escuro'}</span>`;
+        if (persist) {
+          try { localStorage.setItem('estudopro-theme', theme); } catch (error) {}
+        }
+      }
+
+      function renderColorChoices() {
+        $('#colorOptions').innerHTML = COLOR_CHOICES.map((color, index) =>
+          `<button type="button" class="color-option" data-color="${color}" aria-pressed="${color === activeColor}"><span class="color-swatch" style="background:${color}"></span>${['Terracota', 'Verde', 'Ocre', 'Ardósia', 'Oliva', 'Argila'][index]}</button>`
+        ).join('');
+      }
+
+      function openModal(type, concept) {
+        lastFocusedElement = document.activeElement;
+        modalContext = { type, concept };
+        const backdrop = $('#modalBackdrop');
+        const addForm = $('#addSubjectForm');
+        const importForm = $('#importForm');
+        $('#modalEyebrow').textContent = `Ação rápida · ${concept.charAt(0).toUpperCase() + concept.slice(1)}`;
+        if (type === 'add') {
+          $('#modalTitle').textContent = 'Nova matéria';
+          addForm.hidden = false;
+          importForm.hidden = true;
+          renderColorChoices();
+          $('#subjectName').value = '';
+          $('#subjectTopic').value = '';
+          setTimeout(() => $('#subjectName').focus(), 20);
+        } else {
+          $('#modalTitle').textContent = 'Importar';
+          addForm.hidden = true;
+          importForm.hidden = false;
+          $('#importText').value = '';
+          $('#importFile').value = '';
+          $('#filePickLabel').textContent = 'Arquivo';
+          $('#importFeedback').textContent = '';
+        }
+        backdrop.hidden = false;
+      }
+
+      function closeModal() {
+        $('#modalBackdrop').hidden = true;
+        if (lastFocusedElement && document.contains(lastFocusedElement)) lastFocusedElement.focus();
+      }
+
+      function listFromText(text) {
+        const clean = normalize(text);
+        if (clean.includes('revis')) return 'revisao';
+        if (clean.includes('quest') || clean.includes('simulad') || clean.includes('exerc')) return 'questoes';
+        if (clean.includes('card') || clean.includes('flash')) return 'flashcards';
+        return 'hoje';
+      }
+
+      // Eventos globais delegados
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        const jump = target.closest('[data-jump]');
+        if (jump) {
+          const section = $(`#${jump.dataset.jump}`);
+          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const addButton = target.closest('[data-open-add]');
+        if (addButton) { openModal('add', addButton.dataset.openAdd); return; }
+        const importButton = target.closest('[data-open-import]');
+        if (importButton) { openModal('import', importButton.dataset.openImport); return; }
+        const chip = target.closest('[data-list]');
+        if (chip) {
+          const parentPanel = chip.closest('[role="tablist"]');
+          const concept = parentPanel.id.split('-')[0];
+          ui[concept].list = chip.dataset.list;
+          renderAll();
+          return;
+        }
+        const reset = target.closest('[data-reset]');
+        if (reset) {
+          const concept = reset.dataset.reset;
+          ui[concept].subject = 'all';
+          ui[concept].status = 'all';
+          ui[concept].period = 'all';
+          renderAll();
+          return;
+        }
+        const toggle = target.closest('[data-toggle-task]');
+        if (toggle) { toggleTask(toggle.dataset.toggleTask); return; }
+        const move = target.closest('[data-move-task]');
+        if (move) { moveTask(move.dataset.moveTask); return; }
+        const colorButton = target.closest('[data-color]');
+        if (colorButton) {
+          activeColor = colorButton.dataset.color;
+          renderColorChoices();
+          return;
+        }
+        if (target.closest('[data-close-modal]') || target === $('#modalBackdrop')) closeModal();
+      });
+
+      document.addEventListener('change', (event) => {
+        const select = event.target.closest('select[data-filter]');
+        if (select) {
+          setFilter(select.dataset.concept, select.dataset.filter, select.value);
+        }
+        if (event.target.id === 'importFile') {
+          const file = event.target.files[0];
+          if (!file) return;
+          $('#filePickLabel').textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = () => {
+            $('#importText').value = String(reader.result || '').slice(0, 6000);
+            $('#importFeedback').textContent = `${file.name} carregado.`;
+          };
+          reader.readAsText(file);
+        }
+      });
+
+      $('#themeToggle').addEventListener('click', () => {
+        setTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      $('#addSubjectForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = $('#subjectName').value.trim();
+        const topic = $('#subjectTopic').value.trim();
+        if (!name) return;
+        const existing = subjects.find((item) => normalize(item.name) === normalize(name));
+        if (existing) {
+          $('#subjectName').setCustomValidity('Essa matéria já existe.');
+          $('#subjectName').reportValidity();
+          setTimeout(() => $('#subjectName').setCustomValidity(''), 1200);
+          return;
+        }
+        const id = `sub-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+        subjects.push({ id, name, color: activeColor });
+        subjectOptionsDirty = true;
+        const concept = modalContext.concept;
+        const targetList = ui[concept].list === 'concluidas' ? 'hoje' : ui[concept].list;
+        const dayMap = { hoje: 0, revisao: 1, questoes: 2, flashcards: 3 };
+        tasks.unshift({
+          id: `task-${++nextId}`,
+          subjectId: id,
+          title: topic || `Primeiros passos em ${name}`,
+          list: targetList,
+          status: 'todo',
+          period: targetList === 'hoje' ? 'Hoje' : 'Esta semana',
+          time: '10:00',
+          day: dayMap[targetList] ?? 0,
+          total: 12,
+          done: 0,
+          format: targetList === 'flashcards' ? 'Cartões' : targetList === 'questoes' ? 'Questões' : 'Estudo'
+        });
+        Object.keys(ui).forEach((key) => {
+          ui[key].subject = key === concept ? id : 'all';
+          ui[key].status = 'all';
+          ui[key].period = 'all';
+          if (key === concept) ui[key].list = targetList;
+        });
+        activeColor = COLOR_CHOICES[(subjects.length) % COLOR_CHOICES.length];
+        renderAll();
+        closeModal();
+        showToast(`${name} adicionada.`);
+      });
+
+      $('#fillExample').addEventListener('click', () => {
+        $('#importText').value = 'Química | Estequiometria e rendimento | Hoje\nGeografia | Cartografia e escalas | Questões\nFísica | Ondas mecânicas | Revisões';
+        $('#importFeedback').textContent = '3 linhas prontas.';
+      });
+
+      $('#importForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const raw = $('#importText').value.trim();
+        if (!raw) {
+          $('#importFeedback').textContent = 'Cole ao menos uma linha.';
+          return;
+        }
+        const lines = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+        let createdSubjects = 0;
+        let firstList = null;
+        lines.forEach((line, index) => {
+          const parts = (line.includes('|') ? line.split('|') : line.split(',')).map((part) => part.trim());
+          if (!parts[0]) return;
+          let subject = subjects.find((item) => normalize(item.name) === normalize(parts[0]));
+          if (!subject) {
+            subject = { id: `sub-${Date.now()}-${index}`, name: parts[0].slice(0, 32), color: COLOR_CHOICES[subjects.length % COLOR_CHOICES.length] };
+            subjects.push(subject);
+            createdSubjects++;
+          }
+          const list = listFromText(parts[2] || '');
+          if (!firstList) firstList = list;
+          tasks.unshift({
+            id: `imp-${++nextId}`,
+            subjectId: subject.id,
+            title: (parts[1] || `Revisão de ${subject.name}`).slice(0, 70),
+            list,
+            status: 'todo',
+            period: list === 'hoje' ? 'Hoje' : 'Esta semana',
+            time: `${String(8 + (index % 9)).padStart(2, '0')}:00`,
+            day: index % 5,
+            total: 12,
+            done: 0,
+            format: list === 'flashcards' ? 'Cartões' : list === 'questoes' ? 'Questões' : 'Importado'
+          });
+        });
+        if (createdSubjects) subjectOptionsDirty = true;
+        const concept = modalContext.concept;
+        Object.keys(ui).forEach((key) => {
+          ui[key].subject = 'all';
+          ui[key].status = 'all';
+          ui[key].period = 'all';
+          if (key === concept) ui[key].list = firstList || 'hoje';
+        });
+        renderAll();
+        closeModal();
+        showToast(`${lines.length} ${lines.length === 1 ? 'item importado' : 'itens importados'}.`);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !$('#modalBackdrop').hidden) closeModal();
+      });
+
+      // Navegação ativa conforme a rolagem
+      if ('IntersectionObserver' in window) {
+        const sections = $$('.proposal');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            $$('[data-jump]').forEach((button) => button.classList.toggle('active', button.dataset.jump === entry.target.id));
+          });
+        }, { rootMargin: '-30% 0px -55% 0px' });
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      try {
+        if (localStorage.getItem('estudopro-theme') === 'dark') setTheme('dark', false);
+      } catch (error) {}
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Coleção Sinal — 14 designs radicalmente diferentes de alertas, callouts, banners e toasts. Galeria editorial interativa, 100% offline." />
+    <meta name="theme-color" content="#F4F0E6" />
+    <title>Coleção Sinal — 14 Alertas &amp; Notificações Contextuais</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("sinal-theme");
+          var theme = saved === "dark" || saved === "light" ? saved : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

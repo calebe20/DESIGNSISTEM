@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstudoPro — Pílulas de Status e Ação de Estudo</title>
+<style>
+  /* ============ Variáveis de tema ============ */
+  :root {
+    --bg:          #f3f3f1;
+    --surface:     #ffffff;
+    --surface-2:   #f7f7f5;
+    --surface-3:   #eeeeea;
+    --text:        #1a1a18;
+    --text-2:      #6c6c71;
+    --text-3:      #9c9ca1;
+    --border:      rgba(24, 24, 20, 0.09);
+    --border-2:    rgba(24, 24, 20, 0.16);
+    --shadow-soft: 0 1px 2px rgba(24, 24, 20, 0.05), 0 10px 28px rgba(24, 24, 20, 0.07);
+    --accent:      #3f7d5f;
+    --accent-soft: rgba(63, 125, 95, 0.10);
+    --accent-text: #ffffff;
+    --focus:       #3f7d5f;
+  }
+  [data-theme="dark"] {
+    --bg:          #151517;
+    --surface:     #1c1c1f;
+    --surface-2:   #212124;
+    --surface-3:   #27272a;
+    --text:        #ececea;
+    --text-2:      #a4a4a9;
+    --text-3:      #76767c;
+    --border:      rgba(255, 255, 255, 0.09);
+    --border-2:    rgba(255, 255, 255, 0.17);
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.45), 0 10px 30px rgba(0, 0, 0, 0.35);
+    --accent:      #84ab90;
+    --accent-soft: rgba(132, 171, 144, 0.13);
+    --accent-text: #12141a;
+    --focus:       #84ab90;
+  }
+
+  /* ============ Base ============ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  svg { display: block; }
+  button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+
+  /* Foco de teclado visível em todos os controles */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+
+  /* ============ Cabeçalho ============ */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    padding: 14px clamp(16px, 5vw, 48px);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--accent);
+    display: grid; place-items: center;
+    color: var(--accent-text);
+  }
+  .brand-name { font-weight: 600; letter-spacing: 0.01em; }
+  .top-title { font-size: 13px; color: var(--text-2); }
+  #themeToggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 10px;
+    border: 1px solid var(--border-2);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 13px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  #themeToggle:hover { color: var(--text); border-color: var(--accent); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 48px) 64px; }
+  .intro { color: var(--text-2); margin-bottom: 40px; font-size: 14px; }
+  .intro b { color: var(--text); font-weight: 600; }
+
+  /* ============ Seção de design ============ */
+  .design {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow-soft);
+  }
+  .design-head { margin-bottom: 26px; }
+  .design-num {
+    font-size: 12px; color: var(--accent); font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .design-name { font-size: 19px; font-weight: 600; margin-top: 2px; }
+  .design-desc { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+  .pill-group { margin-bottom: 26px; }
+  .pill-group:last-child { margin-bottom: 0; }
+  .group-label {
+    font-size: 12px; color: var(--text-3);
+    margin-bottom: 12px;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* ============ Pílulas — base ============ */
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13.5px; font-weight: 550;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .pill:active { transform: translateY(1px); }
+
+  /* Estado de pílula de status */
+  .pill-status {
+    background: var(--surface-2);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .pill-status .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--text-3);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .pill-status.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .pill-status.active .status-dot { background: var(--accent); }
+  .pill-status.done {
+    background: var(--surface-3);
+    color: var(--text);
+    border-color: transparent;
+  }
+  .pill-status.done .status-dot { background: var(--accent); }
+  .pill-status .status-check {
+    width: 14px; height: 14px; flex-shrink: 0;
+    display: none;
+  }
+  .pill-status.done .status-check { display: block; }
+  .pill-status.done .status-dot { display: none; }
+  .pill-status:hover { border-color: var(--border-2); }
+  .pill-status.active:hover { border-color: transparent; }
+
+  /* Estado de pílula de ação */
+  .pill-action {
+    padding: 9px 20px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pill-action-primary { background: var(--accent); color: var(--accent-text); }
+  .pill-action-primary:hover { filter: brightness(1.06); }
+  .pill-action-bordered {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-2);
+  }
+  .pill-action-bordered:hover { border-color: var(--accent); color: var(--accent); }
+  .pill-action-tint {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .pill-action-tint:hover { background: var(--accent-soft); filter: brightness(0.97); }
+  .pill-action-ghost {
+    background: transparent;
+    color: var(--text-3);
+    border: 1px solid transparent;
+  }
+  .pill-action-ghost:hover { color: var(--text); border-color: var(--border-2); }
+
+  /* Marcador e confirmação nas ações */
+  .pill .pill-spinner {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 2px solid currentColor; border-top-color: transparent;
+    display: none;
+    animation: rot 0.7s linear infinite;
+  }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .pill .pill-check { width: 14px; height: 14px; display: none; }
+  .pill.is-loading .pill-spinner { display: block; }
+  .pill.is-loading .pill-label { opacity: 0.6; }
+  .pill.is-done .pill-check { display: block; }
+  .pill.is-done .pill-spinner { display: none; }
+  .pill.is-done { cursor: default; }
+
+  .pill-note { font-size: 12px; color: var(--text-3); margin-top: 10px; }
+
+  /* ============ Design 01 — Macio ============ */
+  #d-macio .pill-status { box-shadow: 0 1px 3px rgba(24,24,20,0.05); }
+  #d-macio .pill-row + .pill-row { margin-top: 10px; }
+  /* Pílula de rotina com barra interna */
+  .routine-pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 10px 18px 10px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .routine-pill:hover { border-color: var(--border-2); }
+  .routine-bar {
+    width: 110px; height: 8px; border-radius: 4px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .routine-bar-fill {
+    height: 100%; width: 40%; border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.9s ease;
+  }
+  .routine-count { font-size: 13px; font-weight: 550; color: var(--text-2); }
+  .routine-count b { color: var(--accent); font-weight: 650; }
+
+  /* ============ Design 02 — Linha ============ */
+  #d-linha .design { border-color: var(--border-2); }
+  #d-linha .pill-status {
+    background: transparent;
+    padding-left: 14px;
+  }
+  #d-linha .pill-status::before {
+    content: "";
+    width: 3px; height: 18px;
+    border-radius: 2px;
+    background: var(--text-3);
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  #d-linha .pill-status.active::before { background: var(--accent); }
+  #d-linha .pill-status.done::before { background: var(--accent); }
+  #d-linha .pill-status .status-dot { display: none; }
+  #d-linha .pill-status .status-check { display: block; }
+  #d-linha .pill-status:not(.done) .status-check { display: none; }
+  #d-linha .pill-action {
+    background: transparent;
+    padding-left: 14px; padding-right: 14px;
+  }
+  #d-linha .pill-action-primary { background: transparent; color: var(--accent); }
+  #d-linha .pill-action-primary:hover { background: var(--accent-soft); }
+  #d-linha .pill-action-bordered { border-color: var(--border); }
+  #d-linha .pill-action-ghost { color: var(--text-2); }
+  /* Próxima revisão */
+  .next-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid var(--border-2);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .next-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .next-pill svg { width: 15px; height: 15px; }
+  .next-pill .next-label { font-size: 13.5px; font-weight: 550; }
+  .next-pill.reviewed {
+    background: var(--surface-2);
+    color: var(--text-2);
+    border-color: transparent;
+    cursor: default;
+  }
+
+  /* ============ Design 03 — Tonal ============ */
+  #d-tonal .pill-status.active { background: var(--accent); color: var(--accent-text); }
+  #d-tonal .pill-status.active .status-dot { background: var(--accent-text); }
+  #d-tonal .pill-status.active .status-check { color: var(--accent-text); }
+  #d-tonal .pill-status.done { background: var(--surface-3); color: var(--text-2); }
+  #d-tonal .pill-status { border: none; }
+  #d-tonal .pill-status:hover { filter: brightness(0.98); }
+  /* Fluxo de passos */
+  .step-pills { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .step-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13.5px; font-weight: 550;
+    background: var(--surface-2);
+    color: var(--text-3);
+    border: 1px solid var(--border);
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .step-pill .step-num {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 650;
+    background: var(--surface-3);
+    color: var(--text-3);
+    transition: background 0.3s, color 0.3s;
+  }
+  .step-pill.current { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+  .step-pill.current .step-num { background: rgba(255,255,255,0.25); color: var(--accent-text); }
+  [data-theme="dark"] .step-pill.current .step-num { background: rgba(18,20,26,0.28); color: var(--accent-text); }
+  .step-pill.done { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .step-pill.done .step-num { background: var(--accent); color: var(--accent-text); }
+  .step-arrow { color: var(--text-3); font-size: 14px; }
+  .step-advance {
+    margin-left: 6px;
+    padding: 8px 16px; border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    color: var(--text);
+    font-size: 13.5px; font-weight: 550;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .step-advance:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ============ Design 04 — Precisa ============ */
+  #d-precisa .pill-status { padding-left: 12px; }
+  #d-precisa .pill-status .status-icon {
+    width: 15px; height: 15px; flex-shrink: 0;
+  }
+  #d-precisa .pill-status .status-dot { display: none; }
+  #d-precisa .pill-status .status-check { display: block; }
+  #d-precisa .pill-status:not(.done) .status-check { display: none; }
+  #d-precisa .pill-status.active .status-icon { color: var(--accent); }
+  #d-precisa .pill-status.done .status-icon { color: var(--accent); }
+  /* Lista de revisões para confirmar */
+  .review-list { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .review-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: 13.5px; font-weight: 550;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .review-pill svg { width: 15px; height: 15px; }
+  .review-pill:hover { border-color: var(--border-2); }
+  .review-pill.confirmed {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+    cursor: default;
+  }
+  .review-progress {
+    font-size: 12px; color: var(--text-3);
+    margin-top: 12px;
+  }
+  .review-progress b { color: var(--accent); font-weight: 650; }
+
+  /* ============ Responsivo ============ */
+  @media (max-width: 640px) {
+    .design { padding: 20px; }
+    .routine-bar { width: 72px; }
+    .top-title { display: none; }
+    .step-pills { flex-direction: column; align-items: flex-start; }
+    .step-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h5.5V20H5zM13.5 4.5H19V20h-5.5z"/></svg>
+    </span>
+    <span class="brand-name">EstudoPro</span>
+    <span class="top-title">· Propostas de design</span>
+  </div>
+  <button id="themeToggle" aria-label="Alternar tema">
+    <span id="themeIcon"></span>
+    <span id="themeLabel">Escuro</span>
+  </button>
+</header>
+
+<main>
+  <p class="intro">
+    Propostas de <b>pílulas de status e ação de estudo</b> para o EstudoPro. Cada proposta inclui pílulas de status
+    de matéria/revisão, pílulas de ação (iniciar, revisar, confirmar, remover) e uma opção extra do fluxo de estudos.
+    Use o botão no canto superior direito para alternar entre <b>claro</b> e <b>escuro</b>. Todas as pílulas são
+    interativas — clique para ver os estados.
+  </p>
+
+  <!-- ============================================================ -->
+  <!-- 01 — MACIO -->
+  <!-- ============================================================ -->
+  <section class="design" id="d-macio">
+    <div class="design-head">
+      <div class="design-num">01</div>
+      <h2 class="design-name">Macio</h2>
+      <p class="design-desc">Pílulas com fundos suaves e sombra difusa, em que o estado aparece como um tom de surface.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Status</div>
+      <div class="pill-row">
+        <button class="pill pill-status active" data-status-pill>
+          <span class="status-dot"></span><span class="status-label">Matemática · Em andamento</span>
+        </button>
+        <button class="pill pill-status" data-status-pill>
+          <span class="status-dot"></span><span class="status-label">Revisão 2 · Pendente</span>
+        </button>
+        <button class="pill pill-status done" data-status-pill>
+          <span class="status-dot"></span>
+          <svg class="status-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="status-label">Flashcards · 12/20 concluídos</span>
+        </button>
+      </div>
+      <p class="pill-note">Clique em uma pílula para alternar entre pendente, em andamento e concluído.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Ações</div>
+      <div class="pill-row">
+        <button class="pill pill-action pill-action-primary" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Iniciar sessão</span>
+        </button>
+        <button class="pill pill-action pill-action-bordered" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Revisar</span>
+        </button>
+        <button class="pill pill-action pill-action-tint" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Confirmar</span>
+        </button>
+        <button class="pill pill-action pill-action-ghost" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Remover</span>
+        </button>
+      </div>
+      <p class="pill-note">Ações carregam, confirmam com marca e voltam ao estado original.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Fluxo extra — Rotina do dia</div>
+      <div class="pill-row">
+        <button class="routine-pill" data-routine>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          <div class="routine-bar"><div class="routine-bar-fill" id="routineFill"></div></div>
+          <span class="routine-count"><b id="routineDone">2</b>/5 matérias da rotina</span>
+        </button>
+      </div>
+      <p class="pill-note">Clique para registrar a próxima matéria e acompanhar o progresso da rotina.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 02 — LINHA -->
+  <!-- ============================================================ -->
+  <section class="design" id="d-linha">
+    <div class="design-head">
+      <div class="design-num">02</div>
+      <h2 class="design-name">Linha</h2>
+      <p class="design-desc">Traços finos marcam o estado à esquerda; as pílulas se sustentam por linha e espaço, sem fundos.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Status</div>
+      <div class="pill-row">
+        <button class="pill pill-status active" data-status-pill>
+          <span class="status-dot"></span>
+          <svg class="status-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="status-label">Português · Em andamento</span>
+        </button>
+        <button class="pill pill-status" data-status-pill>
+          <span class="status-dot"></span>
+          <svg class="status-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="status-label">Questões · 3 para resolver</span>
+        </button>
+        <button class="pill pill-status done" data-status-pill>
+          <span class="status-dot"></span>
+          <svg class="status-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="status-label">Revisão do dia · Concluída</span>
+        </button>
+      </div>
+      <p class="pill-note">O traço lateral indica o estado; clique para alternar o status.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Ações</div>
+      <div class="pill-row">
+        <button class="pill pill-action pill-action-primary" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Iniciar sessão</span>
+        </button>
+        <button class="pill pill-action pill-action-bordered" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Revisar</span>
+        </button>
+        <button class="pill pill-action pill-action-bordered" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Confirmar</span>
+        </button>
+        <button class="pill pill-action pill-action-ghost" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Remover</span>
+        </button>
+      </div>
+      <p class="pill-note">As bordas finas delineiam os controles; o foco de teclado fica claro.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Fluxo extra — Próxima revisão</div>
+      <div class="pill-row">
+        <button class="next-pill" data-next>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span class="next-label">Próxima revisão em <b>2h</b></span>
+        </button>
+      </div>
+      <p class="pill-note">Clique para acompanhar o tempo; ao chegar o momento, a pílula confirma a revisão.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 03 — TONAL -->
+  <!-- ============================================================ -->
+  <section class="design" id="d-tonal">
+    <div class="design-head">
+      <div class="design-num">03</div>
+      <h2 class="design-name">Tonal</h2>
+      <p class="design-desc">Blocos de cor sólida em três tons discretos: neutro, ativo e concluído, sem bordas.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Status</div>
+      <div class="pill-row">
+        <button class="pill pill-status active" data-status-pill>
+          <span class="status-dot"></span><span class="status-label">Ciências · Em andamento</span>
+        </button>
+        <button class="pill pill-status" data-status-pill>
+          <span class="status-dot"></span><span class="status-label">Revisão 1 · Pendente</span>
+        </button>
+        <button class="pill pill-status done" data-status-pill>
+          <span class="status-dot"></span>
+          <svg class="status-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="status-label">Questões · 8/8 resolvidas</span>
+        </button>
+      </div>
+      <p class="pill-note">Clique para alternar os estados de status.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Ações</div>
+      <div class="pill-row">
+        <button class="pill pill-action pill-action-primary" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Iniciar sessão</span>
+        </button>
+        <button class="pill pill-action pill-action-bordered" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Revisar</span>
+        </button>
+        <button class="pill pill-action pill-action-primary" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Confirmar</span>
+        </button>
+        <button class="pill pill-action pill-action-bordered" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Remover</span>
+        </button>
+      </div>
+      <p class="pill-note">Ações sólidas para o foco principal, bordas finas para as secundárias.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Fluxo extra — Passos da sessão</div>
+      <div class="step-pills">
+        <span class="step-pill done"><span class="step-num">1</span>Estudo</span>
+        <span class="step-arrow">→</span>
+        <span class="step-pill current"><span class="step-num">2</span>Questões</span>
+        <span class="step-arrow">→</span>
+        <span class="step-pill"><span class="step-num">3</span>Revisão</span>
+        <span class="step-arrow">→</span>
+        <span class="step-pill"><span class="step-num">4</span>Concluído</span>
+        <button class="step-advance" data-step-advance>Avançar passo</button>
+      </div>
+      <p class="pill-note">A pílula atual fica em bloco de cor; os passos concluídos ganham o tom suave.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 04 — PRECISA -->
+  <!-- ============================================================ -->
+  <section class="design" id="d-precisa">
+    <div class="design-head">
+      <div class="design-num">04</div>
+      <h2 class="design-name">Precisa</h2>
+      <p class="design-desc">Ícones de estado nítidos, marcadores de ação explícitos e foco de teclado sempre visível.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Status</div>
+      <div class="pill-row">
+        <button class="pill pill-status active" data-status-pill>
+          <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7.5V12l3 2"/></svg>
+          <span class="status-label">História · Em andamento</span>
+        </button>
+        <button class="pill pill-status" data-status-pill>
+          <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span class="status-label">Revisão 3 · Pendente</span>
+        </button>
+        <button class="pill pill-status done" data-status-pill>
+          <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="status-label">Rotina diária · Concluída</span>
+        </button>
+      </div>
+      <p class="pill-note">Cada status carrega seu ícone; clique para alternar o estado.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Ações</div>
+      <div class="pill-row">
+        <button class="pill pill-action pill-action-primary" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Iniciar sessão</span>
+        </button>
+        <button class="pill pill-action pill-action-bordered" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Revisar</span>
+        </button>
+        <button class="pill pill-action pill-action-tint" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Confirmar</span>
+        </button>
+        <button class="pill pill-action pill-action-ghost" data-action>
+          <span class="pill-spinner"></span>
+          <svg class="pill-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="pill-label">Remover</span>
+        </button>
+      </div>
+      <p class="pill-note">O marcador de carregamento e a confirmação por marca são claros em qualquer estado.</p>
+    </div>
+
+    <div class="pill-group">
+      <div class="group-label">Fluxo extra — Revisões para confirmar</div>
+      <div class="review-list">
+        <button class="review-pill" data-review>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="review-label">Confirmar · Matemática</span>
+        </button>
+        <button class="review-pill" data-review>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="review-label">Confirmar · Português</span>
+        </button>
+        <button class="review-pill" data-review>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="review-label">Confirmar · Ciências</span>
+        </button>
+      </div>
+      <p class="review-progress">Revisões confirmadas: <b id="reviewCount">0</b> de 3</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ===== Alternância de tema ===== */
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  var themeLabel = document.getElementById("themeLabel");
+  var sunIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>';
+  var moonIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+  function renderThemeIcon() {
+    var dark = root.dataset.theme === "dark";
+    document.getElementById("themeIcon").innerHTML = dark ? moonIcon : sunIcon;
+    themeLabel.textContent = dark ? "Claro" : "Escuro";
+  }
+  try {
+    var saved = localStorage.getItem("ep-theme");
+    if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+  } catch (e) {}
+  renderThemeIcon();
+  toggle.addEventListener("click", function () {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("ep-theme", root.dataset.theme); } catch (e) {}
+    renderThemeIcon();
+  });
+
+  /* ===== Pílulas de status — ciclar entre pendente, em andamento, concluído ===== */
+  var STATE_ORDER = ["", "active", "done"];
+  var STATE_LABELS = {
+    active: { suffix: "· Em andamento" },
+    done: { suffix: "· Concluído" }
+  };
+  document.querySelectorAll("[data-status-pill]").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      var label = pill.querySelector(".status-label");
+      var current = "";
+      STATE_ORDER.forEach(function (cls) {
+        if (cls && pill.classList.contains(cls)) current = cls;
+      });
+      var next = STATE_ORDER[(STATE_ORDER.indexOf(current) + 1) % STATE_ORDER.length];
+      STATE_ORDER.forEach(function (cls) { if (cls) pill.classList.remove(cls); });
+      if (next) pill.classList.add(next);
+      // Atualiza o texto apenas quando o rótulo segue o padrão do estado
+      var base = label.textContent.split("·")[0].trim();
+      label.textContent = base + (STATE_LABELS[next] ? STATE_LABELS[next].suffix : " · Pendente");
+    });
+  });
+
+  /* ===== Pílulas de ação — carregar, confirmar, voltar ===== */
+  function runAction(btn) {
+    if (btn.classList.contains("is-loading") || btn.classList.contains("is-done")) return;
+    btn.classList.add("is-loading");
+    btn.disabled = true;
+    setTimeout(function () {
+      btn.classList.remove("is-loading");
+      btn.classList.add("is-done");
+      setTimeout(function () {
+        btn.classList.remove("is-done");
+        btn.disabled = false;
+      }, 1300);
+    }, 1400);
+  }
+  document.querySelectorAll("[data-action]").forEach(function (btn) {
+    btn.addEventListener("click", function () { runAction(btn); });
+  });
+
+  /* ===== Fluxo extra 01 — Rotina do dia ===== */
+  document.querySelectorAll("[data-routine]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var done = document.getElementById("routineDone");
+      var fill = document.getElementById("routineFill");
+      var n = parseInt(done.textContent, 10) || 0;
+      if (n >= 5) { n = 0; }
+      n += 1;
+      done.textContent = n;
+      fill.style.width = (n / 5 * 100) + "%";
+    });
+  });
+
+  /* ===== Fluxo extra 02 — Próxima revisão ===== */
+  var nextStates = ["2h", "1h", "Agora"];
+  document.querySelectorAll("[data-next]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("reviewed")) return;
+      var label = btn.querySelector(".next-label");
+      var current = nextStates.indexOf(label.textContent.match(/(\d+h|Agora)/)[1]);
+      if (current === nextStates.length - 1) {
+        btn.classList.add("reviewed");
+        label.innerHTML = "Revisão do dia · Concluída";
+        return;
+      }
+      label.innerHTML = "Próxima revisão em <b>" + nextStates[current + 1] + "</b>";
+    });
+  });
+
+  /* ===== Fluxo extra 03 — Avançar passo da sessão ===== */
+  document.querySelectorAll("[data-step-advance]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var group = btn.closest(".step-pills");
+      var steps = group.querySelectorAll(".step-pill");
+      var currentIdx = -1;
+      steps.forEach(function (s, i) {
+        if (s.classList.contains("current")) currentIdx = i;
+      });
+      if (currentIdx === -1 || currentIdx === steps.length - 1) return;
+      steps[currentIdx].classList.remove("current");
+      steps[currentIdx].classList.add("done");
+      steps[currentIdx + 1].classList.add("current");
+    });
+  });
+
+  /* ===== Fluxo extra 04 — Conferir revisões ===== */
+  document.querySelectorAll("[data-review]").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      if (pill.classList.contains("confirmed")) return;
+      pill.classList.add("confirmed");
+      var total = document.querySelectorAll("#d-precisa [data-review]").length;
+      var count = document.querySelectorAll("#d-precisa .review-pill.confirmed").length;
+      document.getElementById("reviewCount").textContent = count;
+    });
+  });
+})();
+</script>
+</body>
+</html>

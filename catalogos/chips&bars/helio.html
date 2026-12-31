@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstudoPro — Chips e Barras</title>
+  <style>
+    /* =====================================================================
+       Tokens de Tema (Claro e Escuro Grafite Neutro) — Bordas quase invisíveis
+       ===================================================================== */
+    :root {
+      --bg-page: #f5f5f3;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eeeeeb;
+      --bg-hover: #e5e5e1;
+      --border: rgba(24, 24, 27, 0.06);
+      --border-strong: rgba(24, 24, 27, 0.14);
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+
+      /* Acentos sóbrios */
+      --accent-1: #1f6f54;       /* Esmeralda fechado */
+      --accent-1-soft: #e6f1ec;
+      --accent-1-hover: #185842;
+
+      --accent-2: #2f5d50;       /* Verde-oliva grafite */
+      --accent-2-soft: #e8eeec;
+      --accent-2-hover: #24483e;
+
+      --accent-3: #b45309;       /* Âmbar terracota */
+      --accent-3-soft: #f7ece0;
+      --accent-3-hover: #92400e;
+
+      --accent-4: #3f3f46;       /* Grafite sólido */
+      --accent-4-soft: #e9e9eb;
+      --accent-4-hover: #27272a;
+
+      --ok-dot: #1f7a56;
+      --warn-dot: #b45309;
+      --err-dot: #b91c1c;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --shadow-pop: 0 4px 16px rgba(0, 0, 0, 0.07);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #141416;
+      --bg-surface: #1b1b1f;
+      --bg-subtle: #232328;
+      --bg-hover: #2c2c32;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #ededf0;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --accent-1: #34a07a;
+      --accent-1-soft: #1a2d27;
+      --accent-1-hover: #42b58d;
+
+      --accent-2: #4f8f7c;
+      --accent-2-soft: #1b2824;
+      --accent-2-hover: #61a38f;
+
+      --accent-3: #d97706;
+      --accent-3-soft: #2b2116;
+      --accent-3-hover: #e88b20;
+
+      --accent-4: #d4d4d8;
+      --accent-4-soft: #2a2a30;
+      --accent-4-hover: #f4f4f5;
+
+      --ok-dot: #34a07a;
+      --warn-dot: #d97706;
+      --err-dot: #dc5b5b;
+
+      --shadow-pop: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =====================================================================
+       Reset e Base Compacta
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 12.5px;
+      color: inherit;
+    }
+
+    svg.icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    svg.icon-xs {
+      width: 12px;
+      height: 12px;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--border-strong);
+      outline-offset: 1px;
+    }
+
+    /* =====================================================================
+       Cabeçalho Finíssimo
+       ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+    }
+
+    .app-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .theme-btn {
+      height: 28px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       Layout Principal Compacto
+       ===================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .proposal {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .proposal-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .proposal-num {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .scroll-x {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .scroll-x::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-ok { background-color: var(--ok-dot); }
+    .dot-warn { background-color: var(--warn-dot); }
+    .dot-err { background-color: var(--err-dot); }
+    .dot-muted { background-color: var(--text-muted); }
+
+    .status-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 180px;
+      min-width: 140px;
+    }
+
+    .search-wrap .search-ico {
+      position: absolute;
+      left: 8px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      height: 30px;
+      padding: 0 24px 0 28px;
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .search-wrap input:focus {
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .clear-x {
+      position: absolute;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-x:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       01 — Linha editorial
+       ===================================================================== */
+    .p1-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p1-select {
+      height: 30px;
+      padding: 0 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .p1-select:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .p1-btn-primary {
+      height: 30px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--accent-1);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .p1-btn-primary:hover {
+      background-color: var(--accent-1-hover);
+    }
+
+    .p1-chips-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p1-chips {
+      gap: 2px;
+    }
+
+    .p1-chip {
+      position: relative;
+      height: 32px;
+      padding: 0 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .p1-chip::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 0;
+      height: 2px;
+      background: transparent;
+    }
+
+    .p1-chip:hover {
+      color: var(--text-primary);
+    }
+
+    .p1-chip[aria-pressed="true"] {
+      color: var(--accent-1);
+    }
+
+    .p1-chip[aria-pressed="true"]::after {
+      background-color: var(--accent-1);
+    }
+
+    .p1-divider {
+      width: 1px;
+      height: 14px;
+      background-color: var(--border);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .p1-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1.5fr) 120px 64px 86px;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p1-row:last-child {
+      border-bottom: none;
+    }
+
+    .p1-row:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .item-title {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-num {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       02 — Painel modular
+       ===================================================================== */
+    .p2-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 12px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .p2-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p2-btn-primary {
+      height: 30px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--accent-2);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .p2-btn-primary:hover {
+      background-color: var(--accent-2-hover);
+    }
+
+    .p2-btn-secondary {
+      height: 30px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .p2-btn-secondary:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .p2-select {
+      height: 30px;
+      padding: 0 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      width: 26px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background-color: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    .p2-inline-form {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background-color: var(--accent-2-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p2-inline-form.is-open {
+      display: flex;
+    }
+
+    .p2-inline-form input {
+      height: 30px;
+      padding: 0 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .p2-inline-form input[type="text"] {
+      flex: 1 1 160px;
+    }
+
+    .p2-inline-form input[type="number"] {
+      width: 72px;
+    }
+
+    .p2-chips {
+      gap: 5px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p2-chip {
+      height: 24px;
+      padding: 0 9px;
+      border: none;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .p2-chip:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .p2-chip[aria-pressed="true"] {
+      background-color: var(--accent-2);
+      color: #ffffff;
+    }
+
+    .p2-items.mode-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p2-items.mode-list .p2-item {
+      display: grid;
+      grid-template-columns: minmax(140px, 1.4fr) 72px minmax(80px, 1fr) 70px;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p2-items.mode-list .p2-item:last-child {
+      border-bottom: none;
+    }
+
+    .p2-items.mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1px;
+      background-color: var(--border);
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+    }
+
+    .p2-items.mode-grid .p2-item {
+      background-color: var(--bg-surface);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--bg-subtle);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent-2);
+    }
+
+    /* =====================================================================
+       03 — Faixa tática
+       ===================================================================== */
+    .p3-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p3-chips {
+      gap: 5px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .p3-chip {
+      height: 26px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .p3-chip:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .p3-chip[aria-pressed="true"] {
+      background-color: var(--accent-3-soft);
+      color: var(--accent-3);
+    }
+
+    .p3-num {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+    }
+
+    .p3-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .p3-toggle {
+      display: inline-flex;
+      background-color: var(--bg-subtle);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 1px;
+    }
+
+    .p3-toggle button {
+      height: 22px;
+      padding: 0 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .p3-toggle button[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .p3-add-btn {
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-3);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .p3-add-btn:hover {
+      background-color: var(--accent-3-hover);
+    }
+
+    .p3-new-form {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p3-new-form.is-open {
+      display: flex;
+    }
+
+    .p3-new-form input {
+      height: 28px;
+      padding: 0 8px;
+      flex: 1 1 160px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .p3-bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background-color: var(--accent-3-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p3-bulk-bar.is-visible {
+      display: flex;
+    }
+
+    .p3-bulk-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-3);
+    }
+
+    .p3-bulk-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .p3-bulk-btn {
+      height: 24px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .p3-bulk-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .p3-row {
+      display: grid;
+      grid-template-columns: 20px minmax(140px, 1.5fr) 120px 80px;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p3-row:last-child {
+      border-bottom: none;
+    }
+
+    .p3-row:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .p3-row.is-selected {
+      background-color: var(--accent-3-soft);
+    }
+
+    .p3-row input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--accent-3);
+    }
+
+    /* =====================================================================
+       04 — Controle compacto
+       ===================================================================== */
+    .p4-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p4-anchor {
+      position: relative;
+    }
+
+    .p4-filter-btn {
+      height: 30px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .p4-filter-btn:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .p4-filter-btn.has-active {
+      background-color: var(--accent-4);
+      color: var(--bg-surface);
+    }
+
+    .p4-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      width: 220px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-pop);
+      padding: 10px;
+      z-index: 30;
+    }
+
+    .p4-popover.is-open {
+      display: block;
+    }
+
+    .p4-pop-group + .p4-pop-group {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .p4-pop-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .p4-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 0;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .p4-check input {
+      width: 13px;
+      height: 13px;
+      margin: 0;
+      accent-color: var(--accent-4);
+    }
+
+    .p4-active-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p4-active-bar.has-chips {
+      display: flex;
+    }
+
+    .p4-chip {
+      height: 22px;
+      padding: 0 4px 0 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: 11.5px;
+    }
+
+    .p4-chip button {
+      width: 15px;
+      height: 15px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .p4-chip button:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .p4-clear-link {
+      background: none;
+      border: none;
+      padding: 0 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .p4-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1.4fr) 120px 80px 80px 64px;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .p4-row:last-child {
+      border-bottom: none;
+    }
+
+    .p4-row:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    /* =====================================================================
+       Toast Discreto
+       ===================================================================== */
+    .toast-wrap {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      background-color: var(--text-primary);
+      color: var(--bg-surface);
+      border-radius: 6px;
+      font-size: 12px;
+      box-shadow: var(--shadow-pop);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       Responsividade
+       ===================================================================== */
+    @media (max-width: 640px) {
+      .main-container {
+        padding: 14px 12px 32px;
+        gap: 20px;
+      }
+      .p1-row {
+        grid-template-columns: 1fr auto;
+      }
+      .p1-row .item-sub,
+      .p1-row .item-num {
+        display: none;
+      }
+      .p2-items.mode-list .p2-item {
+        grid-template-columns: 1fr 64px auto;
+      }
+      .p2-items.mode-list .progress-track {
+        display: none;
+      }
+      .p3-topbar {
+        flex-wrap: wrap;
+      }
+      .p3-row {
+        grid-template-columns: 20px 1fr auto;
+      }
+      .p3-row .item-sub {
+        display: none;
+      }
+      .p4-row {
+        grid-template-columns: 1fr auto auto;
+      }
+      .p4-row .item-sub,
+      .p4-row .item-num {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header-inner">
+      <div class="brand">
+        <span class="brand-title">EstudoPro</span>
+        <span class="brand-sub">Chips e Barras</span>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar tema">
+        <svg class="icon icon-xs" id="themeIcon" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeLabel">Escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- =================================================================
+         01 Linha editorial
+         ================================================================= -->
+    <section class="proposal" aria-labelledby="h1">
+      <h2 class="proposal-title" id="h1"><span class="proposal-num">01</span>Linha editorial</h2>
+      <div class="surface">
+        <div class="p1-toolbar">
+          <div class="search-wrap">
+            <svg class="icon search-ico" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="p1Search" placeholder="Buscar" aria-label="Buscar assunto" />
+            <button type="button" class="clear-x" id="p1ClearSearch" aria-label="Limpar" hidden>
+              <svg class="icon icon-xs" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <select class="p1-select" id="p1Period" aria-label="Período">
+            <option value="all">Tudo</option>
+            <option value="today">Hoje</option>
+            <option value="7d">7d</option>
+            <option value="30d">30d</option>
+          </select>
+          <button type="button" class="p1-btn-primary" id="p1AddBtn">
+            <svg class="icon icon-xs" viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Matéria
+          </button>
+        </div>
+
+        <div class="p1-chips-bar">
+          <div class="scroll-x p1-chips" id="p1Chips"></div>
+        </div>
+
+        <div id="p1List"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 Painel modular
+         ================================================================= -->
+    <section class="proposal" aria-labelledby="h2">
+      <h2 class="proposal-title" id="h2"><span class="proposal-num">02</span>Painel modular</h2>
+      <div class="surface">
+        <div class="p2-toolbar">
+          <div class="p2-group">
+            <button type="button" class="p2-btn-primary" id="p2ToggleAdd">
+              <svg class="icon icon-xs" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Matéria
+            </button>
+            <button type="button" class="p2-btn-secondary" id="p2ImportBtn">
+              <svg class="icon icon-xs" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Importar
+            </button>
+          </div>
+          <div class="p2-group">
+            <select class="p2-select" id="p2Sort" aria-label="Ordenar">
+              <option value="priority">Prioridade</option>
+              <option value="progress">Progresso</option>
+              <option value="reviews">Revisões</option>
+            </select>
+            <div class="view-switch" role="group" aria-label="Visualização">
+              <button type="button" class="view-btn" id="p2ViewList" aria-pressed="true" aria-label="Lista">
+                <svg class="icon icon-xs" viewBox="0 0 24 24">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+              </button>
+              <button type="button" class="view-btn" id="p2ViewGrid" aria-pressed="false" aria-label="Grade">
+                <svg class="icon icon-xs" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form class="p2-inline-form" id="p2AddForm">
+          <input type="text" id="p2Name" placeholder="Nova matéria" required />
+          <input type="number" id="p2Goal" min="10" max="360" step="5" value="45" title="Minutos/dia" required />
+          <button type="submit" class="p2-btn-primary">Salvar</button>
+          <button type="button" class="p2-btn-secondary" id="p2CancelAdd">Cancelar</button>
+        </form>
+
+        <div class="scroll-x p2-chips" id="p2Chips"></div>
+        <div class="p2-items mode-list" id="p2Items"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 Faixa tática
+         ================================================================= -->
+    <section class="proposal" aria-labelledby="h3">
+      <h2 class="proposal-title" id="h3"><span class="proposal-num">03</span>Faixa tática</h2>
+      <div class="surface">
+        <div class="p3-topbar">
+          <div class="scroll-x p3-chips" id="p3Chips"></div>
+          <div class="p3-controls">
+            <div class="p3-toggle" role="group" aria-label="Modo">
+              <button type="button" id="p3Any" aria-pressed="true">Qualquer</button>
+              <button type="button" id="p3All" aria-pressed="false">Todas</button>
+            </div>
+            <button type="button" class="p3-add-btn" id="p3ToggleNew" aria-label="Nova lista">
+              <svg class="icon icon-xs" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <form class="p3-new-form" id="p3NewForm">
+          <input type="text" id="p3NewInput" placeholder="Nome da lista" required />
+          <button type="submit" class="p3-bulk-btn">Criar</button>
+          <button type="button" class="p3-bulk-btn" id="p3CancelNew">Cancelar</button>
+        </form>
+
+        <div class="p3-bulk-bar" id="p3BulkBar">
+          <span class="p3-bulk-count" id="p3BulkCount">0</span>
+          <div class="p3-bulk-actions">
+            <button type="button" class="p3-bulk-btn" id="p3MoveBtn">Mover</button>
+            <button type="button" class="p3-bulk-btn" id="p3ArchiveBtn">Arquivar</button>
+            <button type="button" class="p3-bulk-btn" id="p3ClearSelBtn">Limpar</button>
+          </div>
+        </div>
+
+        <div id="p3List"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         04 Controle compacto
+         ================================================================= -->
+    <section class="proposal" aria-labelledby="h4">
+      <h2 class="proposal-title" id="h4"><span class="proposal-num">04</span>Controle compacto</h2>
+      <div class="surface">
+        <div class="p4-toolbar">
+          <div class="search-wrap">
+            <svg class="icon search-ico" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="p4Search" placeholder="Buscar" aria-label="Buscar item" />
+            <button type="button" class="clear-x" id="p4ClearSearch" aria-label="Limpar" hidden>
+              <svg class="icon icon-xs" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="p4-anchor">
+            <button type="button" class="p4-filter-btn" id="p4FilterBtn" aria-expanded="false" aria-controls="p4Popover">
+              <svg class="icon icon-xs" viewBox="0 0 24 24">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              Filtros
+            </button>
+            <div class="p4-popover" id="p4Popover" role="dialog" aria-label="Filtros">
+              <div class="p4-pop-group">
+                <div class="p4-pop-label">Tipo</div>
+                <label class="p4-check"><input type="checkbox" data-g="types" value="Questões" /> Questões</label>
+                <label class="p4-check"><input type="checkbox" data-g="types" value="Flashcards" /> Flashcards</label>
+                <label class="p4-check"><input type="checkbox" data-g="types" value="Leitura" /> Leitura</label>
+              </div>
+              <div class="p4-pop-group">
+                <div class="p4-pop-label">Status</div>
+                <label class="p4-check"><input type="checkbox" data-g="statuses" value="Pendente" /> Pendente</label>
+                <label class="p4-check"><input type="checkbox" data-g="statuses" value="Revisão" /> Revisão</label>
+                <label class="p4-check"><input type="checkbox" data-g="statuses" value="Concluída" /> Concluída</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p4-active-bar" id="p4ActiveBar"></div>
+        <div id="p4List"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function toast(msg) {
+        const wrap = document.getElementById("toastWrap");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        wrap.appendChild(el);
+        requestAnimationFrame(() => el.classList.add("show"));
+        setTimeout(() => {
+          el.classList.remove("show");
+          setTimeout(() => el.remove(), 180);
+        }, 2000);
+      }
+
+      /* Tema Claro / Escuro */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeLabel = document.getElementById("themeLabel");
+      const themeIcon = document.getElementById("themeIcon");
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        const next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        themeLabel.textContent = next === "dark" ? "Claro" : "Escuro";
+        themeIcon.innerHTML =
+          next === "dark"
+            ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>'
+            : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      });
+
+      /* =================================================================
+         01 Linha editorial
+         ================================================================= */
+      const p1Subjects = ["Civil", "Penal", "Constitucional", "Administrativo", "Processo Civil", "Tributário"];
+      const p1Statuses = ["Pendentes", "Revisão", "Concluídas"];
+      const p1Data = [
+        { title: "Contratos em espécie", subject: "Civil", status: "Revisão", period: "today", qty: "24q" },
+        { title: "Teoria do crime", subject: "Penal", status: "Pendentes", period: "today", qty: "18c" },
+        { title: "Controle de constitucionalidade", subject: "Constitucional", status: "Revisão", period: "7d", qty: "30q" },
+        { title: "Licitações (Lei 14.133)", subject: "Administrativo", status: "Pendentes", period: "7d", qty: "15p" },
+        { title: "Recursos e prazos", subject: "Processo Civil", status: "Concluídas", period: "30d", qty: "22q" },
+        { title: "Impostos em espécie", subject: "Tributário", status: "Pendentes", period: "30d", qty: "12c" }
+      ];
+      const p1State = { q: "", period: "all", subject: "", status: "" };
+
+      const p1ChipsEl = document.getElementById("p1Chips");
+      const p1ListEl = document.getElementById("p1List");
+      const p1Search = document.getElementById("p1Search");
+      const p1ClearSearch = document.getElementById("p1ClearSearch");
+
+      function renderP1Chips() {
+        p1ChipsEl.innerHTML = "";
+        p1Subjects.forEach((s) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "p1-chip";
+          b.textContent = s;
+          b.setAttribute("aria-pressed", String(p1State.subject === s));
+          b.onclick = () => {
+            p1State.subject = p1State.subject === s ? "" : s;
+            renderP1Chips();
+            renderP1List();
+          };
+          p1ChipsEl.appendChild(b);
+        });
+        const div = document.createElement("span");
+        div.className = "p1-divider";
+        p1ChipsEl.appendChild(div);
+        p1Statuses.forEach((st) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "p1-chip";
+          b.textContent = st;
+          b.setAttribute("aria-pressed", String(p1State.status === st));
+          b.onclick = () => {
+            p1State.status = p1State.status === st ? "" : st;
+            renderP1Chips();
+            renderP1List();
+          };
+          p1ChipsEl.appendChild(b);
+        });
+      }
+
+      function renderP1List() {
+        const q = p1State.q.toLowerCase();
+        const items = p1Data.filter((i) => {
+          if (q && !i.title.toLowerCase().includes(q) && !i.subject.toLowerCase().includes(q)) return false;
+          if (p1State.period === "today" && i.period !== "today") return false;
+          if (p1State.period === "7d" && i.period === "30d") return false;
+          if (p1State.subject && i.subject !== p1State.subject) return false;
+          if (p1State.status && i.status !== p1State.status) return false;
+          return true;
+        });
+
+        if (!items.length) {
+          p1ListEl.innerHTML = '<div class="empty-state">Sem resultados</div>';
+          return;
+        }
+        p1ListEl.innerHTML = items
+          .map((i) => {
+            const dot = i.status === "Concluídas" ? "dot-ok" : i.status === "Revisão" ? "dot-warn" : "dot-muted";
+            return (
+              '<div class="p1-row">' +
+              '<span class="item-title">' + esc(i.title) + "</span>" +
+              '<span class="item-sub">Direito ' + esc(i.subject) + "</span>" +
+              '<span class="item-num">' + esc(i.qty) + "</span>" +
+              '<span class="status-text" style="justify-self:end"><span class="dot ' + dot + '"></span>' + esc(i.status) + "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      p1Search.oninput = () => {
+        p1State.q = p1Search.value.trim();
+        p1ClearSearch.hidden = !p1State.q;
+        renderP1List();
+      };
+      p1ClearSearch.onclick = () => {
+        p1Search.value = "";
+        p1State.q = "";
+        p1ClearSearch.hidden = true;
+        renderP1List();
+      };
+      document.getElementById("p1Period").onchange = (e) => {
+        p1State.period = e.target.value;
+        renderP1List();
+      };
+      document.getElementById("p1AddBtn").onclick = () => toast("Nova matéria");
+      renderP1Chips();
+      renderP1List();
+
+      /* =================================================================
+         02 Painel modular
+         ================================================================= */
+      const p2Data = [
+        { name: "Direito Civil", goal: 60, progress: 72, reviews: 8, status: "Revisão", priority: 1 },
+        { name: "Direito Penal", goal: 45, progress: 55, reviews: 12, status: "Pendente", priority: 2 },
+        { name: "Direito Constitucional", goal: 50, progress: 84, reviews: 3, status: "Em dia", priority: 3 },
+        { name: "Direito Administrativo", goal: 40, progress: 61, reviews: 6, status: "Revisão", priority: 4 },
+        { name: "Processo Civil", goal: 45, progress: 48, reviews: 9, status: "Pendente", priority: 5 },
+        { name: "Direito Tributário", goal: 35, progress: 90, reviews: 1, status: "Em dia", priority: 6 }
+      ];
+      const p2State = { status: "Todas", view: "list", sort: "priority" };
+      const p2ChipsEl = document.getElementById("p2Chips");
+      const p2ItemsEl = document.getElementById("p2Items");
+      const p2AddForm = document.getElementById("p2AddForm");
+
+      function renderP2Chips() {
+        const list = ["Todas", "Pendente", "Revisão", "Em dia"];
+        p2ChipsEl.innerHTML = "";
+        list.forEach((s) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "p2-chip";
+          b.textContent = s;
+          b.setAttribute("aria-pressed", String(p2State.status === s));
+          b.onclick = () => {
+            p2State.status = s;
+            renderP2Chips();
+            renderP2Items();
+          };
+          p2ChipsEl.appendChild(b);
+        });
+      }
+
+      function renderP2Items() {
+        let list = p2Data.slice();
+        if (p2State.status !== "Todas") list = list.filter((d) => d.status === p2State.status);
+        if (p2State.sort === "priority") list.sort((a, b) => a.priority - b.priority);
+        if (p2State.sort === "progress") list.sort((a, b) => b.progress - a.progress);
+        if (p2State.sort === "reviews") list.sort((a, b) => b.reviews - a.reviews);
+
+        p2ItemsEl.className = "p2-items " + (p2State.view === "grid" ? "mode-grid" : "mode-list");
+        p2ItemsEl.innerHTML = list
+          .map(
+            (d) =>
+              '<div class="p2-item">' +
+              '<span class="item-title">' + esc(d.name) + "</span>" +
+              '<span class="item-num">' + d.goal + "m/dia</span>" +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + d.progress + '%"></div></div>' +
+              '<span class="item-num">' + d.progress + "% · " + d.reviews + "r</span>" +
+              "</div>"
+          )
+          .join("");
+      }
+
+      document.getElementById("p2ToggleAdd").onclick = () => {
+        p2AddForm.classList.toggle("is-open");
+        if (p2AddForm.classList.contains("is-open")) document.getElementById("p2Name").focus();
+      };
+      document.getElementById("p2CancelAdd").onclick = () => {
+        p2AddForm.classList.remove("is-open");
+        p2AddForm.reset();
+      };
+      p2AddForm.onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById("p2Name").value.trim();
+        const goal = parseInt(document.getElementById("p2Goal").value, 10) || 45;
+        if (!name) return;
+        p2Data.push({ name, goal, progress: 0, reviews: 0, status: "Pendente", priority: p2Data.length + 1 });
+        p2AddForm.classList.remove("is-open");
+        p2AddForm.reset();
+        renderP2Items();
+        toast('"' + name + '" adicionada');
+      };
+      document.getElementById("p2ImportBtn").onclick = () => toast("Importação concluída");
+      document.getElementById("p2Sort").onchange = (e) => {
+        p2State.sort = e.target.value;
+        renderP2Items();
+      };
+      document.getElementById("p2ViewList").onclick = (e) => {
+        p2State.view = "list";
+        e.currentTarget.setAttribute("aria-pressed", "true");
+        document.getElementById("p2ViewGrid").setAttribute("aria-pressed", "false");
+        renderP2Items();
+      };
+      document.getElementById("p2ViewGrid").onclick = (e) => {
+        p2State.view = "grid";
+        e.currentTarget.setAttribute("aria-pressed", "true");
+        document.getElementById("p2ViewList").setAttribute("aria-pressed", "false");
+        renderP2Items();
+      };
+      renderP2Chips();
+      renderP2Items();
+
+      /* =================================================================
+         03 Faixa tática
+         ================================================================= */
+      const icons = {
+        clock: '<svg class="icon icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+        alert: '<svg class="icon icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>',
+        star: '<svg class="icon icon-xs" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+        cal: '<svg class="icon icon-xs" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+        tag: '<svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path></svg>'
+      };
+      const p3Lists = [
+        { k: "revisao", l: "Revisão", i: "clock" },
+        { k: "erros", l: "Erros", i: "alert" },
+        { k: "favoritas", l: "Favoritas", i: "star" },
+        { k: "hoje", l: "Hoje", i: "cal" }
+      ];
+      let p3Items = [
+        { id: 1, title: "Prescrição e decadência", subject: "Direito Civil", status: "Revisão", tags: ["revisao", "hoje"] },
+        { id: 2, title: "Dosimetria da pena", subject: "Direito Penal", status: "Erros", tags: ["erros", "favoritas"] },
+        { id: 3, title: "Remédios constitucionais", subject: "Constitucional", status: "Hoje", tags: ["revisao", "favoritas", "hoje"] },
+        { id: 4, title: "Atos administrativos", subject: "Administrativo", status: "Erros", tags: ["erros", "revisao"] },
+        { id: 5, title: "Tutela provisória", subject: "Processo Civil", status: "Hoje", tags: ["hoje"] },
+        { id: 6, title: "Obrigação e crédito tributário", subject: "Tributário", status: "Revisão", tags: ["revisao", "erros"] }
+      ];
+      const p3State = { tags: new Set(), mode: "any", sel: new Set() };
+      const p3ChipsEl = document.getElementById("p3Chips");
+      const p3ListEl = document.getElementById("p3List");
+      const p3BulkBar = document.getElementById("p3BulkBar");
+      const p3BulkCount = document.getElementById("p3BulkCount");
+      const p3NewForm = document.getElementById("p3NewForm");
+
+      function renderP3Chips() {
+        p3ChipsEl.innerHTML = "";
+        p3Lists.forEach((l) => {
+          const count = p3Items.filter((i) => i.tags.includes(l.k)).length;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "p3-chip";
+          b.setAttribute("aria-pressed", String(p3State.tags.has(l.k)));
+          b.innerHTML = (icons[l.i] || icons.tag) + "<span>" + esc(l.l) + '</span><span class="p3-num">' + count + "</span>";
+          b.onclick = () => {
+            if (p3State.tags.has(l.k)) p3State.tags.delete(l.k);
+            else p3State.tags.add(l.k);
+            renderP3Chips();
+            renderP3List();
+          };
+          p3ChipsEl.appendChild(b);
+        });
+      }
+
+      function renderP3Bulk() {
+        p3BulkBar.classList.toggle("is-visible", p3State.sel.size > 0);
+        p3BulkCount.textContent = p3State.sel.size + (p3State.sel.size === 1 ? " selecionado" : " selecionados");
+      }
+
+      function renderP3List() {
+        const active = Array.from(p3State.tags);
+        const list = !active.length
+          ? p3Items
+          : p3Items.filter((i) =>
+              p3State.mode === "any" ? active.some((t) => i.tags.includes(t)) : active.every((t) => i.tags.includes(t))
+            );
+        if (!list.length) {
+          p3ListEl.innerHTML = '<div class="empty-state">Sem resultados</div>';
+          return;
+        }
+        p3ListEl.innerHTML = list
+          .map((i) => {
+            const chk = p3State.sel.has(i.id);
+            const dot = i.status === "Erros" ? "dot-err" : i.status === "Revisão" ? "dot-warn" : "dot-ok";
+            return (
+              '<div class="p3-row' + (chk ? " is-selected" : "") + '">' +
+              '<input type="checkbox" data-id="' + i.id + '" ' + (chk ? "checked" : "") + ' aria-label="' + esc(i.title) + '" />' +
+              '<span class="item-title">' + esc(i.title) + "</span>" +
+              '<span class="item-sub">' + esc(i.subject) + "</span>" +
+              '<span class="status-text" style="justify-self:end"><span class="dot ' + dot + '"></span>' + esc(i.status) + "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+        p3ListEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.onchange = () => {
+            const id = Number(cb.dataset.id);
+            if (cb.checked) p3State.sel.add(id);
+            else p3State.sel.delete(id);
+            cb.closest(".p3-row").classList.toggle("is-selected", cb.checked);
+            renderP3Bulk();
+          };
+        });
+      }
+
+      document.getElementById("p3Any").onclick = (e) => {
+        p3State.mode = "any";
+        e.currentTarget.setAttribute("aria-pressed", "true");
+        document.getElementById("p3All").setAttribute("aria-pressed", "false");
+        renderP3List();
+      };
+      document.getElementById("p3All").onclick = (e) => {
+        p3State.mode = "all";
+        e.currentTarget.setAttribute("aria-pressed", "true");
+        document.getElementById("p3Any").setAttribute("aria-pressed", "false");
+        renderP3List();
+      };
+      document.getElementById("p3ToggleNew").onclick = () => {
+        p3NewForm.classList.toggle("is-open");
+        if (p3NewForm.classList.contains("is-open")) document.getElementById("p3NewInput").focus();
+      };
+      document.getElementById("p3CancelNew").onclick = () => {
+        p3NewForm.classList.remove("is-open");
+        p3NewForm.reset();
+      };
+      p3NewForm.onsubmit = (e) => {
+        e.preventDefault();
+        const label = document.getElementById("p3NewInput").value.trim();
+        if (!label) return;
+        p3Lists.push({ k: "l-" + Date.now(), l: label, i: "tag" });
+        p3NewForm.classList.remove("is-open");
+        p3NewForm.reset();
+        renderP3Chips();
+        toast('Lista "' + label + '" criada');
+      };
+      document.getElementById("p3MoveBtn").onclick = () => {
+        p3Items.forEach((i) => {
+          if (p3State.sel.has(i.id) && !i.tags.includes("revisao")) {
+            i.tags.push("revisao");
+            i.status = "Revisão";
+          }
+        });
+        p3State.sel.clear();
+        renderP3Chips();
+        renderP3List();
+        renderP3Bulk();
+        toast("Movidos para Revisão");
+      };
+      document.getElementById("p3ArchiveBtn").onclick = () => {
+        p3Items = p3Items.filter((i) => !p3State.sel.has(i.id));
+        p3State.sel.clear();
+        renderP3Chips();
+        renderP3List();
+        renderP3Bulk();
+        toast("Itens arquivados");
+      };
+      document.getElementById("p3ClearSelBtn").onclick = () => {
+        p3State.sel.clear();
+        renderP3List();
+        renderP3Bulk();
+      };
+      renderP3Chips();
+      renderP3List();
+
+      /* =================================================================
+         04 Controle compacto
+         ================================================================= */
+      const p4Data = [
+        { title: "Responsabilidade civil", subject: "Direito Civil", type: "Questões", status: "Revisão", vol: "20q" },
+        { title: "Crimes contra o patrimônio", subject: "Direito Penal", type: "Flashcards", status: "Pendente", vol: "25c" },
+        { title: "Poder Legislativo", subject: "Constitucional", type: "Leitura", status: "Concluída", vol: "14p" },
+        { title: "Improbidade administrativa", subject: "Administrativo", type: "Questões", status: "Pendente", vol: "15q" },
+        { title: "Execução e cumprimento", subject: "Processo Civil", type: "Revisão", status: "Revisão", vol: "18q" },
+        { title: "Crédito e lançamento", subject: "Tributário", type: "Flashcards", status: "Concluída", vol: "16c" }
+      ];
+      const p4State = { q: "", types: new Set(), statuses: new Set() };
+      const p4Search = document.getElementById("p4Search");
+      const p4ClearSearch = document.getElementById("p4ClearSearch");
+      const p4FilterBtn = document.getElementById("p4FilterBtn");
+      const p4Popover = document.getElementById("p4Popover");
+      const p4ActiveBar = document.getElementById("p4ActiveBar");
+      const p4ListEl = document.getElementById("p4List");
+
+      function syncP4Checks() {
+        p4Popover.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.checked = p4State[cb.dataset.g].has(cb.value);
+        });
+      }
+
+      function renderP4Chips() {
+        const list = [];
+        p4State.types.forEach((v) => list.push({ g: "types", v }));
+        p4State.statuses.forEach((v) => list.push({ g: "statuses", v }));
+        p4FilterBtn.classList.toggle("has-active", list.length > 0);
+        p4ActiveBar.classList.toggle("has-chips", list.length > 0);
+        if (!list.length) {
+          p4ActiveBar.innerHTML = "";
+          return;
+        }
+        p4ActiveBar.innerHTML = "";
+        list.forEach((c) => {
+          const el = document.createElement("span");
+          el.className = "p4-chip";
+          el.innerHTML =
+            "<span>" + esc(c.v) + '</span><button type="button" aria-label="Remover ' + esc(c.v) + '">' +
+            '<svg class="icon icon-xs" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
+            "</button>";
+          el.querySelector("button").onclick = () => {
+            p4State[c.g].delete(c.v);
+            syncP4Checks();
+            renderP4Chips();
+            renderP4List();
+          };
+          p4ActiveBar.appendChild(el);
+        });
+        const clr = document.createElement("button");
+        clr.type = "button";
+        clr.className = "p4-clear-link";
+        clr.textContent = "Limpar";
+        clr.onclick = () => {
+          p4State.types.clear();
+          p4State.statuses.clear();
+          syncP4Checks();
+          renderP4Chips();
+          renderP4List();
+        };
+        p4ActiveBar.appendChild(clr);
+      }
+
+      function renderP4List() {
+        const q = p4State.q.toLowerCase();
+        const items = p4Data.filter((i) => {
+          if (q && !i.title.toLowerCase().includes(q) && !i.subject.toLowerCase().includes(q)) return false;
+          if (p4State.types.size && !p4State.types.has(i.type)) return false;
+          if (p4State.statuses.size && !p4State.statuses.has(i.status)) return false;
+          return true;
+        });
+        if (!items.length) {
+          p4ListEl.innerHTML = '<div class="empty-state">Sem resultados</div>';
+          return;
+        }
+        p4ListEl.innerHTML = items
+          .map((i) => {
+            const dot = i.status === "Concluída" ? "dot-ok" : i.status === "Revisão" ? "dot-warn" : "dot-muted";
+            return (
+              '<div class="p4-row">' +
+              '<span class="item-title">' + esc(i.title) + "</span>" +
+              '<span class="item-sub">' + esc(i.subject) + "</span>" +
+              '<span class="item-sub">' + esc(i.type) + "</span>" +
+              '<span class="status-text"><span class="dot ' + dot + '"></span>' + esc(i.status) + "</span>" +
+              '<span class="item-num">' + esc(i.vol) + "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      p4Search.oninput = () => {
+        p4State.q = p4Search.value.trim();
+        p4ClearSearch.hidden = !p4State.q;
+        renderP4List();
+      };
+      p4ClearSearch.onclick = () => {
+        p4Search.value = "";
+        p4State.q = "";
+        p4ClearSearch.hidden = true;
+        renderP4List();
+      };
+      p4FilterBtn.onclick = (e) => {
+        e.stopPropagation();
+        const open = p4Popover.classList.toggle("is-open");
+        p4FilterBtn.setAttribute("aria-expanded", String(open));
+      };
+      p4Popover.onclick = (e) => e.stopPropagation();
+      document.addEventListener("click", () => {
+        p4Popover.classList.remove("is-open");
+        p4FilterBtn.setAttribute("aria-expanded", "false");
+      });
+      p4Popover.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.onchange = () => {
+          if (cb.checked) p4State[cb.dataset.g].add(cb.value);
+          else p4State[cb.dataset.g].delete(cb.value);
+          renderP4Chips();
+          renderP4List();
+        };
+      });
+      renderP4Chips();
+      renderP4List();
+    })();
+  </script>
+</body>
+</html>

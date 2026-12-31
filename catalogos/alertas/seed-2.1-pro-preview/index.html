@@ -1,0 +1,2047 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alertas & Notificações — Galeria Exploratória</title>
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --bg-elev: #ffffff;
+    --bg-sunken: #eeeeec;
+    --fg: #1a1a1a;
+    --fg-muted: #5a5a58;
+    --fg-subtle: #888884;
+    --border: #e3e3de;
+    --border-strong: #c8c8c2;
+    --ring: #3b5bdb;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.05), 0 1px 1px rgba(0,0,0,.03);
+    --shadow-md: 0 4px 14px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+    --shadow-lg: 0 20px 48px rgba(0,0,0,.14), 0 4px 12px rgba(0,0,0,.06);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --radius-xl: 22px;
+
+    /* severity */
+    --info-bg: #e8f0fc;
+    --info-fg: #1a3d7c;
+    --info-border: #b9cff5;
+    --info-accent: #2b5fbf;
+    --info-bg-strong: #1a3d7c;
+
+    --success-bg: #e4f5ea;
+    --success-fg: #14532d;
+    --success-border: #a3d9b4;
+    --success-accent: #1f8a4c;
+    --success-bg-strong: #14532d;
+
+    --warn-bg: #fdf2e0;
+    --warn-fg: #7c3e00;
+    --warn-border: #f0c98a;
+    --warn-accent: #b8710b;
+    --warn-bg-strong: #7c3e00;
+
+    --error-bg: #fce8e8;
+    --error-fg: #7f1d1d;
+    --error-border: #f0b0b0;
+    --error-accent: #b91c1c;
+    --error-bg-strong: #7f1d1d;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0e0e10;
+    --bg-elev: #18181b;
+    --bg-sunken: #141416;
+    --fg: #f1f1ef;
+    --fg-muted: #b0b0ad;
+    --fg-subtle: #787875;
+    --border: #2c2c2e;
+    --border-strong: #3f3f42;
+    --ring: #6d8cff;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.5);
+    --shadow-md: 0 4px 14px rgba(0,0,0,.45);
+    --shadow-lg: 0 20px 48px rgba(0,0,0,.6);
+
+    --info-bg: #12203a;
+    --info-fg: #c7d8f5;
+    --info-border: #284a7f;
+    --info-accent: #6d9bef;
+    --info-bg-strong: #3d6bc2;
+
+    --success-bg: #0f2a19;
+    --success-fg: #bde8cc;
+    --success-border: #215837;
+    --success-accent: #4cc57e;
+    --success-bg-strong: #2a7d48;
+
+    --warn-bg: #2c1d08;
+    --warn-fg: #f0d9a8;
+    --warn-border: #6a4812;
+    --warn-accent: #e0a84a;
+    --warn-bg-strong: #9a6a18;
+
+    --error-bg: #2e0f10;
+    --error-fg: #f0b8b8;
+    --error-border: #6a2020;
+    --error-accent: #eb6f6f;
+    --error-bg-strong: #b83030;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  button { font-family: inherit; }
+
+  /* === HEADER === */
+  .page-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1);
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-mark svg { width: 20px; height: 20px; color: #fff; }
+  .brand h1 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--fg-muted);
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .counter-pill {
+    background: var(--bg-sunken);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .counter-pill strong { color: var(--fg); font-weight: 700; }
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--fg);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .theme-toggle:hover { background: var(--bg-sunken); border-color: var(--border-strong); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  .theme-toggle .icon-sun { display: none; }
+  [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+  [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-chip {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--fg-muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .filter-chip:hover { border-color: var(--border-strong); color: var(--fg); }
+  .filter-chip[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+  .filter-chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* === GRID === */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .header-inner { padding: 14px 16px; }
+    main { padding: 20px 16px 60px; }
+  }
+
+  .card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .card.hidden { display: none; }
+  .card-head {
+    padding: 16px 18px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.005em;
+    color: var(--fg);
+  }
+  .card-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-sunken);
+    color: var(--fg-muted);
+    white-space: nowrap;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .card-usage {
+    font-size: 12.5px;
+    color: var(--fg-muted);
+    margin: 6px 18px 0;
+    line-height: 1.45;
+  }
+  .card-demo {
+    padding: 22px 18px 18px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .card-footer {
+    padding: 10px 18px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: var(--bg-sunken);
+  }
+  .sev-btn {
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--fg-muted);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .sev-btn:hover { border-color: var(--border-strong); color: var(--fg); }
+  .sev-btn[aria-pressed="true"] {
+    background: var(--fg); color: var(--bg); border-color: var(--fg);
+  }
+  .sev-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .card-ctrl-btn {
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--fg);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .card-ctrl-btn:hover { background: var(--bg-sunken); }
+  .card-ctrl-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* Utility: common icon sizing */
+  .icon { width: 18px; height: 18px; flex-shrink: 0; }
+  .icon-sm { width: 14px; height: 14px; }
+  .icon-lg { width: 22px; height: 22px; }
+
+  /* Focus-visible ring for all interactive elements within demos */
+  .demo-focus:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* =================================================================
+     DESIGN 1 — DOCS CALLOUT (Notion/Docs)
+     Soft background, emoji icon, generous breath, title + body
+  ================================================================= */
+  .doc-callout {
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: 16px 18px 16px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.55;
+    background: var(--info-bg);
+    color: var(--info-fg);
+    border: 1px solid transparent;
+  }
+  .doc-callout[data-sev="success"] { background: var(--success-bg); color: var(--success-fg); }
+  .doc-callout[data-sev="warn"] { background: var(--warn-bg); color: var(--warn-fg); }
+  .doc-callout[data-sev="error"] { background: var(--error-bg); color: var(--error-fg); }
+  .doc-callout .doc-icon {
+    font-size: 20px;
+    line-height: 1.3;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+    user-select: none;
+  }
+  .doc-callout strong { display: block; font-weight: 600; margin-bottom: 2px; }
+
+  /* =================================================================
+     DESIGN 2 — TECHNICAL SIDEBAR (IBM Carbon / GitHub Primer)
+     4px colored left bar, monospace headline, close button
+  ================================================================= */
+  .tech-notification {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--info-accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    font-size: 13.5px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .tech-notification[data-sev="success"] { border-left-color: var(--success-accent); }
+  .tech-notification[data-sev="warn"] { border-left-color: var(--warn-accent); }
+  .tech-notification[data-sev="error"] { border-left-color: var(--error-accent); }
+  .tech-icon-wrap {
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--info-accent);
+  }
+  .tech-notification[data-sev="success"] .tech-icon-wrap { color: var(--success-accent); }
+  .tech-notification[data-sev="warn"] .tech-icon-wrap { color: var(--warn-accent); }
+  .tech-notification[data-sev="error"] .tech-icon-wrap { color: var(--error-accent); }
+  .tech-body { flex: 1; min-width: 0; }
+  .tech-title {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .tech-body p { margin: 0; color: var(--fg-muted); font-size: 13px; line-height: 1.5; }
+  .tech-close {
+    background: none; border: 0; color: var(--fg-subtle); cursor: pointer;
+    padding: 2px; border-radius: 4px; display: grid; place-items: center;
+  }
+  .tech-close:hover { background: var(--bg-sunken); color: var(--fg); }
+
+  /* =================================================================
+     DESIGN 3 — SONNER-STACKABLE TOAST
+     Floating dark-ish toasts from bottom-right, trigger button
+  ================================================================= */
+  .toast-demo-area {
+    width: 100%;
+    min-height: 220px;
+    position: relative;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+      linear-gradient(45deg, color-mix(in srgb, var(--border) 50%, transparent) 25%, transparent 25%),
+      linear-gradient(-45deg, color-mix(in srgb, var(--border) 50%, transparent) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--border) 50%, transparent) 75%),
+      linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--border) 50%, transparent) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  .toast-stack {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    width: 280px;
+    max-width: calc(100% - 28px);
+    z-index: 5;
+  }
+  .toast-item {
+    background: var(--fg);
+    color: var(--bg);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: toast-in .28s cubic-bezier(.22,1,.36,1);
+    position: relative;
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .toast-item.removing { animation: toast-out .22s ease forwards; }
+  @keyframes toast-out {
+    to { opacity: 0; transform: translateY(-6px) scale(.96); }
+  }
+  .toast-item[data-sev="success"] { background: var(--success-bg-strong); color: #fff; }
+  .toast-item[data-sev="error"] { background: var(--error-bg-strong); color: #fff; }
+  .toast-item[data-sev="warn"] { background: var(--warn-bg-strong); color: #fff; }
+  .toast-item[data-sev="info"] { background: var(--info-bg-strong); color: #fff; }
+  .toast-txt { flex: 1; line-height: 1.4; }
+  .toast-txt strong { font-weight: 600; display: block; margin-bottom: 1px; }
+  .toast-x {
+    background: none; border: 0; color: inherit; opacity: .7; cursor: pointer;
+    padding: 2px; border-radius: 4px; line-height: 0;
+  }
+  .toast-x:hover { opacity: 1; }
+  .toast-trigger-btn {
+    position: relative;
+    z-index: 1;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-elev);
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toast-trigger-btn:hover { background: var(--bg); }
+
+  /* =================================================================
+     DESIGN 4 — FULL-WIDTH TOP BANNER
+     Solid strip, action on right, dismiss
+  ================================================================= */
+  .banner-demo {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .top-banner {
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--info-accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13.5px;
+  }
+  .top-banner[data-sev="success"] { background: var(--success-accent); }
+  .top-banner[data-sev="warn"] { background: var(--warn-accent); color: #1a1a1a; }
+  .top-banner[data-sev="error"] { background: var(--error-accent); }
+  .top-banner .banner-icon { flex-shrink: 0; display: grid; place-items: center; }
+  .top-banner .banner-text { flex: 1; min-width: 0; }
+  .top-banner strong { font-weight: 600; }
+  .banner-action {
+    background: rgba(255,255,255,.2);
+    color: inherit;
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .top-banner[data-sev="warn"] .banner-action {
+    background: rgba(0,0,0,.1);
+    border-color: rgba(0,0,0,.25);
+  }
+  .banner-action:hover { background: rgba(255,255,255,.32); }
+  .top-banner[data-sev="warn"] .banner-action:hover { background: rgba(0,0,0,.18); }
+  .banner-dismiss {
+    background: none; border: 0; color: inherit; cursor: pointer;
+    opacity: .7; padding: 4px; border-radius: 4px; line-height: 0;
+  }
+  .banner-dismiss:hover { opacity: 1; }
+
+  /* =================================================================
+     DESIGN 5 — FLOATING MINIMAL CARD (Linear/Stripe/macOS)
+     Refined shadow, pill icon badge, subtle
+  ================================================================= */
+  .float-card {
+    width: 100%;
+    max-width: 340px;
+    background: var(--bg-elev);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 14px 16px 14px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+  }
+  .float-badge {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    color: #fff;
+    background: var(--info-accent);
+  }
+  .float-card[data-sev="success"] .float-badge { background: var(--success-accent); }
+  .float-card[data-sev="warn"] .float-badge { background: var(--warn-accent); }
+  .float-card[data-sev="error"] .float-badge { background: var(--error-accent); }
+  .float-body { flex: 1; min-width: 0; }
+  .float-title { font-weight: 600; font-size: 13.5px; margin: 0 0 2px; }
+  .float-body > p { margin: 0; color: var(--fg-muted); font-size: 13px; line-height: 1.45; }
+  .float-actions {
+    display: flex; gap: 10px; margin-top: 10px;
+  }
+  .float-link {
+    background: none; border: 0; padding: 0;
+    color: var(--info-accent); font-size: 12.5px; font-weight: 600;
+    cursor: pointer;
+  }
+  .float-card[data-sev="success"] .float-link { color: var(--success-accent); }
+  .float-card[data-sev="warn"] .float-link { color: var(--warn-accent); }
+  .float-card[data-sev="error"] .float-link { color: var(--error-accent); }
+  .float-link:hover { text-decoration: underline; }
+  .float-x {
+    background: none; border: 0; color: var(--fg-subtle); cursor: pointer;
+    padding: 2px; border-radius: 4px; line-height: 0;
+  }
+  .float-x:hover { color: var(--fg); background: var(--bg-sunken); }
+
+  /* =================================================================
+     DESIGN 6 — INLINE ULTRA-COMPACT
+     Single row, tiny, for forms / modals / table rows
+  ================================================================= */
+  .compact-inline {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    background: var(--info-bg);
+    color: var(--info-fg);
+    font-weight: 500;
+  }
+  .compact-inline[data-sev="success"] { background: var(--success-bg); color: var(--success-fg); }
+  .compact-inline[data-sev="warn"] { background: var(--warn-bg); color: var(--warn-fg); }
+  .compact-inline[data-sev="error"] { background: var(--error-bg); color: var(--error-fg); }
+  .compact-inline .compact-x {
+    margin-left: auto;
+    background: none; border: 0; cursor: pointer;
+    color: inherit; opacity: .6; padding: 2px; border-radius: 3px; line-height: 0;
+  }
+  .compact-inline .compact-x:hover { opacity: 1; }
+  .compact-inline .dot {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    background: currentColor;
+  }
+
+  /* =================================================================
+     DESIGN 7 — EXPANDABLE TECHNICAL ALERT
+     Summary row, collapsible details for stack traces etc.
+  ================================================================= */
+  .expand-alert {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--error-border);
+    background: var(--error-bg);
+    color: var(--error-fg);
+    font-size: 13.5px;
+    overflow: hidden;
+  }
+  .expand-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .expand-head:hover { background: color-mix(in srgb, var(--error-fg) 6%, transparent); }
+  .expand-icon { flex-shrink: 0; margin-top: 1px; color: var(--error-accent); }
+  .expand-summary { flex: 1; min-width: 0; }
+  .expand-summary strong { font-weight: 600; display: block; }
+  .expand-summary span { font-size: 12.5px; opacity: .85; }
+  .expand-chev {
+    flex-shrink: 0;
+    transition: transform .25s ease;
+    color: var(--error-fg);
+    opacity: .7;
+    margin-top: 2px;
+  }
+  .expand-alert[data-open="true"] .expand-chev { transform: rotate(180deg); }
+  .expand-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease;
+  }
+  .expand-alert[data-open="true"] .expand-details { max-height: 240px; }
+  .expand-details-inner {
+    padding: 0 14px 12px 42px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-top: 1px dashed var(--error-border);
+    padding-top: 10px;
+    margin-top: 2px;
+  }
+
+  /* =================================================================
+     DESIGN 8 — PROGRESS TOAST (auto-dismiss, pause on hover)
+  ================================================================= */
+  .progress-toast {
+    width: 100%;
+    max-width: 340px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-md);
+    font-size: 13px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .progress-toast .pt-icon {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    margin-top: 1px;
+    color: var(--success-accent);
+  }
+  .progress-toast[data-sev="info"] .pt-icon { color: var(--info-accent); }
+  .progress-toast[data-sev="warn"] .pt-icon { color: var(--warn-accent); }
+  .progress-toast[data-sev="error"] .pt-icon { color: var(--error-accent); }
+  .progress-toast .pt-body { flex: 1; min-width: 0; line-height: 1.4; }
+  .progress-toast .pt-body strong { font-weight: 600; }
+  .pt-undo {
+    background: none; border: 0; padding: 0; cursor: pointer;
+    font-size: 12px; font-weight: 600; color: var(--success-accent); margin-left: 6px;
+  }
+  .pt-undo:hover { text-decoration: underline; }
+  .pt-close {
+    background: none; border: 0; color: var(--fg-subtle); cursor: pointer; padding: 2px;
+    border-radius: 4px; line-height: 0;
+  }
+  .pt-close:hover { color: var(--fg); }
+  .pt-bar {
+    position: absolute;
+    left: 0; bottom: 0;
+    height: 3px;
+    background: var(--success-accent);
+    width: 0;
+    animation: pt-progress linear forwards;
+    animation-duration: var(--dur, 4000ms);
+    animation-play-state: running;
+  }
+  .progress-toast[data-sev="info"] .pt-bar { background: var(--info-accent); }
+  .progress-toast[data-sev="warn"] .pt-bar { background: var(--warn-accent); }
+  .progress-toast[data-sev="error"] .pt-bar { background: var(--error-accent); }
+  .progress-toast[data-paused="true"] .pt-bar { animation-play-state: paused; }
+  @keyframes pt-progress {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+  .pt-status {
+    font-size: 11px;
+    color: var(--fg-subtle);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* =================================================================
+     DESIGN 9 — NEO-BRUTALIST
+     Thick borders, hard shadow, heavy type, chunky buttons
+  ================================================================= */
+  .neo-brutal {
+    width: 100%;
+    padding: 18px 18px 16px;
+    background: #fff;
+    color: #0a0a0a;
+    border: 3px solid #0a0a0a;
+    box-shadow: 6px 6px 0 0 #0a0a0a;
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    position: relative;
+  }
+  [data-theme="dark"] .neo-brutal {
+    background: #fafaf7;
+    color: #0a0a0a;
+  }
+  .neo-brutal[data-sev="success"] { background: #c6f6c6; }
+  .neo-brutal[data-sev="warn"] { background: #ffe38a; }
+  .neo-brutal[data-sev="error"] { background: #ffb3b3; }
+  [data-theme="dark"] .neo-brutal[data-sev="success"] { background: #8ee89f; }
+  [data-theme="dark"] .neo-brutal[data-sev="warn"] { background: #ffd166; }
+  [data-theme="dark"] .neo-brutal[data-sev="error"] { background: #ff8080; }
+  .neo-top {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .neo-strip {
+    background: #0a0a0a; color: #fff;
+    padding: 2px 8px; font-size: 11px; letter-spacing: 0.08em;
+    font-weight: 900;
+  }
+  .neo-brutal[data-sev="success"] .neo-strip { background: #14532d; }
+  .neo-brutal[data-sev="warn"] .neo-strip { background: #7c3e00; }
+  .neo-brutal[data-sev="error"] .neo-strip { background: #7f1d1d; }
+  .neo-title {
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .neo-body {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    text-transform: none;
+    margin: 8px 0 12px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .neo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .neo-btn {
+    font-family: inherit;
+    background: #0a0a0a;
+    color: #fff;
+    border: 2px solid #0a0a0a;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .neo-btn.secondary {
+    background: transparent;
+    color: #0a0a0a;
+  }
+  .neo-btn:hover { transform: translate(-1px,-1px); box-shadow: 2px 2px 0 #0a0a0a; }
+  .neo-btn:active { transform: translate(0,0); box-shadow: none; }
+
+  /* =================================================================
+     DESIGN 10 — HIGH CONTRAST AAA
+     Bold borders, semantic icons, crisp focus, high contrast
+  ================================================================= */
+  .hc-alert {
+    width: 100%;
+    border: 2px solid;
+    padding: 12px 14px;
+    border-radius: 4px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    background: var(--bg-elev);
+  }
+  .hc-alert[data-sev="info"] {
+    border-color: var(--info-accent);
+    color: var(--info-fg);
+    background: color-mix(in srgb, var(--info-bg) 70%, var(--bg-elev));
+  }
+  .hc-alert[data-sev="success"] {
+    border-color: var(--success-accent);
+    color: var(--success-fg);
+    background: color-mix(in srgb, var(--success-bg) 70%, var(--bg-elev));
+  }
+  .hc-alert[data-sev="warn"] {
+    border-color: var(--warn-accent);
+    color: var(--warn-fg);
+    background: color-mix(in srgb, var(--warn-bg) 70%, var(--bg-elev));
+  }
+  .hc-alert[data-sev="error"] {
+    border-color: var(--error-accent);
+    color: var(--error-fg);
+    background: color-mix(in srgb, var(--error-bg) 70%, var(--bg-elev));
+  }
+  .hc-icon-wrap {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    color: #fff;
+    background: var(--info-accent);
+  }
+  .hc-alert[data-sev="success"] .hc-icon-wrap { background: var(--success-accent); }
+  .hc-alert[data-sev="warn"] .hc-icon-wrap { background: var(--warn-accent); }
+  .hc-alert[data-sev="error"] .hc-icon-wrap { background: var(--error-accent); }
+  .hc-body { flex: 1; min-width: 0; }
+  .hc-title { font-weight: 800; font-size: 14px; margin: 0 0 4px; }
+  .hc-body > p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg); }
+  .hc-close {
+    background: var(--fg); color: var(--bg);
+    border: 2px solid var(--fg);
+    width: 28px; height: 28px;
+    border-radius: 4px;
+    display: grid; place-items: center;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .hc-close:hover { background: transparent; color: var(--fg); }
+
+  /* =================================================================
+     DESIGN 11 — EDITORIAL NEUTRAL
+     Near-neutral surface; only the icon/badge is colored; serif title
+  ================================================================= */
+  .editorial {
+    width: 100%;
+    padding: 20px;
+    background: var(--bg-sunken);
+    border-radius: var(--radius-sm);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .ed-icon {
+    width: 32px; height: 32px;
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--info-accent);
+  }
+  .editorial[data-sev="success"] .ed-icon { background: var(--success-accent); }
+  .editorial[data-sev="warn"] .ed-icon { background: var(--warn-accent); }
+  .editorial[data-sev="error"] .ed-icon { background: var(--error-accent); }
+  .ed-body { flex: 1; min-width: 0; }
+  .ed-kicker {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--fg-subtle);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .ed-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 400;
+    font-style: italic;
+    margin: 0 0 6px;
+    color: var(--fg);
+  }
+  .ed-body > p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--fg-muted);
+    line-height: 1.55;
+  }
+  .ed-corner {
+    position: absolute;
+    top: 0; right: 0;
+    width: 28px; height: 28px;
+    background: var(--bg-elev);
+    border-left: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid; place-items: center;
+    color: var(--fg-subtle);
+    cursor: pointer;
+    border-bottom-left-radius: 6px;
+  }
+  .ed-corner:hover { color: var(--fg); }
+
+  /* =================================================================
+     DESIGN 12 — DUAL-ACTION CONFIRM BANNER
+     Confirm / Ignore buttons, inline confirmation state
+  ================================================================= */
+  .dual-banner {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 13.5px;
+    color: var(--warn-fg);
+  }
+  .dual-banner[data-state="confirmed"] {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-fg);
+  }
+  .dual-banner[data-state="dismissed"] {
+    opacity: .55;
+    background: var(--bg-sunken);
+    border-color: var(--border);
+    color: var(--fg-muted);
+  }
+  .dual-icon { flex-shrink: 0; color: var(--warn-accent); }
+  .dual-banner[data-state="confirmed"] .dual-icon { color: var(--success-accent); }
+  .dual-banner[data-state="dismissed"] .dual-icon { color: var(--fg-subtle); }
+  .dual-text { flex: 1; min-width: 0; line-height: 1.4; }
+  .dual-text strong { font-weight: 600; }
+  .dual-text .ok { font-weight: 600; }
+  .dual-buttons {
+    display: flex; gap: 6px; flex-shrink: 0;
+  }
+  .dual-btn {
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .dual-btn.primary {
+    background: var(--warn-accent);
+    color: #fff;
+  }
+  .dual-btn.primary:hover { background: var(--warn-fg); }
+  .dual-btn.ghost {
+    background: transparent;
+    color: var(--warn-fg);
+    border-color: var(--warn-border);
+  }
+  .dual-btn.ghost:hover { background: rgba(0,0,0,.05); }
+  .dual-banner[data-state="dismissed"] .dual-btn,
+  .dual-banner[data-state="confirmed"] .dual-btn { display: none; }
+  .dual-reset {
+    background: none; border: 0;
+    color: var(--fg-muted); text-decoration: underline;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+  }
+
+  /* =================================================================
+     DESIGN 13 — GLASS / iOS-STYLE NOTIFICATION
+     Frosted glass, rounded pillish shape, thumbnail dot
+  ================================================================= */
+  .glass-demo-bg {
+    width: 100%;
+    min-height: 180px;
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(circle at 20% 30%, #ff9a9e 0%, transparent 45%),
+      radial-gradient(circle at 80% 20%, #a1c4fd 0%, transparent 45%),
+      radial-gradient(circle at 60% 80%, #fbc2eb 0%, transparent 45%),
+      linear-gradient(135deg, #667eea, #764ba2);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  [data-theme="dark"] .glass-demo-bg {
+    background:
+      radial-gradient(circle at 20% 30%, #7f1d1d 0%, transparent 45%),
+      radial-gradient(circle at 80% 20%, #1e3a8a 0%, transparent 45%),
+      radial-gradient(circle at 60% 80%, #581c87 0%, transparent 45%),
+      linear-gradient(135deg, #1e293b, #0f172a);
+  }
+  .glass-notif {
+    width: 100%;
+    max-width: 340px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.6);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: #1a1a1a;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+  [data-theme="dark"] .glass-notif {
+    background: rgba(30,30,32,0.72);
+    border-color: rgba(255,255,255,0.12);
+    color: #f1f1ef;
+  }
+  .glass-app-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #34c759, #28a745);
+    flex-shrink: 0;
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  .glass-notif[data-sev="info"] .glass-app-icon { background: linear-gradient(135deg, #007aff, #5ac8fa); }
+  .glass-notif[data-sev="warn"] .glass-app-icon { background: linear-gradient(135deg, #ff9500, #ffcc00); }
+  .glass-notif[data-sev="error"] .glass-app-icon { background: linear-gradient(135deg, #ff3b30, #ff6b6b); }
+  .glass-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    opacity: .6;
+    margin-bottom: 2px;
+  }
+  .glass-title-row .time { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .7; font-size: 10.5px; }
+  .glass-headline {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .glass-body {
+    font-size: 12.5px;
+    line-height: 1.4;
+    opacity: .8;
+    margin-top: 2px;
+  }
+
+  /* =================================================================
+     DESIGN 14 — TIMELINE / STEP STATUS
+     Vertical connected dot with message, for multi-step flows
+  ================================================================= */
+  .timeline-alert {
+    width: 100%;
+    padding: 12px 14px 12px 44px;
+    position: relative;
+    font-size: 13.5px;
+  }
+  .timeline-alert::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-alert:first-child::before { top: 14px; }
+  .timeline-alert:last-child::before { bottom: calc(100% - 14px); }
+  .timeline-dot {
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg-elev);
+    border: 2px solid var(--info-accent);
+    display: grid; place-items: center;
+    color: var(--info-accent);
+  }
+  .timeline-alert[data-sev="success"] .timeline-dot { border-color: var(--success-accent); color: var(--success-accent); background: var(--success-bg); }
+  .timeline-alert[data-sev="warn"] .timeline-dot { border-color: var(--warn-accent); color: var(--warn-accent); background: var(--warn-bg); }
+  .timeline-alert[data-sev="error"] .timeline-dot { border-color: var(--error-accent); color: var(--error-accent); background: var(--error-bg); }
+  .timeline-alert[data-sev="active"] .timeline-dot {
+    border-color: var(--info-accent);
+    background: var(--info-accent);
+    color: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--info-accent) 25%, transparent);
+  }
+  .tl-label { font-weight: 600; margin-bottom: 2px; }
+  .tl-msg { color: var(--fg-muted); font-size: 13px; line-height: 1.45; }
+  .tl-time {
+    font-size: 11.5px;
+    color: var(--fg-subtle);
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* =================================================================
+     DESIGN 15 — PILL / RIBBON INLINE BADGE-ALERT
+     Floating pill with colored leading dot, icon, single line
+  ================================================================= */
+  .pill-alert {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .pill-swatch {
+    width: 40px;
+    height: 40px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    color: #fff;
+    background: var(--info-accent);
+  }
+  .pill-alert[data-sev="success"] .pill-swatch { background: var(--success-accent); }
+  .pill-alert[data-sev="warn"] .pill-swatch { background: var(--warn-accent); }
+  .pill-alert[data-sev="error"] .pill-swatch { background: var(--error-accent); }
+  .pill-text { flex: 1; min-width: 0; line-height: 1.3; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill-text strong { font-weight: 700; }
+  .pill-action {
+    padding: 0 14px;
+    height: 40px;
+    display: grid; place-items: center;
+    background: transparent;
+    border-left: 1px solid var(--border);
+    border-top: 0; border-right: 0; border-bottom: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--info-accent);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill-alert[data-sev="success"] .pill-action { color: var(--success-accent); }
+  .pill-alert[data-sev="warn"] .pill-action { color: var(--warn-accent); }
+  .pill-alert[data-sev="error"] .pill-action { color: var(--error-accent); }
+  .pill-action:hover { background: var(--bg-sunken); }
+
+  /* =================================================================
+     Shared
+  ================================================================= */
+  .demo-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .demo-center {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* footer */
+  .page-footer {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    font-size: 12px;
+    color: var(--fg-subtle);
+    text-align: center;
+    line-height: 1.6;
+  }
+  .page-footer strong { color: var(--fg-muted); }
+
+</style>
+</head>
+<body>
+
+<!-- =============== HEADER =============== -->
+<header class="page-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <!-- Bell / alert icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </div>
+        <div>
+          <h1>Alertas & Notificações Contextuais</h1>
+          <p>Galeria exploratória · 15 designs radicais · Claro/Escuro</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="counter-pill" id="counter"><strong id="countVisible">15</strong> / <span id="countTotal">15</span> designs</div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="filters" role="tablist" aria-label="Filtrar por categoria">
+      <button class="filter-chip" data-filter="all" aria-pressed="true">Todos</button>
+      <button class="filter-chip" data-filter="callout" aria-pressed="false">Callout / Docs</button>
+      <button class="filter-chip" data-filter="banner" aria-pressed="false">Banner</button>
+      <button class="filter-chip" data-filter="toast" aria-pressed="false">Toast / Flutuante</button>
+      <button class="filter-chip" data-filter="inline" aria-pressed="false">Inline / Compacto</button>
+      <button class="filter-chip" data-filter="tech" aria-pressed="false">Técnico / Expansível</button>
+      <button class="filter-chip" data-filter="expressive" aria-pressed="false">Expressivo / Autoral</button>
+    </div>
+  </div>
+</header>
+
+<!-- =============== GALLERY =============== -->
+<main>
+  <div class="gallery-grid" id="grid">
+
+    <!-- ============================================================= 1 -->
+    <article class="card" data-cat="callout">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">1. Margins Doc</h2>
+          <p class="card-usage">Perfeito para documentação, wikis e blocos de atenção em leitura longa.</p>
+        </div>
+        <span class="card-tag">Inspirado em · Notion</span>
+      </div>
+      <div class="card-demo">
+        <div class="doc-callout" data-sev="info" id="d1">
+          <div class="doc-icon">💡</div>
+          <div>
+            <strong>Dica de organização</strong>
+            Você pode arrastar este bloco para qualquer posição da página usando o handle à esquerda.
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d1" data-sev="info" aria-pressed="true">Info</button>
+        <button class="sev-btn" data-target="d1" data-sev="success" aria-pressed="false">Sucesso</button>
+        <button class="sev-btn" data-target="d1" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d1" data-sev="error" aria-pressed="false">Erro</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 2 -->
+    <article class="card" data-cat="tech inline">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">2. Sidebar 4px</h2>
+          <p class="card-usage">Ideal para dashboards técnicos, dev tools e mensagens do sistema em produto enterprise.</p>
+        </div>
+        <span class="card-tag">Estilo · IBM Carbon</span>
+      </div>
+      <div class="card-demo">
+        <div class="tech-notification" data-sev="warn" id="d2">
+          <div class="tech-icon-wrap">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l6.518 11.59c.75 1.334-.213 2.986-1.742 2.986H3.48c-1.53 0-2.492-1.652-1.743-2.986L8.257 3.1ZM11 13a1 1 0 1 0-2 0 1 1 0 0 0 2 0Zm-1-2a.75.75 0 0 1-.75-.75v-3.5a.75.75 0 0 1 1.5 0v3.5A.75.75 0 0 1 10 11Z"/></svg>
+          </div>
+          <div class="tech-body">
+            <div class="tech-title">Aviso / Warning</div>
+            <p>Sua sessão expira em 5 minutos. Salve suas alterações para evitar perda de dados.</p>
+          </div>
+          <button class="tech-close demo-focus" aria-label="Fechar" onclick="this.closest('.tech-notification').style.display='none'">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d2" data-sev="info" aria-pressed="false">Info</button>
+        <button class="sev-btn" data-target="d2" data-sev="success" aria-pressed="false">Sucesso</button>
+        <button class="sev-btn" data-target="d2" data-sev="warn" aria-pressed="true">Atenção</button>
+        <button class="sev-btn" data-target="d2" data-sev="error" aria-pressed="false">Erro</button>
+        <button class="card-ctrl-btn" onclick="document.getElementById('d2').style.display='flex'">Resetar</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 3 -->
+    <article class="card" data-cat="toast expressive">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">3. Stacked Toast</h2>
+          <p class="card-usage">Feedback não-bloqueante após ações do usuário, empilhado no canto da tela.</p>
+        </div>
+        <span class="card-tag">Inspirado em · Sonner</span>
+      </div>
+      <div class="card-demo" style="padding:0;">
+        <div class="toast-demo-area" id="toastArea">
+          <button class="toast-trigger-btn demo-focus" id="toastTrigger">Disparar notificação</button>
+          <div class="toast-stack" id="toastStack"></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="card-ctrl-btn" data-toast-sev="info">Info</button>
+        <button class="card-ctrl-btn" data-toast-sev="success">Sucesso</button>
+        <button class="card-ctrl-btn" data-toast-sev="warn">Atenção</button>
+        <button class="card-ctrl-btn" data-toast-sev="error">Erro</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 4 -->
+    <article class="card" data-cat="banner">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">4. Top Strip Banner</h2>
+          <p class="card-usage">Anúncios globais, indisponibilidades ou avisos de sistema no topo da aplicação.</p>
+        </div>
+        <span class="card-tag">Estilo · Stripe / Linear</span>
+      </div>
+      <div class="card-demo" style="padding:0;">
+        <div class="banner-demo">
+          <div class="top-banner" data-sev="info" id="d4">
+            <span class="banner-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </span>
+            <div class="banner-text">
+              <strong>Manutenção programada</strong> · dia 12/01 das 02h às 04h. Pode haver instabilidade.
+            </div>
+            <button class="banner-action demo-focus">Saiba mais</button>
+            <button class="banner-dismiss demo-focus" aria-label="Dispensar" onclick="this.closest('.top-banner').style.display='none'">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d4" data-sev="info" aria-pressed="true">Info</button>
+        <button class="sev-btn" data-target="d4" data-sev="success" aria-pressed="false">Sucesso</button>
+        <button class="sev-btn" data-target="d4" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d4" data-sev="error" aria-pressed="false">Erro</button>
+        <button class="card-ctrl-btn" onclick="document.getElementById('d4').style.display='flex'">Resetar</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 5 -->
+    <article class="card" data-cat="toast">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">5. macOS Shadow Card</h2>
+          <p class="card-usage">Notificações de produto polidas, com ação secundária, em apps premium/SaaS.</p>
+        </div>
+        <span class="card-tag">Estilo · macOS / Linear</span>
+      </div>
+      <div class="card-demo">
+        <div class="float-card" data-sev="success" id="d5">
+          <div class="float-badge">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="float-body">
+            <p class="float-title">Pagamento confirmado</p>
+            <p>Sua assinatura foi renovada com sucesso. Um recibo foi enviado ao seu e-mail.</p>
+            <div class="float-actions">
+              <button class="float-link demo-focus">Ver recibo</button>
+              <button class="float-link demo-focus">Desfazer</button>
+            </div>
+          </div>
+          <button class="float-x demo-focus" aria-label="Fechar" onclick="this.closest('.float-card').style.display='none'">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d5" data-sev="info" aria-pressed="false">Info</button>
+        <button class="sev-btn" data-target="d5" data-sev="success" aria-pressed="true">Sucesso</button>
+        <button class="sev-btn" data-target="d5" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d5" data-sev="error" aria-pressed="false">Erro</button>
+        <button class="card-ctrl-btn" onclick="document.getElementById('d5').style.display='flex'">Resetar</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 6 -->
+    <article class="card" data-cat="inline">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">6. Form Micro-Line</h2>
+          <p class="card-usage">Validação inline em formulários, campos com erro e mensagens compactas em modais.</p>
+        </div>
+        <span class="card-tag">Design autoral</span>
+      </div>
+      <div class="card-demo">
+        <div class="demo-group">
+          <div class="compact-inline" data-sev="error" id="d6">
+            <span class="dot"></span>
+            <span>Senha deve conter ao menos 8 caracteres e um número.</span>
+            <button class="compact-x demo-focus" aria-label="Dispensar" onclick="this.closest('.compact-inline').style.display='none'">
+              <svg class="icon-sm" viewBox="0 0 16 16" fill="currentColor"><path d="M4.3 3.3a1 1 0 0 0-1.4 1.4L6.6 8l-3.7 3.3a1 1 0 0 0 1.4 1.4L8 9.4l3.3 3.3a1 1 0 0 0 1.4-1.4L9.4 8l3.3-3.3a1 1 0 1 0-1.4-1.4L8 6.6 4.3 3.3Z"/></svg>
+            </button>
+          </div>
+          <div style="height:30px; border:1.5px dashed var(--border); border-radius:6px; display:flex; align-items:center; padding:0 10px; font-size:12px; color:var(--fg-subtle);">
+            Campo de formulário (contexto)
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d6" data-sev="info" aria-pressed="false">Info</button>
+        <button class="sev-btn" data-target="d6" data-sev="success" aria-pressed="false">Sucesso</button>
+        <button class="sev-btn" data-target="d6" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d6" data-sev="error" aria-pressed="true">Erro</button>
+        <button class="card-ctrl-btn" onclick="document.getElementById('d6').style.display='flex'">Resetar</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 7 -->
+    <article class="card" data-cat="tech">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">7. Expandable Trace</h2>
+          <p class="card-usage">Erros de build, falhas de API e exceções onde o dev precisa de stack trace.</p>
+        </div>
+        <span class="card-tag">Inspirado em · Vercel / GitHub</span>
+      </div>
+      <div class="card-demo">
+        <div class="expand-alert" id="d7" data-open="false" data-sev="error" onclick="if(event.target.closest('.expand-head')){ this.dataset.open = this.dataset.open === 'true' ? 'false' : 'true'; }">
+          <div class="expand-head">
+            <div class="expand-icon">
+              <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11.3 1.05a1.5 1.5 0 0 0-2.6 0l-7.5 13A1.5 1.5 0 0 0 2.5 16.3h15a1.5 1.5 0 0 0 1.3-2.25l-7.5-13ZM10 6a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 6Zm0 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+            </div>
+            <div class="expand-summary">
+              <strong>Falha ao publicar função</strong>
+              <span>Request failed with status 500 · Clique para ver detalhes</span>
+            </div>
+            <svg class="icon expand-chev" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.2 7.3a1 1 0 0 1 1.4 0L10 10.6l3.4-3.3a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.7a1 1 0 0 1 0-1.4Z" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="expand-details">
+            <div class="expand-details-inner">Error: ENOENT: no such file or directory, open '/var/task/.next/prerender-manifest.json'
+  at Object.openSync (node:fs:590:3)
+  at readFileSync (node:fs:458:35)
+  at handler (/var/task/.next/server/pages/api/publish.js:42:19)
+  at process.processTicksAndRejections (node:internal/process/task_queues:95:5) {
+  errno: -2,
+  syscall: 'open',
+  code: 'ENOENT'
+}</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span style="font-size:11.5px; color:var(--fg-subtle); align-self:center; padding: 4px 0;">Clique no cabeçalho para expandir</span>
+      </div>
+    </article>
+
+    <!-- ============================================================= 8 -->
+    <article class="card" data-cat="toast expressive">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">8. Undo Progress</h2>
+          <p class="card-usage">Ações destrutivas com "desfazer" (excluir, arquivar): auto-dismiss mas pausável.</p>
+        </div>
+        <span class="card-tag">Estilo · Gmail / Material</span>
+      </div>
+      <div class="card-demo">
+        <div class="progress-toast" data-sev="success" id="d8" data-paused="false" style="--dur:5000ms;">
+          <div class="pt-icon">
+            <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M3.2 3.3a1 1 0 0 1 1.1.9l.3 2.6 2.6-.3a1 1 0 0 1 .2 2l-4.9.6A1 1 0 0 1 1.3 8l.6-4.9a1 1 0 0 1 1.3-.8ZM17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-3.3-1.7a1 1 0 0 0-1.4-1.4L10 9.6 8.7 8.3a1 1 0 1 0-1.4 1.4l1.3 1.3-1.3 1.3a1 1 0 1 0 1.4 1.4l1.3-1.3 1.3 1.3a1 1 0 0 0 1.4-1.4L11.4 11l1.3-1.3Z"/></svg>
+          </div>
+          <div class="pt-body">
+            <strong>Mensagem arquivada</strong>
+            <button class="pt-undo demo-focus" onclick="ptUndo(this)">Desfazer</button>
+            <span class="pt-status" id="ptStatus">Passe o mouse para pausar · 5s</span>
+          </div>
+          <button class="pt-close demo-focus" aria-label="Dispensar" onclick="this.closest('.progress-toast').style.display='none'">
+            <svg class="icon-sm" viewBox="0 0 16 16" fill="currentColor"><path d="M4.3 3.3a1 1 0 0 0-1.4 1.4L6.6 8l-3.7 3.3a1 1 0 0 0 1.4 1.4L8 9.4l3.3 3.3a1 1 0 0 0 1.4-1.4L9.4 8l3.3-3.3a1 1 0 1 0-1.4-1.4L8 6.6 4.3 3.3Z"/></svg>
+          </button>
+          <div class="pt-bar"></div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d8" data-sev="info" aria-pressed="false">Info</button>
+        <button class="sev-btn" data-target="d8" data-sev="success" aria-pressed="true">Sucesso</button>
+        <button class="sev-btn" data-target="d8" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d8" data-sev="error" aria-pressed="false">Erro</button>
+        <button class="card-ctrl-btn" onclick="resetProgressToast()">Resetar</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 9 -->
+    <article class="card" data-cat="expressive">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">9. Neo-Brutalist Block</h2>
+          <p class="card-usage">Landing pages, promoções e produtos que precisam de urgência ou atitude visual.</p>
+        </div>
+        <span class="card-tag">Design autoral</span>
+      </div>
+      <div class="card-demo">
+        <div class="neo-brutal" data-sev="error" id="d9">
+          <div class="neo-top">
+            <span class="neo-strip">!! ERRO CRÍTICO</span>
+          </div>
+          <h3 class="neo-title">Pagamento recusado</h3>
+          <p class="neo-body">Sua operadora bloqueou a transação. Verifique os dados do cartão ou tente outro método.</p>
+          <div class="neo-actions">
+            <button class="neo-btn demo-focus">Tentar de novo</button>
+            <button class="neo-btn secondary demo-focus">Cancelar</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d9" data-sev="info" aria-pressed="false">Info</button>
+        <button class="sev-btn" data-target="d9" data-sev="success" aria-pressed="false">Sucesso</button>
+        <button class="sev-btn" data-target="d9" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d9" data-sev="error" aria-pressed="true">Erro</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 10 -->
+    <article class="card" data-cat="callout inline">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">10. AAA High-Contrast</h2>
+          <p class="card-usage">Sistemas governamentais, bancários ou qualquer produto com exigência WCAG AAA.</p>
+        </div>
+        <span class="card-tag">Acessível · WCAG AAA</span>
+      </div>
+      <div class="card-demo">
+        <div class="hc-alert" data-sev="success" id="d10">
+          <div class="hc-icon-wrap">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="hc-body">
+            <p class="hc-title">Cadastro concluído com sucesso.</p>
+            <p>Enviamos um e-mail de confirmação. Verifique sua caixa de entrada nos próximos minutos.</p>
+          </div>
+          <button class="hc-close demo-focus" aria-label="Fechar" onclick="this.closest('.hc-alert').style.display='none'">✕</button>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d10" data-sev="info" aria-pressed="false">Info</button>
+        <button class="sev-btn" data-target="d10" data-sev="success" aria-pressed="true">Sucesso</button>
+        <button class="sev-btn" data-target="d10" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d10" data-sev="error" aria-pressed="false">Erro</button>
+        <button class="card-ctrl-btn" onclick="document.getElementById('d10').style.display='flex'">Resetar</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 11 -->
+    <article class="card" data-cat="callout expressive">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">11. Editorial Whisper</h2>
+          <p class="card-usage">Newsletters, blogs e apps de conteúdo onde o alerta não deve competir com a leitura.</p>
+        </div>
+        <span class="card-tag">Design autoral</span>
+      </div>
+      <div class="card-demo">
+        <div class="editorial" data-sev="info" id="d11">
+          <div class="ed-icon">
+            <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a1 1 0 0 0 0 2v3a1 1 0 1 0 2 0v-4a1 1 0 0 0-1-1H9Z" clip-rule="evenodd"/></svg>
+          </div>
+          <div class="ed-body">
+            <div class="ed-kicker">Nota do editor</div>
+            <h3 class="ed-title">Um lembrete, antes de continuar.</h3>
+            <p>Este artigo foi atualizado pela última vez em janeiro de 2025. Algumas referências podem ter mudado.</p>
+          </div>
+          <button class="ed-corner demo-focus" aria-label="Fechar" onclick="this.closest('.editorial').style.display='none'">
+            <svg class="icon-sm" viewBox="0 0 16 16" fill="currentColor"><path d="M4.3 3.3a1 1 0 0 0-1.4 1.4L6.6 8l-3.7 3.3a1 1 0 0 0 1.4 1.4L8 9.4l3.3 3.3a1 1 0 0 0 1.4-1.4L9.4 8l3.3-3.3a1 1 0 1 0-1.4-1.4L8 6.6 4.3 3.3Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d11" data-sev="info" aria-pressed="true">Info</button>
+        <button class="sev-btn" data-target="d11" data-sev="success" aria-pressed="false">Sucesso</button>
+        <button class="sev-btn" data-target="d11" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d11" data-sev="error" aria-pressed="false">Erro</button>
+        <button class="card-ctrl-btn" onclick="document.getElementById('d11').style.display='flex'">Resetar</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 12 -->
+    <article class="card" data-cat="banner inline">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">12. Confirm-or-Ignore</h2>
+          <p class="card-usage">Consentimento de cookies, atualizações de termos, confirmações sensíveis em fluxo.</p>
+        </div>
+        <span class="card-tag">Design autoral</span>
+      </div>
+      <div class="card-demo">
+        <div class="dual-banner" id="d12" data-state="default">
+          <div class="dual-icon">
+            <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm.75 4.75a.75.75 0 0 0-1.5 0v4.5a.75.75 0 0 0 1.5 0v-4.5ZM10 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+          </div>
+          <div class="dual-text" id="d12text">
+            <strong>Aceita compartilhar dados de uso?</strong> Ajudam a melhorar o produto. Você pode mudar isso depois.
+          </div>
+          <div class="dual-buttons" id="d12buttons">
+            <button class="dual-btn primary demo-focus" onclick="d12confirm(true)">Aceitar</button>
+            <button class="dual-btn ghost demo-focus" onclick="d12confirm(false)">Recusar</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="card-ctrl-btn" onclick="resetD12()">Resetar interação</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 13 -->
+    <article class="card" data-cat="toast expressive">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">13. Frosted Push</h2>
+          <p class="card-usage">Notificações push em apps mobile/desktop, com identidade visual do remetente.</p>
+        </div>
+        <span class="card-tag">Inspirado em · Apple HIG</span>
+      </div>
+      <div class="card-demo" style="padding:0;">
+        <div class="glass-demo-bg">
+          <div class="glass-notif" data-sev="info" id="d13">
+            <div class="glass-app-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div class="glass-title-row">
+                <span>Sistema</span>
+                <span class="time">agora</span>
+              </div>
+              <div class="glass-headline">Nova mensagem</div>
+              <div class="glass-body">Ana: "Vi seu comentário — vamos alinhar amanhã de manhã?"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d13" data-sev="info" aria-pressed="true">Info</button>
+        <button class="sev-btn" data-target="d13" data-sev="success" aria-pressed="false">Sucesso</button>
+        <button class="sev-btn" data-target="d13" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d13" data-sev="error" aria-pressed="false">Erro</button>
+      </div>
+    </article>
+
+    <!-- ============================================================= 14 -->
+    <article class="card" data-cat="tech inline">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">14. Timeline Steps</h2>
+          <p class="card-usage">Onboarding, esteiras de deploy, importações em lote e fluxos multi-etapas.</p>
+        </div>
+        <span class="card-tag">Design autoral</span>
+      </div>
+      <div class="card-demo">
+        <div style="width:100%; background:var(--bg-sunken); border-radius:var(--radius-md); padding:4px 0;">
+          <div class="timeline-alert" data-sev="success">
+            <div class="timeline-dot">
+              <svg class="icon-sm" viewBox="0 0 16 16" fill="currentColor"><path d="M13.8 4.2-6 12l-3 3 1.5-7.5L12.3 3a1 1 0 0 1 1.5 1.2Z" style="display:none"/><path fill-rule="evenodd" d="M13.3 3.3a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4L6.7 8.6l5.3-5.3a1 1 0 0 1 1.3 0Z" clip-rule="evenodd"/></svg>
+            </div>
+            <div class="tl-label">Arquivo recebido</div>
+            <div class="tl-msg">CSV com 1.284 linhas importado.</div>
+            <div class="tl-time">14:02:11</div>
+          </div>
+          <div class="timeline-alert" data-sev="success">
+            <div class="timeline-dot">
+              <svg class="icon-sm" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M13.3 3.3a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4L6.7 8.6l5.3-5.3a1 1 0 0 1 1.3 0Z" clip-rule="evenodd"/></svg>
+            </div>
+            <div class="tl-label">Validação concluída</div>
+            <div class="tl-msg">1.279 linhas aprovadas, 5 com avisos.</div>
+            <div class="tl-time">14:02:14</div>
+          </div>
+          <div class="timeline-alert" data-sev="active">
+            <div class="timeline-dot">
+              <svg class="icon-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3" fill="currentColor"/></svg>
+            </div>
+            <div class="tl-label">Processando…</div>
+            <div class="tl-msg">Gravando registros no banco de dados.</div>
+            <div class="tl-time">em andamento</div>
+          </div>
+          <div class="timeline-alert" data-sev="error">
+            <div class="timeline-dot">
+              <svg class="icon-sm" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Zm2.3 4.3a1 1 0 0 0-1.4-1.4L8 5.6 7.1 4.9a1 1 0 0 0-1.4 1.4L6.6 7l-.9.9a1 1 0 0 0 1.4 1.4L8 8.4l.9.9a1 1 0 0 0 1.4-1.4L9.4 7l.9-.9Z"/></svg>
+            </div>
+            <div class="tl-label">Webhook falhou</div>
+            <div class="tl-msg">Timeout após 30s. Tentando novamente em 60s.</div>
+            <div class="tl-time">14:02:22</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span style="font-size:11.5px; color:var(--fg-subtle); align-self:center; padding:4px 0;">Timeline mistura sucesso / progresso / erro no mesmo fluxo</span>
+      </div>
+    </article>
+
+    <!-- ============================================================= 15 -->
+    <article class="card" data-cat="inline expressive">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">15. Action Pill</h2>
+          <p class="card-usage">Headers de app, bars de status, espaços horizontais apertados com ação inline imediata.</p>
+        </div>
+        <span class="card-tag">Design autoral</span>
+      </div>
+      <div class="card-demo">
+        <div class="demo-group">
+          <div class="pill-alert" data-sev="success" id="d15">
+            <div class="pill-swatch">
+              <svg class="icon-sm" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
+            </div>
+            <div class="pill-text"><strong>Publicado</strong> · alterações estão ao vivo.</div>
+            <button class="pill-action demo-focus">Abrir</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="sev-btn" data-target="d15" data-sev="info" aria-pressed="false">Info</button>
+        <button class="sev-btn" data-target="d15" data-sev="success" aria-pressed="true">Sucesso</button>
+        <button class="sev-btn" data-target="d15" data-sev="warn" aria-pressed="false">Atenção</button>
+        <button class="sev-btn" data-target="d15" data-sev="error" aria-pressed="false">Erro</button>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer class="page-footer">
+  <p><strong>Galeria de referência</strong> · 15 variações de alertas, toasts, banners e callouts.<br>
+  Alterne entre os temas <strong>Claro</strong> e <strong>Escuro</strong>, filtre por categoria, e teste interações (clique, hover, foco de teclado, fechar, expandir).</p>
+</footer>
+
+<script>
+  // ============ THEME ============
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('alert-gallery-theme');
+  if (stored) htmlEl.dataset.theme = stored;
+  themeBtn.addEventListener('click', () => {
+    const next = htmlEl.dataset.theme === 'dark' ? 'light' : 'dark';
+    htmlEl.dataset.theme = next;
+    localStorage.setItem('alert-gallery-theme', next);
+  });
+
+  // ============ FILTERS ============
+  const chips = document.querySelectorAll('.filter-chip');
+  const cards = document.querySelectorAll('.card');
+  const countVisible = document.getElementById('countVisible');
+  const countTotal = document.getElementById('countTotal');
+  countTotal.textContent = cards.length;
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+      chip.setAttribute('aria-pressed', 'true');
+      const f = chip.dataset.filter;
+      let visible = 0;
+      cards.forEach(card => {
+        const cats = (card.dataset.cat || '').split(/\s+/);
+        const show = f === 'all' || cats.includes(f);
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      countVisible.textContent = visible;
+    });
+  });
+
+  // ============ SEVERITY SWITCHER ============
+  // Text content maps per severity
+  const sevText = {
+    info: {
+      title: {
+        d1: ['Dica de organização', 'Você pode arrastar este bloco para qualquer posição da página usando o handle à esquerda.'],
+        d2: ['Informação / Info', 'O relatório semanal está disponível na aba de análises.'],
+        d4: ['Fica a saber', 'Nova funcionalidade: atalhos de teclado agora são customizáveis.'],
+        d5: ['Novo convite', 'Um novo membro foi adicionado ao seu workspace.'],
+        d6: ['Dica: use letras maiúsculas para reforçar a senha.', ''],
+        d8: ['Tudo certo por aqui', 'Seu arquivo está sincronizado com a nuvem.'],
+        d9: ['INFO', 'Este é um aviso informativo sem urgência.', 'Saiba mais'],
+        d10: ['Informação importante.', 'Mantivemos o projeto em seu diretório original.'],
+        d11: ['Um lembrete, antes de continuar.', 'Este artigo foi atualizado pela última vez em janeiro de 2025.'],
+        d13: ['Sistema', 'Você tem uma nova notificação do sistema.'],
+        d15: ['Info', 'Este é um status informativo sem ação necessária.'],
+      }
+    },
+    success: {
+      title: {
+        d1: ['Perfeito!', 'Suas alterações foram salvas e publicadas com sucesso.'],
+        d2: ['Sucesso / Success', 'Deploy concluído em 23s. 0 erros encontrados.'],
+        d4: ['Atualização concluída', 'Seus dados foram migrados com sucesso.'],
+        d5: ['Pagamento confirmado', 'Sua assinatura foi renovada com sucesso. Um recibo foi enviado ao seu e-mail.'],
+        d6: ['Ótimo! Email disponível para cadastro.', ''],
+        d8: ['Mensagem arquivada', 'Passe o mouse para pausar o auto-dismiss.'],
+        d9: ['TUDO CERTO', 'Sua ação foi concluída com êxito.', 'Continuar'],
+        d10: ['Cadastro concluído com sucesso.', 'Enviamos um e-mail de confirmação.'],
+        d11: ['Boa notícia', 'Seu artigo foi aceito pela curadoria.'],
+        d13: ['Sistema', 'Seu backup foi finalizado com sucesso.'],
+        d15: ['Publicado', 'suas alterações estão ao vivo.'],
+      }
+    },
+    warn: {
+      title: {
+        d1: ['Atenção', 'Você está saindo sem salvar. Tem certeza que deseja continuar?'],
+        d2: ['Aviso / Warning', 'Sua sessão expira em 5 minutos. Salve suas alterações.'],
+        d4: ['Limite próximo', 'Você atingiu 85% do armazenamento contratado.'],
+        d5: ['Pouco espaço', 'Você tem menos de 500MB livres na sua conta.' , 'Fazer upgrade'],
+        d6: ['Caps Lock está ativado.',''],
+        d8: ['Quase lá', 'Seu plano expira em 3 dias. Renove para não perder acesso.'],
+        d9: ['ATENÇÃO', 'Você está prestes a apagar 124 registros. Ação irreversível.', 'Confirmar'],
+        d10: ['Atenção: ação não poderá ser desfeita.', 'Verifique os dados antes de prosseguir.'],
+        d11: ['Atenção, leitor', 'Este conteúdo expira em breve e não estará mais disponível.'],
+        d13: ['Sistema', 'Bateria fraca — conecte a uma fonte de energia.' ],
+        d15: ['Rascunho', 'com alterações não publicadas.'],
+      }
+    },
+    error: {
+      title: {
+        d1: ['Ops', 'Algo deu errado ao carregar este bloco. Tente recarregar a página.'],
+        d2: ['Erro / Error', 'Falha na comunicação com o servidor. Tente novamente.' ],
+        d4: ['Serviço indisponível', 'Nossos sistemas estão enfrentando instabilidade.'],
+        d5: ['Cartão recusado', 'Não foi possível processar o pagamento.', 'Tentar novamente'],
+        d6: ['Senha deve conter ao menos 8 caracteres e um número.',''],
+        d8: ['Falha ao enviar', 'Sua mensagem não foi entregue. Verifique a conexão.'],
+        d9: ['ERRO CRÍTICO', 'Pagamento recusado pela operadora.', 'Tentar de novo'],
+        d10: ['Erro: não foi possível salvar.', 'Verifique sua conexão e tente novamente.' ],
+        d11: ['Erro', 'Não conseguimos carregar os comentários deste artigo.' ],
+        d13: ['Sistema', 'Falha no login. Verifique sua senha.' ],
+        d15: ['Falha', '3 itens com erro de validação.'],
+      }
+    }
+  };
+
+  function applySev(el, sev) {
+    el.dataset.sev = sev;
+    // Dynamic text updates for several
+    const id = el.id;
+    const map = sevText[sev]?.title?.[id];
+    if (map) {
+      if (id === 'd1') {
+        const strong = el.querySelector('strong');
+        const textNode = Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
+        strong.textContent = map[0];
+        // replace last child text (non-element)
+        const textEl = strong.nextSibling;
+        if (textEl && textEl.nodeType === 3) {
+          textEl.textContent = ' ' + map[1];
+        }
+      } else if (id === 'd2') {
+        el.querySelector('.tech-title').textContent = map[0];
+        el.querySelector('.tech-body p').textContent = map[1];
+      } else if (id === 'd4') {
+        el.querySelector('.banner-text strong').textContent = map[0] + ' · ';
+        // rest is the second part — replace text node after strong
+        const bannerText = el.querySelector('.banner-text');
+        // Remove existing non-strong text after it
+        Array.from(bannerText.childNodes).forEach(n => { if (n.nodeType === 3) n.remove(); });
+        const txt = document.createTextNode(map[1]);
+        bannerText.appendChild(txt);
+      } else if (id === 'd5') {
+        el.querySelector('.float-title').textContent = map[0];
+        el.querySelector('.float-body > p').textContent = map[1];
+        // update first action label
+        const links = el.querySelectorAll('.float-link');
+        if (links[0]) {
+          if (sev === 'warn') links[0].textContent = 'Fazer upgrade';
+          else if (sev === 'error') links[0].textContent = 'Tentar novamente';
+          else if (sev === 'success') links[0].textContent = 'Ver recibo';
+          else links[0].textContent = 'Saiba mais';
+        }
+      } else if (id === 'd6') {
+        // replace the text span
+        const spans = el.querySelectorAll('span');
+        spans[1].textContent = map[0];
+      } else if (id === 'd8') {
+        el.querySelector('.pt-body strong').textContent = map[0];
+        document.getElementById('ptStatus').textContent = map[1];
+      } else if (id === 'd9') {
+        el.querySelector('.neo-strip').textContent =
+          sev === 'error' ? '!! ERRO CRÍTICO' :
+          sev === 'warn' ? '!! ATENÇÃO' :
+          sev === 'success' ? '// SUCESSO' : '>> INFO';
+        el.querySelector('.neo-title').textContent = map[0];
+        el.querySelector('.neo-body').textContent = map[1];
+        el.querySelectorAll('.neo-btn')[0].textContent = map[2] || 'OK';
+      } else if (id === 'd10') {
+        el.querySelector('.hc-title').textContent = map[0];
+        el.querySelector('.hc-body > p').textContent = map[1];
+      } else if (id === 'd11') {
+        el.querySelector('.ed-kicker').textContent =
+          sev === 'error' ? 'Erro' :
+          sev === 'warn' ? 'Atenção' :
+          sev === 'success' ? 'Boa notícia' : 'Nota do editor';
+        el.querySelector('.ed-title').textContent = map[0];
+        el.querySelector('.ed-body > p').textContent = map[1];
+      } else if (id === 'd13') {
+        el.querySelector('.glass-headline').textContent = map[0];
+        el.querySelector('.glass-body').textContent = map[1];
+      } else if (id === 'd15') {
+        const textEl = el.querySelector('.pill-text');
+        textEl.innerHTML = `<strong>${map[0]}</strong> · ${map[1]}`;
+      }
+    }
+  }
+
+  document.querySelectorAll('.sev-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const sev = btn.dataset.sev;
+      const target = document.getElementById(targetId);
+      if (target) applySev(target, sev);
+      // update pressed state within same footer
+      btn.parentElement.querySelectorAll('.sev-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+    });
+  });
+
+  // ============ TOAST STACK (Design 3) ============
+  const toastStack = document.getElementById('toastStack');
+  const toastTrigger = document.getElementById('toastTrigger');
+  let toastCount = 0;
+  const toastMessages = {
+    info: [
+      ['Novo comentário', 'Ana comentou na sua proposta de design.'],
+      ['Atualização disponível', 'A versão 2.4 já pode ser instalada.'],
+      ['Lembrete', 'Sua reunião começa em 10 minutos.'],
+    ],
+    success: [
+      ['Deploy finalizado', 'A versão foi enviada para produção.'],
+      ['Pagamento aprovado', 'Transação concluída com sucesso.'],
+      ['Usuário convidado', 'Convite enviado para carlos@empresa.com.'],
+    ],
+    warn: [
+      ['Limite de API', 'Você usou 85% da cota mensal.'],
+      ['Sua sessão expira', 'Renove para não perder o trabalho.'],
+      ['Versão desatualizada', 'Atualize para evitar falhas de segurança.'],
+    ],
+    error: [
+      ['Falha de conexão', 'Verificando novamente em 15s…'],
+      ['Upload falhou', 'O arquivo excede o limite de 50MB.'],
+      ['Erro 500', 'Nosso servidor encontrou um problema.'],
+    ],
+  };
+  const sevSaturdays = {
+    info: 'i', success: '', warn: '!', error: '×'
+  };
+  function createToast(sev) {
+    const msgs = toastMessages[sev];
+    const pick = msgs[Math.floor(Math.random() * msgs.length)];
+    const toast = document.createElement('div');
+    toast.className = 'toast-item';
+    toast.dataset.sev = sev;
+    toast.innerHTML = `
+      <span style="font-weight:700; line-height:1;">${sevSaturdays[sev]}</span>
+      <div class="toast-txt"><strong>${pick[0]}</strong>${pick[1]}</div>
+      <button class="toast-x demo-focus" aria-label="Dispensar">
+        <svg class="icon-sm" viewBox="0 0 16 16" fill="currentColor"><path d="M4.3 3.3a1 1 0 0 0-1.4 1.4L6.6 8l-3.7 3.3a1 1 0 0 0 1.4 1.4L8 9.4l3.3 3.3a1 1 0 0 0 1.4-1.4L9.4 8l3.3-3.3a1 1 0 1 0-1.4-1.4L8 6.6 4.3 3.3Z"/></svg>
+      </button>`;
+    toastStack.appendChild(toast);
+    const remove = () => {
+      toast.classList.add('removing');
+      setTimeout(() => toast.remove(), 240);
+    };
+    toast.querySelector('.toast-x').addEventListener('click', remove);
+    setTimeout(remove, 4200);
+    toastCount++;
+  }
+  let currentToastSev = 'success';
+  toastTrigger.addEventListener('click', () => createToast(currentToastSev));
+  document.querySelectorAll('[data-toast-sev]').forEach(b => {
+    b.addEventListener('click', () => {
+      currentToastSev = b.dataset.toastSev;
+      createToast(currentToastSev);
+      b.parentElement.querySelectorAll('.card-ctrl-btn').forEach(x => x.style.outline = '');
+      b.style.outline = '2px solid var(--ring)';
+      setTimeout(() => { b.style.outline = ''; }, 900);
+    });
+  });
+  // kick off with a welcome toast
+  setTimeout(() => createToast('info'), 400);
+
+  // ============ DESIGN 8 — progress toast hover pause + undo ============
+  const d8 = document.getElementById('d8');
+  const ptBar = d8.querySelector('.pt-bar');
+  const ptStatus = document.getElementById('ptStatus');
+  let ptRemaining = 5000;
+  function pausePT() { d8.dataset.paused = 'true'; }
+  function resumePT() { d8.dataset.paused = 'false'; }
+  d8.addEventListener('mouseenter', pausePT);
+  d8.addEventListener('mouseleave', resumePT);
+  ptBar.addEventListener('animationend', () => {
+    d8.style.display = 'none';
+  });
+  function ptUndo(btn) {
+    const st = document.createElement('span');
+    st.textContent = 'Desfeito com sucesso.';
+    st.style.color = 'var(--success-accent)';
+    st.style.fontWeight = '600';
+    btn.replaceWith(st);
+    clearTimeout(ptUndo.t);
+    ptBar.style.animationPlayState = 'paused';
+    d8.dataset.paused = 'true';
+    ptStatus.textContent = 'Desfeito.';
+  }
+  function resetProgressToast() {
+    d8.style.display = 'flex';
+    // force reflow to restart animation
+    const dur = 5000;
+    ptBar.style.animation = 'none';
+    void ptBar.offsetWidth;
+    ptBar.style.animation = '';
+    d8.style.setProperty('--dur', dur + 'ms');
+    d8.dataset.paused = 'false';
+    const old = d8.querySelector('.pt-body span:not(.pt-status)');
+    if (old) {
+      const undo = document.createElement('button');
+      undo.className = 'pt-undo demo-focus';
+      undo.textContent = 'Desfazer';
+      undo.setAttribute('onclick', 'ptUndo(this)');
+      old.replaceWith(undo);
+    }
+    ptStatus.textContent = 'Passe o mouse para pausar · 5s';
+  }
+
+  // ============ DESIGN 12 — dual banner ============
+  const d12 = document.getElementById('d12');
+  const d12text = document.getElementById('d12text');
+  function d12confirm(accepted) {
+    d12.dataset.state = accepted ? 'confirmed' : 'dismissed';
+    d12text.innerHTML = accepted
+      ? '<span class="ok">✓ Obrigado.</span> Suas preferências foram salvas.'
+      : '<span class="ok" style="opacity:.8;">Descartado.</span> Você pode alterar isso depois em Configurações.';
+  }
+  function resetD12() {
+    d12.dataset.state = 'default';
+    d12text.innerHTML = '<strong>Aceita compartilhar dados de uso?</strong> Ajudam a melhorar o produto. Você pode mudar isso depois.';
+  }
+
+</script>
+</body>
+</html>

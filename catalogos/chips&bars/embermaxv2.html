@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstudoPro — Chips e Barra de Ferramentas</title>
+<style>
+  :root{
+    --bg:#F5F3EE;
+    --surface:#FFFFFF;
+    --surface-2:#F0EEE5;
+    --surface-3:#E9E6DA;
+    --border:#E3DFD2;
+    --border-strong:#CFC9B8;
+    --text:#1C1C19;
+    --muted:#6E6C61;
+    --faint:#9A978B;
+    --accent:#2F5D3F;
+    --accent-hover:#274E35;
+    --accent-soft:#E7EFE8;
+    --accent-text:#FFFFFF;
+    --ink:#1C1C19;
+    --ink-text:#F5F3EE;
+    --focus:#2F5D3F;
+    --shadow:0 1px 2px rgba(28,28,25,.06);
+    --shadow-float:0 6px 20px rgba(28,28,25,.10);
+    --radius:10px;
+    --radius-sm:6px;
+  }
+  [data-theme="dark"]{
+    --bg:#171716;
+    --surface:#20201E;
+    --surface-2:#2A2A27;
+    --surface-3:#33332F;
+    --border:#34332F;
+    --border-strong:#4A4942;
+    --text:#EDEBE2;
+    --muted:#A9A79B;
+    --faint:#7E7C72;
+    --accent:#CDE8D3;
+    --accent-hover:#E4F3E8;
+    --accent-soft:#2C3A2F;
+    --accent-text:#1A2B1F;
+    --ink:#EDEBE2;
+    --ink-text:#171716;
+    --focus:#CDE8D3;
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+    --shadow-float:0 8px 24px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    transition:background .25s ease,color .25s ease;
+  }
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Topbar */
+  .topbar{border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:40}
+  .topbar-in{display:flex;align-items:center;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;flex:none}
+  .brand-mark svg{width:18px;height:18px}
+  .brand-name{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+  .brand-sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+  .count-note{font-size:13px;color:var(--muted)}
+  .theme-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--radius-sm);padding:8px 14px;font-size:14px;font-weight:600;transition:background .15s,border-color .15s}
+  .theme-btn:hover{background:var(--surface-2)}
+  .theme-btn svg{width:16px;height:16px}
+  .theme-btn .icon-moon{display:none}
+  [data-theme="dark"] .theme-btn .icon-sun{display:none}
+  [data-theme="dark"] .theme-btn .icon-moon{display:block}
+
+  /* Intro */
+  .intro{padding:36px 0 8px}
+  .intro h1{font-size:26px;line-height:1.25;letter-spacing:-.02em;font-weight:700;max-width:720px}
+  .intro p{color:var(--muted);font-size:15px;max-width:680px;margin-top:10px}
+  .intro-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .legend-item{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-sm);padding:6px 10px}
+  .legend-item svg{width:14px;height:14px;color:var(--accent);flex:none}
+
+  /* Section head */
+  section.design{padding:36px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .sec-num{font-size:13px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .sec-name{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .sec-tag{color:var(--muted);font-size:14px}
+
+  /* Demo shell */
+  .demo{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .demo-foot{display:flex;align-items:center;gap:12px;padding:12px 20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .demo-foot .spacer{flex:1}
+  .link-btn{font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  [data-theme="dark"] .link-btn{color:var(--accent)}
+  .link-btn:hover{opacity:.8}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:7px;border-radius:var(--radius-sm);padding:8px 14px;font-size:14px;font-weight:600;line-height:1.2;transition:background .15s,border-color .15s,opacity .15s;white-space:nowrap}
+  .btn svg{width:15px;height:15px;flex:none}
+  .btn-solid{background:var(--accent);color:var(--accent-text);border:1px solid var(--accent)}
+  .btn-solid:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  .btn-outline{background:var(--surface);color:var(--text);border:1px solid var(--border-strong)}
+  .btn-outline:hover{background:var(--surface-2)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid transparent}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn-sm{padding:6px 10px;font-size:13px}
+  .btn-icon{padding:8px}
+  .btn-block{width:100%;justify-content:center}
+
+  /* Search */
+  .search{display:flex;align-items:center;gap:8px;border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--radius-sm);padding:0 10px;height:36px;min-width:0}
+  .search svg{width:15px;height:15px;color:var(--faint);flex:none}
+  .search input{border:none;background:transparent;outline:none;font-size:14px;width:100%;min-width:0;color:var(--text)}
+  .search input::placeholder{color:var(--faint)}
+  .search:focus-within{border-color:var(--accent)}
+
+  /* Chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none;-ms-overflow-style:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--radius-sm);padding:7px 12px;font-size:13.5px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+  .chip:hover{background:var(--surface-2)}
+  .chip .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+  .chip[aria-pressed="true"] .n{color:var(--ink-text);opacity:.75}
+  .chip .cdot{width:8px;height:8px;border-radius:50%;background:var(--c,#888);flex:none}
+  .chipbar-label{font-size:13px;color:var(--muted);font-weight:600;flex:none}
+  .chip-nav{display:flex;gap:4px;flex:none}
+  .chip-nav button{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface)}
+  .chip-nav button:hover{background:var(--surface-2)}
+  .chip-nav svg{width:14px;height:14px}
+
+  /* Segmented */
+  .segmented{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
+  .segmented button{padding:6px 12px;font-size:13.5px;font-weight:500;border-radius:6px;color:var(--muted);white-space:nowrap;transition:background .15s,color .15s}
+  .segmented button:hover{color:var(--text)}
+  .segmented button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow);font-weight:600}
+
+  /* Select */
+  .select{appearance:none;-webkit-appearance:none;border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--radius-sm);padding:8px 30px 8px 10px;font-size:13.5px;font-weight:500;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E6C61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer;max-width:100%}
+  [data-theme="dark"] .select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A9A79B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+  .select:hover{background-color:var(--surface-2)}
+
+  /* Subject list rows */
+  .subject-list{list-style:none}
+  .row{display:flex;align-items:center;gap:14px;padding:14px 20px;border-top:1px solid var(--border)}
+  .row:first-child{border-top:none}
+  .row:hover{background:var(--surface-2)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--c,#888);flex:none}
+  .row-main{min-width:0;flex:1}
+  .row-name{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row-meta{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .row-right{display:flex;align-items:center;gap:14px;flex:none}
+  .row-status{font-size:13px;color:var(--muted);min-width:104px;text-align:right}
+  .row-progress{display:flex;align-items:center;gap:8px;width:150px}
+  .bar{flex:1;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:3px;background:var(--c,var(--accent));transition:width .4s ease}
+  .pct{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;width:38px;text-align:right}
+  .empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:14px}
+  .empty p{margin-bottom:12px}
+
+  /* Design 1 */
+  .d1-toolbar{padding:16px 20px 14px;border-bottom:1px solid var(--border)}
+  .d1-row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .d1-row1 .search{flex:1 1 200px;max-width:300px}
+  .d1-actions{display:flex;gap:8px;margin-left:auto}
+  .d1-row2{display:flex;align-items:center;gap:12px;margin-top:14px}
+  .d1-row2 .chips{flex:1}
+
+  /* Design 2 */
+  .d2{display:grid;grid-template-columns:250px 1fr;min-height:340px}
+  .d2-side{border-right:1px solid var(--border);padding:18px 16px;display:flex;flex-direction:column;gap:18px;background:var(--surface)}
+  .d2-side-head{display:flex;align-items:center;justify-content:space-between}
+  .d2-side-head h3{font-size:15px;font-weight:700}
+  .d2-side-actions{display:flex;flex-direction:column;gap:8px}
+  .filter-group h4{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .check-list{display:flex;flex-direction:column;gap:2px;max-height:180px;overflow:auto;padding-right:4px}
+  .check-item{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:var(--radius-sm);font-size:14px;cursor:pointer}
+  .check-item:hover{background:var(--surface-2)}
+  .check-item input{width:16px;height:16px;accent-color:var(--accent);flex:none;cursor:pointer}
+  .check-item .dot{width:8px;height:8px}
+  .radio-list{display:flex;flex-direction:column;gap:2px}
+  .radio-item{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:var(--radius-sm);font-size:14px;cursor:pointer}
+  .radio-item:hover{background:var(--surface-2)}
+  .radio-item input{width:16px;height:16px;accent-color:var(--accent);flex:none;cursor:pointer}
+  .d2-main{display:flex;flex-direction:column;min-width:0}
+  .d2-tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);padding:10px 12px 0;overflow-x:auto;scrollbar-width:none}
+  .d2-tabs::-webkit-scrollbar{display:none}
+  .d2-tab{padding:9px 14px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;margin-bottom:-1px}
+  .d2-tab:hover{color:var(--text)}
+  .d2-tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+  .d2-tab .n{font-size:12px;color:var(--faint);margin-left:6px;font-variant-numeric:tabular-nums}
+  .d2-tab[aria-selected="true"] .n{color:var(--muted)}
+  .d2-main .subject-list{flex:1}
+
+  /* Design 3 */
+  .d3{position:relative;padding-bottom:86px}
+  .d3-head{display:flex;align-items:center;gap:12px;padding:16px 20px 4px;flex-wrap:wrap}
+  .d3-head h3{font-size:15px;font-weight:700}
+  .d3-head span{font-size:13px;color:var(--muted)}
+  .d3-float{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:min(680px,calc(100% - 32px));background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--shadow-float);padding:8px;display:flex;align-items:center;gap:8px;z-index:5}
+  .d3-float .vdiv{width:1px;align-self:stretch;background:var(--border);flex:none;margin:4px 0}
+  .d3-chips{flex:1;min-width:0}
+  .d3-chips .chip{border-radius:999px}
+  .d3-pop{position:absolute;left:8px;bottom:calc(100% + 10px);width:260px;background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;box-shadow:var(--shadow-float);padding:14px;display:none;z-index:6}
+  .d3-pop.open{display:block}
+  .d3-pop h4{font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 8px}
+  .d3-pop h4:first-child{margin-top:0}
+  .d3-pop .opts{display:flex;flex-wrap:wrap;gap:6px}
+  .d3-pop .opt{border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:6px 10px;font-size:13px;background:var(--surface)}
+  .d3-pop .opt:hover{background:var(--surface-2)}
+  .d3-pop .opt[aria-pressed="true"]{background:var(--ink);color:var(--ink-text);border-color:var(--ink)}
+  .d3-pop-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* Design 4 */
+  .d4-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--border)}
+  .d4-toolbar .vdiv{width:1px;height:24px;background:var(--border);flex:none}
+  .d4-toolbar .search{flex:1 1 160px;min-width:140px}
+  .d4-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .d4-chips .chip{padding:6px 10px;font-size:13px}
+  .d4-chips .chip .cdot{width:7px;height:7px}
+  .d4-table-head{display:grid;grid-template-columns:1fr 130px 120px 170px;gap:14px;padding:10px 20px;font-size:12.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .d4-row{display:grid;grid-template-columns:1fr 130px 120px 170px;gap:14px;align-items:center;padding:12px 20px;border-top:1px solid var(--border)}
+  .d4-row:first-child{border-top:none}
+  .d4-row:hover{background:var(--surface-2)}
+  .d4-name{display:flex;align-items:center;gap:10px;min-width:0}
+  .d4-name .row-name{font-size:14.5px}
+  .d4-cell{font-size:13.5px;color:var(--muted)}
+  .d4-prog{display:flex;align-items:center;gap:8px}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(20,20,18,.45);display:none;place-items:center;z-index:80;padding:20px}
+  .overlay.open{display:grid}
+  .modal{background:var(--surface);border:1px solid var(--border-strong);border-radius:12px;width:min(440px,100%);box-shadow:var(--shadow-float);max-height:90vh;overflow:auto}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0}
+  .modal-head h2{font-size:17px;font-weight:700}
+  .modal-close{width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius-sm)}
+  .modal-close:hover{background:var(--surface-2)}
+  .modal-close svg{width:16px;height:16px}
+  .modal form{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .field input[type="text"],.field select{width:100%;border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--radius-sm);padding:9px 10px;font-size:14px;outline:none}
+  .field input[type="text"]:focus,.field select:focus{border-color:var(--accent)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field input[type="range"]{width:100%;accent-color:var(--accent)}
+  .range-val{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .color-opts{display:flex;gap:10px;padding-top:4px}
+  .color-opt{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:grid;place-items:center;flex:none}
+  .color-opt input{position:absolute;opacity:0;pointer-events:none}
+  .color-opt .swatch{width:22px;height:22px;border-radius:50%;background:var(--c);display:block}
+  .color-opt:has(input:checked){border-color:var(--text)}
+  .color-opt:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+  .modal-actions{display:flex;gap:8px;justify-content:flex-end;padding-top:4px}
+  .form-error{font-size:13px;color:#9A3412;display:none}
+  [data-theme="dark"] .form-error{color:#E8A87C}
+  .form-error.show{display:block}
+
+  /* Toast */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--ink-text);font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;box-shadow:var(--shadow-float);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100% - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{padding:40px 0 48px;color:var(--muted);font-size:13px}
+  footer .foot-in{border-top:1px solid var(--border);padding-top:20px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  footer .spacer{flex:1}
+
+  @media (max-width:900px){
+    .d2{grid-template-columns:1fr}
+    .d2-side{border-right:none;border-bottom:1px solid var(--border)}
+    .d4-table-head{display:none}
+    .d4-row{grid-template-columns:1fr auto;grid-template-areas:"name prog" "meta meta"}
+    .d4-row .d4-name{grid-area:name}
+    .d4-row .d4-prog{grid-area:prog}
+    .d4-row .d4-cell{display:none}
+    .d4-row .d4-meta-cell{display:block;grid-area:meta;font-size:13px;color:var(--muted)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .intro h1{font-size:22px}
+    .brand-sub{display:none}
+    .count-note{display:none}
+    .d1-row1 .search{max-width:none;flex:1 1 100%}
+    .d1-actions{margin-left:0;width:100%}
+    .d1-actions .btn{flex:1;justify-content:center}
+    .row{padding:12px 16px;gap:10px}
+    .row-status{display:none}
+    .row-progress{width:110px}
+    .d3-float{flex-wrap:wrap}
+    .d3-chips{order:3;flex-basis:100%}
+    .field-row{grid-template-columns:1fr}
+    .d4-toolbar .vdiv{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">EstudoPro</div>
+        <div class="brand-sub">Chips e barra de ferramentas</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="count-note">4 propostas</span>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="themeLabel">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Propostas de chips e barra de ferramentas</h1>
+    <p>Quatro formas de organizar matérias, filtros e listas de estudo no EstudoPro. Todas incluem ação rápida, filtro e barra de chips. Clique, filtre, adicione e importe para comparar.</p>
+    <div class="intro-legend" aria-label="Requisitos cobertos">
+      <span class="legend-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Ação rápida: adicionar e importar</span>
+      <span class="legend-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5z"/></svg> Filtros de matéria, status e período</span>
+      <span class="legend-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> Chips para listas de estudo</span>
+    </div>
+  </div>
+
+  <!-- 01 Barra superior -->
+  <section class="design" id="design-1" aria-labelledby="name-1">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-name" id="name-1">Barra superior</h2>
+      <span class="sec-tag">Ferramentas no topo, listas em linha. Bom para desktop e telas médias.</span>
+    </div>
+    <div class="demo">
+      <div class="d1-toolbar">
+        <div class="d1-row1">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="search1" placeholder="Buscar matéria" aria-label="Buscar matéria">
+          </label>
+          <div class="segmented" role="group" aria-label="Filtrar por status">
+            <button type="button" data-d1-status="todas" aria-pressed="true">Todas</button>
+            <button type="button" data-d1-status="andamento" aria-pressed="false">Em andamento</button>
+            <button type="button" data-d1-status="concluida" aria-pressed="false">Concluídas</button>
+            <button type="button" data-d1-status="pausada" aria-pressed="false">Pausadas</button>
+          </div>
+          <div class="d1-actions">
+            <button type="button" class="btn btn-outline js-import">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Importar
+            </button>
+            <button type="button" class="btn btn-solid js-add">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Nova matéria
+            </button>
+          </div>
+        </div>
+        <div class="d1-row2">
+          <span class="chipbar-label">Listas</span>
+          <div class="chips" id="chips1" role="group" aria-label="Listas de estudo"></div>
+          <div class="chip-nav" aria-hidden="false">
+            <button type="button" id="prev1" aria-label="Rolar listas para a esquerda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" id="next1" aria-label="Rolar listas para a direita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <ul class="subject-list" id="list1"></ul>
+      <div class="demo-foot">
+        <span id="foot1"></span>
+        <span class="spacer"></span>
+        <button type="button" class="link-btn" id="clear1">Limpar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Painel lateral -->
+  <section class="design" id="design-2" aria-labelledby="name-2">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-name" id="name-2">Painel lateral</h2>
+      <span class="sec-tag">Filtros fixos à esquerda, listas como abas. Bom para quem filtra muito.</span>
+    </div>
+    <div class="demo">
+      <div class="d2">
+        <aside class="d2-side" aria-label="Filtros">
+          <div class="d2-side-head">
+            <h3>Filtrar</h3>
+            <button type="button" class="link-btn" id="clear2">Limpar</button>
+          </div>
+          <div class="d2-side-actions">
+            <button type="button" class="btn btn-solid btn-block js-add">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              Adicionar matéria
+            </button>
+            <button type="button" class="btn btn-outline btn-block js-import">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Importar matérias
+            </button>
+          </div>
+          <div class="filter-group">
+            <h4>Matérias</h4>
+            <div class="check-list" id="checks2"></div>
+          </div>
+          <div class="filter-group">
+            <h4>Status</h4>
+            <div class="radio-list">
+              <label class="radio-item"><input type="radio" name="status2" value="todas" checked> Todas</label>
+              <label class="radio-item"><input type="radio" name="status2" value="andamento"> Em andamento</label>
+              <label class="radio-item"><input type="radio" name="status2" value="concluida"> Concluídas</label>
+              <label class="radio-item"><input type="radio" name="status2" value="pausada"> Pausadas</label>
+            </div>
+          </div>
+          <div class="filter-group">
+            <h4>Período de estudo</h4>
+            <select class="select" id="period2" aria-label="Período de estudo">
+              <option value="todos">Todos os períodos</option>
+              <option value="hoje">Hoje</option>
+              <option value="semana">Esta semana</option>
+              <option value="mes">Este mês</option>
+            </select>
+          </div>
+        </aside>
+        <div class="d2-main">
+          <div class="d2-tabs" id="tabs2" role="tablist" aria-label="Listas de estudo"></div>
+          <ul class="subject-list" id="list2"></ul>
+          <div class="demo-foot">
+            <span id="foot2"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Barra flutuante -->
+  <section class="design" id="design-3" aria-labelledby="name-3">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-name" id="name-3">Barra flutuante</h2>
+      <span class="sec-tag">Controles sobre a lista, foco no conteúdo. Bom para leitura e revisão.</span>
+    </div>
+    <div class="demo d3">
+      <div class="d3-head">
+        <h3>Suas matérias</h3>
+        <span id="head3"></span>
+        <span style="flex:1"></span>
+        <button type="button" class="link-btn" id="clear3">Limpar filtros</button>
+      </div>
+      <ul class="subject-list" id="list3"></ul>
+      <div class="d3-float" id="float3">
+        <button type="button" class="btn btn-ghost btn-icon" id="filterBtn3" aria-haspopup="true" aria-expanded="false" aria-label="Abrir filtros">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v5l-4 2v-7L4 5z"/></svg>
+        </button>
+        <span class="vdiv" aria-hidden="true"></span>
+        <div class="chips d3-chips" id="chips3" role="group" aria-label="Listas de estudo"></div>
+        <span class="vdiv" aria-hidden="true"></span>
+        <button type="button" class="btn btn-ghost btn-icon js-import" aria-label="Importar matérias">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+        </button>
+        <button type="button" class="btn btn-solid js-add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Nova
+        </button>
+        <div class="d3-pop" id="popover3" role="dialog" aria-label="Filtros">
+          <h4>Status</h4>
+          <div class="opts" id="popStatus3">
+            <button type="button" class="opt" data-d3-status="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="opt" data-d3-status="andamento" aria-pressed="false">Em andamento</button>
+            <button type="button" class="opt" data-d3-status="concluida" aria-pressed="false">Concluídas</button>
+            <button type="button" class="opt" data-d3-status="pausada" aria-pressed="false">Pausadas</button>
+          </div>
+          <h4>Período</h4>
+          <div class="opts" id="popPeriod3">
+            <button type="button" class="opt" data-d3-period="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="opt" data-d3-period="hoje" aria-pressed="false">Hoje</button>
+            <button type="button" class="opt" data-d3-period="semana" aria-pressed="false">Esta semana</button>
+            <button type="button" class="opt" data-d3-period="mes" aria-pressed="false">Este mês</button>
+          </div>
+          <div class="d3-pop-foot">
+            <span style="font-size:13px;color:var(--muted)" id="popInfo3"></span>
+            <button type="button" class="link-btn" id="popClear3">Limpar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Linha compacta -->
+  <section class="design" id="design-4" aria-labelledby="name-4">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-name" id="name-4">Linha compacta</h2>
+      <span class="sec-tag">Tudo em uma linha densa, lista em tabela. Bom para uso rápido.</span>
+    </div>
+    <div class="demo">
+      <div class="d4-toolbar">
+        <button type="button" class="btn btn-solid btn-sm js-add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Nova matéria
+        </button>
+        <button type="button" class="btn btn-outline btn-sm js-import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          Importar
+        </button>
+        <span class="vdiv" aria-hidden="true"></span>
+        <select class="select" id="status4" aria-label="Filtrar por status">
+          <option value="todas">Status: todas</option>
+          <option value="andamento">Em andamento</option>
+          <option value="concluida">Concluídas</option>
+          <option value="pausada">Pausadas</option>
+        </select>
+        <select class="select" id="period4" aria-label="Filtrar por período">
+          <option value="todos">Período: todos</option>
+          <option value="hoje">Hoje</option>
+          <option value="semana">Esta semana</option>
+          <option value="mes">Este mês</option>
+        </select>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="search4" placeholder="Buscar" aria-label="Buscar matéria">
+        </label>
+        <span class="vdiv" aria-hidden="true"></span>
+        <div class="d4-chips" id="chips4" role="group" aria-label="Listas de estudo"></div>
+      </div>
+      <div class="d4-table-head" aria-hidden="true">
+        <span>Matéria</span><span>Status</span><span>Período</span><span>Progresso</span>
+      </div>
+      <div id="list4"></div>
+      <div class="demo-foot">
+        <span id="foot4"></span>
+        <span class="spacer"></span>
+        <button type="button" class="link-btn" id="clear4">Limpar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-in">
+      <span>EstudoPro — acompanhamento de matérias, assuntos, questões, flashcards, revisões e rotina diária.</span>
+      <span class="spacer"></span>
+      <span>Tema grafite claro e escuro, sem azul-marinho.</span>
+    </div>
+  </footer>
+</main>
+
+<!-- Modal adicionar -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modalTitle">Adicionar matéria</h2>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="addForm" novalidate>
+      <div class="field">
+        <label for="fName">Nome da matéria</label>
+        <input type="text" id="fName" placeholder="Ex.: Filosofia" autocomplete="off">
+        <p class="form-error" id="formError">Informe um nome para a matéria.</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fStatus">Status</label>
+          <select id="fStatus">
+            <option value="andamento">Em andamento</option>
+            <option value="pausada">Pausada</option>
+            <option value="concluida">Concluída</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPeriod">Período</label>
+          <select id="fPeriod">
+            <option value="hoje">Hoje</option>
+            <option value="semana">Esta semana</option>
+            <option value="mes">Este mês</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fList">Lista de estudo</label>
+        <select id="fList">
+          <option value="revisao">Revisão de hoje</option>
+          <option value="flashcards">Flashcards</option>
+          <option value="questoes">Questões</option>
+          <option value="rotina">Rotina diária</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Progresso <span class="range-val" id="rangeVal">0%</span></label>
+        <input type="range" id="fProgress" min="0" max="100" value="0" aria-label="Progresso">
+      </div>
+      <div class="field">
+        <label>Cor</label>
+        <div class="color-opts" id="colorOpts">
+          <label class="color-opt" style="--c:#B45309"><input type="radio" name="fColor" value="#B45309" checked><span class="swatch"></span></label>
+          <label class="color-opt" style="--c:#2F5D3F"><input type="radio" name="fColor" value="#2F5D3F"><span class="swatch"></span></label>
+          <label class="color-opt" style="--c:#9A3412"><input type="radio" name="fColor" value="#9A3412"><span class="swatch"></span></label>
+          <label class="color-opt" style="--c:#334155"><input type="radio" name="fColor" value="#334155"><span class="swatch"></span></label>
+          <label class="color-opt" style="--c:#365314"><input type="radio" name="fColor" value="#365314"><span class="swatch"></span></label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modalCancel">Cancelar</button>
+        <button type="submit" class="btn btn-solid">Adicionar matéria</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STATUS_LABEL = { todas:"Todas", andamento:"Em andamento", concluida:"Concluída", pausada:"Pausada" };
+  var PERIOD_LABEL = { todos:"Todos os períodos", hoje:"Hoje", semana:"Esta semana", mes:"Este mês" };
+  var LIST_LABEL = { todas:"Todas as listas", revisao:"Revisão de hoje", flashcards:"Flashcards", questoes:"Questões", rotina:"Rotina diária" };
+  var LISTS = ["todas","revisao","flashcards","questoes","rotina"];
+
+  var subjects = [
+    { id:1, name:"Matemática", status:"andamento", period:"hoje", list:"revisao", progress:68, color:"#B45309" },
+    { id:2, name:"Língua Portuguesa", status:"andamento", period:"semana", list:"questoes", progress:42, color:"#2F5D3F" },
+    { id:3, name:"História", status:"pausada", period:"mes", list:"flashcards", progress:25, color:"#9A3412" },
+    { id:4, name:"Física", status:"andamento", period:"hoje", list:"revisao", progress:81, color:"#334155" },
+    { id:5, name:"Biologia", status:"concluida", period:"mes", list:"rotina", progress:100, color:"#365314" },
+    { id:6, name:"Química", status:"andamento", period:"semana", list:"questoes", progress:55, color:"#B45309" },
+    { id:7, name:"Inglês", status:"pausada", period:"semana", list:"flashcards", progress:30, color:"#334155" },
+    { id:8, name:"Geografia", status:"andamento", period:"hoje", list:"rotina", progress:60, color:"#2F5D3F" }
+  ];
+
+  var importPool = [
+    { name:"Filosofia", status:"andamento", period:"semana", list:"flashcards", progress:10, color:"#9A3412" },
+    { name:"Sociologia", status:"andamento", period:"mes", list:"questoes", progress:5, color:"#365314" },
+    { name:"Literatura", status:"pausada", period:"mes", list:"rotina", progress:0, color:"#B45309" }
+  ];
+
+  var state1 = { status:"todas", list:"todas", search:"" };
+  var state2 = { status:"todas", period:"todos", list:"todas", subjects:null };
+  var state3 = { status:"todas", period:"todos", list:"todas" };
+  var state4 = { status:"todas", period:"todos", list:"todas", search:"" };
+
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function countFor(list){ if(list==="todas") return subjects.length; return subjects.filter(function(s){ return s.list===list; }).length; }
+
+  function filterSubjects(st){
+    return subjects.filter(function(s){
+      if(st.status && st.status!=="todas" && s.status!==st.status) return false;
+      if(st.period && st.period!=="todos" && s.period!==st.period) return false;
+      if(st.list && st.list!=="todas" && s.list!==st.list) return false;
+      if(st.search && s.name.toLowerCase().indexOf(st.search.toLowerCase())===-1) return false;
+      if(st.subjects && st.subjects.indexOf(s.name)===-1) return false;
+      return true;
+    });
+  }
+
+  function rowHTML(s){
+    var meta = LIST_LABEL[s.list] + " · " + PERIOD_LABEL[s.period];
+    return '<li class="row">'
+      + '<span class="dot" style="--c:'+s.color+'" aria-hidden="true"></span>'
+      + '<div class="row-main"><p class="row-name">'+esc(s.name)+'</p><p class="row-meta">'+esc(meta)+'</p></div>'
+      + '<div class="row-right">'
+      + '<span class="row-status">'+esc(STATUS_LABEL[s.status])+'</span>'
+      + '<div class="row-progress"><div class="bar" style="--c:'+s.color+'"><span style="width:'+s.progress+'%"></span></div><span class="pct">'+s.progress+'%</span></div>'
+      + '</div></li>';
+  }
+
+  function emptyHTML(clearId){
+    return '<div class="empty"><p>Nenhuma matéria encontrada com esses filtros.</p><button type="button" class="btn btn-outline btn-sm" data-clear="'+clearId+'">Limpar filtros</button></div>';
+  }
+
+  function renderList(el, filtered, clearId){
+    if(!filtered.length){ el.innerHTML = emptyHTML(clearId); return; }
+    el.innerHTML = filtered.map(rowHTML).join("");
+  }
+
+  function chipsHTML(active, attr){
+    return LISTS.map(function(l){
+      return '<button type="button" class="chip" '+attr+'="'+l+'" aria-pressed="'+(l===active)+'">'
+        + esc(LIST_LABEL[l]) + ' <span class="n">'+countFor(l)+'</span></button>';
+    }).join("");
+  }
+
+  function tabsHTML(active){
+    return LISTS.map(function(l){
+      return '<button type="button" class="d2-tab" role="tab" data-d2-list="'+l+'" aria-selected="'+(l===active)+'">'
+        + esc(LIST_LABEL[l]) + '<span class="n">'+countFor(l)+'</span></button>';
+    }).join("");
+  }
+
+  function footText(filtered, st){
+    var parts = [];
+    if(st.status && st.status!=="todas") parts.push("Status: " + STATUS_LABEL[st.status].toLowerCase());
+    if(st.period && st.period!=="todos") parts.push("Período: " + PERIOD_LABEL[st.period].toLowerCase());
+    if(st.list && st.list!=="todas") parts.push("Lista: " + LIST_LABEL[st.list].toLowerCase());
+    if(st.search) parts.push('Busca: "' + st.search + '"');
+    var base = filtered.length + " de " + subjects.length + " matérias";
+    return parts.length ? base + " · " + parts.join(" · ") : base;
+  }
+
+  function renderChecks2(){
+    var box = $("#checks2");
+    var prev = state2.subjects;
+    box.innerHTML = subjects.map(function(s){
+      var checked = prev ? prev.indexOf(s.name)!==-1 : true;
+      return '<label class="check-item"><input type="checkbox" value="'+esc(s.name)+'"'+(checked?" checked":"")+'>'
+        + '<span class="dot" style="--c:'+s.color+'" aria-hidden="true"></span><span>'+esc(s.name)+'</span></label>';
+    }).join("");
+    syncState2Subjects();
+  }
+  function syncState2Subjects(){
+    state2.subjects = $$("#checks2 input:checked").map(function(i){ return i.value; });
+  }
+
+  function renderAll(){
+    // Design 1
+    $("#chips1").innerHTML = chipsHTML(state1.list, "data-d1-list");
+    var f1 = filterSubjects(state1);
+    renderList($("#list1"), f1, "clear1");
+    $("#foot1").textContent = footText(f1, state1);
+
+    // Design 2
+    $("#tabs2").innerHTML = tabsHTML(state2.list);
+    var f2 = filterSubjects(state2);
+    renderList($("#list2"), f2, "clear2");
+    $("#foot2").textContent = footText(f2, state2);
+
+    // Design 3
+    $("#chips3").innerHTML = chipsHTML(state3.list, "data-d3-list");
+    var f3 = filterSubjects(state3);
+    renderList($("#list3"), f3, "clear3");
+    $("#head3").textContent = f3.length + " de " + subjects.length + " matérias";
+    $("#popInfo3").textContent = f3.length + " resultado(s)";
+
+    // Design 4
+    $("#chips4").innerHTML = chipsHTML(state4.list, "data-d4-list");
+    var f4 = filterSubjects(state4);
+    $("#list4").innerHTML = f4.length ? f4.map(function(s){
+      var meta = LIST_LABEL[s.list] + " · " + PERIOD_LABEL[s.period];
+      return '<div class="d4-row">'
+        + '<div class="d4-name"><span class="dot" style="--c:'+s.color+'" aria-hidden="true"></span><span class="row-name">'+esc(s.name)+'</span></div>'
+        + '<div class="d4-cell">'+esc(STATUS_LABEL[s.status])+'</div>'
+        + '<div class="d4-cell">'+esc(PERIOD_LABEL[s.period])+'</div>'
+        + '<div class="d4-prog"><div class="bar" style="--c:'+s.color+';flex:1"><span style="width:'+s.progress+'%"></span></div><span class="pct">'+s.progress+'%</span></div>'
+        + '<div class="d4-cell d4-meta-cell" style="display:none">'+esc(meta)+'</div>'
+        + '</div>';
+    }).join("") : emptyHTML("clear4");
+    $("#foot4").textContent = footText(f4, state4);
+  }
+
+  /* Toast */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  /* Theme */
+  var themeBtn = $("#themeBtn"), themeLabel = $("#themeLabel");
+  function setTheme(mode){
+    document.documentElement.setAttribute("data-theme", mode);
+    themeLabel.textContent = mode === "light" ? "Escuro" : "Claro";
+  }
+  themeBtn.addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    setTheme(cur === "light" ? "dark" : "light");
+  });
+
+  /* Modal */
+  var overlay = $("#overlay"), addForm = $("#addForm");
+  var lastFocus = null;
+  function openModal(){
+    lastFocus = document.activeElement;
+    overlay.classList.add("open");
+    $("#formError").classList.remove("show");
+    setTimeout(function(){ $("#fName").focus(); }, 50);
+  }
+  function closeModal(){
+    overlay.classList.remove("open");
+    addForm.reset();
+    $("#rangeVal").textContent = "0%";
+    $("#formError").classList.remove("show");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  $$(".js-add").forEach(function(b){ b.addEventListener("click", openModal); });
+  $("#modalClose").addEventListener("click", closeModal);
+  $("#modalCancel").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(e){ if(e.target===overlay) closeModal(); });
+  $("#fProgress").addEventListener("input", function(e){ $("#rangeVal").textContent = e.target.value + "%"; });
+  addForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("#fName").value.trim();
+    if(!name){ $("#formError").classList.add("show"); $("#fName").focus(); return; }
+    var colorEl = $('input[name="fColor"]:checked');
+    subjects.push({
+      id: Date.now(),
+      name: name,
+      status: $("#fStatus").value,
+      period: $("#fPeriod").value,
+      list: $("#fList").value,
+      progress: parseInt($("#fProgress").value, 10) || 0,
+      color: colorEl ? colorEl.value : "#B45309"
+    });
+    renderChecks2();
+    renderAll();
+    closeModal();
+    toast("Matéria adicionada: " + name);
+  });
+
+  /* Import */
+  function doImport(){
+    var added = [];
+    importPool.forEach(function(p){
+      var exists = subjects.some(function(s){ return s.name.toLowerCase()===p.name.toLowerCase(); });
+      if(!exists){ subjects.push({ id: Date.now()+Math.random(), name:p.name, status:p.status, period:p.period, list:p.list, progress:p.progress, color:p.color }); added.push(p.name); }
+    });
+    renderChecks2();
+    renderAll();
+    if(added.length) toast("Importadas: " + added.join(", "));
+    else toast("Nada novo para importar.");
+  }
+  $$(".js-import").forEach(function(b){ b.addEventListener("click", doImport); });
+
+  /* Design 1 bindings */
+  $$("[data-d1-status]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state1.status = b.getAttribute("data-d1-status");
+      $$("[data-d1-status]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      renderAll();
+    });
+  });
+  $("#chips1").addEventListener("click", function(e){
+    var b = e.target.closest("[data-d1-list]"); if(!b) return;
+    state1.list = b.getAttribute("data-d1-list"); renderAll();
+  });
+  $("#search1").addEventListener("input", function(e){ state1.search = e.target.value.trim(); renderAll(); });
+  $("#prev1").addEventListener("click", function(){ $("#chips1").scrollBy({left:-220, behavior:"smooth"}); });
+  $("#next1").addEventListener("click", function(){ $("#chips1").scrollBy({left:220, behavior:"smooth"}); });
+  function clear1(){
+    state1 = { status:"todas", list:"todas", search:"" };
+    $("#search1").value = "";
+    $$("[data-d1-status]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-d1-status")==="todas" ? "true" : "false"); });
+    renderAll();
+  }
+  $("#clear1").addEventListener("click", clear1);
+
+  /* Design 2 bindings */
+  $("#checks2").addEventListener("change", function(){ syncState2Subjects(); renderAll(); });
+  $$('input[name="status2"]').forEach(function(r){
+    r.addEventListener("change", function(){ state2.status = r.value; renderAll(); });
+  });
+  $("#period2").addEventListener("change", function(e){ state2.period = e.target.value; renderAll(); });
+  $("#tabs2").addEventListener("click", function(e){
+    var b = e.target.closest("[data-d2-list]"); if(!b) return;
+    state2.list = b.getAttribute("data-d2-list"); renderAll();
+  });
+  function clear2(){
+    state2 = { status:"todas", period:"todos", list:"todas", subjects:null };
+    $$('input[name="status2"]').forEach(function(r){ r.checked = r.value==="todas"; });
+    $("#period2").value = "todos";
+    renderChecks2(); renderAll();
+  }
+  $("#clear2").addEventListener("click", clear2);
+
+  /* Design 3 bindings */
+  var pop = $("#popover3"), filterBtn = $("#filterBtn3");
+  function togglePop(force){
+    var open = typeof force==="boolean" ? force : !pop.classList.contains("open");
+    pop.classList.toggle("open", open);
+    filterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  filterBtn.addEventListener("click", function(e){ e.stopPropagation(); togglePop(); });
+  document.addEventListener("click", function(e){ if(!pop.contains(e.target) && e.target!==filterBtn && !filterBtn.contains(e.target)) togglePop(false); });
+  $("#chips3").addEventListener("click", function(e){
+    var b = e.target.closest("[data-d3-list]"); if(!b) return;
+    state3.list = b.getAttribute("data-d3-list"); renderAll();
+  });
+  $$("[data-d3-status]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state3.status = b.getAttribute("data-d3-status");
+      $$("[data-d3-status]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      renderAll();
+    });
+  });
+  $$("[data-d3-period]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state3.period = b.getAttribute("data-d3-period");
+      $$("[data-d3-period]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      renderAll();
+    });
+  });
+  function clear3(){
+    state3 = { status:"todas", period:"todos", list:"todas" };
+    $$("[data-d3-status]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-d3-status")==="todas" ? "true" : "false"); });
+    $$("[data-d3-period]").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-d3-period")==="todos" ? "true" : "false"); });
+    renderAll();
+  }
+  $("#clear3").addEventListener("click", clear3);
+  $("#popClear3").addEventListener("click", clear3);
+
+  /* Design 4 bindings */
+  $("#status4").addEventListener("change", function(e){ state4.status = e.target.value; renderAll(); });
+  $("#period4").addEventListener("change", function(e){ state4.period = e.target.value; renderAll(); });
+  $("#search4").addEventListener("input", function(e){ state4.search = e.target.value.trim(); renderAll(); });
+  $("#chips4").addEventListener("click", function(e){
+    var b = e.target.closest("[data-d4-list]"); if(!b) return;
+    state4.list = b.getAttribute("data-d4-list"); renderAll();
+  });
+  function clear4(){
+    state4 = { status:"todas", period:"todos", list:"todas", search:"" };
+    $("#status4").value = "todas"; $("#period4").value = "todos"; $("#search4").value = "";
+    renderAll();
+  }
+  $("#clear4").addEventListener("click", clear4);
+
+  /* Empty-state clear buttons (delegated) */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-clear]"); if(!b) return;
+    var id = b.getAttribute("data-clear");
+    if(id==="clear1") clear1();
+    else if(id==="clear2") clear2();
+    else if(id==="clear3") clear3();
+    else if(id==="clear4") clear4();
+  });
+
+  /* Esc closes modal / popover */
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape"){
+      if(overlay.classList.contains("open")) closeModal();
+      if(pop.classList.contains("open")) togglePop(false);
+    }
+  });
+
+  /* Init */
+  renderChecks2();
+  renderAll();
+})();
+</script>
+</body>
+</html>

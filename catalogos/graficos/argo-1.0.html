@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quatro propostas interativas de visualização de dados, em um único arquivo HTML offline.">
+  <title>Atlas Gráfico — Propostas de visualização</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('atlas-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f5f4;
+      --surface: #ffffff;
+      --surface-soft: #f7f9f8;
+      --surface-raised: #ffffff;
+      --text: #17211c;
+      --muted: #69756f;
+      --subtle: #8d9892;
+      --line: #e0e6e2;
+      --line-strong: #ccd5cf;
+      --accent: #19734f;
+      --accent-soft: #e4f3eb;
+      --positive: #16825b;
+      --positive-soft: #e4f5ed;
+      --negative: #c84e5d;
+      --negative-soft: #fbecee;
+      --header-bg: rgba(243, 245, 244, 0.86);
+      --tooltip-bg: #17231d;
+      --tooltip-text: #f5faf7;
+      --shadow: 0 18px 50px rgba(27, 46, 36, 0.06);
+      --heat-0: #e9eeeb;
+      --heat-1: #b9e5c9;
+      --heat-2: #76c89b;
+      --heat-3: #3da771;
+      --heat-4: #17633f;
+      --cat-0: #7557d9;
+      --cat-1: #18a592;
+      --cat-2: #e5a532;
+      --cat-3: #e76682;
+      --series-0: #3478d4;
+      --series-1: #e7833c;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1311;
+      --surface: #151c18;
+      --surface-soft: #19211d;
+      --surface-raised: #1b241f;
+      --text: #ecf3ee;
+      --muted: #99a79f;
+      --subtle: #74827a;
+      --line: #29352e;
+      --line-strong: #39473e;
+      --accent: #7bd5a6;
+      --accent-soft: #193528;
+      --positive: #79d6a7;
+      --positive-soft: #193629;
+      --negative: #f18b98;
+      --negative-soft: #382328;
+      --header-bg: rgba(14, 19, 17, 0.88);
+      --tooltip-bg: #edf6f0;
+      --tooltip-text: #17231d;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+      --heat-0: #232d27;
+      --heat-1: #174b35;
+      --heat-2: #1d6d48;
+      --heat-3: #3aa46c;
+      --heat-4: #79d9a4;
+      --cat-0: #a187ef;
+      --cat-1: #43c6b3;
+      --cat-2: #f0bd57;
+      --cat-3: #f1849c;
+      --series-0: #72a7ee;
+      --series-1: #f1a364;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 130px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 8% 3%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 27rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, select { font: inherit; }
+    button { color: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button { border: 0; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+    ::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+    :focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    .brand-name {
+      font-size: 13px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .brand-name small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+    }
+
+    .design-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .design-nav a {
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .design-nav a span {
+      margin-right: 5px;
+      color: var(--subtle);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .design-nav a:hover,
+    .design-nav a.active {
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+
+    .theme-toggle {
+      min-height: 38px;
+      padding: 8px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .theme-toggle .sun-icon { display: none; }
+    html[data-theme="dark"] .theme-toggle .sun-icon { display: block; }
+    html[data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .hero {
+      min-height: 350px;
+      padding: 72px 0 62px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(46px, 6.4vw, 79px);
+      line-height: 0.99;
+      letter-spacing: -0.062em;
+      font-weight: 760;
+    }
+
+    .hero h1 em {
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 28px;
+      padding: 0 0 7px 34px;
+      border-left: 1px solid var(--line);
+    }
+
+    .hero-meta div { min-width: 66px; }
+
+    .hero-meta strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta span {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .design-section {
+      margin-bottom: 92px;
+      scroll-margin-top: 130px;
+    }
+
+    .section-heading {
+      margin-bottom: 23px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .design-index {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .design-index span {
+      color: var(--design-accent);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .design-index i {
+      width: 24px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p {
+      max-width: 640px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .design-tag {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border: 1px solid color-mix(in srgb, var(--design-accent) 25%, var(--line));
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--design-accent) 7%, var(--surface));
+      color: var(--design-accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .activity-section { --design-accent: #21875f; }
+    .orbit-section { --design-accent: #7959d5; }
+    .ranking-section { --design-accent: #d47735; }
+    .tide-section { --design-accent: #3478d4; }
+    html[data-theme="dark"] .activity-section { --design-accent: #72d2a3; }
+    html[data-theme="dark"] .orbit-section { --design-accent: #ae96f2; }
+    html[data-theme="dark"] .ranking-section { --design-accent: #efa16c; }
+    html[data-theme="dark"] .tide-section { --design-accent: #82b2f4; }
+
+    .chart-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .card-toolbar {
+      min-height: 88px;
+      padding: 21px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-toolbar h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .card-toolbar p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-control {
+      height: 38px;
+      padding: 0 32px 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .segmented {
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-soft);
+    }
+
+    .segmented button {
+      min-height: 30px;
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .segmented button:hover { color: var(--text); }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface-raised);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(20, 35, 27, 0.08);
+    }
+
+    /* Ritmo — mapa de atividade */
+    .activity-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 278px;
+    }
+
+    .activity-main {
+      min-width: 0;
+      padding: 27px 26px 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .activity-caption {
+      margin-bottom: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .activity-caption strong { font-size: 13px; }
+
+    .activity-caption span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .heatmap-scroll {
+      overflow-x: auto;
+      padding: 2px 1px 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+
+    #activity-map {
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .map-label {
+      fill: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .activity-cell {
+      stroke: transparent;
+      stroke-width: 1;
+      cursor: pointer;
+      transition: opacity 0.15s ease, stroke 0.15s ease, filter 0.15s ease;
+    }
+
+    .activity-cell.cell-0 { fill: var(--heat-0); }
+    .activity-cell.cell-1 { fill: var(--heat-1); }
+    .activity-cell.cell-2 { fill: var(--heat-2); }
+    .activity-cell.cell-3 { fill: var(--heat-3); }
+    .activity-cell.cell-4 { fill: var(--heat-4); }
+    .activity-cell.is-outside { opacity: 0.25; pointer-events: none; }
+    .activity-cell:hover { stroke: var(--text); stroke-width: 1.5; filter: brightness(1.06); }
+    .activity-cell:focus { outline: none; stroke: var(--text); stroke-width: 2; }
+    .activity-cell.selected { stroke: var(--text); stroke-width: 2; }
+
+    .map-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .heat-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .heat-legend i {
+      width: 11px;
+      height: 11px;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .activity-insights {
+      padding: 26px 23px;
+      background: var(--surface-soft);
+    }
+
+    .overline {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .activity-total-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .activity-total {
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trend-pill,
+    .delta-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .trend-pill {
+      margin-bottom: 2px;
+      padding: 5px 7px;
+      font-size: 9px;
+    }
+
+    .positive { color: var(--positive); background: var(--positive-soft); }
+    .negative { color: var(--negative); background: var(--negative-soft); }
+
+    .activity-period-label {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .mini-stats {
+      margin: 23px 0;
+      padding: 17px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mini-stats div + div {
+      padding-left: 18px;
+      border-left: 1px solid var(--line);
+    }
+
+    .mini-stats span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .mini-stats strong {
+      font-size: 17px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weekday-title {
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .weekday-bars {
+      height: 92px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .weekday-column {
+      height: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      gap: 7px;
+    }
+
+    .weekday-track {
+      width: 100%;
+      max-width: 19px;
+      height: 67px;
+      display: flex;
+      align-items: end;
+      overflow: hidden;
+      border-radius: 5px;
+      background: var(--line);
+    }
+
+    .weekday-fill {
+      width: 100%;
+      min-height: 3px;
+      border-radius: 5px;
+      background: var(--heat-3);
+      animation: barRise 0.65s ease both;
+    }
+
+    .weekday-column > span {
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .selected-day {
+      margin-top: 22px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .selected-day .overline { margin-bottom: 6px; color: var(--accent); }
+
+    .selected-day strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .selected-day p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+      text-transform: capitalize;
+    }
+
+    /* Órbita — distribuição por categoria */
+    .orbit-card {
+      background:
+        radial-gradient(circle at 12% 52%, color-mix(in srgb, var(--cat-0) 7%, transparent), transparent 23rem),
+        var(--surface);
+    }
+
+    .orbit-layout {
+      padding: 33px 36px 28px;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(380px, 1.15fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: min(100%, 300px);
+      margin: 0 auto;
+      aspect-ratio: 1;
+    }
+
+    #orbit-chart { width: 100%; height: 100%; overflow: visible; }
+
+    .donut-track {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 24;
+      opacity: 0.55;
+    }
+
+    .donut-segment {
+      fill: none;
+      stroke-width: 24;
+      cursor: pointer;
+      transition: stroke-width 0.25s ease, opacity 0.25s ease, stroke-dasharray 0.55s ease, stroke-dashoffset 0.55s ease;
+    }
+
+    .donut-segment:hover,
+    .donut-segment.is-active { stroke-width: 30; }
+    .donut-segment.is-muted { opacity: 0.22; }
+    .donut-segment:focus { outline: none; stroke-width: 30; }
+
+    .donut-center {
+      position: absolute;
+      inset: 26%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .donut-center strong {
+      max-width: 100%;
+      font-size: clamp(21px, 2.3vw, 29px);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-center span {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    .orbit-legend { display: grid; gap: 10px; }
+
+    .orbit-legend-item {
+      width: 100%;
+      padding: 14px 15px;
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .orbit-legend-item:hover {
+      transform: translateX(3px);
+      border-color: var(--line-strong);
+    }
+
+    .orbit-legend-item.is-active {
+      border-color: color-mix(in srgb, var(--item-color) 55%, var(--line));
+      background: color-mix(in srgb, var(--item-color) 6%, var(--surface));
+    }
+
+    .orbit-legend-item.is-muted { opacity: 0.45; }
+
+    .legend-dot { background: var(--item-color); }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+    .legend-name {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .legend-value {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .legend-percent {
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .orbit-bottom {
+      min-height: 68px;
+      padding: 17px 27px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface-soft) 75%, transparent);
+    }
+
+    .orbit-insight-title {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    .orbit-insight-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .orbit-change {
+      flex-shrink: 0;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    /* Pódio — ranking */
+    .ranking-summary {
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .ranking-summary div { display: flex; align-items: baseline; gap: 8px; }
+
+    .ranking-summary span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .ranking-summary strong {
+      font-size: 17px;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ranking-list { padding: 8px 17px 17px; }
+
+    .ranking-row {
+      width: 100%;
+      padding: 17px 13px;
+      display: grid;
+      grid-template-columns: 32px 42px minmax(160px, 1fr) 92px 79px;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid transparent;
+      border-bottom-color: var(--line);
+      border-radius: 13px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      animation: rowIn 0.4s ease both;
+      animation-delay: var(--delay);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ranking-row:last-child { border-bottom-color: transparent; }
+    .ranking-row:hover { background: var(--surface-soft); }
+
+    .ranking-row.selected {
+      border-color: color-mix(in srgb, var(--design-accent) 35%, var(--line));
+      background: color-mix(in srgb, var(--design-accent) 5%, var(--surface));
+    }
+
+    .rank-number {
+      color: var(--subtle);
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ranking-row:first-child .rank-number { color: var(--design-accent); }
+
+    .team-avatar {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.02em;
+    }
+
+    .team-name {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .team-name strong { font-size: 13px; }
+
+    .team-name span {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ranking-bar-track {
+      height: 5px;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .ranking-bar-fill {
+      width: var(--bar-width);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--bar-color);
+      animation: growBar 0.75s cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .delta-badge { padding: 6px 8px; font-size: 10px; }
+
+    .ranking-value { text-align: right; }
+
+    .ranking-value strong {
+      display: block;
+      font-size: 18px;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ranking-value span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ranking-insight {
+      min-height: 57px;
+      padding: 15px 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .ranking-insight i {
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--design-accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--design-accent) 12%, transparent);
+    }
+
+    /* Maré — comparação temporal */
+    .tide-stats {
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      gap: 45px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tide-stat span {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .tide-stat strong {
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tide-stat strong.positive,
+    .tide-stat strong.negative {
+      padding: 0;
+      background: transparent;
+    }
+
+    .line-chart-wrap { padding: 22px 22px 0; }
+
+    #tide-chart {
+      width: 100%;
+      height: auto;
+      min-height: 280px;
+      overflow: visible;
+      touch-action: none;
+    }
+
+    #tide-chart:focus { outline: none; }
+    #tide-chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 8px; }
+    .chart-grid-line { stroke: var(--line); stroke-width: 1; }
+    .chart-axis-line { stroke: var(--line-strong); stroke-width: 1; }
+
+    .chart-axis-label {
+      fill: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trend-line {
+      fill: none;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawLine 0.9s ease forwards;
+    }
+
+    .trend-point {
+      stroke: var(--surface);
+      stroke-width: 2;
+      transition: r 0.15s ease;
+    }
+
+    .chart-crosshair {
+      stroke: var(--muted);
+      stroke-width: 1;
+      stroke-dasharray: 4 4;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .crosshair-point { stroke: var(--surface); stroke-width: 2; pointer-events: none; }
+    .chart-hit-area { fill: transparent; cursor: crosshair; }
+
+    .tide-footer {
+      padding: 15px 25px 21px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .line-legend { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .series-toggle {
+      padding: 8px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 750;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .series-toggle:hover { border-color: var(--line-strong); }
+    .series-toggle[aria-pressed="false"] { opacity: 0.42; }
+
+    .series-toggle i {
+      width: 17px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--series-color);
+    }
+
+    .series-toggle span:last-child {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chart-hint {
+      color: var(--muted);
+      font-size: 10px;
+      text-align: right;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      max-width: min(290px, calc(100vw - 20px));
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--tooltip-bg);
+      color: var(--tooltip-text);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-9999px, -9999px);
+      transition: opacity 0.12s ease;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .chart-tooltip.visible { opacity: 1; }
+    .chart-tooltip strong { display: block; margin-bottom: 3px; font-size: 12px; }
+    .chart-tooltip .tooltip-muted { color: color-mix(in srgb, var(--tooltip-text) 68%, transparent); }
+    .tooltip-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 5px; }
+    .tooltip-row span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+    .tooltip-row i { width: 7px; height: 7px; border-radius: 50%; }
+
+    .page-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 29px 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .page-footer strong { color: var(--text); letter-spacing: 0.08em; text-transform: uppercase; }
+    .page-footer span:last-child { text-align: right; }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes growBar {
+      from { width: 0; }
+      to { width: var(--bar-width); }
+    }
+
+    @keyframes barRise {
+      from { height: 0; }
+    }
+
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1080px) {
+      .hero { grid-template-columns: 1fr; gap: 35px; }
+      .hero-meta { padding: 0; border-left: 0; }
+      .activity-layout { grid-template-columns: 1fr; }
+      .activity-main { border-right: 0; border-bottom: 1px solid var(--line); }
+      .activity-insights { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 25px; }
+      .mini-stats { margin: 0; border: 0; }
+      .selected-day { margin-top: 0; }
+      .weekday-block { min-width: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .topbar-inner { padding: 0 22px; gap: 16px; flex-wrap: wrap; }
+      .design-nav { order: 3; width: 100%; margin: 0; padding-bottom: 10px; overflow-x: auto; }
+      .design-nav a { padding-left: 9px; padding-right: 9px; }
+      .theme-toggle { margin-left: auto; }
+      main { padding: 0 22px; }
+      .hero { padding-top: 55px; }
+      .orbit-layout { grid-template-columns: 1fr; gap: 28px; }
+      .donut-wrap { width: 275px; }
+      .orbit-legend { grid-template-columns: 1fr 1fr; }
+      .ranking-row { grid-template-columns: 30px 40px minmax(130px, 1fr) 76px 72px; gap: 10px; }
+    }
+
+    @media (max-width: 700px) {
+      .hero { min-height: auto; padding-bottom: 46px; }
+      .hero h1 { font-size: clamp(43px, 13vw, 62px); }
+      .hero-description { font-size: 14px; }
+      .hero-meta { gap: 20px; justify-content: space-between; }
+      .design-section { margin-bottom: 67px; }
+      .section-heading { align-items: start; }
+      .section-heading h2 { font-size: 33px; }
+      .section-heading p { font-size: 13px; }
+      .design-tag { display: none; }
+      .card-toolbar { padding: 19px; align-items: flex-start; flex-direction: column; }
+      .toolbar-controls { width: 100%; justify-content: space-between; }
+      .activity-main { padding: 21px 18px 18px; }
+      .activity-caption span { display: none; }
+      .activity-insights { grid-template-columns: 1fr 1fr; padding: 22px 19px; }
+      .selected-day { grid-column: 1 / -1; }
+      .map-footer > span:first-child { display: none; }
+      .map-footer { justify-content: flex-end; }
+      .orbit-layout { padding: 26px 19px; }
+      .orbit-legend { grid-template-columns: 1fr; }
+      .orbit-bottom { padding: 16px 19px; align-items: flex-start; }
+      .ranking-summary { padding: 16px 19px; gap: 20px; flex-wrap: wrap; }
+      .ranking-list { padding: 7px 8px 12px; }
+      .ranking-row { grid-template-columns: 25px 36px minmax(90px, 1fr) 63px; padding: 15px 8px; gap: 9px; }
+      .team-avatar { width: 35px; height: 35px; border-radius: 10px; }
+      .ranking-row .delta-badge { display: none; }
+      .team-name span { display: none; }
+      .ranking-value strong { font-size: 16px; }
+      .ranking-insight { padding: 14px 18px; }
+      .tide-stats { padding: 18px 19px; gap: 27px; }
+      .tide-stat strong { font-size: 20px; }
+      .line-chart-wrap { padding: 18px 9px 0; }
+      #tide-chart { min-height: 235px; }
+      .tide-footer { padding: 12px 18px 19px; align-items: flex-start; flex-direction: column; }
+      .chart-hint { text-align: left; }
+      .page-footer { padding: 25px 22px 32px; flex-direction: column; align-items: flex-start; }
+      .page-footer span:last-child { text-align: left; }
+    }
+
+    @media (max-width: 420px) {
+      .topbar-inner { padding-left: 16px; padding-right: 16px; }
+      main { padding-left: 15px; padding-right: 15px; }
+      .brand-name { font-size: 11px; }
+      .theme-toggle { padding: 8px 10px; }
+      .hero-meta strong { font-size: 21px; }
+      .hero-meta span { font-size: 8px; }
+      .segmented button { padding: 6px 8px; }
+      .activity-insights { grid-template-columns: 1fr; }
+      .selected-day { grid-column: auto; }
+      .orbit-change { display: none; }
+      .ranking-summary { gap: 13px; }
+      .ranking-summary div { gap: 5px; }
+      .tide-stats { gap: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Atlas Gráfico — início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M3 15V10M8 15V6M13 15V8M18 15V3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Atlas Gráfico<small>Estudos visuais</small></span>
+      </a>
+
+      <nav class="design-nav" aria-label="Propostas de design">
+        <a href="#ritmo" class="active"><span>01</span>Ritmo</a>
+        <a href="#orbita"><span>02</span>Órbita</a>
+        <a href="#podio"><span>03</span>Pódio</a>
+        <a href="#mare"><span>04</span>Maré</a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema escuro" aria-pressed="false">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2V4M12 20V22M2 12H4M20 12H22M4.93 4.93L6.35 6.35M17.65 17.65L19.07 19.07M19.07 4.93L17.65 6.35M6.35 17.65L4.93 19.07" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="theme-text">Escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Laboratório de visualização · Edição 01</div>
+        <h1 id="page-title">Dados com<br><em>personalidade.</em></h1>
+        <p class="hero-description">Quatro propostas para transformar números em narrativas visuais. Cada estudo tem sua própria linguagem, interações e ritmo de leitura.</p>
+      </div>
+      <div class="hero-meta" aria-label="Características do projeto">
+        <div><strong>04</strong><span>Propostas</span></div>
+        <div><strong>00</strong><span>Dependências</span></div>
+        <div><strong>2×</strong><span>Temas</span></div>
+      </div>
+    </section>
+
+    <section class="design-section activity-section" id="ritmo" aria-labelledby="ritmo-title">
+      <header class="section-heading">
+        <div>
+          <div class="design-index"><span>01</span><i></i>Mapa de atividade</div>
+          <h2 id="ritmo-title">Ritmo</h2>
+          <p>Uma leitura anual da consistência. A intensidade revela padrões, enquanto os detalhes sob demanda preservam a simplicidade.</p>
+        </div>
+        <span class="design-tag">Calendário · Intensidade</span>
+      </header>
+
+      <article class="chart-card">
+        <div class="card-toolbar">
+          <div>
+            <h3>Constância ao longo do ano</h3>
+            <p>Explore os dias, alterne a métrica e compare os ritmos da semana.</p>
+          </div>
+          <div class="toolbar-controls">
+            <select class="select-control" id="activity-year" aria-label="Ano do mapa de atividade">
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+            <div class="segmented" aria-label="Métrica de atividade">
+              <button type="button" data-activity-metric="sessions" aria-pressed="true">Sessões</button>
+              <button type="button" data-activity-metric="hours" aria-pressed="false">Horas de foco</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-layout">
+          <div class="activity-main">
+            <div class="activity-caption">
+              <strong id="activity-map-title">Sessões por dia</strong>
+              <span id="activity-summary-caption">Janeiro a dezembro de 2025</span>
+            </div>
+            <div class="heatmap-scroll">
+              <svg id="activity-map" role="img" aria-label="Mapa de calor com a atividade diária de 2025"></svg>
+            </div>
+            <div class="map-footer">
+              <span>Cada célula representa um dia · clique para fixar</span>
+              <div class="heat-legend" aria-label="Legenda de intensidade">
+                <span>Menos</span>
+                <i style="background:var(--heat-0)"></i>
+                <i style="background:var(--heat-1)"></i>
+                <i style="background:var(--heat-2)"></i>
+                <i style="background:var(--heat-3)"></i>
+                <i style="background:var(--heat-4)"></i>
+                <span>Mais</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="activity-insights" aria-label="Resumo da atividade">
+            <div>
+              <span class="overline">Total no período</span>
+              <div class="activity-total-row">
+                <strong class="activity-total" id="activity-total">—</strong>
+                <span class="trend-pill positive" id="activity-trend">↗ 12,8%</span>
+              </div>
+              <div class="activity-period-label" id="activity-period-label">sessões em 2025</div>
+              <div class="mini-stats">
+                <div><span>Dias ativos</span><strong id="activity-active-days">—</strong></div>
+                <div><span>Melhor sequência</span><strong id="activity-streak">—</strong></div>
+              </div>
+            </div>
+
+            <div class="weekday-block">
+              <div class="weekday-title"><span>Ritmo semanal</span><span>Total</span></div>
+              <div class="weekday-bars" id="weekday-bars"></div>
+            </div>
+
+            <div class="selected-day" aria-live="polite">
+              <span class="overline" id="selected-day-label">Melhor dia</span>
+              <strong id="selected-day-value">—</strong>
+              <p id="selected-day-date">—</p>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section class="design-section orbit-section" id="orbita" aria-labelledby="orbita-title">
+      <header class="section-heading">
+        <div>
+          <div class="design-index"><span>02</span><i></i>Distribuição por categoria</div>
+          <h2 id="orbita-title">Órbita</h2>
+          <p>Um anel de proporções com leitura direta. Passe o cursor para comparar ou selecione uma categoria para manter o foco.</p>
+        </div>
+        <span class="design-tag">Composição · Proporção</span>
+      </header>
+
+      <article class="chart-card orbit-card">
+        <div class="card-toolbar">
+          <div>
+            <h3>De onde vem o resultado</h3>
+            <p>Distribuição consolidada por linha de negócio.</p>
+          </div>
+          <div class="toolbar-controls">
+            <div class="segmented" aria-label="Métrica da distribuição">
+              <button type="button" data-orbit-metric="revenue" aria-pressed="true">Receita</button>
+              <button type="button" data-orbit-metric="hours" aria-pressed="false">Horas</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbit-layout">
+          <div class="donut-wrap">
+            <svg id="orbit-chart" viewBox="0 0 240 240" role="img" aria-label="Gráfico de rosca com distribuição por categoria"></svg>
+            <div class="donut-center">
+              <strong id="orbit-center-value">—</strong>
+              <span id="orbit-center-label">no período</span>
+            </div>
+          </div>
+          <div class="orbit-legend" id="orbit-legend" aria-label="Categorias da distribuição"></div>
+        </div>
+
+        <div class="orbit-bottom" aria-live="polite">
+          <div>
+            <strong class="orbit-insight-title" id="orbit-insight-title">—</strong>
+            <p class="orbit-insight-text" id="orbit-insight-text">—</p>
+          </div>
+          <span class="orbit-change positive" id="orbit-change">—</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="design-section ranking-section" id="podio" aria-labelledby="podio-title">
+      <header class="section-heading">
+        <div>
+          <div class="design-index"><span>03</span><i></i>Ranking ou comparação</div>
+          <h2 id="podio-title">Pódio</h2>
+          <p>Uma classificação compacta que equilibra posição, pontuação e evolução. Ordene por desempenho ou por quem mais cresceu.</p>
+        </div>
+        <span class="design-tag">Classificação · Desempenho</span>
+      </header>
+
+      <article class="chart-card">
+        <div class="card-toolbar">
+          <div>
+            <h3>Desempenho das equipes</h3>
+            <p>Selecione uma linha para destacar sua posição no ranking.</p>
+          </div>
+          <div class="toolbar-controls">
+            <div class="segmented" aria-label="Período do ranking">
+              <button type="button" data-ranking-period="month" aria-pressed="true">Mês</button>
+              <button type="button" data-ranking-period="quarter" aria-pressed="false">Trimestre</button>
+            </div>
+            <div class="segmented" aria-label="Ordenação do ranking">
+              <button type="button" data-ranking-sort="score" aria-pressed="true">Pontos</button>
+              <button type="button" data-ranking-sort="growth" aria-pressed="false">Evolução</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ranking-summary">
+          <div><span>Média geral</span><strong id="ranking-average">—</strong></div>
+          <div><span>Liderança</span><strong id="ranking-leader">—</strong></div>
+          <div><span>Equipes</span><strong>05</strong></div>
+        </div>
+
+        <div class="ranking-list" id="ranking-list" aria-label="Ranking de equipes"></div>
+
+        <div class="ranking-insight" aria-live="polite">
+          <i aria-hidden="true"></i>
+          <span id="ranking-insight-text">—</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="design-section tide-section" id="mare" aria-labelledby="mare-title">
+      <header class="section-heading">
+        <div>
+          <div class="design-index"><span>04</span><i></i>Comparação temporal</div>
+          <h2 id="mare-title">Maré</h2>
+          <p>Duas trajetórias compartilhando o mesmo eixo. A inspeção vertical aproxima os valores sem transformar a leitura em uma tabela.</p>
+        </div>
+        <span class="design-tag">Séries · Tendência</span>
+      </header>
+
+      <article class="chart-card">
+        <div class="card-toolbar">
+          <div>
+            <h3>Receita recorrente por plano</h3>
+            <p>Valores mensais em milhares de reais.</p>
+          </div>
+          <div class="toolbar-controls">
+            <div class="segmented" aria-label="Intervalo do gráfico">
+              <button type="button" data-tide-range="6" aria-pressed="false">6 meses</button>
+              <button type="button" data-tide-range="12" aria-pressed="true">12 meses</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tide-stats">
+          <div class="tide-stat">
+            <span>Receita no último mês</span>
+            <strong id="tide-current-total">—</strong>
+          </div>
+          <div class="tide-stat">
+            <span id="tide-growth-label">Variação em 12 meses</span>
+            <strong id="tide-growth">—</strong>
+          </div>
+        </div>
+
+        <div class="line-chart-wrap">
+          <svg id="tide-chart" viewBox="0 0 900 340" role="img" tabindex="0" aria-label="Gráfico de linhas comparando a receita dos planos Essencial e Studio. Use as setas esquerda e direita para inspecionar os meses."></svg>
+        </div>
+
+        <div class="tide-footer">
+          <div class="line-legend" id="line-legend" aria-label="Séries do gráfico"></div>
+          <span class="chart-hint">Passe o cursor ou use ← → para inspecionar</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <strong>Atlas Gráfico</strong>
+    <span>HTML, CSS e JavaScript puros · SVG responsivo · nenhum recurso externo</span>
+  </footer>
+
+  <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var tooltip = document.getElementById('chart-tooltip');
+      var root = document.documentElement;
+
+      function svgElement(name, attributes) {
+        var element = document.createElementNS(SVG_NS, name);
+        Object.keys(attributes || {}).forEach(function (key) {
+          element.setAttribute(key, attributes[key]);
+        });
+        return element;
+      }
+
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function formatNumber(value, digits) {
+        return Number(value).toLocaleString('pt-BR', {
+          minimumFractionDigits: digits || 0,
+          maximumFractionDigits: digits || 0
+        });
+      }
+
+      function formatMoney(value) {
+        return value.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL',
+          maximumFractionDigits: 0
+        });
+      }
+
+      function formatCompactMoney(value) {
+        if (Math.abs(value) >= 1000) {
+          return 'R$ ' + formatNumber(value / 1000, value % 1000 === 0 ? 0 : 1) + ' mil';
+        }
+        return formatMoney(value);
+      }
+
+      function formatDelta(value) {
+        return (value >= 0 ? '+' : '−') + formatNumber(Math.abs(value), 1) + '%';
+      }
+
+      function fullDate(date) {
+        return new Intl.DateTimeFormat('pt-BR', {
+          day: '2-digit', month: 'long', year: 'numeric'
+        }).format(date);
+      }
+
+      function weekdayDate(date) {
+        return new Intl.DateTimeFormat('pt-BR', {
+          weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+        }).format(date);
+      }
+
+      function showTooltip(html, x, y) {
+        tooltip.innerHTML = html;
+        tooltip.classList.add('visible');
+        tooltip.style.transform = 'translate(-9999px, -9999px)';
+        var box = tooltip.getBoundingClientRect();
+        var left = x + 16;
+        var top = y + 17;
+        if (left + box.width > window.innerWidth - 9) left = x - box.width - 15;
+        if (top + box.height > window.innerHeight - 9) top = y - box.height - 14;
+        left = clamp(left, 9, Math.max(9, window.innerWidth - box.width - 9));
+        top = clamp(top, 9, Math.max(9, window.innerHeight - box.height - 9));
+        tooltip.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
+      }
+
+      function hideTooltip() {
+        tooltip.classList.remove('visible');
+        tooltip.style.transform = 'translate(-9999px, -9999px)';
+      }
+
+      /* Tema */
+      var themeToggle = document.getElementById('theme-toggle');
+
+      function updateThemeButton() {
+        var dark = root.dataset.theme === 'dark';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        themeToggle.setAttribute('aria-label', dark ? 'Ativar tema claro' : 'Ativar tema escuro');
+        themeToggle.querySelector('.theme-text').textContent = dark ? 'Claro' : 'Escuro';
+      }
+
+      themeToggle.addEventListener('click', function () {
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('atlas-theme', next); } catch (error) {}
+        updateThemeButton();
+        hideTooltip();
+      });
+      updateThemeButton();
+
+      /* Navegação ativa */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.design-nav a'));
+      if ('IntersectionObserver' in window) {
+        var sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        document.querySelectorAll('.design-section').forEach(function (section) {
+          sectionObserver.observe(section);
+        });
+      }
+
+      /* 01 — Ritmo */
+      var activityState = { year: 2025, metric: 'sessions', selected: null };
+      var activityMap = document.getElementById('activity-map');
+      var activityYear = document.getElementById('activity-year');
+
+      function seededNoise(date) {
+        var dayNumber = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+        var value = Math.sin(dayNumber * 12.9898 + 78.233) * 43758.5453;
+        return value - Math.floor(value);
+      }
+
+      function dateKey(date) {
+        return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+      }
+
+      function buildActivityData() {
+        var year = activityState.year;
+        var first = new Date(year, 0, 1);
+        var last = new Date(year, 11, 31);
+        var start = new Date(first);
+        var end = new Date(last);
+        start.setDate(first.getDate() - first.getDay());
+        end.setDate(last.getDate() + (6 - last.getDay()));
+        var days = [];
+        var cursor = new Date(start);
+        var index = 0;
+
+        while (cursor <= end) {
+          var date = new Date(cursor);
+          var noise = seededNoise(date);
+          var day = date.getDay();
+          var weekdayBoost = day === 0 || day === 6 ? -0.12 : 0.11;
+          var wave = (Math.sin(index / 24) + 1) * 0.045;
+          var score = noise + weekdayBoost + wave;
+          var level = score > 0.88 ? 4 : score > 0.68 ? 3 : score > 0.47 ? 2 : score > 0.28 ? 1 : 0;
+          if (noise < 0.12) level = 0;
+          var sessionBands = [0, 1, 3, 6, 10];
+          var sessions = level === 0 ? 0 : sessionBands[level] + Math.floor(noise * (level + 1));
+          var hours = level === 0 ? 0 : Number((sessions * (0.34 + noise * 0.17)).toFixed(1));
+          days.push({
+            date: date,
+            key: dateKey(date),
+            inYear: date.getFullYear() === year,
+            level: level,
+            sessions: sessions,
+            hours: hours
+          });
+          cursor.setDate(cursor.getDate() + 1);
+          index += 1;
+        }
+        return days;
+      }
+
+      function activityValue(day) {
+        return activityState.metric === 'hours' ? day.hours : day.sessions;
+      }
+
+      function activityValueLabel(value) {
+        if (activityState.metric === 'hours') {
+          return formatNumber(value, value % 1 === 0 ? 0 : 1) + (value === 1 ? ' hora' : ' horas');
+        }
+        return formatNumber(value) + (value === 1 ? ' sessão' : ' sessões');
+      }
+
+      function activityTooltip(day) {
+        return '<strong>' + activityValueLabel(activityValue(day)) + '</strong>' +
+          '<span class="tooltip-muted">' + weekdayDate(day.date) + '</span>';
+      }
+
+      function selectActivityDay(day) {
+        activityState.selected = day.key;
+        activityMap.querySelectorAll('.activity-cell').forEach(function (cell) {
+          cell.classList.toggle('selected', cell.dataset.key === day.key);
+        });
+        updateSelectedDay(day);
+      }
+
+      function updateSelectedDay(day) {
+        var label = document.getElementById('selected-day-label');
+        var value = document.getElementById('selected-day-value');
+        var date = document.getElementById('selected-day-date');
+        if (!day) {
+          label.textContent = 'Dia selecionado';
+          value.textContent = 'Nenhum registro';
+          date.textContent = 'Escolha uma célula no calendário';
+          return;
+        }
+        label.textContent = activityState.selected ? 'Dia selecionado' : 'Melhor dia';
+        value.textContent = activityValueLabel(activityValue(day));
+        date.textContent = weekdayDate(day.date);
+      }
+
+      function renderActivity() {
+        var days = buildActivityData();
+        var weeks = [];
+        for (var i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
+
+        var left = 34;
+        var top = 25;
+        var step = 17;
+        var width = left + weeks.length * step + 9;
+        activityMap.setAttribute('viewBox', '0 0 ' + width + ' 154');
+        activityMap.setAttribute('aria-label', 'Mapa de calor com a atividade diária de ' + activityState.year);
+        activityMap.innerHTML = '';
+
+        [
+          { label: 'Seg', row: 1 },
+          { label: 'Qua', row: 3 },
+          { label: 'Sex', row: 5 }
+        ].forEach(function (item) {
+          var text = svgElement('text', { x: 0, y: top + item.row * step + 10, class: 'map-label' });
+          text.textContent = item.label;
+          activityMap.appendChild(text);
+        });
+
+        weeks.forEach(function (week, weekIndex) {
+          var monthDay = week.find(function (day) { return day.inYear && day.date.getDate() === 1; });
+          if (monthDay) {
+            var month = svgElement('text', {
+              x: left + weekIndex * step,
+              y: 11,
+              class: 'map-label'
+            });
+            month.textContent = new Intl.DateTimeFormat('pt-BR', { month: 'short' })
+              .format(monthDay.date).replace('.', '');
+            activityMap.appendChild(month);
+          }
+        });
+
+        days.forEach(function (day, index) {
+          var weekIndex = Math.floor(index / 7);
+          var weekday = index % 7;
+          var cell = svgElement('rect', {
+            x: left + weekIndex * step,
+            y: top + weekday * step,
+            width: 13,
+            height: 13,
+            rx: 3,
+            class: 'activity-cell cell-' + day.level + (day.inYear ? '' : ' is-outside'),
+            role: 'button',
+            'aria-label': activityValueLabel(activityValue(day)) + ' em ' + fullDate(day.date)
+          });
+          cell.dataset.key = day.key;
+          if (!day.inYear) {
+            cell.setAttribute('aria-hidden', 'true');
+          } else {
+            cell.setAttribute('tabindex', day.level > 0 ? '0' : '-1');
+            if (activityState.selected === day.key) cell.classList.add('selected');
+            cell.addEventListener('pointerenter', function (event) {
+              showTooltip(activityTooltip(day), event.clientX, event.clientY);
+            });
+            cell.addEventListener('pointermove', function (event) {
+              showTooltip(activityTooltip(day), event.clientX, event.clientY);
+            });
+            cell.addEventListener('pointerleave', hideTooltip);
+            cell.addEventListener('focus', function () {
+              var box = cell.getBoundingClientRect();
+              showTooltip(activityTooltip(day), box.left + box.width / 2, box.top);
+            });
+            cell.addEventListener('blur', hideTooltip);
+            cell.addEventListener('click', function () { selectActivityDay(day); });
+            cell.addEventListener('keydown', function (event) {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                selectActivityDay(day);
+              }
+            });
+          }
+          activityMap.appendChild(cell);
+        });
+
+        var yearDays = days.filter(function (day) { return day.inYear; });
+        var activeDays = yearDays.filter(function (day) { return day.level > 0; });
+        var total = yearDays.reduce(function (sum, day) { return sum + activityValue(day); }, 0);
+        var bestDay = activeDays.reduce(function (best, day) {
+          return !best || activityValue(day) > activityValue(best) ? day : best;
+        }, null);
+        var bestStreak = 0;
+        var currentStreak = 0;
+        yearDays.forEach(function (day) {
+          if (day.level > 0) {
+            currentStreak += 1;
+            bestStreak = Math.max(bestStreak, currentStreak);
+          } else {
+            currentStreak = 0;
+          }
+        });
+
+        document.getElementById('activity-total').textContent = activityState.metric === 'hours'
+          ? formatNumber(total) + ' h'
+          : formatNumber(total);
+        document.getElementById('activity-period-label').textContent =
+          (activityState.metric === 'hours' ? 'horas de foco em ' : 'sessões em ') + activityState.year;
+        document.getElementById('activity-active-days').textContent = formatNumber(activeDays.length);
+        document.getElementById('activity-streak').textContent = bestStreak + ' dias';
+        document.getElementById('activity-map-title').textContent =
+          activityState.metric === 'hours' ? 'Horas de foco por dia' : 'Sessões por dia';
+        document.getElementById('activity-summary-caption').textContent =
+          'Janeiro a dezembro de ' + activityState.year;
+        var trend = document.getElementById('activity-trend');
+        var trendValue = activityState.year === 2025 ? 12.8 : 7.4;
+        trend.textContent = '↗ ' + formatNumber(activityState.metric === 'hours' ? trendValue + 2.1 : trendValue, 1) + '%';
+        trend.title = 'Comparação simulada com o ano anterior';
+
+        var weekdayTotals = [0, 0, 0, 0, 0, 0, 0];
+        yearDays.forEach(function (day) { weekdayTotals[day.date.getDay()] += activityValue(day); });
+        var maxWeekday = Math.max.apply(null, weekdayTotals) || 1;
+        var labels = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        var weekdayContainer = document.getElementById('weekday-bars');
+        weekdayContainer.innerHTML = '';
+        weekdayTotals.forEach(function (value, index) {
+          var column = document.createElement('div');
+          column.className = 'weekday-column';
+          column.title = labels[index] + ': ' + activityValueLabel(value);
+          column.innerHTML = '<div class="weekday-track"><div class="weekday-fill" style="height:' +
+            Math.max(3, value / maxWeekday * 100) + '%"></div></div><span>' + labels[index].charAt(0) + '</span>';
+          weekdayContainer.appendChild(column);
+        });
+
+        var selectedDay = activityState.selected
+          ? yearDays.find(function (day) { return day.key === activityState.selected; })
+          : null;
+        updateSelectedDay(selectedDay || bestDay);
+      }
+
+      activityYear.addEventListener('change', function () {
+        activityState.year = Number(activityYear.value);
+        activityState.selected = null;
+        hideTooltip();
+        renderActivity();
+      });
+
+      document.querySelectorAll('[data-activity-metric]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          activityState.metric = button.dataset.activityMetric;
+          document.querySelectorAll('[data-activity-metric]').forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          hideTooltip();
+          renderActivity();
+        });
+      });
+      renderActivity();
+
+      /* 02 — Órbita */
+      var orbitState = { metric: 'revenue', pinned: null, focus: null };
+      var orbitData = {
+        revenue: {
+          label: 'receita no período',
+          categories: [
+            { name: 'Produto', value: 132000, delta: 8.4 },
+            { name: 'Serviços', value: 78000, delta: 4.1 },
+            { name: 'Assinaturas', value: 54000, delta: 12.7 },
+            { name: 'Outros', value: 36000, delta: -2.3 }
+          ]
+        },
+        hours: {
+          label: 'horas no período',
+          categories: [
+            { name: 'Produto', value: 520, delta: 5.8 },
+            { name: 'Serviços', value: 340, delta: -1.6 },
+            { name: 'Assinaturas', value: 260, delta: 9.2 },
+            { name: 'Outros', value: 180, delta: 1.4 }
+          ]
+        }
+      };
+      var orbitChart = document.getElementById('orbit-chart');
+      var orbitLegend = document.getElementById('orbit-legend');
+
+      function orbitValue(value) {
+        return orbitState.metric === 'revenue' ? formatMoney(value) : formatNumber(value) + ' h';
+      }
+
+      function orbitCenterValue(value) {
+        return orbitState.metric === 'revenue' ? formatCompactMoney(value) : formatNumber(value) + ' h';
+      }
+
+      function updateOrbitFocus() {
+        var dataset = orbitData[orbitState.metric];
+        var total = dataset.categories.reduce(function (sum, category) { return sum + category.value; }, 0);
+        var displayIndex = orbitState.focus !== null ? orbitState.focus : orbitState.pinned;
+        var activeIndex = displayIndex;
+
+        orbitChart.querySelectorAll('.donut-segment').forEach(function (segment, index) {
+          segment.classList.toggle('is-active', index === activeIndex);
+          segment.classList.toggle('is-muted', activeIndex !== null && index !== activeIndex);
+        });
+        orbitLegend.querySelectorAll('.orbit-legend-item').forEach(function (item, index) {
+          item.classList.toggle('is-active', index === activeIndex);
+          item.classList.toggle('is-muted', activeIndex !== null && index !== activeIndex);
+          item.setAttribute('aria-pressed', String(orbitState.pinned === index));
+        });
+
+        var centerValue = document.getElementById('orbit-center-value');
+        var centerLabel = document.getElementById('orbit-center-label');
+        var insightTitle = document.getElementById('orbit-insight-title');
+        var insightText = document.getElementById('orbit-insight-text');
+        var change = document.getElementById('orbit-change');
+        var category;
+        var percentage;
+
+        if (displayIndex === null) {
+          category = dataset.categories.reduce(function (top, item) {
+            return item.value > top.value ? item : top;
+          }, dataset.categories[0]);
+          percentage = category.value / total * 100;
+          centerValue.textContent = orbitCenterValue(total);
+          centerLabel.textContent = dataset.label;
+          insightTitle.textContent = category.name + ' lidera a distribuição';
+          insightText.textContent = 'Maior participação individual, com ' + formatNumber(percentage, 1) +
+            '% do total. Selecione uma categoria para isolar sua leitura.';
+        } else {
+          category = dataset.categories[displayIndex];
+          percentage = category.value / total * 100;
+          centerValue.textContent = orbitCenterValue(category.value);
+          centerLabel.textContent = formatNumber(percentage, 1) + '% do total';
+          insightTitle.textContent = category.name + (orbitState.pinned === displayIndex ? ' · seleção fixada' : ' · em destaque');
+          insightText.textContent = orbitValue(category.value) + ' no período, representando ' +
+            formatNumber(percentage, 1) + '% da distribuição.';
+        }
+        change.textContent = formatDelta(category.delta);
+        change.className = 'orbit-change ' + (category.delta >= 0 ? 'positive' : 'negative');
+        change.title = 'Variação simulada em relação ao período anterior';
+      }
+
+      function renderOrbit() {
+        var dataset = orbitData[orbitState.metric];
+        var total = dataset.categories.reduce(function (sum, category) { return sum + category.value; }, 0);
+        var offset = 0;
+        orbitChart.innerHTML = '';
+        orbitLegend.innerHTML = '';
+
+        var track = svgElement('circle', { cx: 120, cy: 120, r: 82, class: 'donut-track' });
+        orbitChart.appendChild(track);
+
+        dataset.categories.forEach(function (category, index) {
+          var percentage = category.value / total * 100;
+          var dash = Math.max(0.3, percentage - 0.65);
+          var segment = svgElement('circle', {
+            cx: 120,
+            cy: 120,
+            r: 82,
+            pathLength: 100,
+            class: 'donut-segment',
+            transform: 'rotate(-90 120 120)',
+            tabindex: 0,
+            role: 'button',
+            'aria-label': category.name + ': ' + orbitValue(category.value) + ', ' + formatNumber(percentage, 1) + ' por cento'
+          });
+          segment.style.stroke = 'var(--cat-' + index + ')';
+          segment.setAttribute('stroke-dasharray', dash + ' ' + (100 - dash));
+          segment.setAttribute('stroke-dashoffset', String(-offset));
+          segment.addEventListener('pointerenter', function () {
+            orbitState.focus = index;
+            updateOrbitFocus();
+          });
+          segment.addEventListener('pointerleave', function () {
+            orbitState.focus = null;
+            updateOrbitFocus();
+          });
+          segment.addEventListener('focus', function () {
+            orbitState.focus = index;
+            updateOrbitFocus();
+          });
+          segment.addEventListener('blur', function () {
+            orbitState.focus = null;
+            updateOrbitFocus();
+          });
+          segment.addEventListener('click', function () {
+            orbitState.pinned = orbitState.pinned === index ? null : index;
+            updateOrbitFocus();
+          });
+          segment.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              orbitState.pinned = orbitState.pinned === index ? null : index;
+              updateOrbitFocus();
+            }
+          });
+          orbitChart.appendChild(segment);
+          offset += percentage;
+
+          var item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'orbit-legend-item';
+          item.style.setProperty('--item-color', 'var(--cat-' + index + ')');
+          item.setAttribute('aria-pressed', 'false');
+          item.innerHTML = '<span class="legend-dot" aria-hidden="true"></span>' +
+            '<span><span class="legend-name">' + category.name + '</span>' +
+            '<span class="legend-value">' + orbitValue(category.value) + '</span></span>' +
+            '<span class="legend-percent">' + formatNumber(percentage, 1) + '%</span>';
+          item.addEventListener('pointerenter', function () {
+            orbitState.focus = index;
+            updateOrbitFocus();
+          });
+          item.addEventListener('pointerleave', function () {
+            orbitState.focus = null;
+            updateOrbitFocus();
+          });
+          item.addEventListener('focus', function () {
+            orbitState.focus = index;
+            updateOrbitFocus();
+          });
+          item.addEventListener('blur', function () {
+            orbitState.focus = null;
+            updateOrbitFocus();
+          });
+          item.addEventListener('click', function () {
+            orbitState.pinned = orbitState.pinned === index ? null : index;
+            updateOrbitFocus();
+          });
+          orbitLegend.appendChild(item);
+        });
+        updateOrbitFocus();
+      }
+
+      document.querySelectorAll('[data-orbit-metric]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          orbitState.metric = button.dataset.orbitMetric;
+          orbitState.pinned = null;
+          orbitState.focus = null;
+          document.querySelectorAll('[data-orbit-metric]').forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          renderOrbit();
+        });
+      });
+      renderOrbit();
+
+      /* 03 — Pódio */
+      var rankingState = { period: 'month', sort: 'score', selected: null };
+      var rankingData = {
+        month: [
+          { name: 'Atlas', initials: 'AT', area: 'Produto & Design', score: 94, growth: 12.4, color: '#d47735' },
+          { name: 'Norte', initials: 'NO', area: 'Engenharia', score: 89, growth: 8.1, color: '#3478d4' },
+          { name: 'Vértice', initials: 'VE', area: 'Operações', score: 84, growth: -2.3, color: '#7557d9' },
+          { name: 'Prisma', initials: 'PR', area: 'Dados & IA', score: 78, growth: 15.7, color: '#18a592' },
+          { name: 'Lume', initials: 'LU', area: 'Experiência', score: 71, growth: 5.2, color: '#df5f82' }
+        ],
+        quarter: [
+          { name: 'Prisma', initials: 'PR', area: 'Dados & IA', score: 96, growth: 18.9, color: '#18a592' },
+          { name: 'Atlas', initials: 'AT', area: 'Produto & Design', score: 92, growth: 10.3, color: '#d47735' },
+          { name: 'Norte', initials: 'NO', area: 'Engenharia', score: 87, growth: 6.8, color: '#3478d4' },
+          { name: 'Lume', initials: 'LU', area: 'Experiência', score: 82, growth: 11.5, color: '#df5f82' },
+          { name: 'Vértice', initials: 'VE', area: 'Operações', score: 79, growth: -1.4, color: '#7557d9' }
+        ]
+      };
+      var rankingList = document.getElementById('ranking-list');
+      var currentRanking = [];
+
+      function updateRankingInsight(data) {
+        var selected = data.find(function (team) { return team.name === rankingState.selected; }) || data[0];
+        var position = data.indexOf(selected) + 1;
+        var leader = data[0];
+        var text;
+        if (position === 1) {
+          text = selected.name + ' lidera o recorte com ' + selected.score + ' pontos e ' +
+            formatDelta(selected.growth) + ' de evolução no período.';
+        } else {
+          text = selected.name + ' ocupa a ' + position + 'ª posição, ' +
+            (leader.score - selected.score) + ' pontos atrás de ' + leader.name +
+            '. Evolução individual: ' + formatDelta(selected.growth) + '.';
+        }
+        document.getElementById('ranking-insight-text').textContent = text;
+      }
+
+      function renderRanking() {
+        var data = rankingData[rankingState.period].slice();
+        data.sort(function (a, b) {
+          return rankingState.sort === 'score' ? b.score - a.score : b.growth - a.growth;
+        });
+        currentRanking = data;
+        if (!rankingState.selected || !data.some(function (team) { return team.name === rankingState.selected; })) {
+          rankingState.selected = data[0].name;
+        }
+        rankingList.innerHTML = '';
+        var maxScore = Math.max.apply(null, data.map(function (team) { return team.score; }));
+        var maxGrowth = Math.max.apply(null, data.map(function (team) { return Math.max(0, team.growth); })) || 1;
+        var average = data.reduce(function (sum, team) { return sum + team.score; }, 0) / data.length;
+        document.getElementById('ranking-average').textContent = formatNumber(average, 1) + ' pts';
+        document.getElementById('ranking-leader').textContent = data[0].name;
+
+        data.forEach(function (team, index) {
+          var barValue = rankingState.sort === 'score'
+            ? team.score / maxScore * 100
+            : Math.max(4, Math.max(0, team.growth) / maxGrowth * 100);
+          var row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'ranking-row' + (rankingState.selected === team.name ? ' selected' : '');
+          row.style.setProperty('--delay', (index * 55) + 'ms');
+          row.style.setProperty('--bar-width', barValue + '%');
+          row.setAttribute('aria-pressed', String(rankingState.selected === team.name));
+          row.setAttribute('aria-label', (index + 1) + 'º lugar: ' + team.name + ', ' + team.score +
+            ' pontos, evolução de ' + formatDelta(team.growth));
+          var primary = rankingState.sort === 'score' ? team.score : formatDelta(team.growth);
+          var secondary = rankingState.sort === 'score' ? 'pontos' : team.score + ' pontos';
+          row.innerHTML =
+            '<span class="rank-number">' + String(index + 1).padStart(2, '0') + '</span>' +
+            '<span class="team-avatar" style="background:' + team.color + '1c;color:' + team.color + '">' + team.initials + '</span>' +
+            '<span>' +
+              '<span class="team-name"><strong>' + team.name + '</strong><span>' + team.area + '</span></span>' +
+              '<span class="ranking-bar-track"><span class="ranking-bar-fill" style="--bar-color:' + team.color + '"></span></span>' +
+            '</span>' +
+            '<span class="delta-badge ' + (team.growth >= 0 ? 'positive' : 'negative') + '">' +
+              (team.growth >= 0 ? '↗ ' : '↘ ') + formatNumber(Math.abs(team.growth), 1) + '%</span>' +
+            '<span class="ranking-value"><strong>' + primary + '</strong><span>' + secondary + '</span></span>';
+          row.addEventListener('click', function () {
+            rankingState.selected = team.name;
+            rankingList.querySelectorAll('.ranking-row').forEach(function (item, itemIndex) {
+              var selected = data[itemIndex].name === team.name;
+              item.classList.toggle('selected', selected);
+              item.setAttribute('aria-pressed', String(selected));
+            });
+            updateRankingInsight(data);
+          });
+          rankingList.appendChild(row);
+        });
+        updateRankingInsight(data);
+      }
+
+      document.querySelectorAll('[data-ranking-period]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          rankingState.period = button.dataset.rankingPeriod;
+          rankingState.selected = null;
+          document.querySelectorAll('[data-ranking-period]').forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          renderRanking();
+        });
+      });
+
+      document.querySelectorAll('[data-ranking-sort]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          rankingState.sort = button.dataset.rankingSort;
+          document.querySelectorAll('[data-ranking-sort]').forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          renderRanking();
+        });
+      });
+      renderRanking();
+
+      /* 04 — Maré */
+      var tideState = { range: 12, hidden: {}, hover: null };
+      var tideChart = document.getElementById('tide-chart');
+      var tideSeries = [
+        { id: 'essential', name: 'Essencial', values: [32, 35, 38, 36, 42, 47, 51, 55, 58, 63, 68, 74] },
+        { id: 'studio', name: 'Studio', values: [18, 21, 20, 25, 29, 34, 39, 43, 49, 56, 61, 69] }
+      ];
+      var tideMonths = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      var tideGeometry = null;
+
+      function renderTideLegend(months) {
+        var legend = document.getElementById('line-legend');
+        legend.innerHTML = '';
+        tideSeries.forEach(function (series) {
+          var visible = !tideState.hidden[series.id];
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'series-toggle';
+          button.style.setProperty('--series-color', 'var(--series-' + tideSeries.indexOf(series) + ')');
+          button.setAttribute('aria-pressed', String(visible));
+          button.setAttribute('aria-label', (visible ? 'Ocultar' : 'Exibir') + ' série ' + series.name);
+          button.innerHTML = '<i aria-hidden="true"></i><span>' + series.name + '</span><span>R$ ' +
+            series.values[series.values.length - 1] + ' mil</span>';
+          button.addEventListener('click', function () {
+            var visibleCount = tideSeries.filter(function (item) { return !tideState.hidden[item.id]; }).length;
+            if (visible && visibleCount === 1) return;
+            tideState.hidden[series.id] = visible;
+            tideState.hover = null;
+            hideTooltip();
+            renderTide();
+          });
+          legend.appendChild(button);
+        });
+      }
+
+      function tideTooltipHtml(index, visibleSeries, months) {
+        var html = '<strong>' + months[index] + ' · receita mensal</strong>';
+        visibleSeries.forEach(function (series) {
+          var seriesIndex = tideSeries.indexOf(series);
+          var value = series.values[series.values.length - tideState.range + index];
+          html += '<div class="tooltip-row"><span><i style="background:var(--series-' + seriesIndex + ')"></i>' +
+            series.name + '</span><strong>R$ ' + value + ' mil</strong></div>';
+        });
+        return html;
+      }
+
+      function showTideHover(index, clientX, clientY) {
+        if (!tideGeometry) return;
+        var geometry = tideGeometry;
+        index = clamp(index, 0, geometry.months.length - 1);
+        tideState.hover = index;
+        var x = geometry.x(index);
+        var crosshair = document.getElementById('tide-crosshair');
+        if (crosshair) crosshair.setAttribute('x1', x), crosshair.setAttribute('x2', x), crosshair.removeAttribute('display');
+        geometry.visibleSeries.forEach(function (series) {
+          var point = document.getElementById('crosshair-' + series.id);
+          if (point) {
+            var value = series.values[series.values.length - tideState.range + index];
+            point.setAttribute('cx', x);
+            point.setAttribute('cy', geometry.y(value));
+            point.removeAttribute('display');
+          }
+        });
+        if (clientX === undefined) {
+          var svgPoint = tideChart.createSVGPoint();
+          svgPoint.x = x;
+          svgPoint.y = geometry.top;
+          var matrix = tideChart.getScreenCTM();
+          if (matrix) {
+            var screenPoint = svgPoint.matrixTransform(matrix);
+            clientX = screenPoint.x;
+            clientY = screenPoint.y;
+          }
+        }
+        showTooltip(tideTooltipHtml(index, geometry.visibleSeries, geometry.months), clientX || 0, clientY || 0);
+      }
+
+      function hideTideHover() {
+        tideState.hover = null;
+        var crosshair = document.getElementById('tide-crosshair');
+        if (crosshair) crosshair.setAttribute('display', 'none');
+        tideSeries.forEach(function (series) {
+          var point = document.getElementById('crosshair-' + series.id);
+          if (point) point.setAttribute('display', 'none');
+        });
+        hideTooltip();
+      }
+
+      function renderTide() {
+        var W = 900;
+        var H = 340;
+        var margin = { top: 20, right: 24, bottom: 45, left: 57 };
+        var plotW = W - margin.left - margin.right;
+        var plotH = H - margin.top - margin.bottom;
+        var months = tideMonths.slice(-tideState.range);
+        var start = tideMonths.length - tideState.range;
+        var visibleSeries = tideSeries.filter(function (series) { return !tideState.hidden[series.id]; });
+        if (!visibleSeries.length) visibleSeries = [tideSeries[0]];
+        var allValues = [];
+        visibleSeries.forEach(function (series) {
+          allValues = allValues.concat(series.values.slice(start));
+        });
+        var rawMax = Math.max.apply(null, allValues);
+        var yMax = Math.ceil((rawMax + 5) / 20) * 20;
+        var x = function (index) {
+          return margin.left + (months.length === 1 ? plotW / 2 : index * plotW / (months.length - 1));
+        };
+        var y = function (value) { return margin.top + plotH - value / yMax * plotH; };
+        tideGeometry = { x: x, y: y, top: margin.top, bottom: margin.top + plotH, months: months, visibleSeries: visibleSeries };
+        tideChart.innerHTML = '';
+
+        var defs = svgElement('defs');
+        visibleSeries.forEach(function (series) {
+          var seriesIndex = tideSeries.indexOf(series);
+          var gradient = svgElement('linearGradient', { id: 'area-' + series.id, x1: 0, y1: 0, x2: 0, y2: 1 });
+          var color = 'var(--series-' + seriesIndex + ')';
+          gradient.appendChild(svgElement('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': 0.19 }));
+          gradient.appendChild(svgElement('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': 0.01 }));
+          defs.appendChild(gradient);
+        });
+        tideChart.appendChild(defs);
+
+        for (var tickIndex = 0; tickIndex <= 4; tickIndex += 1) {
+          var tick = yMax * tickIndex / 4;
+          var ty = y(tick);
+          tideChart.appendChild(svgElement('line', {
+            x1: margin.left, y1: ty, x2: W - margin.right, y2: ty,
+            class: tickIndex === 0 ? 'chart-axis-line' : 'chart-grid-line'
+          }));
+          var yLabel = svgElement('text', { x: margin.left - 11, y: ty + 3, 'text-anchor': 'end', class: 'chart-axis-label' });
+          yLabel.textContent = tick === 0 ? '0' : 'R$ ' + formatNumber(tick);
+          tideChart.appendChild(yLabel);
+        }
+
+        months.forEach(function (month, index) {
+          var label = svgElement('text', {
+            x: x(index), y: H - 14, 'text-anchor': 'middle', class: 'chart-axis-label'
+          });
+          label.textContent = month;
+          tideChart.appendChild(label);
+        });
+
+        visibleSeries.forEach(function (series, visibleIndex) {
+          var seriesIndex = tideSeries.indexOf(series);
+          var values = series.values.slice(start);
+          var points = values.map(function (value, index) { return [x(index), y(value)]; });
+          var linePath = points.map(function (point, index) {
+            return (index === 0 ? 'M' : 'L') + point[0].toFixed(2) + ' ' + point[1].toFixed(2);
+          }).join(' ');
+          if (visibleIndex === 0) {
+            var areaPath = linePath + ' L' + points[points.length - 1][0] + ' ' + (margin.top + plotH) +
+              ' L' + points[0][0] + ' ' + (margin.top + plotH) + ' Z';
+            tideChart.appendChild(svgElement('path', { d: areaPath, fill: 'url(#area-' + series.id + ')', stroke: 'none' }));
+          }
+          var path = svgElement('path', {
+            d: linePath,
+            class: 'trend-line',
+            pathLength: 1,
+            style: 'stroke:var(--series-' + seriesIndex + ');animation-delay:' + (visibleIndex * 100) + 'ms'
+          });
+          tideChart.appendChild(path);
+          points.forEach(function (point, index) {
+            tideChart.appendChild(svgElement('circle', {
+              cx: point[0], cy: point[1], r: 3.4,
+              class: 'trend-point',
+              style: 'fill:var(--series-' + seriesIndex + ')'
+            }));
+          });
+        });
+
+        var crosshair = svgElement('line', {
+          id: 'tide-crosshair', x1: 0, y1: margin.top, x2: 0, y2: margin.top + plotH,
+          class: 'chart-crosshair', display: 'none'
+        });
+        tideChart.appendChild(crosshair);
+        visibleSeries.forEach(function (series) {
+          var seriesIndex = tideSeries.indexOf(series);
+          tideChart.appendChild(svgElement('circle', {
+            id: 'crosshair-' + series.id, cx: 0, cy: 0, r: 5.5,
+            class: 'crosshair-point', display: 'none',
+            style: 'fill:var(--series-' + seriesIndex + ')'
+          }));
+        });
+
+        var hitArea = svgElement('rect', {
+          x: margin.left, y: margin.top, width: plotW, height: plotH, class: 'chart-hit-area'
+        });
+        hitArea.addEventListener('pointermove', function (event) {
+          var box = tideChart.getBoundingClientRect();
+          var localX = (event.clientX - box.left) * W / box.width;
+          var step = plotW / Math.max(1, months.length - 1);
+          var index = Math.round((localX - margin.left) / step);
+          showTideHover(index, event.clientX, event.clientY);
+        });
+        hitArea.addEventListener('pointerleave', hideTideHover);
+        tideChart.appendChild(hitArea);
+
+        var lastSum = visibleSeries.reduce(function (sum, series) { return sum + series.values[series.values.length - 1]; }, 0);
+        var firstSum = visibleSeries.reduce(function (sum, series) { return sum + series.values[start]; }, 0);
+        var growth = (lastSum / firstSum - 1) * 100;
+        document.getElementById('tide-current-total').textContent = 'R$ ' + formatNumber(lastSum) + ' mil';
+        var growthElement = document.getElementById('tide-growth');
+        growthElement.textContent = formatDelta(growth);
+        growthElement.className = growth >= 0 ? 'positive' : 'negative';
+        document.getElementById('tide-growth-label').textContent = 'Variação em ' + tideState.range + ' meses';
+        renderTideLegend(months);
+      }
+
+      tideChart.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End' && event.key !== 'Escape') return;
+        if (event.key === 'Escape') {
+          hideTideHover();
+          return;
+        }
+        event.preventDefault();
+        var current = tideState.hover;
+        if (current === null) {
+          current = event.key === 'ArrowLeft' || event.key === 'End' ? tideState.range - 1 : 0;
+        } else {
+          if (event.key === 'ArrowLeft') current -= 1;
+          if (event.key === 'ArrowRight') current += 1;
+          if (event.key === 'Home') current = 0;
+          if (event.key === 'End') current = tideState.range - 1;
+        }
+        showTideHover(clamp(current, 0, tideState.range - 1));
+      });
+
+      document.querySelectorAll('[data-tide-range]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          tideState.range = Number(button.dataset.tideRange);
+          tideState.hover = null;
+          hideTooltip();
+          document.querySelectorAll('[data-tide-range]').forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          renderTide();
+        });
+      });
+      renderTide();
+
+      window.addEventListener('resize', hideTooltip);
+      window.addEventListener('scroll', hideTooltip, { passive: true });
+    })();
+  </script>
+</body>
+</html>

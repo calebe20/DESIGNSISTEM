@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>EstudoPro — Rodapé de Modal · Propostas</title>
+<style>
+:root{
+  --bg:#f5f4f0;
+  --surface:#ffffff;
+  --surface-2:#f3f2ed;
+  --surface-3:#eae8e1;
+  --stage:#e9e7e1;
+  --text:#1a1b1a;
+  --muted:#5e6367;
+  --faint:#8a8f94;
+  --accent:#166b4a;
+  --accent-hover:#12593d;
+  --accent-soft:rgba(22,107,74,.08);
+  --danger:#b3261e;
+  --danger-hover:#961e18;
+  --danger-soft:rgba(179,38,30,.07);
+  --shadow-modal:0 1px 2px rgba(25,27,26,.05), 0 8px 24px rgba(25,27,26,.07), 0 24px 48px rgba(25,27,26,.07);
+  --shadow-soft:0 1px 2px rgba(25,27,26,.04), 0 4px 12px rgba(25,27,26,.05);
+  --focus:0 0 0 3px rgba(22,107,74,.22);
+  --r-modal:14px;
+  --r-btn:9px;
+}
+html[data-theme="dark"]{
+  --bg:#121212;
+  --surface:#1e1e1e;
+  --surface-2:#262626;
+  --surface-3:#2f2f2f;
+  --stage:#0f0f0f;
+  --text:#ededed;
+  --muted:#a3a3a3;
+  --faint:#7d7d7d;
+  --accent:#3fae7a;
+  --accent-hover:#4fbf8a;
+  --accent-soft:rgba(63,174,122,.14);
+  --danger:#e5655c;
+  --danger-hover:#ec7d75;
+  --danger-soft:rgba(229,101,92,.12);
+  --shadow-modal:0 1px 2px rgba(0,0,0,.45), 0 12px 32px rgba(0,0,0,.45), 0 24px 48px rgba(0,0,0,.35);
+  --shadow-soft:0 1px 2px rgba(0,0,0,.35), 0 4px 12px rgba(0,0,0,.35);
+  --focus:0 0 0 3px rgba(63,174,122,.32);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s ease, color .2s ease;
+}
+button{font:inherit}
+::selection{background:var(--accent-soft)}
+
+/* topo — sem linha, só fundo + desfoque */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:var(--accent);color:#fff;
+  display:grid;place-items:center;box-shadow:var(--shadow-soft);
+}
+html[data-theme="dark"] .logo{color:#07130c}
+.brand b{font-size:15.5px;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand span{font-size:12.5px;color:var(--muted);display:block;line-height:1.3}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.theme-switch{display:flex;align-items:center;gap:2px;background:var(--surface-2);border-radius:999px;padding:3px}
+.theme-switch button{
+  border:0;background:transparent;color:var(--muted);
+  display:flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:999px;cursor:pointer;
+  font-size:13px;font-weight:550;transition:background .15s, color .15s;
+}
+.theme-switch button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-soft)}
+.theme-switch svg{width:15px;height:15px}
+.doc-link{
+  font-size:13px;color:var(--muted);text-decoration:none;
+  background:var(--surface);box-shadow:var(--shadow-soft);
+  padding:8px 12px;border-radius:999px;display:none;transition:color .15s;
+}
+@media(min-width:720px){.doc-link{display:inline-flex;align-items:center;gap:7px}}
+.doc-link:hover{color:var(--text)}
+
+/* página */
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 90px}
+.intro{max-width:700px;margin:8px 0 22px}
+.intro h1{font-size:26px;letter-spacing:-.025em;line-height:1.15;margin:0 0 8px;font-weight:700}
+.intro p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;color:var(--muted);
+  background:var(--surface);box-shadow:var(--shadow-soft);
+  padding:7px 11px;border-radius:999px;
+}
+.meta i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.meta svg{width:14px;height:14px;color:var(--accent)}
+
+/* grade */
+.grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:10px}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
+.proposal{min-width:0}
+.proposal-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 8px}
+.proposal-head h2{font-size:15px;margin:0;letter-spacing:-.01em;font-weight:650}
+.proposal-head .kind{font-size:12.5px;color:var(--muted)}
+.proposal-head .num{
+  font-size:11.5px;font-weight:700;color:var(--muted);
+  background:var(--surface);box-shadow:var(--shadow-soft);
+  width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;flex:none;align-self:center;
+}
+.proposal > p{margin:0 2px 12px;color:var(--muted);font-size:13.5px;max-width:62ch}
+
+/* palco — área plana, sem borda e sem padrão */
+.stage{
+  background:var(--stage);
+  border-radius:16px;
+  padding:36px 18px;
+  display:flex;justify-content:center;align-items:flex-start;
+  min-height:400px;
+  transition:background .2s ease;
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* modal — separado só por sombra difusa + fundo */
+.modal{
+  width:min(460px,100%);
+  background:var(--surface);
+  border-radius:var(--r-modal);
+  box-shadow:var(--shadow-modal);
+  overflow:hidden;
+  animation:rise .35s ease both;
+}
+.modal-head{padding:20px 22px 12px}
+.eyebrow{font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.eyebrow svg{width:14px;height:14px}
+.modal-head h3{margin:0;font-size:17px;letter-spacing:-.015em;line-height:1.3}
+.sub{margin:5px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.modal-body{padding:4px 22px 18px;display:grid;gap:14px}
+.field label{font-size:12.5px;font-weight:600;display:block;margin-bottom:6px}
+.field input{
+  width:100%;padding:11px 12px;font:inherit;font-size:14px;color:var(--text);
+  background:var(--surface-2);border:0;border-radius:9px;outline:none;
+  transition:background .15s, box-shadow .15s;
+}
+.field input:focus{background:var(--surface);box-shadow:var(--focus)}
+.field .hint{font-size:12px;color:var(--faint);margin-top:5px}
+
+/* painel único de métricas — um fundo suave, sem caixas internas */
+.inline-stats{background:var(--surface-2);border-radius:12px;padding:12px 14px;display:flex;gap:16px}
+.stat{flex:1;min-width:0}
+.stat b{font-size:15px;display:block;letter-spacing:-.01em;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* aviso destrutivo — só fundo tingido */
+.affected{display:flex;gap:10px;align-items:flex-start;background:var(--danger-soft);border-radius:12px;padding:12px 14px}
+.affected svg{width:17px;height:17px;flex:none;margin-top:1px;color:var(--danger)}
+.affected p{margin:0;font-size:13px;line-height:1.5}
+.affected p b{font-weight:650}
+
+/* checkbox customizado — sem borda, só fundo */
+.checkline{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);cursor:pointer;padding:2px 0}
+.checkline input{
+  appearance:none;-webkit-appearance:none;
+  width:20px;height:20px;margin:1px 0 0;flex:none;cursor:pointer;
+  background:var(--surface-2);border-radius:6px;outline:none;
+  transition:background .15s, box-shadow .15s;
+}
+.checkline input:checked{
+  background-color:var(--danger);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:12px;
+}
+html[data-theme="dark"] .checkline input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d0f0e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.checkline input:focus-visible{box-shadow:var(--focus)}
+
+.progress-thin{height:4px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.progress-thin i{display:block;height:100%;width:66%;background:var(--accent);border-radius:99px;transition:width .4s ease}
+
+/* rodapés — separados por fundo, nunca por linha */
+.mfoot{
+  padding:14px 22px;
+  background:var(--surface-2);
+  display:flex;align-items:center;gap:10px;
+}
+.mfoot .left{margin-right:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.autosave{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.autosave .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
+/* botões — sem borda; fantasma é um fundo, não um contorno */
+.btn{
+  appearance:none;border:0;border-radius:var(--r-btn);
+  padding:10px 16px;font-size:13.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;transition:background .15s, transform .08s, box-shadow .15s, opacity .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:none;box-shadow:var(--focus)}
+.btn-ghost{background:var(--surface);color:var(--text)}
+.btn-ghost:hover{background:var(--surface-3)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);box-shadow:var(--shadow-soft)}
+html[data-theme="dark"] .btn-primary{color:#07130c}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:var(--danger-hover);box-shadow:var(--shadow-soft)}
+html[data-theme="dark"] .btn-danger{color:#1d0f0e}
+.btn-danger:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn svg{width:15px;height:15px}
+.spin{
+  width:15px;height:15px;border-radius:50%;flex:none;
+  border:2px solid rgba(255,255,255,.45);border-top-color:#fff;
+  animation:spin .7s linear infinite;
+}
+html[data-theme="dark"] .btn-primary .spin, html[data-theme="dark"] .btn-danger .spin{border-color:rgba(0,0,0,.25);border-top-color:#000}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* rodapé em etapas */
+.mfoot.wizard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.mfoot.wizard .mid{text-align:center}
+.stepdots{display:flex;gap:6px;justify-content:center;margin-bottom:4px}
+.stepdots i{width:20px;height:5px;border-radius:99px;background:var(--surface-3)}
+.stepdots i.on{background:var(--accent);width:28px}
+.stepcap{font-size:12px;color:var(--muted)}
+.draft{background:none;border:0;color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--surface-3)}
+.draft:hover{color:var(--text)}
+
+/* celular — lista sem caixas, ícone em círculo suave */
+.phone{
+  width:min(300px,100%);background:var(--surface);
+  border-radius:18px;box-shadow:var(--shadow-modal);overflow:hidden;
+  animation:rise .35s ease both;
+}
+.phone-grip{padding:10px 0 4px;display:grid;place-items:center}
+.phone-grip i{width:38px;height:4px;border-radius:99px;background:var(--surface-3);display:block}
+.phone-head{padding:12px 20px 6px}
+.phone-head h3{margin:0;font-size:16px;letter-spacing:-.015em}
+.phone-head p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.phone-body{padding:8px 20px 14px;display:grid;gap:14px}
+.sheet-row{display:flex;align-items:center;gap:12px}
+.sheet-ico{
+  width:36px;height:36px;border-radius:10px;flex:none;
+  background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;
+}
+.sheet-ico svg{width:17px;height:17px}
+.sheet-row .t{font-size:13.5px;font-weight:550;line-height:1.3}
+.sheet-row small{display:block;color:var(--muted);font-size:12.5px;font-weight:400;margin-top:1px}
+.mfoot-sheet{
+  padding:14px 16px calc(16px + env(safe-area-inset-bottom));
+  background:var(--surface-2);
+  display:grid;gap:8px;
+}
+.mfoot-sheet .btn{width:100%;min-height:50px;font-size:14.5px;border-radius:11px}
+.sheet-alt{text-align:center;font-size:12.5px;color:var(--muted)}
+.sheet-alt button{background:none;border:0;color:var(--text);font-weight:650;cursor:pointer;font-size:12.5px;padding:2px 4px}
+.sheet-alt button:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* toast */
+.toast-zone{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(420px,calc(100vw - 32px))}
+.toast{
+  background:var(--text);color:var(--bg);
+  border-radius:12px;padding:12px 14px;
+  display:flex;align-items:center;gap:10px;
+  font-size:13.5px;box-shadow:var(--shadow-modal);
+  animation:up .25s ease;
+}
+.toast svg{width:17px;height:17px;flex:none}
+.toast button{
+  margin-left:auto;background:rgba(127,127,127,.22);border:0;color:inherit;
+  font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;
+}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+
+.note{display:flex;gap:8px;align-items:flex-start;margin:10px 2px 0;color:var(--muted);font-size:12.8px}
+.note svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--accent)}
+.footer{margin-top:36px;color:var(--muted);font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.footer .sep{opacity:.5}
+
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+.field input:focus-visible{box-shadow:var(--focus)}
+
+@media(max-width:560px){
+  .wrap{padding:20px 14px 70px}
+  .stage{padding:20px 12px;min-height:0}
+  .modal-head{padding:18px 18px 10px}
+  .modal-body{padding:4px 18px 16px}
+  .mfoot{padding:12px 16px;flex-wrap:wrap}
+  .mfoot .left{width:100%;margin:0 0 2px}
+  .mfoot .btn{flex:1}
+  .mfoot.wizard{grid-template-columns:auto 1fr auto}
+  .intro h1{font-size:22px}
+  .topbar-inner{padding:12px 14px}
+  .inline-stats{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <div><b>EstudoPro</b><span>Rodapé de modal · 4 propostas</span></div>
+    </div>
+    <div class="top-actions">
+      <a class="doc-link" href="#propostas">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Ver propostas
+      </a>
+      <div class="theme-switch" role="group" aria-label="Alternar tema">
+        <button id="btnLight" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          Claro
+        </button>
+        <button id="btnDark" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          Escuro
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="propostas">
+  <div class="intro">
+    <h1>Rodapés que confirmam sem atrito.</h1>
+    <p>Quatro formas de fechar um modal no EstudoPro: salvar com calma, excluir com segurança, resolver no celular com o polegar e guiar uma sessão em etapas. Sem bordas visíveis — a separação vem do fundo, do respiro e da sombra suave. Todos interativos.</p>
+    <div class="meta-row">
+      <span class="meta"><i></i> Sem bordas: só fundo e sombra</span>
+      <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Foco visível preservado</span>
+      <span class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Toque mínimo de 40px</span>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1 SALVAR CALMO -->
+    <section class="proposal" aria-labelledby="t1">
+      <div class="proposal-head"><span class="num">1</span><h2 id="t1">Salvar calmo</h2><span class="kind">Confirmação · salvar baralho</span></div>
+      <p>Para desktop. Mostra o estado de salvamento à esquerda e só duas ações à direita.</p>
+      <div class="stage">
+        <div class="modal" role="dialog" aria-label="Salvar baralho">
+          <div class="modal-head">
+            <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> Novo baralho · Anatomia</div>
+            <h3>Salvar baralho?</h3>
+            <p class="sub">Revise o nome antes de guardar. Você poderá editar assuntos e cartões depois.</p>
+          </div>
+          <div class="modal-body">
+            <div class="field">
+              <label for="deckName">Nome do baralho</label>
+              <input id="deckName" value="Sistema cardiovascular" maxlength="60" autocomplete="off">
+              <div class="hint" id="deckCount">24 caracteres · 8 assuntos prontos</div>
+            </div>
+            <div class="inline-stats" aria-hidden="true">
+              <div class="stat"><b>48</b><span>flashcards</span></div>
+              <div class="stat"><b>8</b><span>assuntos</span></div>
+              <div class="stat"><b>Hoje</b><span>revisão às 19h</span></div>
+            </div>
+          </div>
+          <div class="mfoot">
+            <div class="left"><span class="autosave"><span class="dot"></span><span id="autosaveLabel">Rascunho salvo há 2 min</span></span></div>
+            <button class="btn btn-ghost" data-toast="Edição mantida como rascunho.">Cancelar</button>
+            <button class="btn btn-primary" id="saveDeckBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Salvar baralho</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>O botão mostra progresso e confirma. O nome vazio desabilita o salvamento.</span></div>
+    </section>
+
+    <!-- 2 EXCLUIR SEGURO -->
+    <section class="proposal" aria-labelledby="t2">
+      <div class="proposal-head"><span class="num">2</span><h2 id="t2">Excluir seguro</h2><span class="kind">Ação destrutiva · excluir baralho</span></div>
+      <p>Exige uma confirmação explícita antes de liberar o botão vermelho. Sem pressa, sem acidente.</p>
+      <div class="stage">
+        <div class="modal" role="dialog" aria-label="Excluir baralho">
+          <div class="modal-head">
+            <div class="eyebrow" style="color:var(--danger)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg> Zona de atenção</div>
+            <h3>Excluir “Bioquímica básica”?</h3>
+            <p class="sub">Essa ação remove o baralho da sua rotina. O histórico de questões é mantido.</p>
+          </div>
+          <div class="modal-body">
+            <div class="affected">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <p><b>48 flashcards e 3 revisões agendadas</b> serão removidos desse baralho.</p>
+            </div>
+            <label class="checkline"><input type="checkbox" id="delCheck"> <span>Entendo que não poderei recuperar os cartões desse baralho.</span></label>
+          </div>
+          <div class="mfoot">
+            <div class="left"><button class="draft" data-toast="Baralho mantido. Nenhuma alteração feita.">Manter baralho</button></div>
+            <button class="btn btn-ghost" data-toast="Exclusão cancelada.">Cancelar</button>
+            <button class="btn btn-danger" id="delBtn" disabled>Excluir baralho</button>
+          </div>
+        </div>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Marque a caixa para habilitar a exclusão. Após excluir, aparece a opção de desfazer.</span></div>
+    </section>
+
+    <!-- 3 BOLSO & POLEGAR (mobile) -->
+    <section class="proposal" aria-labelledby="t3">
+      <div class="proposal-head"><span class="num">3</span><h2 id="t3">Bolso e polegar</h2><span class="kind">Versão para celular · salvar sessão</span></div>
+      <p>Lâmina inferior com botões empilhados em área de polegar e respiro para a barra do sistema.</p>
+      <div class="stage">
+        <div class="phone" role="dialog" aria-label="Salvar sessão de estudo no celular">
+          <div class="phone-grip" aria-hidden="true"><i></i></div>
+          <div class="phone-head">
+            <h3>Sessão de hoje</h3>
+            <p>Fisiologia · 45 min · 32 questões</p>
+          </div>
+          <div class="phone-body">
+            <div class="sheet-row">
+              <span class="sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+              <div class="t">Tempo registrado<small>14:00 – 14:45 · com 1 pausa</small></div>
+            </div>
+            <div class="sheet-row">
+              <span class="sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <div class="t">Aproveitamento<small>78% de acerto · meta 80%</small></div>
+            </div>
+            <div class="progress-thin" aria-hidden="true"><i style="width:78%"></i></div>
+          </div>
+          <div class="mfoot-sheet">
+            <button class="btn btn-primary" id="sheetSave">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Salvar sessão</span>
+            </button>
+            <button class="btn btn-ghost" data-toast="Voltando para continuar a sessão.">Continuar estudando</button>
+            <div class="sheet-alt">Prefere rever antes? <button data-toast="Rascunho da sessão guardado.">Salvar rascunho</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Alvos de 50px, ação principal primeiro e fechamento por arraste no topo.</span></div>
+    </section>
+
+    <!-- 4 SESSÃO GUIADA -->
+    <section class="proposal" aria-labelledby="t4">
+      <div class="proposal-head"><span class="num">4</span><h2 id="t4">Sessão guiada</h2><span class="kind">Etapas · rotina diária</span></div>
+      <p>Para criar a rotina em 3 passos: voltar discreto, progresso ao centro e continuar em destaque.</p>
+      <div class="stage">
+        <div class="modal" role="dialog" aria-label="Rotina diária em etapas">
+          <div class="modal-head">
+            <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Rotina diária · <span id="wizLabel">etapa 2 de 3</span></div>
+            <h3 id="wizTitle">Escolha a revisão</h3>
+            <p class="sub" id="wizSub">Quais baralhos entram hoje? O EstudoPro distribui o tempo sozinho.</p>
+          </div>
+          <div class="modal-body">
+            <div class="progress-thin" aria-hidden="true"><i id="wizBar"></i></div>
+            <div class="inline-stats">
+              <div class="stat"><b id="wizA">2</b><span>baralhos de hoje</span></div>
+              <div class="stat"><b id="wizB">35 min</b><span>tempo sugerido</span></div>
+              <div class="stat"><b>19h</b><span>melhor horário</span></div>
+            </div>
+          </div>
+          <div class="mfoot wizard">
+            <div><button class="btn btn-ghost" id="wizBack" style="padding:10px 13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Voltar</button></div>
+            <div class="mid">
+              <div class="stepdots" aria-hidden="true"><i id="d1"></i><i id="d2"></i><i id="d3"></i></div>
+              <div class="stepcap" id="wizCap">Revisão · falta 1 etapa</div>
+            </div>
+            <div style="text-align:right">
+              <button class="btn btn-primary" id="wizNext"><span>Continuar</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+              <div style="margin-top:6px"><button class="draft" data-toast="Rascunho da rotina salvo.">Salvar rascunho</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16M4 12l4-4M4 12l4 4"/></svg><span>Avance e volte para ver o rodapé acompanhar o progresso da rotina.</span></div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <span>EstudoPro · propostas de rodapé</span><span class="sep">·</span>
+    <span>Toque em qualquer botão para simular o comportamento real.</span>
+  </footer>
+</main>
+
+<div class="toast-zone" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btnL = document.getElementById('btnLight');
+  var btnD = document.getElementById('btnDark');
+  function setTheme(t){
+    root.setAttribute('data-theme', t);
+    btnL.setAttribute('aria-pressed', t==='light' ? 'true':'false');
+    btnD.setAttribute('aria-pressed', t==='dark' ? 'true':'false');
+    try{ localStorage.setItem('estudopro-theme', t); }catch(e){}
+  }
+  btnL.addEventListener('click', function(){ setTheme('light'); toast('Tema claro ativado.'); });
+  btnD.addEventListener('click', function(){ setTheme('dark'); toast('Tema escuro ativado.'); });
+  try{
+    var saved = localStorage.getItem('estudopro-theme');
+    if(saved){ setTheme(saved); }
+    else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ setTheme('dark'); }
+  }catch(e){}
+
+  var zone = document.getElementById('toasts');
+  function toast(msg, actionLabel, actionFn){
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span></span>';
+    el.querySelector('span').textContent = msg;
+    if(actionLabel){
+      var b = document.createElement('button');
+      b.textContent = actionLabel;
+      b.addEventListener('click', function(){ actionFn && actionFn(); el.remove(); });
+      el.appendChild(b);
+    }
+    zone.appendChild(el);
+    while(zone.children.length > 3){ zone.firstChild.remove(); }
+    setTimeout(function(){ if(el.isConnected){ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(function(){el.remove();},320);} }, 4200);
+  }
+
+  document.querySelectorAll('[data-toast]').forEach(function(b){
+    b.addEventListener('click', function(){ toast(b.getAttribute('data-toast')); });
+  });
+
+  /* 1 — salvar baralho */
+  var nameInput = document.getElementById('deckName');
+  var saveBtn = document.getElementById('saveDeckBtn');
+  var count = document.getElementById('deckCount');
+  var autoLabel = document.getElementById('autosaveLabel');
+  function syncSave(){
+    var v = nameInput.value.trim();
+    count.textContent = v.length + ' caracteres · 8 assuntos prontos';
+    saveBtn.disabled = v.length === 0;
+  }
+  nameInput.addEventListener('input', syncSave); syncSave();
+  saveBtn.addEventListener('click', function(){
+    if(saveBtn.disabled) return;
+    var orig = saveBtn.innerHTML;
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = '<span class="spin"></span><span>Salvando…</span>';
+    setTimeout(function(){
+      saveBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Salvo</span>';
+      autoLabel.textContent = 'Salvo agora mesmo';
+      toast('Baralho “' + nameInput.value.trim().slice(0,28) + '” salvo.', 'Ver rotina', function(){ toast('Rotina de hoje atualizada com o novo baralho.'); });
+      setTimeout(function(){ saveBtn.innerHTML = orig; saveBtn.disabled = false; }, 1800);
+    }, 900);
+  });
+
+  /* 2 — excluir */
+  var chk = document.getElementById('delCheck');
+  var delBtn = document.getElementById('delBtn');
+  chk.addEventListener('change', function(){ delBtn.disabled = !chk.checked; });
+  delBtn.addEventListener('click', function(){
+    if(delBtn.disabled) return;
+    var orig = delBtn.textContent;
+    delBtn.disabled = true;
+    delBtn.innerHTML = '<span class="spin"></span><span>Excluindo…</span>';
+    setTimeout(function(){
+      delBtn.textContent = orig;
+      chk.checked = false; delBtn.disabled = true;
+      toast('Baralho excluído. 48 cartões removidos.', 'Desfazer', function(){ toast('Exclusão desfeita. O baralho voltou.'); });
+    }, 900);
+  });
+
+  /* 3 — sheet */
+  var sheet = document.getElementById('sheetSave');
+  sheet.addEventListener('click', function(){
+    var orig = sheet.innerHTML;
+    sheet.disabled = true;
+    sheet.innerHTML = '<span class="spin"></span><span>Salvando sessão…</span>';
+    setTimeout(function(){
+      sheet.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sessão salva</span>';
+      toast('Sessão de 45 min salva. Boa sequência.');
+      setTimeout(function(){ sheet.innerHTML = orig; sheet.disabled = false; }, 2000);
+    }, 900);
+  });
+
+  /* 4 — wizard */
+  var step = 2;
+  var titles = {1:['Defina o tempo','Quanto tempo você tem hoje? O EstudoPro ajusta as metas.'],2:['Escolha a revisão','Quais baralhos entram hoje? O EstudoPro distribui o tempo sozinho.'],3:['Confirme o plano','Tudo pronto para começar às 19h com 35 minutos.']};
+  var wizTitle = document.getElementById('wizTitle');
+  var wizSub = document.getElementById('wizSub');
+  var wizBar = document.getElementById('wizBar');
+  var wizCap = document.getElementById('wizCap');
+  var wizLabel = document.getElementById('wizLabel');
+  var wizA = document.getElementById('wizA');
+  var wizB = document.getElementById('wizB');
+  var back = document.getElementById('wizBack');
+  var next = document.getElementById('wizNext');
+  function render(){
+    wizTitle.textContent = titles[step][0];
+    wizSub.textContent = titles[step][1];
+    wizLabel.textContent = 'etapa ' + step + ' de 3';
+    wizBar.style.width = (step/3*100) + '%';
+    wizCap.textContent = step===3 ? 'Pronto para começar' : (['Foco','Revisão','Confirmação'][step-1] + ' · ' + (step===1 ? 'faltam 2 etapas' : 'falta 1 etapa'));
+    ['d1','d2','d3'].forEach(function(id,i){ document.getElementById(id).className = (i < step) ? 'on' : ''; });
+    back.disabled = step===1; back.style.opacity = step===1 ? '.45' : '1';
+    next.querySelector('span').textContent = step===3 ? 'Começar agora' : 'Continuar';
+    wizA.textContent = step===1 ? '3' : '2';
+    wizB.textContent = step===1 ? '50 min' : '35 min';
+  }
+  back.addEventListener('click', function(){ if(step>1){ step--; render(); } });
+  next.addEventListener('click', function(){
+    if(step<3){ step++; render(); }
+    else{
+      var o = next.innerHTML;
+      next.innerHTML = '<span class="spin"></span><span>Iniciando…</span>';
+      setTimeout(function(){ next.innerHTML = o; toast('Rotina iniciada. Bom estudo.'); }, 800);
+    }
+  });
+  render();
+
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ zone.innerHTML=''; } });
+})();
+</script>
+</body>
+</html>

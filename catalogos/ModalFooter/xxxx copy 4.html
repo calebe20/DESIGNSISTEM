@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f5f2">
+  <title>EstudoPro — Rodapés de modal</title>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("estudopro-theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (error) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f5f2;
+      --stage: #eceeeb;
+      --surface: #ffffff;
+      --surface-soft: #f8f9f7;
+      --text: #1d241f;
+      --muted: #626c65;
+      --subtle: #7b857e;
+      --line: #e4e7e2;
+      --line-control: #d4dad4;
+      --accent: #256348;
+      --accent-hover: #1c5039;
+      --accent-text: #ffffff;
+      --accent-soft: #e7efe8;
+      --danger: #a54038;
+      --danger-hover: #8c332d;
+      --danger-button: #aa433a;
+      --danger-button-hover: #91362f;
+      --danger-button-text: #ffffff;
+      --danger-soft: #f7e9e6;
+      --focus: #327253;
+      --shadow: 0 20px 55px rgba(29, 39, 32, 0.09), 0 3px 12px rgba(29, 39, 32, 0.04);
+      --sheet-shadow: 0 -16px 45px rgba(20, 27, 22, 0.12);
+      --scrim: rgba(20, 25, 21, 0.34);
+      --spinner-track: rgba(255, 255, 255, 0.35);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #161816;
+      --stage: #1b1e1b;
+      --surface: #212420;
+      --surface-soft: #272a26;
+      --text: #edf1ec;
+      --muted: #a3ada5;
+      --subtle: #8e9990;
+      --line: #313630;
+      --line-control: #424941;
+      --accent: #9bcfad;
+      --accent-hover: #b1dcbd;
+      --accent-text: #142219;
+      --accent-soft: #2a382e;
+      --danger: #efa39a;
+      --danger-hover: #f5b7af;
+      --danger-button: #dc796d;
+      --danger-button-hover: #e88e83;
+      --danger-button-text: #25110e;
+      --danger-soft: #382925;
+      --focus: #a8d6b6;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.28), 0 3px 12px rgba(0, 0, 0, 0.16);
+      --sheet-shadow: 0 -16px 45px rgba(0, 0, 0, 0.34);
+      --scrim: rgba(5, 7, 5, 0.58);
+      --spinner-track: rgba(20, 34, 25, 0.25);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    button,a,input,textarea,select {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    button:not(:disabled) {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    .icon {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 70px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-mark {
+      width: 33px;
+      height: 33px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .brand-mark .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .theme-toggle {
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--line-control);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 570;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-soft);
+      border-color: var(--subtle);
+    }
+
+    .theme-toggle .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .theme-toggle .sun-icon,
+    html[data-theme="dark"] .theme-toggle .moon-icon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle .sun-icon {
+      display: block;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 48px 0 88px;
+    }
+
+    .page-intro {
+      max-width: 680px;
+      margin-bottom: 50px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 620;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.032em;
+      font-weight: 690;
+    }
+
+    .page-intro > p:last-child {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .design-section + .design-section {
+      margin-top: 58px;
+    }
+
+    .section-heading {
+      min-height: 36px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .section-number {
+      color: var(--subtle);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.018em;
+      font-weight: 650;
+    }
+
+    .section-context {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .section-note {
+      color: var(--subtle);
+      font-size: 12px;
+    }
+
+    .reset-button {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .reset-button:hover {
+      color: var(--text);
+      background: var(--surface);
+      border-color: var(--line);
+    }
+
+    .reset-button .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .preview-stage {
+      position: relative;
+      min-height: 420px;
+      padding: 46px 28px;
+      border-radius: 15px;
+      background: var(--stage);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .modal {
+      width: min(100%, 540px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: modal-in 240ms ease both;
+    }
+
+    @keyframes modal-in {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 24px 24px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .modal-symbol {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .modal-symbol.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .modal-symbol .icon {
+      width: 21px;
+      height: 21px;
+    }
+
+    .modal-heading {
+      min-width: 0;
+      padding-top: 1px;
+    }
+
+    .modal-heading h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -0.018em;
+      font-weight: 650;
+    }
+
+    .modal-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .modal-body {
+      padding: 22px 24px 24px;
+    }
+
+    .field label,
+    .mobile-field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 560;
+    }
+
+    .field input,
+    .field select,
+    .mobile-field textarea {
+      width: 100%;
+      border: 1px solid var(--line-control);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .field input,
+    .field select {
+      height: 42px;
+      padding: 0 12px;
+    }
+
+    .field input:hover,
+    .field select:hover,
+    .mobile-field textarea:hover {
+      border-color: var(--subtle);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .mobile-field textarea:focus {
+      background: var(--surface);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+    }
+
+    .deck-meta {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .meta-item .icon {
+      width: 16px;
+      height: 16px;
+      color: var(--subtle);
+    }
+
+    .modal-footer {
+      min-height: 72px;
+      padding: 15px 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    .button {
+      min-height: 41px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 610;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .button .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .button-secondary {
+      background: var(--surface);
+      border-color: var(--line-control);
+      color: var(--text);
+    }
+
+    .button-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: var(--subtle);
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .button-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .button-danger {
+      background: var(--danger-button);
+      color: var(--danger-button-text);
+    }
+
+    .button-danger:hover:not(:disabled) {
+      background: var(--danger-button-hover);
+    }
+
+    .button:disabled {
+      opacity: 0.68;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--spinner-track);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 650ms linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .impact-list {
+      margin: 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .impact-row {
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .impact-row + .impact-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .impact-row strong {
+      color: var(--text);
+      font-weight: 590;
+      text-align: right;
+    }
+
+    .irreversible {
+      margin: 15px 0 0;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 540;
+    }
+
+    .modal--guard {
+      width: min(100%, 460px);
+    }
+
+    .modal--guard .modal-header {
+      padding-top: 28px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .modal--guard .modal-heading p {
+      max-width: 340px;
+    }
+
+    .modal--guard .modal-body {
+      padding-top: 20px;
+    }
+
+    .destructive-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+    }
+
+    .destructive-footer .button {
+      width: 100%;
+    }
+
+    .success-view {
+      animation: modal-in 220ms ease both;
+    }
+
+    .success-view .modal-symbol {
+      width: 44px;
+      height: 44px;
+    }
+
+    [data-success-title]:focus {
+      outline: none;
+    }
+
+    .success-body {
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .success-body p {
+      margin: 0;
+    }
+
+    .success-highlight {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 550;
+    }
+
+    .success-highlight .icon {
+      color: var(--accent);
+      width: 17px;
+      height: 17px;
+    }
+
+    .success-footer {
+      justify-content: space-between;
+    }
+
+    .closed-state {
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .closed-state .icon {
+      width: 23px;
+      height: 23px;
+      color: var(--subtle);
+    }
+
+    .closed-state p {
+      margin: 0;
+    }
+
+    .reopen-button {
+      margin-top: 4px;
+      min-height: 37px;
+      padding: 0 13px;
+      border: 1px solid var(--line-control);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 580;
+    }
+
+    .design-caption {
+      margin: 12px 2px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Prévia móvel */
+    .mobile-stage {
+      min-height: 700px;
+      padding: 34px 24px;
+    }
+
+    .phone {
+      position: relative;
+      width: min(100%, 390px);
+      height: 630px;
+      border: 1px solid var(--line-control);
+      border-radius: 24px;
+      background: var(--surface-soft);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .mobile-app {
+      height: 100%;
+      padding: 22px 20px;
+    }
+
+    .mobile-app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-app-header .brand {
+      font-size: 14px;
+    }
+
+    .mobile-app-header .brand-mark {
+      width: 29px;
+      height: 29px;
+      border-radius: 8px;
+    }
+
+    .mobile-avatar {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .mobile-session {
+      padding-top: 48px;
+      text-align: center;
+    }
+
+    .mobile-session > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mobile-timer {
+      margin: 9px 0 8px;
+      font-size: 42px;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      font-weight: 610;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mobile-session-subject {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 540;
+    }
+
+    .mobile-progress {
+      width: 130px;
+      height: 4px;
+      margin: 22px auto 0;
+      border-radius: 3px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .mobile-progress span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+    }
+
+    .mobile-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: var(--scrim);
+      animation: fade-in 200ms ease both;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .bottom-sheet {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: calc(100% - 54px);
+      overflow-y: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-radius: 18px 18px 0 0;
+      box-shadow: var(--sheet-shadow);
+      animation: sheet-in 280ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    }
+
+    @keyframes sheet-in {
+      from { opacity: 0.7; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      margin: 10px auto 5px;
+      border-radius: 4px;
+      background: var(--line-control);
+    }
+
+    .sheet-header {
+      padding: 10px 20px 0;
+    }
+
+    .sheet-header h3 {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -0.018em;
+      font-weight: 650;
+    }
+
+    .sheet-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .sheet-body {
+      padding: 17px 20px 19px;
+    }
+
+    .session-summary {
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .session-summary-row {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .session-summary-row span {
+      color: var(--muted);
+    }
+
+    .session-summary-row strong {
+      font-weight: 570;
+      text-align: right;
+    }
+
+    .mobile-field textarea {
+      min-height: 66px;
+      padding: 10px 11px;
+      resize: none;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .mobile-field textarea::placeholder {
+      color: var(--subtle);
+      opacity: 1;
+    }
+
+    .sheet-footer {
+      padding: 14px 20px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+    }
+
+    .sheet-footer .button {
+      width: 100%;
+      min-height: 46px;
+      font-size: 13px;
+    }
+
+    .sheet-success {
+      padding: 8px 20px 20px;
+    }
+
+    .sheet-success-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .sheet-success h3 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.018em;
+    }
+
+    .sheet-success p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .sheet-success .sheet-footer {
+      margin: 18px -20px -20px;
+    }
+
+    .mobile-reopen {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .page-footer {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 22px 0 34px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--subtle);
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner,
+      main,
+      .page-footer {
+        width: min(100% - 32px, 1120px);
+      }
+
+      main {
+        padding-top: 36px;
+      }
+
+      .page-intro {
+        margin-bottom: 38px;
+      }
+
+      .preview-stage {
+        padding: 30px 16px;
+      }
+
+      .mobile-stage {
+        padding: 22px 12px;
+      }
+
+      .section-note {
+        display: none;
+      }
+
+      .design-section + .design-section {
+        margin-top: 44px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner {
+        min-height: 62px;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .theme-toggle {
+        padding: 0 11px;
+      }
+
+      .page-intro > p:last-child {
+        font-size: 14px;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+      }
+
+      .section-title-wrap {
+        gap: 8px 10px;
+      }
+
+      .section-context {
+        flex-basis: 100%;
+        padding-left: 25px;
+      }
+
+      .preview-stage {
+        min-height: 400px;
+        padding: 20px 10px;
+        border-radius: 12px;
+      }
+
+      .modal {
+        border-radius: 12px;
+      }
+
+      .modal-header {
+        padding: 20px 18px 0;
+        gap: 11px;
+      }
+
+      .modal-symbol {
+        width: 36px;
+        height: 36px;
+      }
+
+      .modal-heading h3 {
+        font-size: 17px;
+      }
+
+      .modal-heading p {
+        font-size: 12px;
+      }
+
+      .modal-body {
+        padding: 19px 18px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-footer {
+        padding: 13px 16px;
+        gap: 8px;
+      }
+
+      .modal-footer .button {
+        padding: 0 12px;
+        font-size: 12px;
+      }
+
+      .destructive-footer .button {
+        padding: 0 9px;
+      }
+
+      .phone {
+        height: 620px;
+        border-radius: 19px;
+      }
+
+      .sheet-header,
+      .sheet-body {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .sheet-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .page-footer {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <path d="M4.5 5.8c2.8-.7 5.3-.1 7.5 1.4v12c-2.2-1.5-4.7-2.1-7.5-1.4v-12Z"/>
+      <path d="M19.5 5.8c-2.8-.7-5.3-.1-7.5 1.4v12c2.2-1.5 4.7-2.1 7.5-1.4v-12Z"/>
+      <path d="m15.2 8.1 1.3 1.3 2.3-2.5"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.6"/>
+      <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12H4.5M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 15.1A8.4 8.4 0 0 1 8.9 4 8.5 8.5 0 1 0 20 15.1Z"/>
+    </symbol>
+    <symbol id="i-save" viewBox="0 0 24 24">
+      <path d="M5 4.5h12l2.5 2.5v12H4.5v-15Z"/>
+      <path d="M8 4.5v5h7v-5M8 19.5v-6h8v6"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.3 4.3 4.3L19 7"/>
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="m7.8 12.2 2.8 2.8 5.7-5.8"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4.5 6.5h15M9 6.5v-2h6v2M7 6.5l.7 13h8.6l.7-13M10 10v6M14 10v6"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M10.4 4.3 2.9 17.2A1.8 1.8 0 0 0 4.5 20h15a1.8 1.8 0 0 0 1.6-2.8L13.6 4.3a1.8 1.8 0 0 0-3.2 0Z"/>
+      <path d="M12 9v4.5M12 17h.01"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3.5 9 4.8-9 4.8-9-4.8 9-4.8Z"/>
+      <path d="m4 12 8 4.3 8-4.3M4 16l8 4.3 8-4.3"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4.5 5.5c3.2-.8 5.9-.1 7.5 1.6v12c-1.6-1.7-4.3-2.4-7.5-1.6v-12ZM19.5 5.5c-3.2-.8-5.9-.1-7.5 1.6v12c1.6-1.7 4.3-2.4 7.5-1.6v-12Z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/>
+      <path d="M12 7v5l3.2 2"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5.5" width="17" height="15" rx="2"/>
+      <path d="M7.5 3.5v4M16.5 3.5v4M3.5 10h17M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/>
+    </symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24">
+      <path d="M4.5 8V3.5H9M4.8 8a8.5 8.5 0 1 1-.1 7.5"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M8 5 3.5 9.5 8 14M4 9.5h9a6.5 6.5 0 0 1 0 13h-2"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon"><use href="#i-logo"></use></svg>
+        </span>
+        <span>EstudoPro</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+        <svg class="icon moon-icon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        <svg class="icon sun-icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+        <span id="theme-label">Escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">Exploração de interface</p>
+      <h1 id="page-title">Rodapés de modal</h1>
+      <p>Três propostas para os momentos de salvar e excluir no EstudoPro. As prévias são interativas e funcionam nos dois temas.</p>
+    </section>
+
+    <section class="design-section" aria-labelledby="design-base" data-demo>
+      <div class="section-heading">
+        <div class="section-title-wrap">
+          <span class="section-number">01</span>
+          <h2 id="design-base">Base</h2>
+          <span class="section-context">Salvar baralho · desktop</span>
+        </div>
+        <div class="section-tools">
+          <span class="section-note">Ações alinhadas à direita</span>
+          <button class="reset-button" type="button" data-reset aria-label="Restaurar prévia Base" title="Restaurar prévia">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div class="modal" role="dialog" aria-modal="false" aria-labelledby="base-title" data-surface>
+          <div data-state="default">
+            <div class="modal-header">
+              <div class="modal-symbol" aria-hidden="true">
+                <svg class="icon"><use href="#i-save"></use></svg>
+              </div>
+              <div class="modal-heading">
+                <h3 id="base-title">Salvar baralho</h3>
+                <p>Confira os dados antes de salvar suas alterações.</p>
+              </div>
+            </div>
+            <div class="modal-body">
+              <div class="form-row">
+                <div class="field">
+                  <label for="deck-name">Nome do baralho</label>
+                  <input id="deck-name" type="text" value="Biologia celular">
+                </div>
+                <div class="field">
+                  <label for="deck-subject">Matéria</label>
+                  <select id="deck-subject">
+                    <option>Biologia</option>
+                    <option>Química</option>
+                    <option>Histologia</option>
+                  </select>
+                </div>
+              </div>
+              <div class="deck-meta">
+                <span class="meta-item">
+                  <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>
+                  24 flashcards
+                </span>
+                <span class="meta-item">
+                  <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                  Próxima revisão hoje, 19:30
+                </span>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="button button-secondary" type="button" data-cancel>Cancelar</button>
+              <button class="button button-primary" type="button" data-submit data-loading-label="Salvando…">
+                <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                Salvar baralho
+              </button>
+            </div>
+          </div>
+
+          <div class="success-view" data-state="success" hidden>
+            <div class="modal-header">
+              <div class="modal-symbol" aria-hidden="true">
+                <svg class="icon"><use href="#i-check"></use></svg>
+              </div>
+              <div class="modal-heading">
+                <h3 tabindex="-1" data-success-title>Baralho salvo</h3>
+                <p>Suas alterações já estão disponíveis na biblioteca.</p>
+              </div>
+            </div>
+            <div class="modal-body success-body">
+              <p>O baralho foi atualizado sem alterar o histórico das revisões.</p>
+              <div class="success-highlight">
+                <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                Próxima revisão hoje, 19:30
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="button button-primary" type="button" data-close>Concluir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closed-state" data-closed hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+          <p>A prévia do modal foi fechada.</p>
+          <button class="reopen-button" type="button" data-reopen>Reabrir prévia</button>
+        </div>
+      </div>
+      <p class="design-caption">O cancelamento preserva o contexto; a confirmação usa o verde da marca e um único destaque.</p>
+    </section>
+
+    <section class="design-section" aria-labelledby="design-resguardo" data-demo>
+      <div class="section-heading">
+        <div class="section-title-wrap">
+          <span class="section-number">02</span>
+          <h2 id="design-resguardo">Resguardo</h2>
+          <span class="section-context">Excluir baralho · desktop</span>
+        </div>
+        <div class="section-tools">
+          <span class="section-note">Ações equivalentes em largura</span>
+          <button class="reset-button" type="button" data-reset aria-label="Restaurar prévia Resguardo" title="Restaurar prévia">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div class="modal modal--guard" role="dialog" aria-modal="false" aria-labelledby="delete-title" data-surface>
+          <div data-state="default">
+            <div class="modal-header">
+              <div class="modal-symbol danger" aria-hidden="true">
+                <svg class="icon"><use href="#i-alert"></use></svg>
+              </div>
+              <div class="modal-heading">
+                <h3 id="delete-title">Excluir baralho?</h3>
+                <p>“Biologia celular” será removido da sua biblioteca.</p>
+              </div>
+            </div>
+            <div class="modal-body">
+              <div class="impact-list">
+                <div class="impact-row">
+                  <span>Flashcards</span>
+                  <strong>24 serão excluídos</strong>
+                </div>
+                <div class="impact-row">
+                  <span>Revisões agendadas</span>
+                  <strong>6 serão canceladas</strong>
+                </div>
+              </div>
+              <p class="irreversible">Esta ação não pode ser desfeita.</p>
+            </div>
+            <div class="modal-footer destructive-footer">
+              <button class="button button-secondary" type="button" data-cancel>Manter baralho</button>
+              <button class="button button-danger" type="button" data-submit data-loading-label="Excluindo…">
+                <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+                Excluir baralho
+              </button>
+            </div>
+          </div>
+
+          <div class="success-view" data-state="success" hidden>
+            <div class="modal-header">
+              <div class="modal-symbol" aria-hidden="true">
+                <svg class="icon"><use href="#i-check"></use></svg>
+              </div>
+              <div class="modal-heading">
+                <h3 tabindex="-1" data-success-title>Baralho excluído</h3>
+                <p>O item foi removido da sua biblioteca.</p>
+              </div>
+            </div>
+            <div class="modal-body success-body">
+              <p>As revisões associadas também foram retiradas da sua rotina.</p>
+              <div class="success-highlight">
+                <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg>
+                Você ainda pode desfazer nesta prévia
+              </div>
+            </div>
+            <div class="modal-footer success-footer">
+              <button class="button button-secondary" type="button" data-undo>
+                <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg>
+                Desfazer
+              </button>
+              <button class="button button-primary" type="button" data-close>Concluir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="closed-state" data-closed hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+          <p>A prévia do modal foi fechada.</p>
+          <button class="reopen-button" type="button" data-reopen>Reabrir prévia</button>
+        </div>
+      </div>
+      <p class="design-caption">O vermelho aparece somente na decisão destrutiva; o impacto é explícito e a saída segura mantém o mesmo peso.</p>
+    </section>
+
+    <section class="design-section" aria-labelledby="design-toque" data-demo>
+      <div class="section-heading">
+        <div class="section-title-wrap">
+          <span class="section-number">03</span>
+          <h2 id="design-toque">Toque</h2>
+          <span class="section-context">Salvar sessão · celular</span>
+        </div>
+        <div class="section-tools">
+          <span class="section-note">Folha inferior e alvos de 46 px</span>
+          <button class="reset-button" type="button" data-reset aria-label="Restaurar prévia Toque" title="Restaurar prévia">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-stage mobile-stage">
+        <div class="phone">
+          <div class="mobile-app">
+            <div class="mobile-app-header">
+              <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                  <svg class="icon"><use href="#i-logo"></use></svg>
+                </span>
+                <span>EstudoPro</span>
+              </div>
+              <div class="mobile-avatar" aria-hidden="true">MA</div>
+            </div>
+            <div class="mobile-session">
+              <p>Sessão em andamento</p>
+              <div class="mobile-timer">38:24</div>
+              <div class="mobile-session-subject">Biologia · 24 questões</div>
+              <div class="mobile-progress" aria-hidden="true"><span></span></div>
+            </div>
+          </div>
+
+          <div class="mobile-scrim" data-scrim></div>
+
+          <div class="bottom-sheet" role="dialog" aria-modal="false" aria-labelledby="mobile-title" data-surface>
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div data-state="default">
+              <div class="sheet-header">
+                <h3 id="mobile-title">Salvar sessão?</h3>
+                <p>O progresso será adicionado à sua rotina de hoje.</p>
+              </div>
+              <div class="sheet-body">
+                <div class="session-summary">
+                  <div class="session-summary-row">
+                    <span>Matéria</span>
+                    <strong>Biologia</strong>
+                  </div>
+                  <div class="session-summary-row">
+                    <span>Duração</span>
+                    <strong>38 minutos</strong>
+                  </div>
+                  <div class="session-summary-row">
+                    <span>Questões</span>
+                    <strong>24 respondidas</strong>
+                  </div>
+                </div>
+                <div class="mobile-field">
+                  <label for="session-note">Anotação opcional</label>
+                  <textarea id="session-note" placeholder="Como foi esta sessão?"></textarea>
+                </div>
+              </div>
+              <div class="sheet-footer">
+                <button class="button button-primary" type="button" data-submit data-loading-label="Salvando…">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+                  Salvar sessão
+                </button>
+                <button class="button button-secondary" type="button" data-cancel>Continuar estudando</button>
+              </div>
+            </div>
+
+            <div data-state="success" hidden>
+              <div class="sheet-success">
+                <div class="sheet-success-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#i-check"></use></svg>
+                </div>
+                <h3 tabindex="-1" data-success-title>Sessão salva</h3>
+                <p>38 minutos e 24 questões foram adicionados ao seu progresso de hoje.</p>
+                <div class="sheet-footer">
+                  <button class="button button-primary" type="button" data-close>Voltar à rotina</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mobile-reopen" data-closed hidden>
+            <span>A prévia foi fechada.</span>
+            <button class="reopen-button" type="button" data-reopen>Reabrir sessão</button>
+          </div>
+        </div>
+      </div>
+      <p class="design-caption">A ação principal ocupa a largura útil e fica acima da saída, com respiro para o uso com uma mão.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>EstudoPro · Estudo organizado, progresso visível.</span>
+    <span>Três propostas · Claro e escuro</span>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeLabel = document.getElementById("theme-label");
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function updateThemeControl() {
+        var isDark = root.getAttribute("data-theme") === "dark";
+        themeLabel.textContent = isDark ? "Claro" : "Escuro";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", isDark ? "Ativar modo claro" : "Ativar modo escuro");
+        themeColor.setAttribute("content", isDark ? "#161816" : "#f4f5f2");
+      }
+
+      themeToggle.addEventListener("click", function () {
+        var nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", nextTheme);
+        try {
+          localStorage.setItem("estudopro-theme", nextTheme);
+        } catch (error) {}
+        updateThemeControl();
+      });
+
+      updateThemeControl();
+
+      document.querySelectorAll("[data-submit]").forEach(function (button) {
+        button.dataset.originalContent = button.innerHTML;
+      });
+
+      function setClosed(demo, closed, moveFocus) {
+        var surface = demo.querySelector("[data-surface]");
+        var closedState = demo.querySelector("[data-closed]");
+        var scrim = demo.querySelector("[data-scrim]");
+
+        surface.hidden = closed;
+        closedState.hidden = !closed;
+        if (scrim) scrim.hidden = closed;
+
+        if (closed && moveFocus) {
+          var reopen = closedState.querySelector("[data-reopen]");
+          if (reopen) reopen.focus({ preventScroll: true });
+        }
+      }
+
+      function resetDemo(demo, moveFocus) {
+        if (demo.loadingTimer) {
+          window.clearTimeout(demo.loadingTimer);
+          demo.loadingTimer = null;
+        }
+
+        var defaultState = demo.querySelector('[data-state="default"]');
+        var successState = demo.querySelector('[data-state="success"]');
+        defaultState.hidden = false;
+        successState.hidden = true;
+        setClosed(demo, false, false);
+
+        demo.querySelectorAll("[data-submit]").forEach(function (button) {
+          button.innerHTML = button.dataset.originalContent;
+          button.disabled = false;
+          button.removeAttribute("aria-busy");
+        });
+
+        demo.querySelectorAll("[data-state='default'] button").forEach(function (button) {
+          button.disabled = false;
+        });
+
+        if (moveFocus) {
+          var firstButton = defaultState.querySelector("button");
+          if (firstButton) firstButton.focus({ preventScroll: true });
+        }
+      }
+
+      document.addEventListener("click", function (event) {
+        var submit = event.target.closest("[data-submit]");
+        var cancel = event.target.closest("[data-cancel]");
+        var close = event.target.closest("[data-close]");
+        var reset = event.target.closest("[data-reset]");
+        var reopen = event.target.closest("[data-reopen]");
+        var undo = event.target.closest("[data-undo]");
+
+        if (submit) {
+          var submitDemo = submit.closest("[data-demo]");
+          var loadingLabel = submit.getAttribute("data-loading-label") || "Salvando…";
+          submit.innerHTML = '<span class="spinner" aria-hidden="true"></span>' + loadingLabel;
+          submit.disabled = true;
+          submit.setAttribute("aria-busy", "true");
+
+          submitDemo.querySelectorAll("[data-state='default'] button").forEach(function (button) {
+            if (button !== submit) button.disabled = true;
+          });
+
+          submitDemo.loadingTimer = window.setTimeout(function () {
+            submit.innerHTML = submit.dataset.originalContent;
+            submit.disabled = false;
+            submit.removeAttribute("aria-busy");
+            submitDemo.querySelector('[data-state="default"]').hidden = true;
+            var success = submitDemo.querySelector('[data-state="success"]');
+            success.hidden = false;
+            var successTitle = success.querySelector("[data-success-title]");
+            if (successTitle) successTitle.focus({ preventScroll: true });
+            submitDemo.loadingTimer = null;
+          }, 650);
+        }
+
+        if (cancel) {
+          setClosed(cancel.closest("[data-demo]"), true, true);
+        }
+
+        if (close) {
+          setClosed(close.closest("[data-demo]"), true, true);
+        }
+
+        if (reset) {
+          resetDemo(reset.closest("[data-demo]"), false);
+        }
+
+        if (reopen) {
+          resetDemo(reopen.closest("[data-demo]"), true);
+        }
+
+        if (undo) {
+          resetDemo(undo.closest("[data-demo]"), true);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

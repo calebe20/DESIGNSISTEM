@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>EstudoPro · Carregamento e estados vazios</title>
+<script>
+(function(){
+  var t=null;
+  try{t=localStorage.getItem('ep-theme')}catch(e){}
+  if(t!=='light'&&t!=='dark'){
+    t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+  }
+  document.documentElement.dataset.theme=t;
+})();
+</script>
+<style>
+/* ============ Base e temas ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+  background:var(--bg);color:var(--text);
+  font-size:15px;line-height:1.5;
+  transition:background-color .25s ease,color .25s ease;
+}
+[data-theme="light"]{
+  --bg:#f5f5f3; --surface:#ffffff; --surface-2:#f0f0ee; --illus:#eeeeeb;
+  --text:#1e1f22; --muted:#616369; --faint:#8d8f95;
+  --line:#e7e7e4; --line-strong:#d8d8d4;
+  --sk:#ebebe8; --sk-hi:rgba(255,255,255,.75);
+  --accent:#1e8a56; --accent-strong:#177047; --accent-soft:#e3f1e9; --on-accent:#ffffff;
+  --shadow:0 1px 2px rgba(25,26,30,.045),0 10px 28px rgba(25,26,30,.05);
+  --cA:#c9761a; --cB:#c05a40; --cC:#5f7f9e;
+}
+[data-theme="dark"]{
+  --bg:#131417; --surface:#1c1d21; --surface-2:#25262b; --illus:#232429;
+  --text:#e9eaed; --muted:#9c9ea5; --faint:#6e7077;
+  --line:#2a2b30; --line-strong:#38393f;
+  --sk:#26272c; --sk-hi:rgba(255,255,255,.055);
+  --accent:#55bd8b; --accent-strong:#6fce9f; --accent-soft:#203128; --on-accent:#0e1a12;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.26);
+  --cA:#d08a3a; --cB:#cf7355; --cC:#7c98b2;
+}
+[hidden]{display:none!important}
+::selection{background:var(--accent-soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ============ Topo ============ */
+.topbar{border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px}
+.brand small{color:var(--muted);font-weight:500}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.logo svg{width:16px;height:16px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .18s,color .18s}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--text)}
+.seg svg{width:14px;height:14px}
+
+.intro{color:var(--muted);font-size:14px;max-width:660px;margin:22px 0 4px}
+
+/* ============ Seções de design ============ */
+.design{padding:30px 0 8px}
+.design + .design{border-top:1px solid var(--line);margin-top:26px}
+.design-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.design-head .num{color:var(--muted);font-size:13px;font-weight:600}
+.design-head h2{font-size:17px;margin:0;font-weight:650;letter-spacing:0}
+.design-head p{margin:0;color:var(--muted);font-size:13.5px}
+
+.panels{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(296px,1fr));align-items:start}
+
+.panel-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:12.5px;color:var(--muted)}
+.mini{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:background-color .18s,color .18s}
+.mini:hover{color:var(--text);background:var(--surface-2)}
+.mini svg{width:13px;height:13px}
+
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);padding:18px;
+  transition:background-color .25s ease,border-color .25s ease;
+}
+.panel.has-line{overflow:hidden;position:relative}
+.cycle{display:flex;flex-direction:column;min-height:330px}
+
+/* Barra de app dentro dos painéis */
+.appbar{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.appbar .logo{width:24px;height:24px;border-radius:7px}
+.appbar .logo svg{width:14px;height:14px}
+.appbar b{font-size:13.5px;font-weight:650}
+.appbar span{margin-left:auto;font-size:12px;color:var(--muted)}
+
+/* Linhas de lista */
+.row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.rt{flex:1;min-width:0;display:grid;gap:1px}
+.rt b{font-size:14px;font-weight:600}
+.rt span{font-size:12.5px;color:var(--muted)}
+.row time{font-size:12.5px;color:var(--muted);flex:none}
+
+.pane-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:600;color:var(--muted);margin:18px 0 10px}
+.pane-h:first-child{margin-top:0}
+.pane-h b{color:var(--text);font-weight:600}
+
+/* Botões */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:42px;padding:0 16px;border-radius:10px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--text);
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;overflow:hidden;
+  transition:background-color .18s,border-color .18s,transform .12s,color .18s;
+}
+.btn:hover{background:var(--surface-2);border-color:var(--faint)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-strong);border-color:transparent}
+.btn-ghost{background:transparent}
+.btn-ic,.btn .ic-check{width:16px;height:16px;flex:none}
+.btn .ldr{display:none;flex:none}
+.btn .ic-check{display:none}
+.btn.is-loading{cursor:progress}
+.btn.is-loading .btn-ic{display:none}
+.btn.is-loading .ldr{display:inline-flex}
+.btn.is-done .btn-ic,.btn.is-done .ldr{display:none}
+.btn.is-done .ic-check{display:block}
+.btn.is-done{color:var(--accent);border-color:var(--accent)}
+.btn-primary.is-done{color:var(--on-accent);border-color:transparent}
+
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+/* Spinners */
+.l-ring{width:16px;height:16px;transform:rotate(-90deg);animation:spin .9s linear infinite}
+.l-arc{width:16px;height:16px;transform:rotate(-90deg);animation:spin .8s linear infinite}
+.dots{display:inline-flex;align-items:center;gap:5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35;animation:dotp 1.1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.14s}
+.dots i:nth-child(3){animation-delay:.28s}
+
+/* Barra fina de progresso no topo do painel */
+.topline{position:absolute;top:0;left:0;right:0;height:2px;background:var(--line)}
+.topline::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:var(--accent);animation:slide 1.35s ease-in-out infinite}
+
+/* Preenchimento dentro do botão */
+.btn-line .fill{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent)}
+.btn-line.is-loading .fill{animation:linefill 1.6s cubic-bezier(.35,.65,.4,1) forwards}
+.btn-line.is-done .fill{animation:none;width:0;transition:width .25s ease}
+
+/* ============ Skeleton / carregamento ============ */
+.sk{position:relative;overflow:hidden;background:var(--sk);border-radius:6px;flex:none}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,var(--sk-hi),transparent);
+  animation:sweep 1.5s ease-in-out infinite}
+.sk-ava{width:38px;height:38px;border-radius:10px;display:block}
+.sk-line{display:block;height:11px}
+.sk-line.sm{height:9px}
+.w38{width:38%}.w55{width:55%}.w62{width:62%}.w70{width:70%}
+.sk-flat::after{display:none}
+.pulse{animation:breathe 2.1s ease-in-out infinite}
+.pulse::after{display:none}
+
+.bars{display:flex;align-items:flex-end;gap:9px;height:86px;border-bottom:1px solid var(--line-strong);padding:0 2px}
+.bars .bar{flex:1;border-radius:5px 5px 2px 2px;background:var(--sk);position:relative;overflow:hidden}
+.bars .bar::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,var(--sk-hi),transparent);
+  animation:sweep 1.5s ease-in-out infinite}
+.bars.real .bar{background:var(--accent);opacity:.85}
+.bars.real .bar::after{display:none}
+.bars-lab{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}
+
+.load-note{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.load-note.center{justify-content:center}
+
+/* Estados de ciclo (carrega → conteúdo) */
+.cycle .state-content{display:none}
+.cycle.is-loaded .state-loading{display:none}
+.cycle.is-loaded .state-content{display:block;animation:fadein .4s ease}
+.rv{opacity:0;transform:translateY(10px)}
+.is-loaded .rv{animation:rise .55s cubic-bezier(.22,.68,.32,1) forwards;animation-delay:calc(var(--i,0)*85ms + .05s)}
+.fillbar{display:block;height:100%;background:var(--accent);border-radius:3px;transform-origin:left}
+.is-loaded .fillbar{animation:grow .8s cubic-bezier(.22,.68,.32,1) both;animation-delay:.55s}
+.track{height:6px;border-radius:3px;background:var(--sk);overflow:hidden}
+
+/* Anel grande (design 2) */
+.bigring{position:relative;width:104px;height:104px;margin:16px auto 12px}
+.bigring svg{width:100%;height:100%}
+.ring .tr{fill:none;stroke:var(--line-strong);stroke-width:3}
+.ring .vl{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:26 74;transform:rotate(-90deg);transform-origin:center;
+  animation:spin 1.2s linear infinite}
+.bigring-c{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--muted)}
+.cap-note{text-align:center;color:var(--muted);font-size:12.5px;margin:0}
+.sk-lines{padding:14px 18px 4px;display:grid;gap:10px}
+
+/* ============ Gráfico em traço (design 4) ============ */
+.chartline{width:100%;height:auto;display:block}
+.chartline .grid{stroke:var(--line);stroke-width:1;fill:none}
+.chartline .dl{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;
+  stroke-dasharray:100;stroke-dashoffset:100;animation:drawline 5s ease-in-out infinite}
+.chartline .dldot{fill:var(--accent);opacity:0;animation:dotin 5s ease-in-out infinite}
+.xlab{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);margin-top:8px}
+
+/* ============ Ilustrações de estado vazio ============ */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:24px 16px 20px}
+.empty .illus{width:78px;height:78px;border-radius:50%;background:var(--illus);color:var(--muted);
+  display:grid;place-items:center;margin-bottom:10px;flex:none}
+.empty .illus svg{width:46px;height:46px}
+.empty h3{margin:0;font-size:15px;font-weight:650}
+.empty p{margin:0 0 12px;font-size:13px;color:var(--muted);max-width:30ch}
+.empty .acts{justify-content:center;margin-top:0}
+.empty .acts .btn{height:38px;padding:0 14px;font-size:13.5px}
+
+.draw-once path,.draw-once circle,.draw-once rect,.draw-once line{
+  stroke-dasharray:100;stroke-dashoffset:100;animation:drawonce 1.5s ease forwards}
+.draw-once circle[fill],.draw-once path[fill]{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+.floaty.d2{animation-delay:1.1s}
+
+/* Notas / campos estáticos */
+.note{border:1px solid var(--line);border-radius:10px;padding:13px 14px;display:grid;gap:9px;margin-top:2px}
+.note .ln{height:8px;border-radius:4px;background:var(--line)}
+.note .ln.w90{width:90%}.note .ln.w70{width:70%}.note .ln.w45{width:45%}
+
+.file-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.file-row svg{width:18px;height:18px;color:var(--muted);flex:none}
+.file-row .rt b{font-size:13.5px}
+.file-row .rt span{font-size:12px}
+
+/* Rodapé */
+.foot{color:var(--muted);font-size:12.5px;padding:26px 0 34px}
+
+/* ============ Animações ============ */
+@keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes spin{to{transform:rotate(270deg)}}
+@keyframes dotp{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2.5px)}}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(270%)}}
+@keyframes linefill{from{width:0}to{width:100%}}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drawline{
+  0%{stroke-dashoffset:100;opacity:0}
+  8%{opacity:1}
+  45%{stroke-dashoffset:0;opacity:1}
+  80%{stroke-dashoffset:0;opacity:1}
+  92%{opacity:0}
+  92.1%{stroke-dashoffset:100}
+  100%{stroke-dashoffset:100;opacity:0}
+}
+@keyframes dotin{0%,44%{opacity:0}50%,88%{opacity:1}94%,100%{opacity:0}}
+@keyframes drawonce{to{stroke-dashoffset:0}}
+@keyframes floaty{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-4px);opacity:.45}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .sk::after,.bars .bar::after{display:none}
+  .rv{opacity:1;transform:none}
+  .chartline .dl{stroke-dashoffset:0;opacity:1}
+  .chartline .dldot{opacity:1}
+  .draw-once path,.draw-once circle,.draw-once rect,.draw-once line{stroke-dashoffset:0}
+}
+</style>
+<noscript>
+<style>
+.cycle .state-loading{display:none}
+.cycle .state-content{display:block}
+.rv{opacity:1;transform:none}
+.draw-once path,.draw-once circle,.draw-once rect,.draw-once line{stroke-dashoffset:0;animation:none}
+</style>
+</noscript>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.2 8.6 4.7 6 4.7v13c2.6 0 4.6.5 6 1.8 1.4-1.3 3.4-1.8 6-1.8v-13c-2.6 0-4.6.5-6 1.8z"/><path d="M12 6.5v13"/></svg>
+      </span>
+      EstudoPro <small>· Carregamento e estados vazios</small>
+    </div>
+    <div class="seg" role="group" aria-label="Tema da interface">
+      <button type="button" data-theme="light" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+        Claro
+      </button>
+      <button type="button" data-theme="dark" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></svg>
+        Escuro
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Seis propostas para os momentos de espera e de início de uso do app. Os botões simulam o fluxo completo de carregamento até a conclusão; o seletor no topo alterna entre os modos claro e escuro.</p>
+
+  <!-- ================= 01 · ESQUELETO ================= -->
+  <section class="design" id="esqueleto">
+    <div class="design-head">
+      <span class="num">01</span><h2>Esqueleto</h2>
+      <p>Blocos com brilho em varredura que cedem lugar ao conteúdo real.</p>
+    </div>
+    <div class="panels">
+
+      <div class="demo">
+        <div class="panel-cap">
+          <span>Lista de matérias + gráfico</span>
+          <button type="button" class="mini" data-replay>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+            Repetir
+          </button>
+        </div>
+        <div class="panel cycle" data-delay="2400">
+          <div class="appbar">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.2 8.6 4.7 6 4.7v13c2.6 0 4.6.5 6 1.8 1.4-1.3 3.4-1.8 6-1.8v-13c-2.6 0-4.6.5-6 1.8z"/><path d="M12 6.5v13"/></svg></span>
+            <b>EstudoPro</b><span>Matérias</span>
+          </div>
+
+          <div class="state-loading" aria-busy="true">
+            <div class="row" aria-hidden="true"><span class="sk sk-ava"></span><span class="rt"><span class="sk sk-line w38"></span><span class="sk sk-line sm w62"></span></span><span class="sk sk-line sm" style="width:34px"></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava"></span><span class="rt"><span class="sk sk-line w38"></span><span class="sk sk-line sm w55"></span></span><span class="sk sk-line sm" style="width:34px"></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava"></span><span class="rt"><span class="sk sk-line w38"></span><span class="sk sk-line sm w70"></span></span><span class="sk sk-line sm" style="width:34px"></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava"></span><span class="rt"><span class="sk sk-line w38"></span><span class="sk sk-line sm w62"></span></span><span class="sk sk-line sm" style="width:34px"></span></div>
+            <div class="pane-h" style="margin-top:16px">Progresso semanal</div>
+            <div class="bars" aria-hidden="true">
+              <span class="bar" style="height:42%"></span><span class="bar" style="height:66%"></span><span class="bar" style="height:54%"></span><span class="bar" style="height:80%"></span><span class="bar" style="height:60%"></span>
+            </div>
+            <div class="bars-lab" aria-hidden="true"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span></div>
+            <p class="load-note"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Carregando matérias…</p>
+          </div>
+
+          <div class="state-content">
+            <div class="row"><span class="dot" style="background:var(--accent)"></span><span class="rt"><b>Matemática</b><span>24 questões · 3 revisões</span></span><time>1h20</time></div>
+            <div class="row"><span class="dot" style="background:var(--cA)"></span><span class="rt"><b>Física</b><span>12 questões · 1 revisão</span></span><time>45min</time></div>
+            <div class="row"><span class="dot" style="background:var(--cB)"></span><span class="rt"><b>História</b><span>18 questões · 2 revisões</span></span><time>2h05</time></div>
+            <div class="row"><span class="dot" style="background:var(--cC)"></span><span class="rt"><b>Biologia</b><span>9 questões · 0 revisões</span></span><time>30min</time></div>
+            <div class="pane-h">Progresso semanal <b>+18%</b></div>
+            <div class="bars real" aria-hidden="true">
+              <span class="bar" style="height:42%"></span><span class="bar" style="height:66%"></span><span class="bar" style="height:54%"></span><span class="bar" style="height:80%"></span><span class="bar" style="height:60%"></span>
+            </div>
+            <div class="bars-lab" aria-hidden="true"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Salvar configurações</span></div>
+        <div class="panel">
+          <div class="row"><span class="rt"><b>Meta diária</b><span>Tempo de estudo por dia</span></span><span class="rt" style="text-align:right"><b>2h</b></span></div>
+          <div class="row"><span class="rt"><b>Lembretes</b><span>Avisos de revisão e rotina</span></span><span class="rt" style="text-align:right"><b>Ativados</b></span></div>
+          <div class="acts">
+            <button type="button" class="btn btn-primary" data-run="Salvando…" data-done="Salvo">
+              <span class="btn-label">Salvar alterações</span>
+              <svg class="ldr l-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 27"/></svg>
+              <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost">Restaurar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Sem sessões registradas</span></div>
+        <div class="panel">
+          <div class="empty">
+            <span class="illus" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="13" width="46" height="42" rx="9"/>
+                <path d="M9 25h46"/><path d="M21 9v7M43 9v7"/>
+                <path d="M18 31h.01M28 31h.01M38 31h.01M18 40h.01M28 40h.01" opacity=".55"/>
+                <circle cx="45" cy="44" r="10" fill="var(--accent-soft)" stroke="none"/>
+                <path d="M45 39v10M40 44h10" stroke="var(--accent)" stroke-width="2.2"/>
+              </svg>
+            </span>
+            <h3>Nenhuma sessão registrada</h3>
+            <p>Registre seu primeiro estudo e acompanhe sua evolução.</p>
+            <div class="acts">
+              <button type="button" class="btn btn-primary" data-run="Criando…" data-done="Criada">
+                <span class="btn-label">Registrar sessão</span>
+                <svg class="ldr l-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 27"/></svg>
+                <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost" data-run="Importando…" data-done="Importado">
+                <svg class="btn-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M5 7.5 8 10.5l3-3"/><path d="M3 12.5v1.6h10v-1.6"/></svg>
+                <span class="btn-label">Importar dados</span>
+                <span class="ldr dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 02 · ANEL ================= -->
+  <section class="design" id="anel">
+    <div class="design-head">
+      <span class="num">02</span><h2>Anel</h2>
+      <p>Progresso circular para gráficos e para a confirmação de ações.</p>
+    </div>
+    <div class="panels">
+
+      <div class="demo">
+        <div class="panel-cap">
+          <span>Gráfico de desempenho</span>
+          <button type="button" class="mini" data-replay>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+            Repetir
+          </button>
+        </div>
+        <div class="panel cycle" data-delay="3200">
+          <div class="appbar">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.2 8.6 4.7 6 4.7v13c2.6 0 4.6.5 6 1.8 1.4-1.3 3.4-1.8 6-1.8v-13c-2.6 0-4.6.5-6 1.8z"/><path d="M12 6.5v13"/></svg></span>
+            <b>EstudoPro</b><span>Desempenho</span>
+          </div>
+          <div class="state-loading" aria-busy="true">
+            <div class="bigring" role="img" aria-label="Carregando gráfico de desempenho">
+              <svg class="ring" viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="vl" cx="20" cy="20" r="16" pathLength="100"/></svg>
+              <span class="bigring-c">--</span>
+            </div>
+            <p class="cap-note">Carregando dados de desempenho…</p>
+            <div class="sk-lines" aria-hidden="true">
+              <span class="sk sk-line w55"></span>
+              <span class="sk sk-line sm w70"></span>
+            </div>
+          </div>
+          <div class="state-content">
+            <div class="bigring" role="img" aria-label="Desempenho: 74 por cento da meta semanal">
+              <svg class="ring" viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="16"/><circle class="vl" cx="20" cy="20" r="16" pathLength="100" style="stroke-dasharray:74 26;animation:none;transform:rotate(-90deg)"/></svg>
+              <span class="bigring-c" style="color:var(--text)">74%</span>
+            </div>
+            <p class="cap-note">da meta semanal concluída</p>
+            <div class="sk-lines">
+              <div class="row" style="padding-left:14px;padding-right:14px"><span class="dot" style="background:var(--accent)"></span><span class="rt"><b>Questões resolvidas</b><span>148 de 200</span></span></div>
+              <div class="row" style="padding-left:14px;padding-right:14px"><span class="dot" style="background:var(--cA)"></span><span class="rt"><b>Tempo de estudo</b><span>26h40 na semana</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Salvar revisão</span></div>
+        <div class="panel">
+          <div class="row"><span class="rt"><b>Título</b><span>Revisão com flashcards</span></span><span class="rt" style="text-align:right"><b>Funções</b></span></div>
+          <div class="row"><span class="rt"><b>Matéria</b><span>Matemática</span></span><span class="rt" style="text-align:right"><b>Matemática</b></span></div>
+          <div class="acts">
+            <button type="button" class="btn btn-primary" data-run="Salvando…" data-done="Salvo">
+              <span class="btn-label">Salvar revisão</span>
+              <svg class="ldr l-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 27"/></svg>
+              <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Vazio · revisões agendadas</span></div>
+        <div class="panel">
+          <div class="empty">
+            <span class="illus" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="32" r="20"/>
+                <path d="M32 12a20 20 0 0 1 18 11" stroke="var(--accent)" stroke-width="2.6"/>
+                <circle cx="50" cy="23" r="2.5" fill="var(--accent)" stroke="none"/>
+              </svg>
+            </span>
+            <h3>Nenhuma revisão agendada</h3>
+            <p>Agende revisões para manter o conteúdo sempre ativo.</p>
+            <div class="acts">
+              <button type="button" class="btn btn-primary" data-run="Criando…" data-done="Agendada">
+                <span class="btn-label">Criar revisão</span>
+                <svg class="ldr l-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 27"/></svg>
+                <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost">Ver calendário</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 03 · LINHA ================= -->
+  <section class="design" id="linha">
+    <div class="design-head">
+      <span class="num">03</span><h2>Linha</h2>
+      <p>Uma barra fina no topo da tela e o preenchimento dentro do próprio botão.</p>
+    </div>
+    <div class="panels">
+
+      <div class="demo">
+        <div class="panel-cap">
+          <span>Carregando lista</span>
+          <button type="button" class="mini" data-replay>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+            Repetir
+          </button>
+        </div>
+        <div class="panel cycle has-line" data-delay="2600">
+          <div class="topline" aria-hidden="true"></div>
+          <div class="appbar">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.2 8.6 4.7 6 4.7v13c2.6 0 4.6.5 6 1.8 1.4-1.3 3.4-1.8 6-1.8v-13c-2.6 0-4.6.5-6 1.8z"/><path d="M12 6.5v13"/></svg></span>
+            <b>EstudoPro</b><span>Matérias</span>
+          </div>
+          <div class="state-loading" aria-busy="true">
+            <div class="row" aria-hidden="true"><span class="sk sk-ava sk-flat"></span><span class="rt"><span class="sk sk-line w38 sk-flat"></span><span class="sk sk-line sm w62 sk-flat"></span></span><span class="sk sk-line sm sk-flat" style="width:34px"></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava sk-flat"></span><span class="rt"><span class="sk sk-line w38 sk-flat"></span><span class="sk sk-line sm w55 sk-flat"></span></span><span class="sk sk-line sm sk-flat" style="width:34px"></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava sk-flat"></span><span class="rt"><span class="sk sk-line w38 sk-flat"></span><span class="sk sk-line sm w70 sk-flat"></span></span><span class="sk sk-line sm sk-flat" style="width:34px"></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava sk-flat"></span><span class="rt"><span class="sk sk-line w38 sk-flat"></span><span class="sk sk-line sm w62 sk-flat"></span></span><span class="sk sk-line sm sk-flat" style="width:34px"></span></div>
+            <p class="load-note"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Buscando matérias…</p>
+          </div>
+          <div class="state-content">
+            <div class="row"><span class="dot" style="background:var(--accent)"></span><span class="rt"><b>Matemática</b><span>24 questões · 3 revisões</span></span><time>1h20</time></div>
+            <div class="row"><span class="dot" style="background:var(--cA)"></span><span class="rt"><b>Física</b><span>12 questões · 1 revisão</span></span><time>45min</time></div>
+            <div class="row"><span class="dot" style="background:var(--cB)"></span><span class="rt"><b>História</b><span>18 questões · 2 revisões</span></span><time>2h05</time></div>
+            <div class="row"><span class="dot" style="background:var(--cC)"></span><span class="rt"><b>Biologia</b><span>9 questões · 0 revisões</span></span><time>30min</time></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Importar arquivo</span></div>
+        <div class="panel">
+          <div class="file-row">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.5h4.5L13.5 5v8.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1z"/><path d="M11.5 2.5V5H13.5M5.5 9.5h5M5.5 12h3.5"/></svg>
+            <span class="rt"><b>banco-de-questoes.csv</b><span>2,4 MB · 320 questões</span></span>
+          </div>
+          <div class="acts">
+            <button type="button" class="btn btn-line" data-run="Importando…" data-done="Concluído" data-wait="1800">
+              <svg class="btn-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M5 7.5 8 10.5l3-3"/><path d="M3 12.5v1.6h10v-1.6"/></svg>
+              <span class="btn-label">Importar arquivo</span>
+              <span class="fill" aria-hidden="true"></span>
+              <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Vazio · matérias</span></div>
+        <div class="panel">
+          <div class="empty">
+            <span class="illus" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 22h36M14 32h28M14 42h20" opacity=".7"/>
+                <circle cx="47" cy="42" r="9" fill="var(--accent-soft)" stroke="none"/>
+                <path d="M47 37.5v9M42.5 42h9" stroke="var(--accent)"/>
+              </svg>
+            </span>
+            <h3>Nenhuma matéria adicionada</h3>
+            <p>Adicione matérias para organizar seus estudos.</p>
+            <div class="acts">
+              <button type="button" class="btn btn-primary" data-run="Adicionando…" data-done="Adicionada">
+                <span class="btn-label">Adicionar matéria</span>
+                <svg class="ldr l-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 27"/></svg>
+                <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost">Importar lista</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 04 · TRAÇO ================= -->
+  <section class="design" id="traco">
+    <div class="design-head">
+      <span class="num">04</span><h2>Traço</h2>
+      <p>O gráfico e a ilustração se desenham em traço contínuo.</p>
+    </div>
+    <div class="panels">
+
+      <div class="demo">
+        <div class="panel-cap"><span>Gráfico de sessões da semana</span></div>
+        <div class="panel">
+          <div class="appbar">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.2 8.6 4.7 6 4.7v13c2.6 0 4.6.5 6 1.8 1.4-1.3 3.4-1.8 6-1.8v-13c-2.6 0-4.6.5-6 1.8z"/><path d="M12 6.5v13"/></svg></span>
+            <b>EstudoPro</b><span>Sessões</span>
+          </div>
+          <svg class="chartline" viewBox="0 0 220 96" fill="none" role="img" aria-label="Gráfico de linha carregando sessões da semana">
+            <path class="grid" d="M0 24H220M0 48H220M0 72H220"/>
+            <path class="dl" pathLength="100" d="M6 78 C 34 74, 46 58, 72 60 S 112 40, 138 42 S 190 18, 214 14"/>
+            <circle class="dldot" cx="214" cy="14" r="3.5"/>
+          </svg>
+          <div class="xlab" aria-hidden="true"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Salvar anotações</span></div>
+        <div class="panel">
+          <div class="pane-h" style="margin-top:0">Anotações da sessão</div>
+          <div class="note" aria-hidden="true">
+            <span class="ln w90"></span><span class="ln w70"></span><span class="ln w45"></span>
+          </div>
+          <div class="acts">
+            <button type="button" class="btn btn-primary" data-run="Salvando…" data-done="Salvo">
+              <span class="btn-label">Salvar anotações</span>
+              <svg class="ldr l-arc" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="11 28"/></svg>
+              <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost">Descartar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap">
+          <span>Vazio · rotina de estudos</span>
+          <button type="button" class="mini" data-redraw>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+            Redesenhar
+          </button>
+        </div>
+        <div class="panel">
+          <div class="empty">
+            <span class="illus" aria-hidden="true">
+              <svg class="draw-once" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path pathLength="100" d="M32 17c-4.5-3.6-10-4.6-17-3.6v35c7-1 12.5 0 17 3.6 4.5-3.6 10-4.6 17-3.6v-35c-7-1-12.5 0-17 3.6z"/>
+                <path pathLength="100" d="M32 17v35" style="animation-delay:.25s"/>
+                <path pathLength="100" d="M21 25c3.5.3 6.5 1 9 2.4M21 32c3.5.3 6.5 1 9 2.4" opacity=".55" style="animation-delay:.45s"/>
+                <path pathLength="100" d="M40 27.5c2.5-1.2 5-1.9 8-2.2" stroke="var(--accent)" opacity=".9" style="animation-delay:.6s"/>
+              </svg>
+            </span>
+            <h3>Sua rotina ainda está em branco</h3>
+            <p>Comece com uma sessão curta de 25 minutos.</p>
+            <div class="acts">
+              <button type="button" class="btn btn-primary" data-run="Iniciando…" data-done="Boa estudo">
+                <span class="btn-label">Começar agora</span>
+                <svg class="ldr l-arc" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="11 28"/></svg>
+                <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost">Ver modelos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 05 · PULSO ================= -->
+  <section class="design" id="pulso">
+    <div class="design-head">
+      <span class="num">05</span><h2>Pulso</h2>
+      <p>Blocos e pontos que respiram, sem pressa e sem ruído visual.</p>
+    </div>
+    <div class="panels">
+
+      <div class="demo">
+        <div class="panel-cap">
+          <span>Carregando baralhos</span>
+          <button type="button" class="mini" data-replay>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+            Repetir
+          </button>
+        </div>
+        <div class="panel cycle" data-delay="2600">
+          <div class="appbar">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.2 8.6 4.7 6 4.7v13c2.6 0 4.6.5 6 1.8 1.4-1.3 3.4-1.8 6-1.8v-13c-2.6 0-4.6.5-6 1.8z"/><path d="M12 6.5v13"/></svg></span>
+            <b>EstudoPro</b><span>Flashcards</span>
+          </div>
+          <div class="state-loading" aria-busy="true">
+            <div class="row" aria-hidden="true"><span class="sk sk-ava pulse"></span><span class="rt"><span class="sk sk-line w38 pulse" style="animation-delay:.15s"></span><span class="sk sk-line sm w62 pulse" style="animation-delay:.3s"></span></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava pulse" style="animation-delay:.3s"></span><span class="rt"><span class="sk sk-line w38 pulse" style="animation-delay:.45s"></span><span class="sk sk-line sm w55 pulse" style="animation-delay:.6s"></span></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava pulse" style="animation-delay:.6s"></span><span class="rt"><span class="sk sk-line w38 pulse" style="animation-delay:.75s"></span><span class="sk sk-line sm w70 pulse" style="animation-delay:.9s"></span></span></div>
+            <div class="row" aria-hidden="true"><span class="sk sk-ava pulse" style="animation-delay:.9s"></span><span class="rt"><span class="sk sk-line w38 pulse" style="animation-delay:1.05s"></span><span class="sk sk-line sm w62 pulse" style="animation-delay:1.2s"></span></span></div>
+            <p class="load-note"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Sincronizando baralhos…</p>
+          </div>
+          <div class="state-content">
+            <div class="row"><span class="dot" style="background:var(--accent)"></span><span class="rt"><b>Biologia celular</b><span>48 cartões · 12 para revisar</span></span><time>18</time></div>
+            <div class="row"><span class="dot" style="background:var(--cA)"></span><span class="rt"><b>Funções e gráficos</b><span>36 cartões · 9 para revisar</span></span><time>9</time></div>
+            <div class="row"><span class="dot" style="background:var(--cB)"></span><span class="rt"><b>Brasil colônia</b><span>62 cartões · 21 para revisar</span></span><time>21</time></div>
+            <div class="row"><span class="dot" style="background:var(--cC)"></span><span class="rt"><b>Vocabulário ENEM</b><span>90 cartões · 30 para revisar</span></span><time>30</time></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Salvar baralho</span></div>
+        <div class="panel">
+          <div class="row"><span class="rt"><b>Baralho</b><span>Flashcards de matemática</span></span><span class="rt" style="text-align:right"><b>Funções</b></span></div>
+          <div class="row"><span class="rt"><b>Cartões</b><span>Incluídos na revisão de amanhã</span></span><span class="rt" style="text-align:right"><b>36</b></span></div>
+          <div class="acts">
+            <button type="button" class="btn btn-primary" data-run="Salvando…" data-done="Salvo">
+              <span class="btn-label">Salvar baralho</span>
+              <span class="ldr dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Vazio · sessões de hoje</span></div>
+        <div class="panel">
+          <div class="empty">
+            <span class="illus" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle class="floaty" cx="14" cy="16" r="2.2" fill="var(--accent)" stroke="none"/>
+                <circle class="floaty d2" cx="52" cy="48" r="2.2" fill="currentColor" stroke="none" opacity=".5"/>
+                <circle cx="32" cy="34" r="19"/>
+                <path d="M32 23v11l8 5"/>
+              </svg>
+            </span>
+            <h3>Nenhuma sessão hoje</h3>
+            <p>Inicie uma sessão e mantenha sua sequência.</p>
+            <div class="acts">
+              <button type="button" class="btn btn-primary" data-run="Iniciando…" data-done="Em andamento">
+                <span class="btn-label">Iniciar sessão</span>
+                <span class="ldr dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost">Ajustar rotina</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 06 · REVELAÇÃO ================= -->
+  <section class="design" id="revelacao">
+    <div class="design-head">
+      <span class="num">06</span><h2>Revelação</h2>
+      <p>O conteúdo aparece em cascata, item a item, com ritmo suave.</p>
+    </div>
+    <div class="panels">
+
+      <div class="demo">
+        <div class="panel-cap">
+          <span>Resumo de hoje</span>
+          <button type="button" class="mini" data-replay>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+            Repetir
+          </button>
+        </div>
+        <div class="panel cycle" data-delay="1800">
+          <div class="appbar">
+            <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.6 5.2 8.6 4.7 6 4.7v13c2.6 0 4.6.5 6 1.8 1.4-1.3 3.4-1.8 6-1.8v-13c-2.6 0-4.6.5-6 1.8z"/><path d="M12 6.5v13"/></svg></span>
+            <b>EstudoPro</b><span>Hoje</span>
+          </div>
+          <div class="state-loading" aria-busy="true" style="flex:1;display:grid;place-content:center;gap:12px;justify-items:center">
+            <span class="dots" aria-hidden="true" style="color:var(--muted)"><i style="width:7px;height:7px"></i><i style="width:7px;height:7px"></i><i style="width:7px;height:7px"></i></span>
+            <span style="font-size:12.5px;color:var(--muted)">Preparando seu resumo…</span>
+          </div>
+          <div class="state-content">
+            <div class="rv" style="--i:0"><div class="pane-h" style="margin-top:0">Resumo de hoje</div></div>
+            <div class="rv" style="--i:1"><div class="row"><span class="dot" style="background:var(--accent)"></span><span class="rt"><b>Matemática</b><span>Tempo restante</span></span><time>45min</time></div></div>
+            <div class="rv" style="--i:2"><div class="row"><span class="dot" style="background:var(--cA)"></span><span class="rt"><b>Revisão de física</b><span>Flashcards pendentes</span></span><time>18</time></div></div>
+            <div class="rv" style="--i:3"><div class="row"><span class="dot" style="background:var(--cB)"></span><span class="rt"><b>Simulado</b><span>Questões de história</span></span><time>20</time></div></div>
+            <div class="rv" style="--i:4">
+              <div class="pane-h">Progresso do dia <b>62%</b></div>
+              <div class="track"><span class="fillbar" style="width:62%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Salvar preferências</span></div>
+        <div class="panel">
+          <div class="row"><span class="rt"><b>Tema do app</b><span>Claro, escuro ou automático</span></span><span class="rt" style="text-align:right"><b>Automático</b></span></div>
+          <div class="row"><span class="rt"><b>Idioma</b><span>Idioma da interface</span></span><span class="rt" style="text-align:right"><b>Português</b></span></div>
+          <div class="acts">
+            <button type="button" class="btn btn-primary" data-run="Salvando…" data-done="Salvo">
+              <span class="btn-label">Salvar preferências</span>
+              <svg class="ldr l-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 27"/></svg>
+              <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn btn-ghost">Padrão</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="panel-cap"><span>Vazio · primeiro acesso</span></div>
+        <div class="panel">
+          <div class="empty">
+            <span class="illus" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="32" r="15"/>
+                <path d="M32 24v16M24 32h16" stroke="var(--accent)" stroke-width="2.4"/>
+                <path d="M32 11a21 21 0 0 1 14 5.4" stroke="var(--accent)" opacity=".55"/>
+              </svg>
+            </span>
+            <h3>Nada por aqui ainda</h3>
+            <p>Suas sessões, matérias e revisões aparecerão neste painel.</p>
+            <div class="acts">
+              <button type="button" class="btn btn-primary" data-run="Criando…" data-done="Criada">
+                <span class="btn-label">Criar primeira sessão</span>
+                <svg class="ldr l-ring" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 27"/></svg>
+                <svg class="ic-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.6 11.8 13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="btn btn-ghost">Conhecer o app</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="foot">EstudoPro · Propostas de interface — carregamento e estados vazios.</footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var segBtns=Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+
+  function syncPressed(){
+    var cur=root.dataset.theme;
+    segBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.theme===cur));});
+  }
+  function setTheme(t,store){
+    root.dataset.theme=t;
+    syncPressed();
+    if(store!==false){try{localStorage.setItem('ep-theme',t)}catch(e){}}
+  }
+  segBtns.forEach(function(b){
+    b.addEventListener('click',function(){setTheme(b.dataset.theme);});
+  });
+  syncPressed();
+
+  /* Botões com fluxo: carregando → concluído → volta ao original */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-run]'),function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('is-loading')||btn.classList.contains('is-done'))return;
+      var label=btn.querySelector('.btn-label');
+      var orig=label.textContent;
+      btn.classList.add('is-loading');
+      btn.setAttribute('aria-busy','true');
+      label.textContent=btn.getAttribute('data-run')||'Salvando…';
+      var wait=parseInt(btn.getAttribute('data-wait'),10)||1500;
+      setTimeout(function(){
+        btn.classList.remove('is-loading');
+        btn.classList.add('is-done');
+        label.textContent=btn.getAttribute('data-done')||'Salvo';
+        setTimeout(function(){
+          btn.classList.remove('is-done');
+          btn.removeAttribute('aria-busy');
+          label.textContent=orig;
+        },1600);
+      },wait);
+    });
+  });
+
+  /* Painéis que carregam e depois revelam o conteúdo */
+  Array.prototype.forEach.call(document.querySelectorAll('.cycle'),function(p){
+    var t=null;
+    var delay=parseInt(p.getAttribute('data-delay'),10)||2300;
+    function play(){
+      p.classList.remove('is-loaded');
+      clearTimeout(t);
+      t=setTimeout(function(){p.classList.add('is-loaded');},delay);
+    }
+    play();
+    var demo=p.closest('.demo')||p.parentNode;
+    var r=demo?demo.querySelector('[data-replay]'):null;
+    if(r){r.addEventListener('click',function(e){e.preventDefault();play();});}
+  });
+
+  /* Ilustração que se redesenha (design Traço) */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-redraw]'),function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var demo=btn.closest('.demo');
+      var panel=demo?demo.querySelector('.panel'):null;
+      var svg=panel?panel.querySelector('.draw-once'):null;
+      if(!svg)return;
+      svg.classList.remove('draw-once');
+      void svg.getBoundingClientRect();
+      svg.classList.add('draw-once');
+    });
+  });
+})();
+</script>
+</body>
+</html>

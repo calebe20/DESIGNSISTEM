@@ -1,0 +1,4094 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-density="comfortable" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EstudoPro — Propostas de Chips e Barra de Ferramentas</title>
+  <style>
+    /* ============================================================
+       EstudoPro — Sistema de Cores (8 Matizes + Neutro Papel / Grafite)
+       Sem roxo, sem índigo, sem ciano neon, sem azul-marinho no escuro.
+       ============================================================ */
+    :root {
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      /* Neutros quentes — Modo Claro */
+      --bg-page: #F3F2EC;
+      --bg-stage: #FFFFFF;
+      --bg-toolbar: #F8F7F3;
+      --bg-subtle: #F1EFE9;
+      --bg-hover: #EAE8E0;
+      --bg-active: #E1DED4;
+      --bg-popover: #FFFFFF;
+      --bg-scrim: rgba(24, 25, 23, 0.04);
+
+      --ink-primary: #181917;
+      --ink-secondary: #484B45;
+      --ink-muted: #6C7068;
+      --ink-inverse: #FFFFFF;
+
+      --border-hairline: rgba(24, 25, 23, 0.09);
+      --border-subtle: rgba(24, 25, 23, 0.14);
+      --border-strong: rgba(24, 25, 23, 0.22);
+
+      /* 8 Matizes de Estudo — Saturados, legíveis e distintos */
+      /* 1. Pinho (Marca / Rotina / Concluído) */
+      --c-pinho: #14734E;
+      --c-pinho-solid: #14734E;
+      --c-pinho-hover: #0F5E3F;
+      --c-pinho-soft: #E5F3EC;
+      --c-pinho-ink: #0D5438;
+
+      /* 2. Terracota (Ação / Matemática / Erros) */
+      --c-terracota: #C44724;
+      --c-terracota-solid: #C44724;
+      --c-terracota-hover: #A93A1B;
+      --c-terracota-soft: #FAEAE4;
+      --c-terracota-ink: #963115;
+
+      /* 3. Cobalto (Foco / Direito / Seleção) */
+      --c-cobalto: #1B5BA3;
+      --c-cobalto-solid: #1B5BA3;
+      --c-cobalto-hover: #144986;
+      --c-cobalto-soft: #E7F0FA;
+      --c-cobalto-ink: #14467E;
+
+      /* 4. Ocre Âmbar (Revisão Hoje / Flashcards / Física) */
+      --c-ocre: #B07008;
+      --c-ocre-solid: #9E6305;
+      --c-ocre-hover: #855203;
+      --c-ocre-soft: #FAF1DF;
+      --c-ocre-ink: #7E4E02;
+
+      /* 5. Oliva (Questões / Biologia / Acertos) */
+      --c-oliva: #477923;
+      --c-oliva-solid: #477923;
+      --c-oliva-hover: #38611A;
+      --c-oliva-soft: #EBF4E3;
+      --c-oliva-ink: #325816;
+
+      /* 6. Carmesim (Química / Atrasado / Prioridade) */
+      --c-carmesim: #A82445;
+      --c-carmesim-solid: #A82445;
+      --c-carmesim-hover: #8B1B37;
+      --c-carmesim-soft: #FAE8ED;
+      --c-carmesim-ink: #821732;
+
+      /* 7. Petróleo (História & Geografia / Período) */
+      --c-petroleo: #156A72;
+      --c-petroleo-solid: #156A72;
+      --c-petroleo-hover: #0E545B;
+      --c-petroleo-soft: #E5F2F3;
+      --c-petroleo-ink: #0D4D53;
+
+      /* 8. Cobre (Redação / Rotina Diária / Notas) */
+      --c-cobre: #8B5226;
+      --c-cobre-solid: #8B5226;
+      --c-cobre-hover: #70401C;
+      --c-cobre-soft: #F6ECE4;
+      --c-cobre-ink: #683B19;
+
+      /* Sombras mínimas apenas para popovers flutuantes */
+      --shadow-pop: 0 8px 24px rgba(20, 21, 19, 0.08), 0 1px 3px rgba(20, 21, 19, 0.05);
+
+      /* Tokens de densidade */
+      --row-py: 9px;
+      --toolbar-py: 8px;
+      --chips-py: 6px;
+      --gap-section: 18px;
+    }
+
+    [data-theme="dark"] {
+      /* Grafite neutro puro (zero azul-marinho) */
+      --bg-page: #121312;
+      --bg-stage: #1A1B1A;
+      --bg-toolbar: #202220;
+      --bg-subtle: #242623;
+      --bg-hover: #2B2D2A;
+      --bg-active: #343733;
+      --bg-popover: #232522;
+      --bg-scrim: rgba(255, 255, 255, 0.03);
+
+      --ink-primary: #F1F2EE;
+      --ink-secondary: #B7BBB3;
+      --ink-muted: #8C9088;
+      --ink-inverse: #121312;
+
+      --border-hairline: rgba(241, 242, 238, 0.09);
+      --border-subtle: rgba(241, 242, 238, 0.14);
+      --border-strong: rgba(241, 242, 238, 0.22);
+
+      --c-pinho: #2FA876;
+      --c-pinho-solid: #197B53;
+      --c-pinho-hover: #1F8E60;
+      --c-pinho-soft: rgba(47, 168, 118, 0.16);
+      --c-pinho-ink: #7AE4B8;
+
+      --c-terracota: #DF6643;
+      --c-terracota-solid: #BF4321;
+      --c-terracota-hover: #CE4E2A;
+      --c-terracota-soft: rgba(223, 102, 67, 0.17);
+      --c-terracota-ink: #F9A48A;
+
+      --c-cobalto: #4B8CD6;
+      --c-cobalto-solid: #2364B0;
+      --c-cobalto-hover: #2B72C4;
+      --c-cobalto-soft: rgba(75, 140, 214, 0.17);
+      --c-cobalto-ink: #96C5F7;
+
+      --c-ocre: #DFA026;
+      --c-ocre-solid: #9A6105;
+      --c-ocre-hover: #B07008;
+      --c-ocre-soft: rgba(223, 160, 38, 0.16);
+      --c-ocre-ink: #F6CE77;
+
+      --c-oliva: #78B04B;
+      --c-oliva-solid: #3B691C;
+      --c-oliva-hover: #477A23;
+      --c-oliva-soft: rgba(120, 176, 75, 0.16);
+      --c-oliva-ink: #AFDC8A;
+
+      --c-carmesim: #DA5173;
+      --c-carmesim-solid: #961E3C;
+      --c-carmesim-hover: #AC2547;
+      --c-carmesim-soft: rgba(218, 81, 115, 0.17);
+      --c-carmesim-ink: #F598AF;
+
+      --c-petroleo: #399DA7;
+      --c-petroleo-solid: #186972;
+      --c-petroleo-hover: #1F7E88;
+      --c-petroleo-soft: rgba(57, 157, 167, 0.17);
+      --c-petroleo-ink: #82D2DA;
+
+      --c-cobre: #C78550;
+      --c-cobre-solid: #7E4920;
+      --c-cobre-hover: #925627;
+      --c-cobre-soft: rgba(199, 133, 80, 0.17);
+      --c-cobre-ink: #E8B78D;
+
+      --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.36), 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    [data-contrast="high"][data-theme="light"] {
+      --bg-page: #ECEAE2;
+      --bg-toolbar: #F2F0E8;
+      --border-hairline: rgba(24, 25, 23, 0.16);
+      --border-subtle: rgba(24, 25, 23, 0.24);
+      --ink-muted: #52564E;
+    }
+
+    [data-contrast="high"][data-theme="dark"] {
+      --bg-page: #0D0E0D;
+      --bg-stage: #171917;
+      --border-hairline: rgba(241, 242, 238, 0.16);
+      --border-subtle: rgba(241, 242, 238, 0.24);
+      --ink-muted: #A4A8A0;
+    }
+
+    [data-density="compact"] {
+      --row-py: 7px;
+      --toolbar-py: 6px;
+      --chips-py: 5px;
+      --gap-section: 14px;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: var(--border-strong) transparent;
+      scrollbar-width: thin;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      background: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    /* Scrollbar estilizada na linguagem do projeto */
+    ::-webkit-scrollbar { width: 8px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    svg.ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    svg.ico-sm { width: 14px; height: 14px; }
+    svg.ico-lg { width: 18px; height: 18px; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Foco visível sóbrio (apenas navegação por teclado) */
+    :where(button, input, select):focus-visible {
+      outline: 2px solid var(--c-cobalto);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================
+       Barra Superior Compacta + Faixa de Controles de Prévia
+       ============================================================ */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-stage);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .top-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--c-pinho);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+    .brand-sep {
+      color: var(--border-strong);
+      font-weight: 400;
+    }
+    .brand-context {
+      font-size: 13px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .view-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border-radius: 7px;
+    }
+    .view-nav-btn {
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background-color 140ms ease, color 140ms ease;
+      white-space: nowrap;
+    }
+    .view-nav-btn:hover {
+      color: var(--ink-primary);
+      background: var(--bg-hover);
+    }
+    .view-nav-btn.is-active {
+      background: var(--bg-stage);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vp-switcher {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      background: var(--bg-subtle);
+      border-radius: 6px;
+    }
+    .vp-btn {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .vp-btn:hover { color: var(--ink-primary); }
+    .vp-btn.is-active {
+      background: var(--bg-stage);
+      color: var(--ink-primary);
+    }
+
+    .theme-toggle {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-toolbar);
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Ajustes globais retirados da vista principal para reduzir ruído */
+    .workbench-bar {
+      display: none;
+      background: var(--bg-toolbar);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .workbench-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .wb-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .wb-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .wb-seg {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border-radius: 5px;
+      padding: 2px;
+      gap: 1px;
+    }
+    .wb-seg button {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .wb-seg button:hover { color: var(--ink-primary); }
+    .wb-seg button.is-active {
+      background: var(--bg-stage);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .wb-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+      transition: background-color 130ms ease, color 130ms ease;
+    }
+    .wb-reset:hover {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+    .wb-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ============================================================
+       Área Principal & Moldura das Propostas
+       ============================================================ */
+    .workspace {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-section);
+    }
+
+    .proposal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      scroll-margin-top: 64px;
+    }
+    .proposal-section.is-hidden { display: none; }
+
+    .proposal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 1px;
+    }
+    .proposal-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .proposal-index {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-pinho);
+      font-variant-numeric: tabular-nums;
+    }
+    .proposal-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+    .proposal-tag { display: none; }
+    .proposal-export {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: background-color 130ms ease, color 130ms ease;
+    }
+    .proposal-export span { display: none; }
+    .proposal-export:hover {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+
+    /* Container responsivo para simular Desktop / Tablet / Mobile */
+    .stage-viewport {
+      width: 100%;
+      margin: 0 auto;
+      container-type: inline-size;
+      transition: max-width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage-viewport.vp-tablet { max-width: 740px; }
+    .stage-viewport.vp-mobile { max-width: 404px; }
+
+    /* Moldura única limpa (NUNCA card dentro de card) */
+    .app-frame {
+      background: var(--bg-stage);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    /* ============================================================
+       Elementos Compartilhados de Estudo (Lista plana, divisores sutis)
+       ============================================================ */
+    .chip-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      margin-left: 2px;
+    }
+    [data-counts="hidden"] .chip-count { display: none; }
+
+    .chip-scroll-wrap {
+      position: relative;
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip-scroll-track {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+      flex: 1;
+      min-width: 0;
+      scroll-behavior: smooth;
+    }
+    .chip-scroll-track::-webkit-scrollbar { height: 3px; }
+
+    /* Setas discretas só quando há chips ocultos por overflow */
+    .chip-nav-btn {
+      width: 22px;
+      height: 24px;
+      border-radius: 4px;
+      display: none;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--ink-secondary);
+      background: var(--bg-toolbar);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .chip-nav-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .chip-nav-btn.is-visible { display: grid; }
+    .chip-nav-btn svg { width: 13px; height: 13px; }
+
+    .filter-reset-inline {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-cobalto);
+      padding: 3px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .filter-reset-inline:hover { background: var(--c-cobalto-soft); }
+
+    /* Alça de reordenação manual de linhas (Régua) */
+    .rg-grip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 22px;
+      color: var(--ink-muted);
+      opacity: 0;
+      cursor: grab;
+      transition: opacity 120ms ease, color 120ms ease;
+      flex-shrink: 0;
+    }
+    .study-row:hover .rg-grip,
+    .study-row.is-dragging .rg-grip { opacity: 1; }
+    .rg-grip:hover { color: var(--ink-primary); }
+    .rg-grip:active { cursor: grabbing; }
+    .study-row.is-dragging {
+      opacity: 0.55;
+      background: var(--bg-hover);
+    }
+    .study-row.is-drop-target {
+      box-shadow: inset 0 2px 0 var(--c-pinho);
+    }
+
+    /* Comparativo compacto fora das molduras */
+    .compare-strip {
+      margin-bottom: 2px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      background: var(--bg-stage);
+      overflow-x: auto;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 640px;
+    }
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+    .compare-table tr:last-child th,
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table thead th {
+      font-weight: 600;
+      color: var(--ink-primary);
+      background: var(--bg-toolbar);
+      font-size: 12.5px;
+    }
+    .compare-table thead th:first-child { color: var(--ink-muted); font-weight: 500; }
+    .compare-table tbody th {
+      font-weight: 500;
+      color: var(--ink-muted);
+      width: 170px;
+    }
+    .compare-table td { color: var(--ink-secondary); }
+    .compare-table td strong { color: var(--ink-primary); font-weight: 600; }
+    .compare-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .compare-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    /* Menus flutuantes (dropdowns reais das barras) */
+    .pop-anchor { position: relative; }
+    .pop-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 210px;
+      background: var(--bg-popover);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      box-shadow: var(--shadow-pop);
+      padding: 5px;
+      z-index: 30;
+      display: none;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .pop-menu.align-left { left: 0; right: auto; }
+    .pop-menu.is-open { display: flex; }
+    .pop-item {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-primary);
+      text-align: left;
+      transition: background-color 110ms ease;
+    }
+    .pop-item:hover { background: var(--bg-hover); }
+    .pop-item.is-selected {
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
+    .pop-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .pop-sep {
+      height: 1px;
+      background: var(--border-hairline);
+      margin: 4px 2px;
+    }
+
+    /* Gaveta inline de Ação Rápida (Adicionar matéria / Importar) — sem caixa dentro de caixa */
+    .quick-drawer {
+      display: none;
+      padding: 12px 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-hairline);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quick-drawer.is-open { display: flex; }
+    .drawer-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 220px;
+    }
+    .drawer-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .inline-input {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-stage);
+      color: var(--ink-primary);
+      font-size: 13px;
+      outline: none;
+      min-width: 170px;
+      flex: 1;
+      max-width: 240px;
+      transition: border-color 140ms ease;
+    }
+    .inline-input:focus { border-color: var(--c-cobalto); }
+    .inline-input::placeholder { color: var(--ink-muted); }
+
+    .swatch-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .swatch-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 99px;
+      border: 2px solid transparent;
+      transition: transform 120ms ease;
+    }
+    .swatch-btn:hover { transform: scale(1.12); }
+    .swatch-btn.is-selected {
+      border-color: var(--ink-primary);
+      transform: scale(1.12);
+    }
+
+    .inline-select {
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-stage);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    /* Lista de estudos plana com divisores hairline */
+    .study-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .study-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: var(--row-py) 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 120ms ease;
+    }
+    .study-row:last-child { border-bottom: none; }
+    .study-row:hover { background: var(--bg-scrim); }
+    .study-row.has-grip { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+    .study-row.is-done .row-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+    .study-row.is-highlighted {
+      background: var(--c-pinho-soft);
+    }
+
+    .row-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      transition: background-color 140ms ease, border-color 140ms ease;
+      flex-shrink: 0;
+    }
+    .row-check:hover { border-color: var(--c-pinho); }
+    .row-check.is-checked {
+      background: var(--c-pinho);
+      border-color: var(--c-pinho);
+    }
+
+    .row-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .row-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .subject-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+    .row-title {
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .row-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .meta-subject {
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-text {
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .status-em_dia { color: var(--c-pinho-ink); }
+    .status-revisar { color: var(--c-ocre-ink); }
+    .status-atrasado { color: var(--c-carmesim-ink); }
+    .status-dominado { color: var(--c-cobalto-ink); }
+
+    .progress-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-rail {
+      width: 66px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 200ms ease;
+    }
+
+    .empty-state {
+      padding: 28px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+    .btn-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--c-cobalto);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .btn-link:hover { background: var(--c-cobalto-soft); }
+
+    /* ============================================================
+       PROPOSTA 01 — RÉGUA
+       Barra unificada de linha única + chips sublinhados
+       ============================================================ */
+    .rg-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: var(--toolbar-py) 20px;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-hairline);
+      border-radius: 8px 8px 0 0;
+      flex-wrap: wrap;
+    }
+    .rg-left, .rg-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rg-vsep {
+      width: 1px;
+      height: 20px;
+      background: var(--border-subtle);
+      margin: 0 2px;
+    }
+    .rg-search {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+      color: var(--ink-muted);
+      min-width: 210px;
+      transition: border-color 140ms ease;
+    }
+    .rg-search:focus-within {
+      border-color: var(--c-pinho);
+      color: var(--ink-primary);
+    }
+    .rg-search input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+    .rg-search input::placeholder { color: var(--ink-muted); }
+
+    .rg-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+      transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+      white-space: nowrap;
+    }
+    .rg-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+      border-color: var(--border-subtle);
+    }
+    .rg-btn.is-filtered {
+      background: var(--c-pinho-soft);
+      color: var(--c-pinho-ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .rg-btn-primary {
+      background: var(--c-pinho-solid);
+      color: #FFFFFF;
+      border-color: transparent;
+      font-weight: 550;
+    }
+    .rg-btn-primary:hover {
+      background: var(--c-pinho-hover);
+      color: #FFFFFF;
+    }
+
+    /* Faixa de chips sublinhados */
+    .rg-chips-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+    }
+    .rg-chips-track {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      margin-bottom: -1px;
+    }
+    .rg-chips-track::-webkit-scrollbar { height: 2px; }
+
+    .rg-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: var(--chips-py) 11px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 130ms ease, border-color 150ms ease, background-color 130ms ease;
+    }
+    .rg-chip:hover {
+      color: var(--ink-primary);
+      background: var(--bg-scrim);
+    }
+    .rg-chip.is-active {
+      color: var(--ink-primary);
+      font-weight: 600;
+      border-bottom-color: var(--c-pinho);
+    }
+    .rg-chip.is-active .chip-count {
+      color: var(--c-pinho-ink);
+    }
+    .rg-pin-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin: 4px 0;
+      transition: background-color 130ms ease, color 130ms ease;
+      white-space: nowrap;
+    }
+    .rg-pin-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    /* ============================================================
+       PROPOSTA 02 — PARTITURA
+       Toolbar assimétrica com Split Button + chips multi-eixo
+       ============================================================ */
+    .pt-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+    .pt-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .pt-title {
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+    /* Seletor de período em linha firme (sem cara de iOS) */
+    .pt-period-tabs {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-toolbar);
+    }
+    .pt-period-btn {
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      border-right: 1px solid var(--border-hairline);
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .pt-period-btn:last-child { border-right: none; }
+    .pt-period-btn:hover { color: var(--ink-primary); background: var(--bg-hover); }
+    .pt-period-btn.is-active {
+      background: var(--c-petroleo-solid);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Split Button de Ação Rápida */
+    .pt-split {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 6px;
+      overflow: visible;
+    }
+    .pt-split-main {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 6px 0 0 6px;
+      background: var(--c-terracota-solid);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 130ms ease;
+      white-space: nowrap;
+    }
+    .pt-split-main:hover { background: var(--c-terracota-hover); }
+    .pt-split-caret {
+      height: 34px;
+      width: 30px;
+      border-radius: 0 6px 6px 0;
+      background: var(--c-terracota-solid);
+      color: #FFFFFF;
+      border-left: 1px solid rgba(255, 255, 255, 0.24);
+      display: grid;
+      place-items: center;
+      transition: background-color 130ms ease;
+    }
+    .pt-split-caret:hover { background: var(--c-terracota-hover); }
+
+    /* Chips Multi-eixo */
+    .pt-chips-zone {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+    .pt-mode-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .pt-mode-chip {
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-stage);
+      border: 1px solid var(--border-hairline);
+      white-space: nowrap;
+      transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+    }
+    .pt-mode-chip:hover {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+    .pt-mode-chip.is-active {
+      background: var(--ink-primary);
+      color: var(--bg-stage);
+      border-color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .pt-mode-chip.is-active .chip-count {
+      color: inherit;
+      opacity: 0.78;
+    }
+
+    .pt-filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pt-fchip {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-stage);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      transition: background-color 130ms ease, color 130ms ease, border-color 130ms ease;
+    }
+    .pt-fchip:hover {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+    .pt-fchip.is-active {
+      background: var(--c-cobalto-soft);
+      color: var(--c-cobalto-ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Ações interativas exclusivas da lista Partitura */
+    .pt-mini-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pt-action-btn {
+      height: 27px;
+      padding: 0 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+      color: var(--ink-secondary);
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .pt-action-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .pt-action-btn.is-good {
+      background: var(--c-oliva-soft);
+      color: var(--c-oliva-ink);
+      border-color: transparent;
+    }
+    .pt-action-btn.is-bad {
+      background: var(--c-terracota-soft);
+      color: var(--c-terracota-ink);
+      border-color: transparent;
+    }
+    .pt-action-btn.is-ocre {
+      background: var(--c-ocre-soft);
+      color: var(--c-ocre-ink);
+      border-color: transparent;
+    }
+    .pt-time-slot {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--c-cobre-ink);
+      background: var(--c-cobre-soft);
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pt-flash-preview {
+      margin-top: 5px;
+      padding: 7px 10px;
+      border-left: 2px solid var(--c-ocre);
+      background: var(--bg-subtle);
+      border-radius: 0 5px 5px 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* ============================================================
+       PROPOSTA 03 — CANTEIRO
+       Faixa técnica + chips com barra lateral colorida (multi-seleção)
+       ============================================================ */
+    .ct-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-hairline);
+      border-radius: 8px 8px 0 0;
+      flex-wrap: wrap;
+    }
+    .ct-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ct-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg-stage);
+      border: 1px solid var(--border-hairline);
+      transition: background-color 120ms ease, color 120ms ease;
+      white-space: nowrap;
+    }
+    .ct-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .ct-btn.is-active {
+      background: var(--bg-active);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .ct-btn.is-filtered {
+      background: var(--c-petroleo-soft);
+      color: var(--c-petroleo-ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .ct-btn-cobalto {
+      background: var(--c-cobalto-solid);
+      color: #FFFFFF;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .ct-btn-cobalto:hover { background: var(--c-cobalto-hover); color: #FFFFFF; }
+
+    .ct-chips-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+    }
+    .ct-chips-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+    }
+    .ct-chips-list::-webkit-scrollbar { height: 3px; }
+
+    .ct-chip {
+      height: 31px;
+      padding: 0 10px 0 9px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      position: relative;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .ct-chip::before {
+      content: "";
+      width: 3px;
+      height: 15px;
+      border-radius: 2px;
+      background: var(--chip-accent, var(--ink-muted));
+      flex-shrink: 0;
+    }
+    .ct-chip.is-all::before { display: none; }
+    .ct-chip:hover { background: var(--bg-hover); }
+    .ct-chip.is-selected {
+      background: var(--bg-stage);
+      border-color: var(--chip-accent, var(--c-cobalto));
+      font-weight: 600;
+    }
+    .ct-chip.is-all.is-selected {
+      background: var(--ink-primary);
+      color: var(--bg-stage);
+      border-color: var(--ink-primary);
+    }
+    .ct-chip.is-all.is-selected .chip-count { color: inherit; opacity: 0.8; }
+
+    .ct-layout-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 2px;
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+    .ct-layout-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .ct-layout-btn:hover { color: var(--ink-primary); }
+    .ct-layout-btn.is-active {
+      background: var(--bg-stage);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Cabeçalho de grupo plano (sem card dentro de card) */
+    .ct-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 18px;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .ct-group-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ct-group-bar {
+      width: 10px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    /* Modo Quadro de Rotina (3 colunas limpas com divisores) */
+    .ct-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .ct-board-col {
+      border-right: 1px solid var(--border-hairline);
+      min-width: 0;
+    }
+    .ct-board-col:last-child { border-right: none; }
+    .ct-board-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .ct-board-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background-color 120ms ease;
+    }
+    .ct-board-item:last-child { border-bottom: none; }
+    .ct-board-item:hover { background: var(--bg-scrim); }
+    .ct-board-item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ct-board-bar {
+      width: 3px;
+      align-self: stretch;
+      min-height: 18px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ct-board-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       PROPOSTA 04 — CADERNO
+       Barra focada com período + chips inteligentes + contexto inline
+       ============================================================ */
+    .cd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      background: var(--bg-stage);
+      border-bottom: 1px solid var(--border-hairline);
+      border-radius: 8px 8px 0 0;
+      flex-wrap: wrap;
+    }
+    .cd-period-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cd-period-chip {
+      height: 29px;
+      padding: 0 10px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+    .cd-period-chip:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+    .cd-period-chip.is-active {
+      background: var(--c-oliva-soft);
+      color: var(--c-oliva-ink);
+      font-weight: 600;
+    }
+
+    .cd-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cd-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 31px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-toolbar);
+      width: 175px;
+      transition: width 180ms ease, border-color 140ms ease;
+    }
+    .cd-search-wrap:focus-within {
+      border-color: var(--c-oliva);
+      background: var(--bg-stage);
+      width: 220px;
+    }
+    .cd-search-wrap input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+    .cd-search-wrap input::placeholder { color: var(--ink-muted); }
+
+    .cd-btn {
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 550;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-stage);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: background-color 130ms ease, color 130ms ease;
+    }
+    .cd-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+    .cd-btn-pinho {
+      background: var(--c-pinho-solid);
+      border-color: transparent;
+      color: #FFFFFF;
+    }
+    .cd-btn-pinho:hover { background: var(--c-pinho-hover); color: #FFFFFF; }
+
+    /* Faixa de chips inteligentes + filtro de status na direita */
+    .cd-chips-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 20px;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .cd-chips-track {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+    }
+    .cd-chips-track::-webkit-scrollbar { height: 3px; }
+
+    .cd-chip {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: transparent;
+      white-space: nowrap;
+      transition: background-color 130ms ease, color 130ms ease;
+    }
+    .cd-chip:hover {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+    .cd-chip.is-active {
+      background: var(--chip-soft, var(--c-pinho-soft));
+      color: var(--chip-ink, var(--c-pinho-ink));
+      font-weight: 600;
+    }
+    .cd-chip.is-active .chip-count { color: inherit; }
+
+    .cd-status-select {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+    .cd-status-select select {
+      height: 29px;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+      color: var(--ink-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    /* Painel contextual expandido inline (apenas fundo sutil + linha, sem card dentro de card) */
+    .cd-expand {
+      padding: 12px 20px 15px 52px;
+      background: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .cd-expand-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .cd-timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .cd-note-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cd-note-row input {
+      flex: 1;
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-stage);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .cd-note-row input:focus { border-color: var(--c-oliva); }
+    .cd-note-preview {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cd-acc-bar {
+      width: 72px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      display: flex;
+    }
+    .cd-acc-good { background: var(--c-oliva); height: 100%; }
+    .cd-acc-bad { background: var(--c-terracota); height: 100%; }
+
+    /* Compactação final: barras mais baixas, menos respiro e menos ruído */
+    .brand { gap: 7px; }
+    .brand-mark { width: 24px; height: 24px; border-radius: 5px; }
+    .view-nav { padding: 2px; gap: 1px; }
+    .view-nav-btn { padding: 4px 8px; font-size: 12.5px; }
+    .vp-btn { height: 24px; padding: 0 6px; }
+    .theme-toggle { height: 28px; padding: 0 8px; font-size: 12.5px; }
+
+    .rg-toolbar,
+    .pt-toolbar,
+    .ct-toolbar,
+    .cd-top { gap: 8px; padding-top: 7px; padding-bottom: 7px; }
+    .rg-toolbar,
+    .pt-toolbar,
+    .cd-top { padding-left: 14px; padding-right: 14px; }
+    .ct-toolbar { padding-left: 12px; padding-right: 12px; }
+
+    .rg-chips-bar,
+    .pt-chips-zone,
+    .ct-chips-strip,
+    .cd-chips-bar { padding-top: 5px; padding-bottom: 5px; }
+    .rg-chips-bar,
+    .pt-chips-zone,
+    .cd-chips-bar { padding-left: 14px; padding-right: 14px; }
+    .ct-chips-strip { padding-left: 12px; padding-right: 12px; }
+
+    .rg-btn,
+    .ct-btn,
+    .cd-btn { height: 28px; padding: 0 8px; font-size: 12.5px; }
+    .rg-search { height: 28px; min-width: 170px; }
+    .cd-search-wrap { height: 28px; width: 145px; }
+    .cd-search-wrap:focus-within { width: 185px; }
+    .pt-split-main,
+    .pt-split-caret { height: 30px; }
+    .pt-mode-chip,
+    .pt-fchip,
+    .ct-chip,
+    .cd-chip { height: 27px; }
+    .rg-chip { padding-top: 6px; padding-bottom: 6px; }
+    .cd-period-chip { height: 26px; }
+    .ct-group-head,
+    .ct-board-col-head { padding-top: 6px; padding-bottom: 6px; }
+    .study-row { padding-left: 14px; padding-right: 14px; gap: 10px; }
+    .quick-drawer { padding: 8px 12px; gap: 8px; }
+    .inline-input,
+    .inline-select { height: 28px; }
+    .cd-expand { padding-top: 8px; padding-bottom: 9px; }
+
+    /* ============================================================
+       Toast discreto de confirmação
+       ============================================================ */
+    .toast-region {
+      position: fixed;
+      bottom: 20px;
+      right: 24px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      background: var(--ink-primary);
+      color: var(--bg-stage);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-pop);
+      animation: toastIn 180ms ease;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       Container Queries & Responsividade Real
+       ============================================================ */
+    @container (max-width: 780px) {
+      .ct-board {
+        grid-template-columns: 1fr;
+      }
+      .ct-board-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .ct-board-col:last-child { border-bottom: none; }
+      .rg-vsep { display: none; }
+      .rg-search { min-width: 160px; flex: 1; }
+      .cd-search-wrap { width: 140px; }
+      .cd-search-wrap:focus-within { width: 180px; }
+      .progress-rail { width: 48px; }
+    }
+
+    @container (max-width: 520px) {
+      .rg-toolbar, .pt-toolbar, .ct-toolbar, .cd-top {
+        padding: 12px 14px;
+      }
+      .rg-chips-bar, .pt-chips-zone, .ct-chips-strip, .cd-chips-bar {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .study-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: var(--row-py) 14px;
+        gap: 10px;
+      }
+      .study-row.has-grip { grid-template-columns: auto auto minmax(0, 1fr); }
+      .row-right {
+        grid-column: 2;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+      .study-row.has-grip .row-right { grid-column: 2 / -1; }
+      .cd-chips-bar, .ct-chips-strip {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cd-expand { padding-left: 14px; padding-right: 14px; }
+      .rg-btn .hide-xs, .ct-btn .hide-xs, .cd-btn .hide-xs { display: none; }
+      .rg-search, .cd-search-wrap { width: 100%; min-width: 0; flex: 1 1 100%; }
+      .pop-menu { left: 0; right: auto; max-width: calc(100vw - 48px); }
+    }
+
+    @media (max-width: 860px) {
+      .top-bar { padding: 10px 16px; }
+      .workbench-inner { padding: 8px 16px; }
+      .workspace { padding: 20px 16px 48px; }
+      .brand-context, .brand-sep { display: none; }
+      .vp-switcher { display: none; }
+      .view-nav { overflow-x: auto; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra superior fixa compacta -->
+  <header class="top-header">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="M9 7h6"/>
+            <path d="M9 11h4"/>
+          </svg>
+        </div>
+        <span class="brand-name">EstudoPro</span>
+      </div>
+
+      <nav class="view-nav" aria-label="Selecionar proposta">
+        <button type="button" class="view-nav-btn is-active" data-view="all">Todas</button>
+        <button type="button" class="view-nav-btn" data-view="regua">Régua</button>
+        <button type="button" class="view-nav-btn" data-view="partitura">Partitura</button>
+        <button type="button" class="view-nav-btn" data-view="canteiro">Canteiro</button>
+        <button type="button" class="view-nav-btn" data-view="caderno">Caderno</button>
+      </nav>
+
+      <div class="top-actions">
+        <div class="vp-switcher" role="group" aria-label="Largura de prévia">
+          <button type="button" class="vp-btn is-active" data-vp="desktop" title="Largura desktop">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            <span>Desktop</span>
+          </button>
+          <button type="button" class="vp-btn" data-vp="tablet" title="Largura tablet">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </button>
+          <button type="button" class="vp-btn" data-vp="mobile" title="Largura celular">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro ou escuro">
+          <span id="themeIcon"></span>
+          <span id="themeLabel">Escuro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Faixa de controle ao vivo -->
+    <div class="workbench-bar">
+      <div class="workbench-inner">
+        <div class="wb-controls">
+          <div class="wb-item">
+            <span>Densidade</span>
+            <div class="wb-seg">
+              <button type="button" class="is-active" data-density-btn="comfortable">Confortável</button>
+              <button type="button" data-density-btn="compact">Compacta</button>
+            </div>
+          </div>
+
+          <div class="wb-item">
+            <span>Contadores</span>
+            <div class="wb-seg">
+              <button type="button" class="is-active" data-counts-btn="visible">Visíveis</button>
+              <button type="button" data-counts-btn="hidden">Ocultos</button>
+            </div>
+          </div>
+
+          <div class="wb-item">
+            <span>Contraste</span>
+            <div class="wb-seg">
+              <button type="button" class="is-active" data-contrast-btn="normal">Padrão</button>
+              <button type="button" data-contrast-btn="high">Alto</button>
+            </div>
+          </div>
+
+          <div class="wb-item">
+            <span>Filtros</span>
+            <div class="wb-seg">
+              <button type="button" class="is-active" data-sim-btn="clean">Limpos</button>
+              <button type="button" data-sim-btn="active">Simular ativos</button>
+            </div>
+          </div>
+
+          <button type="button" class="wb-reset" id="resetAllBtn">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Restaurar</span>
+          </button>
+        </div>
+
+        <div class="wb-meta tabular" id="globalMeta">4 propostas interativas</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Galeria das 4 propostas -->
+  <main class="workspace">
+    <!-- 01. RÉGUA -->
+    <section class="proposal-section" data-proposal="regua" id="sec-regua">
+      <div class="proposal-head">
+        <div class="proposal-title-group">
+          <span class="proposal-index">01</span>
+          <h2 class="proposal-name">Régua</h2>
+          <span class="proposal-tag">Barra linear unificada e chips sublinhados</span>
+        </div>
+        <button type="button" class="proposal-export" data-copy-css="regua">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar CSS</span>
+        </button>
+      </div>
+      <div class="stage-viewport" data-vp-stage>
+        <div class="app-frame" id="mount-regua"></div>
+      </div>
+    </section>
+
+    <!-- 02. PARTITURA -->
+    <section class="proposal-section" data-proposal="partitura" id="sec-partitura">
+      <div class="proposal-head">
+        <div class="proposal-title-group">
+          <span class="proposal-index">02</span>
+          <h2 class="proposal-name">Partitura</h2>
+          <span class="proposal-tag">Botão dividido de ação rápida e chips por eixo</span>
+        </div>
+        <button type="button" class="proposal-export" data-copy-css="partitura">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar CSS</span>
+        </button>
+      </div>
+      <div class="stage-viewport" data-vp-stage>
+        <div class="app-frame" id="mount-partitura"></div>
+      </div>
+    </section>
+
+    <!-- 03. CANTEIRO -->
+    <section class="proposal-section" data-proposal="canteiro" id="sec-canteiro">
+      <div class="proposal-head">
+        <div class="proposal-title-group">
+          <span class="proposal-index">03</span>
+          <h2 class="proposal-name">Canteiro</h2>
+          <span class="proposal-tag">Chips multi-seleção por cor e agrupamento dinâmico</span>
+        </div>
+        <button type="button" class="proposal-export" data-copy-css="canteiro">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar CSS</span>
+        </button>
+      </div>
+      <div class="stage-viewport" data-vp-stage>
+        <div class="app-frame" id="mount-canteiro"></div>
+      </div>
+    </section>
+
+    <!-- 04. CADERNO -->
+    <section class="proposal-section" data-proposal="caderno" id="sec-caderno">
+      <div class="proposal-head">
+        <div class="proposal-title-group">
+          <span class="proposal-index">04</span>
+          <h2 class="proposal-name">Caderno</h2>
+          <span class="proposal-tag">Período em destaque e contexto de estudo inline</span>
+        </div>
+        <button type="button" class="proposal-export" data-copy-css="caderno">
+          <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar CSS</span>
+        </button>
+      </div>
+      <div class="stage-viewport" data-vp-stage>
+        <div class="app-frame" id="mount-caderno"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         Ícones SVG geométricos (sem emojis)
+         ============================================================ */
+      const ICO = {
+        plus: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>',
+        upload: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+        search: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+        chevron: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+        chevronLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+        chevronRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+        grip: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>',
+        check: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+        calendar: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
+        filter: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+        sort: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>',
+        pin: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+        cards: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M7 19h12a2 2 0 0 0 2-2V9"/></svg>',
+        quiz: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+        repeat: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+        clock: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+        book: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        list: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+        board: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>',
+        play: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+        pause: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+        note: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>',
+        sun: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+        moon: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        close: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+        arrowRight: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+        layers: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>'
+      };
+
+      /* ============================================================
+         Paleta de Matérias (8 matizes semânticos)
+         ============================================================ */
+      const COLORS = {
+        terracota: { label: 'Terracota', dot: 'var(--c-terracota)', soft: 'var(--c-terracota-soft)', ink: 'var(--c-terracota-ink)' },
+        cobalto:   { label: 'Cobalto',   dot: 'var(--c-cobalto)',   soft: 'var(--c-cobalto-soft)',   ink: 'var(--c-cobalto-ink)' },
+        oliva:     { label: 'Oliva',     dot: 'var(--c-oliva)',     soft: 'var(--c-oliva-soft)',     ink: 'var(--c-oliva-ink)' },
+        ocre:      { label: 'Ocre',      dot: 'var(--c-ocre)',      soft: 'var(--c-ocre-soft)',      ink: 'var(--c-ocre-ink)' },
+        petroleo:  { label: 'Petróleo',  dot: 'var(--c-petroleo)',  soft: 'var(--c-petroleo-soft)',  ink: 'var(--c-petroleo-ink)' },
+        carmesim:  { label: 'Carmesim',  dot: 'var(--c-carmesim)',  soft: 'var(--c-carmesim-soft)',  ink: 'var(--c-carmesim-ink)' },
+        cobre:     { label: 'Cobre',     dot: 'var(--c-cobre)',     soft: 'var(--c-cobre-soft)',     ink: 'var(--c-cobre-ink)' },
+        pinho:     { label: 'Pinho',     dot: 'var(--c-pinho)',     soft: 'var(--c-pinho-soft)',     ink: 'var(--c-pinho-ink)' }
+      };
+
+      const STATUS_LABELS = {
+        all: 'Todos os status',
+        em_dia: 'Em dia',
+        revisar: 'Revisar hoje',
+        atrasado: 'Atrasado',
+        dominado: 'Dominado'
+      };
+
+      const PERIOD_LABELS = {
+        hoje: 'Hoje',
+        semana: 'Esta semana',
+        mes: 'Últimos 30 dias',
+        edital: 'Edital completo'
+      };
+
+      const TYPE_LABELS = {
+        questoes: 'Questões',
+        flashcards: 'Flashcards',
+        revisao: 'Revisão',
+        rotina: 'Rotina diária'
+      };
+
+      const REVIEW_CYCLE = ['1d', '7d', '15d', '30d'];
+      const REVIEW_LABEL = {
+        '1d': 'Amanhã',
+        '7d': 'Em 7 dias',
+        '15d': 'Em 15 dias',
+        '30d': 'Em 30 dias'
+      };
+
+      /* ============================================================
+         Dados Iniciais Realistas do EstudoPro
+         ============================================================ */
+      function getInitialData() {
+        return {
+          subjects: [
+            { id: 'mat', name: 'Matemática', color: 'terracota' },
+            { id: 'dir', name: 'Direito Constitucional', color: 'cobalto' },
+            { id: 'bio', name: 'Biologia', color: 'oliva' },
+            { id: 'fis', name: 'Física', color: 'ocre' },
+            { id: 'his', name: 'História do Brasil', color: 'petroleo' },
+            { id: 'qui', name: 'Química Orgânica', color: 'carmesim' },
+            { id: 'red', name: 'Redação', color: 'cobre' },
+            { id: 'por', name: 'Língua Portuguesa', color: 'pinho' }
+          ],
+          items: [
+            {
+              id: 'it-1', subjectId: 'mat', topic: 'Integrais por partes e substituição trigonométrica',
+              type: 'questoes', status: 'revisar', period: 'hoje',
+              timeSlot: '08:00', durationMin: 45, doneCount: 24, totalCount: 30,
+              flashcardsDue: 6, reviewStage: '7d',
+              note: 'Refazer os 6 exercícios de substituição trigonométrica com raiz quadrada.',
+              cardBack: 'Aplicar u = ln(x) e dv = x dx; ajustar constante no segundo termo.',
+              completed: false
+            },
+            {
+              id: 'it-2', subjectId: 'dir', topic: 'Controle difuso e concentrado de constitucionalidade',
+              type: 'revisao', status: 'atrasado', period: 'hoje',
+              timeSlot: '09:30', durationMin: 35, doneCount: 18, totalCount: 25,
+              flashcardsDue: 14, reviewStage: '1d',
+              note: 'Comparar legitimados do art. 103 da CF com jurisprudência recente do STF.',
+              cardBack: 'Legitimados universais não exigem pertinência temática; especiais exigem.',
+              completed: false
+            },
+            {
+              id: 'it-3', subjectId: 'bio', topic: 'Transporte de membrana e sinalização celular',
+              type: 'flashcards', status: 'revisar', period: 'hoje',
+              timeSlot: '11:00', durationMin: 25, doneCount: 32, totalCount: 40,
+              flashcardsDue: 11, reviewStage: '7d',
+              note: 'Diferenciar bomba de sódio-potássio de transporte facilitado.',
+              cardBack: '3 íons Na+ saem e 2 íons K+ entram por ciclo com gasto direto de 1 ATP.',
+              completed: false
+            },
+            {
+              id: 'it-4', subjectId: 'fis', topic: 'Dinâmica rotacional e conservação de momento angular',
+              type: 'questoes', status: 'atrasado', period: 'hoje',
+              timeSlot: '14:00', durationMin: 50, doneCount: 14, totalCount: 25,
+              flashcardsDue: 5, reviewStage: '1d',
+              note: 'Revisar cálculo de momento de inércia para cilindro oco e esfera maciça.',
+              cardBack: 'L = I · ω permanece constante quando o torque externo resultante é nulo.',
+              completed: false
+            },
+            {
+              id: 'it-5', subjectId: 'his', topic: 'Era Vargas: constitucionalismo e legislação trabalhista',
+              type: 'rotina', status: 'em_dia', period: 'hoje',
+              timeSlot: '16:00', durationMin: 30, doneCount: 20, totalCount: 22,
+              flashcardsDue: 3, reviewStage: '15d',
+              note: 'Linha do tempo 1930–1945 concluída com fichamento.',
+              cardBack: 'CLT consolidada em 1943 durante o Estado Novo, inspirada na Carta del Lavoro.',
+              completed: false
+            },
+            {
+              id: 'it-6', subjectId: 'qui', topic: 'Reações de substituição nucleofílica SN1 e SN2',
+              type: 'revisao', status: 'atrasado', period: 'hoje',
+              timeSlot: '17:30', durationMin: 40, doneCount: 11, totalCount: 20,
+              flashcardsDue: 9, reviewStage: '1d',
+              note: 'Atenção ao solvente prótico vs aprótico e inversão de Walden.',
+              cardBack: 'SN2 ocorre em etapa única com inversão de configuração; favorecida em solventes polares apróticos.',
+              completed: false
+            },
+            {
+              id: 'it-7', subjectId: 'red', topic: 'Proposta de intervenção e repertório produtivo',
+              type: 'rotina', status: 'em_dia', period: 'semana',
+              timeSlot: '19:00', durationMin: 50, doneCount: 4, totalCount: 5,
+              flashcardsDue: 2, reviewStage: '15d',
+              note: 'Garantir os 5 elementos: agente, ação, meio, efeito e detalhamento.',
+              cardBack: 'Conectar a proposta diretamente às causas levantadas nos parágrafos 2 e 3.',
+              completed: false
+            },
+            {
+              id: 'it-8', subjectId: 'por', topic: 'Orações subordinadas substantivas e adjetivas',
+              type: 'questoes', status: 'dominado', period: 'mes',
+              timeSlot: '20:15', durationMin: 30, doneCount: 38, totalCount: 40,
+              flashcardsDue: 0, reviewStage: '30d',
+              note: 'Taxa de acerto estável em 95% nas últimas 3 baterias.',
+              cardBack: 'Restritiva não admite vírgula; explicativa vem isolada por vírgulas.',
+              completed: true
+            },
+            {
+              id: 'it-9', subjectId: 'mat', topic: 'Probabilidade condicional e distribuição binomial',
+              type: 'flashcards', status: 'em_dia', period: 'mes',
+              timeSlot: '08:45', durationMin: 30, doneCount: 19, totalCount: 24,
+              flashcardsDue: 4, reviewStage: '15d',
+              note: 'Revisar fórmula de Bernoulli para eventos independentes.',
+              cardBack: 'P(A|B) = P(A ∩ B) / P(B), válido para P(B) > 0.',
+              completed: false
+            },
+            {
+              id: 'it-10', subjectId: 'dir', topic: 'Direitos sociais, nacionalidade e direitos políticos',
+              type: 'questoes', status: 'dominado', period: 'edital',
+              timeSlot: '10:15', durationMin: 40, doneCount: 45, totalCount: 48,
+              flashcardsDue: 0, reviewStage: '30d',
+              note: 'Revisão de cargos privativos de brasileiro nato concluída.',
+              cardBack: 'Brasileiro nato: MP3.COM (Ministro STF, Presidente, 3 Oficiais das Forças Armadas, etc.).',
+              completed: true
+            }
+          ]
+        };
+      }
+
+      /* ============================================================
+         Estado Autoritativo da Aplicação
+         ============================================================ */
+      let db = getInitialData();
+
+      const ui = {
+        theme: 'light',
+        view: 'all',
+        vp: 'desktop',
+        density: 'comfortable',
+        counts: 'visible',
+        contrast: 'normal',
+
+        regua: {
+          subjectId: 'all',
+          status: 'all',
+          period: 'semana',
+          sortBy: 'manual', // manual | horario | urgencia | progresso | az
+          customOrder: [],
+          search: '',
+          openMenu: null,
+          drawer: null, // null | 'add' | 'import' | 'pin'
+          newColor: 'terracota',
+          highlightIds: []
+        },
+        partitura: {
+          mode: 'rotina', // rotina | questoes | flashcards | revisoes | materias
+          period: 'semana',
+          subjectId: 'all',
+          status: 'all',
+          sortBy: 'prioridade', // prioridade | atraso | acerto | az
+          openMenu: null, // null | 'split' | 'status' | 'subject' | 'sort'
+          drawer: null,   // null | 'add' | 'import'
+          newColor: 'cobalto',
+          flippedId: null,
+          highlightIds: []
+        },
+        canteiro: {
+          selectedSubjects: [],
+          period: 'semana',
+          groupBy: 'materia', // materia | status | periodo
+          layout: 'lista',    // lista | quadro
+          openMenu: null,
+          drawer: null,
+          newColor: 'oliva',
+          highlightIds: []
+        },
+        caderno: {
+          period: 'hoje',
+          subjectId: 'all',
+          status: 'all',
+          search: '',
+          expandedId: 'it-1',
+          drawer: null,
+          newColor: 'petroleo',
+          timerRunning: false,
+          timerSeconds: 1500,
+          highlightIds: []
+        }
+      };
+
+      let timerHandle = null;
+
+      /* ============================================================
+         Utilitários
+         ============================================================ */
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getSubject(id) {
+        return db.subjects.find(s => s.id === id) || { id: 'geral', name: 'Geral', color: 'pinho' };
+      }
+
+      function getPeriodRank(p) {
+        return { hoje: 1, semana: 2, mes: 3, edital: 4 }[p] || 4;
+      }
+
+      function matchesPeriod(itemPeriod, filterPeriod) {
+        if (filterPeriod === 'edital') return true;
+        return getPeriodRank(itemPeriod) <= getPeriodRank(filterPeriod);
+      }
+
+      function getAccuracy(item) {
+        if (!item.totalCount) return 0;
+        return Math.round((item.doneCount / item.totalCount) * 100);
+      }
+
+      function showToast(msg) {
+        const region = document.getElementById('toastRegion');
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.innerHTML = `${ICO.check}<span>${esc(msg)}</span>`;
+        region.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 180ms ease';
+          setTimeout(() => el.remove(), 200);
+        }, 2400);
+      }
+
+      function stopTimer() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+        ui.caderno.timerRunning = false;
+      }
+
+      function formatTimer(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      /* Envolve as faixas de chips com setas discretas só quando há overflow */
+      function syncChipNavs() {
+        const selectors = '.rg-chips-track, .pt-mode-chips, .ct-chips-list, .cd-chips-track';
+        document.querySelectorAll(selectors).forEach(track => {
+          let rail = track.closest('.chip-scroll-wrap');
+          if (!rail) {
+            rail = document.createElement('div');
+            rail.className = 'chip-scroll-wrap';
+            track.parentNode.insertBefore(rail, track);
+            rail.appendChild(track);
+          }
+
+          let prev = rail.querySelector('[data-chip-nav="prev"]');
+          let next = rail.querySelector('[data-chip-nav="next"]');
+          if (!prev || !next) {
+            prev = document.createElement('button');
+            prev.type = 'button';
+            prev.className = 'chip-nav-btn';
+            prev.dataset.chipNav = 'prev';
+            prev.setAttribute('aria-label', 'Rolar chips para a esquerda');
+            prev.innerHTML = ICO.chevronLeft;
+
+            next = document.createElement('button');
+            next.type = 'button';
+            next.className = 'chip-nav-btn';
+            next.dataset.chipNav = 'next';
+            next.setAttribute('aria-label', 'Rolar chips para a direita');
+            next.innerHTML = ICO.chevronRight;
+
+            rail.insertBefore(prev, track);
+            rail.appendChild(next);
+          }
+
+          const update = () => {
+            const maxScroll = track.scrollWidth - track.clientWidth;
+            prev.classList.toggle('is-visible', maxScroll > 2 && track.scrollLeft > 2);
+            next.classList.toggle('is-visible', maxScroll > 2 && track.scrollLeft < maxScroll - 2);
+          };
+
+          if (!track.dataset.navBound) {
+            track.dataset.navBound = '1';
+            prev.addEventListener('click', () => {
+              track.scrollBy({ left: -Math.max(140, track.clientWidth * 0.65), behavior: 'smooth' });
+            });
+            next.addEventListener('click', () => {
+              track.scrollBy({ left: Math.max(140, track.clientWidth * 0.65), behavior: 'smooth' });
+            });
+            track.addEventListener('scroll', update, { passive: true });
+          }
+          update();
+          requestAnimationFrame(update);
+        });
+      }
+
+      /* ============================================================
+         Ações Compartilhadas (Concluir, Adicionar Matéria, Importar)
+         ============================================================ */
+      function toggleItemComplete(id) {
+        const item = db.items.find(i => i.id === id);
+        if (!item) return;
+        item.completed = !item.completed;
+        if (item.completed) {
+          item.status = 'dominado';
+          item.doneCount = item.totalCount;
+        } else if (item.status === 'dominado') {
+          item.status = 'em_dia';
+        }
+        renderAll();
+      }
+
+      function cycleItemStatus(id) {
+        const item = db.items.find(i => i.id === id);
+        if (!item) return;
+        const order = ['atrasado', 'revisar', 'em_dia', 'dominado'];
+        const next = order[(order.indexOf(item.status) + 1) % order.length];
+        item.status = next;
+        item.completed = next === 'dominado';
+        showToast(`Status atualizado para ${STATUS_LABELS[next]}`);
+        renderAll();
+      }
+
+      function addSubjectAndItem(proposalKey, name, colorKey, type) {
+        const clean = name.trim();
+        if (!clean) return false;
+        const subjId = 'sub-' + Date.now();
+        db.subjects.unshift({ id: subjId, name: clean, color: colorKey });
+        const itemId = 'it-' + Date.now();
+        db.items.unshift({
+          id: itemId,
+          subjectId: subjId,
+          topic: `Primeiro bloco de ${clean}`,
+          type: type || 'rotina',
+          status: 'em_dia',
+          period: 'hoje',
+          timeSlot: '21:00',
+          durationMin: 30,
+          doneCount: 0,
+          totalCount: 15,
+          flashcardsDue: 5,
+          reviewStage: '1d',
+          note: 'Matéria adicionada agora na rotina diária.',
+          cardBack: 'Conceito-chave registrado para revisão espaçada.',
+          completed: false
+        });
+
+        // Seleciona ou evidencia conforme a proposta
+        ui.regua.highlightIds = [itemId];
+        ui.partitura.highlightIds = [itemId];
+        ui.canteiro.highlightIds = [itemId];
+        ui.caderno.highlightIds = [itemId];
+        if (proposalKey === 'regua') { ui.regua.subjectId = subjId; ui.regua.drawer = null; }
+        if (proposalKey === 'partitura') { ui.partitura.subjectId = subjId; ui.partitura.drawer = null; ui.partitura.mode = 'materias'; }
+        if (proposalKey === 'canteiro') { ui.canteiro.selectedSubjects = [subjId]; ui.canteiro.drawer = null; }
+        if (proposalKey === 'caderno') { ui.caderno.subjectId = subjId; ui.caderno.expandedId = itemId; ui.caderno.drawer = null; }
+
+        showToast(`Matéria "${clean}" adicionada ao EstudoPro`);
+        renderAll();
+        return true;
+      }
+
+      function importSampleStudyItems(proposalKey, sourceLabel) {
+        const ts = Date.now();
+        const idA = 'imp-' + ts + '-a';
+        const idB = 'imp-' + ts + '-b';
+        db.items.unshift(
+          {
+            id: idA, subjectId: 'dir', topic: `Edital importado: Poder Legislativo (${sourceLabel})`,
+            type: 'questoes', status: 'revisar', period: 'hoje',
+            timeSlot: '15:00', durationMin: 35, doneCount: 8, totalCount: 20,
+            flashcardsDue: 6, reviewStage: '1d',
+            note: 'Importado automaticamente com 20 questões mapeadas.',
+            cardBack: 'Processo legislativo ordinário exige maioria simples presente.',
+            completed: false
+          },
+          {
+            id: idB, subjectId: 'mat', topic: `Deck importado: Matrizes e determinantes (${sourceLabel})`,
+            type: 'flashcards', status: 'em_dia', period: 'hoje',
+            timeSlot: '16:30', durationMin: 20, doneCount: 12, totalCount: 18,
+            flashcardsDue: 8, reviewStage: '7d',
+            note: '8 flashcards prontos para revisão de hoje.',
+            cardBack: 'det(A · B) = det(A) · det(B); matriz triangular tem det igual ao produto da diagonal.',
+            completed: false
+          }
+        );
+        ui.regua.highlightIds = [idA, idB];
+        ui.partitura.highlightIds = [idA, idB];
+        ui.canteiro.highlightIds = [idA, idB];
+        ui.caderno.highlightIds = [idA, idB];
+        ui.regua.drawer = null;
+        ui.partitura.drawer = null;
+        ui.canteiro.drawer = null;
+        ui.caderno.drawer = null;
+        showToast(`2 itens importados via ${sourceLabel}`);
+        renderAll();
+      }
+
+      function renderQuickDrawer(proposalKey, drawerMode, selectedColor) {
+        if (!drawerMode) return '';
+        if (drawerMode === 'add') {
+          const swatches = Object.keys(COLORS).map(key => `
+            <button type="button"
+              class="swatch-btn ${selectedColor === key ? 'is-selected' : ''}"
+              style="background:${COLORS[key].dot}"
+              title="${COLORS[key].label}"
+              data-action="pick-color"
+              data-proposal="${proposalKey}"
+              data-color="${key}"></button>
+          `).join('');
+
+          return `
+            <div class="quick-drawer is-open">
+              <div class="drawer-group">
+                <span class="drawer-label">Nova</span>
+                <input type="text" class="inline-input" id="newSubj-${proposalKey}" placeholder="Nome da matéria" aria-label="Nome da matéria" />
+                <select class="inline-select" id="newType-${proposalKey}" aria-label="Tipo de estudo inicial">
+                  <option value="rotina">Rotina</option>
+                  <option value="questoes">Questões</option>
+                  <option value="flashcards">Flashcards</option>
+                  <option value="revisao">Revisão</option>
+                </select>
+                <div class="swatch-row" role="group" aria-label="Cor da matéria">${swatches}</div>
+              </div>
+              <div class="drawer-group" style="flex:0; min-width:auto;">
+                <button type="button" class="rg-btn rg-btn-primary" data-action="confirm-add" data-proposal="${proposalKey}">Adicionar</button>
+                <button type="button" class="rg-btn" data-action="close-drawer" data-proposal="${proposalKey}">${ICO.close}</button>
+              </div>
+            </div>
+          `;
+        }
+
+        if (drawerMode === 'import') {
+          return `
+            <div class="quick-drawer is-open">
+              <div class="drawer-group">
+                <span class="drawer-label">Importar</span>
+                <button type="button" class="rg-btn" data-action="do-import" data-proposal="${proposalKey}" data-source="Edital PDF">
+                  ${ICO.note}<span>PDF</span>
+                </button>
+                <button type="button" class="rg-btn" data-action="do-import" data-proposal="${proposalKey}" data-source="Planilha CSV">
+                  ${ICO.upload}<span>CSV</span>
+                </button>
+                <button type="button" class="rg-btn" data-action="do-import" data-proposal="${proposalKey}" data-source="Deck de Flashcards">
+                  ${ICO.cards}<span>Deck</span>
+                </button>
+              </div>
+              <button type="button" class="rg-btn" data-action="close-drawer" data-proposal="${proposalKey}" aria-label="Fechar">${ICO.close}</button>
+            </div>
+          `;
+        }
+
+        if (drawerMode === 'pin') {
+          return `
+            <div class="quick-drawer is-open">
+              <div class="drawer-group">
+                <span class="drawer-label">Assunto</span>
+                <input type="text" class="inline-input" id="pinTopic-regua" placeholder="Novo assunto" aria-label="Novo assunto" />
+                <select class="inline-select" id="pinSubj-regua" aria-label="Matéria do assunto">
+                  ${db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="drawer-group" style="flex:0; min-width:auto;">
+                <button type="button" class="rg-btn rg-btn-primary" data-action="confirm-pin">Fixar</button>
+                <button type="button" class="rg-btn" data-action="close-drawer" data-proposal="regua">${ICO.close}</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return '';
+      }
+
+      /* ============================================================
+         PROPOSTA 01 — RÉGUA
+         ============================================================ */
+      function renderRegua() {
+        const s = ui.regua;
+        const periodItems = db.items.filter(it => matchesPeriod(it.period, s.period));
+
+        // Contagem por matéria dentro do período atual
+        const counts = { all: periodItems.length };
+        periodItems.forEach(it => {
+          counts[it.subjectId] = (counts[it.subjectId] || 0) + 1;
+        });
+
+        // Lista filtrada
+        const q = s.search.trim().toLowerCase();
+        const filtered = periodItems.filter(it => {
+          if (s.subjectId !== 'all' && it.subjectId !== s.subjectId) return false;
+          if (s.status !== 'all' && it.status !== s.status) return false;
+          if (q) {
+            const subj = getSubject(it.subjectId).name.toLowerCase();
+            if (!it.topic.toLowerCase().includes(q) && !subj.includes(q) && !TYPE_LABELS[it.type].toLowerCase().includes(q)) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+        // Organização da lista (manual mantém a ordem definida pelo usuário)
+        const sortLabels = {
+          manual: 'Ordem manual',
+          horario: 'Horário do dia',
+          urgencia: 'Mais urgentes',
+          progresso: 'Menor progresso',
+          az: 'Ordem A–Z'
+        };
+        const rank = { atrasado: 0, revisar: 1, em_dia: 2, dominado: 3 };
+        if (s.sortBy === 'manual') {
+          if (!s.customOrder.length) s.customOrder = db.items.map(it => it.id);
+          filtered.sort((a, b) => s.customOrder.indexOf(a.id) - s.customOrder.indexOf(b.id));
+        } else if (s.sortBy === 'horario') {
+          filtered.sort((a, b) => a.timeSlot.localeCompare(b.timeSlot));
+        } else if (s.sortBy === 'urgencia') {
+          filtered.sort((a, b) => rank[a.status] - rank[b.status]);
+        } else if (s.sortBy === 'progresso') {
+          filtered.sort((a, b) => getAccuracy(a) - getAccuracy(b));
+        } else if (s.sortBy === 'az') {
+          filtered.sort((a, b) => a.topic.localeCompare(b.topic, 'pt-BR'));
+        }
+
+        const hasActiveFilters = s.subjectId !== 'all' || s.status !== 'all' || s.period !== 'semana' || q !== '';
+
+        const subjectChips = db.subjects.map(subj => {
+          const c = COLORS[subj.color] || COLORS.pinho;
+          const active = s.subjectId === subj.id;
+          const cnt = counts[subj.id] || 0;
+          return `
+            <button type="button"
+              class="rg-chip ${active ? 'is-active' : ''}"
+              aria-selected="${active}"
+              data-action="rg-subject" data-id="${subj.id}">
+              <span class="subject-dot" style="background:${c.dot}"></span>
+              <span>${esc(subj.name)}</span>
+              <span class="chip-count">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+
+        const statusMenu = Object.keys(STATUS_LABELS).map(key => `
+          <button type="button" class="pop-item ${s.status === key ? 'is-selected' : ''}"
+            data-action="rg-status" data-val="${key}">
+            <span>${STATUS_LABELS[key]}</span>
+            ${s.status === key ? ICO.check : ''}
+          </button>
+        `).join('');
+
+        const sortMenu = Object.keys(sortLabels).map(key => `
+          <button type="button" class="pop-item ${s.sortBy === key ? 'is-selected' : ''}"
+            data-action="rg-sort" data-val="${key}">
+            <span>${sortLabels[key]}</span>
+            ${s.sortBy === key ? ICO.check : ''}
+          </button>
+        `).join('');
+
+        const periodMenu = Object.keys(PERIOD_LABELS).map(key => `
+          <button type="button" class="pop-item ${s.period === key ? 'is-selected' : ''}"
+            data-action="rg-period" data-val="${key}">
+            <span>${PERIOD_LABELS[key]}</span>
+            ${s.period === key ? ICO.check : ''}
+          </button>
+        `).join('');
+
+        const rowsHtml = filtered.length ? filtered.map(it => {
+          const subj = getSubject(it.subjectId);
+          const col = COLORS[subj.color] || COLORS.pinho;
+          const pct = getAccuracy(it);
+          const hi = s.highlightIds.includes(it.id) ? 'is-highlighted' : '';
+          const isManual = s.sortBy === 'manual';
+          return `
+            <div class="study-row ${it.completed ? 'is-done' : ''} ${hi} ${isManual ? 'has-grip' : ''}"
+              ${isManual ? `draggable="true" data-drag-id="${it.id}"` : ''}>
+              ${isManual ? `<span class="rg-grip" title="Arrastar para reorganizar">${ICO.grip}</span>` : ''}
+              <button type="button" class="row-check ${it.completed ? 'is-checked' : ''}"
+                data-action="toggle-done" data-id="${it.id}" aria-label="Marcar como concluído">
+                ${it.completed ? ICO.check : ''}
+              </button>
+              <div class="row-main">
+                <div class="row-title-line">
+                  <span class="subject-dot" style="background:${col.dot}"></span>
+                  <span class="row-title">${esc(it.topic)}</span>
+                </div>
+                <div class="row-meta">
+                  <span class="meta-subject">${esc(subj.name)}</span>
+                  <span class="row-meta-item">${ICO.book}<span>${TYPE_LABELS[it.type]}</span></span>
+                  <span class="row-meta-item">${ICO.clock}<span class="tabular">${it.durationMin} min</span></span>
+                </div>
+              </div>
+              <div class="row-right">
+                <div class="progress-inline">
+                  <div class="progress-rail">
+                    <div class="progress-fill" style="width:${pct}%; background:${col.dot}"></div>
+                  </div>
+                  <span>${pct}%</span>
+                </div>
+                <button type="button" class="status-text status-${it.status}" data-action="cycle-status" data-id="${it.id}" title="Alternar status">
+                  ${STATUS_LABELS[it.status]}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('') : `
+          <div class="empty-state">
+            <span>Nenhum estudo corresponde aos filtros selecionados.</span>
+            <button type="button" class="btn-link" data-action="rg-clear">Limpar filtros</button>
+          </div>
+        `;
+
+        document.getElementById('mount-regua').innerHTML = `
+          <div class="rg-toolbar">
+            <div class="rg-left">
+              <div class="pop-anchor">
+                <button type="button" class="rg-btn" data-action="rg-menu" data-menu="period">
+                  ${ICO.calendar}
+                  <span>${PERIOD_LABELS[s.period]}</span>
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu align-left ${s.openMenu === 'period' ? 'is-open' : ''}">${periodMenu}</div>
+              </div>
+
+              <div class="pop-anchor">
+                <button type="button" class="rg-btn ${s.status !== 'all' ? 'is-filtered' : ''}" data-action="rg-menu" data-menu="status">
+                  ${ICO.filter}
+                  <span>${STATUS_LABELS[s.status]}</span>
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu align-left ${s.openMenu === 'status' ? 'is-open' : ''}">${statusMenu}</div>
+              </div>
+
+              <div class="pop-anchor">
+                <button type="button" class="rg-btn ${s.sortBy !== 'manual' ? 'is-filtered' : ''}" data-action="rg-menu" data-menu="sort">
+                  ${ICO.sort}
+                  <span>${sortLabels[s.sortBy]}</span>
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu align-left ${s.openMenu === 'sort' ? 'is-open' : ''}">${sortMenu}</div>
+              </div>
+
+              <div class="rg-search">
+                ${ICO.search}
+                <input type="search" id="rgSearchInput" value="${esc(s.search)}" placeholder="Buscar matéria ou assunto..." aria-label="Buscar matéria ou assunto" />
+              </div>
+
+              ${hasActiveFilters ? `<button type="button" class="filter-reset-inline" data-action="rg-clear">Limpar filtros</button>` : ''}
+            </div>
+
+            <div class="rg-right">
+              <button type="button" class="rg-btn" data-action="toggle-drawer" data-proposal="regua" data-drawer="import">
+                ${ICO.upload}<span>Importar</span>
+              </button>
+              <span class="rg-vsep" aria-hidden="true"></span>
+              <button type="button" class="rg-btn rg-btn-primary" data-action="toggle-drawer" data-proposal="regua" data-drawer="add">
+                ${ICO.plus}<span>Nova matéria</span>
+              </button>
+            </div>
+          </div>
+
+          ${renderQuickDrawer('regua', s.drawer, s.newColor)}
+
+          <div class="rg-chips-bar">
+            <div class="chip-scroll-wrap">
+              <div class="rg-chips-track" role="tablist" aria-label="Organizar lista por matéria">
+                <button type="button" class="rg-chip ${s.subjectId === 'all' ? 'is-active' : ''}" aria-selected="${s.subjectId === 'all'}" data-action="rg-subject" data-id="all">
+                  <span>Todas</span>
+                  <span class="chip-count">${counts.all}</span>
+                </button>
+                ${subjectChips}
+              </div>
+            </div>
+            <button type="button" class="rg-pin-btn" data-action="toggle-drawer" data-proposal="regua" data-drawer="pin">
+              ${ICO.pin}<span>Fixar assunto</span>
+            </button>
+          </div>
+
+          <div class="study-list">${rowsHtml}</div>
+        `;
+
+        // Reordenação manual por arrastar e soltar
+        if (s.sortBy === 'manual') {
+          let draggingId = null;
+          const rows = document.querySelectorAll('#mount-regua .study-row[data-drag-id]');
+          rows.forEach(row => {
+            row.addEventListener('dragstart', e => {
+              draggingId = row.dataset.dragId;
+              row.classList.add('is-dragging');
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', draggingId);
+            });
+            row.addEventListener('dragover', e => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = 'move';
+              row.classList.add('is-drop-target');
+            });
+            row.addEventListener('dragleave', () => row.classList.remove('is-drop-target'));
+            row.addEventListener('drop', e => {
+              e.preventDefault();
+              row.classList.remove('is-drop-target');
+              const targetId = row.dataset.dragId;
+              if (!draggingId || draggingId === targetId) return;
+              if (!s.customOrder.length) s.customOrder = db.items.map(it => it.id);
+              const from = s.customOrder.indexOf(draggingId);
+              const to = s.customOrder.indexOf(targetId);
+              if (from < 0 || to < 0) return;
+              s.customOrder.splice(from, 1);
+              s.customOrder.splice(to, 0, draggingId);
+              showToast('Ordem da lista atualizada');
+              renderRegua();
+            });
+            row.addEventListener('dragend', () => {
+              draggingId = null;
+              rows.forEach(r => r.classList.remove('is-dragging', 'is-drop-target'));
+            });
+          });
+        }
+
+        const inp = document.getElementById('rgSearchInput');
+        if (inp) {
+          inp.addEventListener('input', e => {
+            const posStart = e.target.selectionStart;
+            const posEnd = e.target.selectionEnd;
+            ui.regua.search = e.target.value;
+            renderRegua();
+            const nextInp = document.getElementById('rgSearchInput');
+            if (nextInp) {
+              nextInp.focus();
+              nextInp.setSelectionRange(posStart, posEnd);
+            }
+          });
+        }
+      }
+
+      /* ============================================================
+         PROPOSTA 02 — PARTITURA
+         ============================================================ */
+      function renderPartitura() {
+        const s = ui.partitura;
+        const periodItems = db.items.filter(it => matchesPeriod(it.period, s.period));
+
+        const modeItems = periodItems.filter(it => {
+          if (s.mode === 'questoes') return it.type === 'questoes';
+          if (s.mode === 'flashcards') return it.type === 'flashcards' || it.flashcardsDue > 0;
+          if (s.mode === 'revisoes') return it.type === 'revisao' || it.status === 'revisar' || it.status === 'atrasado';
+          return true;
+        });
+
+        const filtered = modeItems.filter(it => {
+          if (s.subjectId !== 'all' && it.subjectId !== s.subjectId) return false;
+          if (s.status !== 'all' && it.status !== s.status) return false;
+          return true;
+        });
+
+        // Ordenação real
+        filtered.sort((a, b) => {
+          if (s.sortBy === 'atraso') {
+            const rank = { atrasado: 0, revisar: 1, em_dia: 2, dominado: 3 };
+            return rank[a.status] - rank[b.status];
+          }
+          if (s.sortBy === 'acerto') return getAccuracy(a) - getAccuracy(b);
+          if (s.sortBy === 'az') return a.topic.localeCompare(b.topic, 'pt-BR');
+          // prioridade: pendentes primeiro, depois atrasados
+          if (a.completed !== b.completed) return a.completed ? 1 : -1;
+          const rank = { atrasado: 0, revisar: 1, em_dia: 2, dominado: 3 };
+          return rank[a.status] - rank[b.status];
+        });
+
+        const sortLabels = {
+          prioridade: 'Prioridade',
+          atraso: 'Mais urgentes',
+          acerto: 'Menor acerto',
+          az: 'Ordem A–Z'
+        };
+
+        const modeChips = [
+          { id: 'rotina', label: 'Rotina diária', icon: ICO.clock, count: periodItems.length },
+          { id: 'questoes', label: 'Questões', icon: ICO.quiz, count: periodItems.filter(i => i.type === 'questoes').length },
+          { id: 'flashcards', label: 'Flashcards', icon: ICO.cards, count: periodItems.reduce((acc, i) => acc + i.flashcardsDue, 0) },
+          { id: 'revisoes', label: 'Revisões', icon: ICO.repeat, count: periodItems.filter(i => i.status === 'revisar' || i.status === 'atrasado').length },
+          { id: 'materias', label: 'Matérias', icon: ICO.book, count: db.subjects.length }
+        ].map(m => `
+          <button type="button" class="pt-mode-chip ${s.mode === m.id ? 'is-active' : ''}"
+            data-action="pt-mode" data-val="${m.id}">
+            ${m.icon}
+            <span>${m.label}</span>
+            <span class="chip-count">${m.count}</span>
+          </button>
+        `).join('');
+
+        const subjMenu = `
+          <button type="button" class="pop-item ${s.subjectId === 'all' ? 'is-selected' : ''}"
+            data-action="pt-subject" data-id="all">
+            <span>Todas as matérias</span>
+            ${s.subjectId === 'all' ? ICO.check : ''}
+          </button>
+          <div class="pop-sep"></div>
+          ${db.subjects.map(sub => `
+            <button type="button" class="pop-item ${s.subjectId === sub.id ? 'is-selected' : ''}"
+              data-action="pt-subject" data-id="${sub.id}">
+              <span class="pop-item-left">
+                <span class="subject-dot" style="background:${COLORS[sub.color].dot}"></span>
+                <span>${esc(sub.name)}</span>
+              </span>
+              ${s.subjectId === sub.id ? ICO.check : ''}
+            </button>
+          `).join('')}
+        `;
+
+        const statusMenu = Object.keys(STATUS_LABELS).map(k => `
+          <button type="button" class="pop-item ${s.status === k ? 'is-selected' : ''}"
+            data-action="pt-status" data-val="${k}">
+            <span>${STATUS_LABELS[k]}</span>
+            ${s.status === k ? ICO.check : ''}
+          </button>
+        `).join('');
+
+        const sortMenu = Object.keys(sortLabels).map(k => `
+          <button type="button" class="pop-item ${s.sortBy === k ? 'is-selected' : ''}"
+            data-action="pt-sort" data-val="${k}">
+            <span>${sortLabels[k]}</span>
+            ${s.sortBy === k ? ICO.check : ''}
+          </button>
+        `).join('');
+
+        const activeSubjName = s.subjectId === 'all' ? 'Matéria' : getSubject(s.subjectId).name;
+        const activeSubjColor = s.subjectId === 'all' ? null : COLORS[getSubject(s.subjectId).color];
+
+        const rowsHtml = filtered.length ? filtered.map(it => {
+          const subj = getSubject(it.subjectId);
+          const col = COLORS[subj.color] || COLORS.pinho;
+          const pct = getAccuracy(it);
+          const hi = s.highlightIds.includes(it.id) ? 'is-highlighted' : '';
+          const isFlipped = s.flippedId === it.id;
+
+          let rightControl = '';
+          if (s.mode === 'questoes') {
+            rightControl = `
+              <div class="pt-mini-actions">
+                <button type="button" class="pt-action-btn is-good tabular" data-action="pt-add-hit" data-id="${it.id}">+ Acerto</button>
+                <button type="button" class="pt-action-btn is-bad tabular" data-action="pt-add-miss" data-id="${it.id}">+ Erro</button>
+              </div>
+            `;
+          } else if (s.mode === 'flashcards') {
+            rightControl = `
+              <div class="pt-mini-actions">
+                <button type="button" class="pt-action-btn is-ocre tabular" data-action="pt-flip" data-id="${it.id}">
+                  ${isFlipped ? 'Ocultar verso' : `${it.flashcardsDue} cartões`}
+                </button>
+                <button type="button" class="pt-action-btn is-good" data-action="pt-done-card" data-id="${it.id}">Revisei</button>
+              </div>
+            `;
+          } else if (s.mode === 'revisoes') {
+            rightControl = `
+              <div class="pt-mini-actions">
+                <span class="status-text status-${it.status} tabular">Ciclo ${it.reviewStage}</span>
+                <button type="button" class="pt-action-btn is-good" data-action="cycle-status" data-id="${it.id}">Avançar revisão</button>
+              </div>
+            `;
+          } else if (s.mode === 'materias') {
+            rightControl = `
+              <div class="progress-inline">
+                <div class="progress-rail" style="width:82px">
+                  <div class="progress-fill" style="width:${pct}%; background:${col.dot}"></div>
+                </div>
+                <span>${pct}%</span>
+              </div>
+              <span class="status-text status-${it.status}">${STATUS_LABELS[it.status]}</span>
+            `;
+          } else {
+            rightControl = `
+              <span class="pt-time-slot">${it.timeSlot}</span>
+              <div class="progress-inline">
+                <div class="progress-rail">
+                  <div class="progress-fill" style="width:${pct}%; background:${col.dot}"></div>
+                </div>
+                <span>${pct}%</span>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="study-row ${it.completed ? 'is-done' : ''} ${hi}">
+              <button type="button" class="row-check ${it.completed ? 'is-checked' : ''}"
+                data-action="toggle-done" data-id="${it.id}" aria-label="Concluir item">
+                ${it.completed ? ICO.check : ''}
+              </button>
+              <div class="row-main">
+                <div class="row-title-line">
+                  <span class="subject-dot" style="background:${col.dot}"></span>
+                  <span class="row-title">${esc(it.topic)}</span>
+                </div>
+                <div class="row-meta">
+                  <span class="meta-subject">${esc(subj.name)}</span>
+                  <span class="tabular">${it.doneCount}/${it.totalCount} questões</span>
+                  <span class="tabular">${it.flashcardsDue} flashcards</span>
+                </div>
+                ${isFlipped ? `<div class="pt-flash-preview">${esc(it.cardBack)}</div>` : ''}
+              </div>
+              <div class="row-right">${rightControl}</div>
+            </div>
+          `;
+        }).join('') : `
+          <div class="empty-state">
+            <span>Nenhum item nesta combinação de modo e filtros.</span>
+            <button type="button" class="btn-link" data-action="pt-clear">Limpar filtros</button>
+          </div>
+        `;
+
+        document.getElementById('mount-partitura').innerHTML = `
+          <div class="pt-toolbar">
+            <div class="pt-heading">
+              <span class="pt-title">Painel de estudos</span>
+              <div class="pt-period-tabs" role="group" aria-label="Período de estudo">
+                <button type="button" class="pt-period-btn ${s.period === 'hoje' ? 'is-active' : ''}" data-action="pt-period" data-val="hoje">Hoje</button>
+                <button type="button" class="pt-period-btn ${s.period === 'semana' ? 'is-active' : ''}" data-action="pt-period" data-val="semana">Semana</button>
+                <button type="button" class="pt-period-btn ${s.period === 'mes' ? 'is-active' : ''}" data-action="pt-period" data-val="mes">30 dias</button>
+                <button type="button" class="pt-period-btn ${s.period === 'edital' ? 'is-active' : ''}" data-action="pt-period" data-val="edital">Edital</button>
+              </div>
+            </div>
+
+            <div class="pt-split">
+              <button type="button" class="pt-split-main" data-action="toggle-drawer" data-proposal="partitura" data-drawer="add">
+                ${ICO.plus}<span>Nova matéria</span>
+              </button>
+              <div class="pop-anchor">
+                <button type="button" class="pt-split-caret" data-action="pt-menu" data-menu="split" aria-label="Mais ações rápidas">
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu ${s.openMenu === 'split' ? 'is-open' : ''}">
+                  <button type="button" class="pop-item" data-action="toggle-drawer" data-proposal="partitura" data-drawer="import">
+                    <span class="pop-item-left">${ICO.upload}<span>Importar edital ou planilha</span></span>
+                  </button>
+                  <button type="button" class="pop-item" data-action="do-import" data-proposal="partitura" data-source="Deck de Flashcards">
+                    <span class="pop-item-left">${ICO.cards}<span>Importar deck de flashcards</span></span>
+                  </button>
+                  <button type="button" class="pop-item" data-action="pt-quick-review">
+                    <span class="pop-item-left">${ICO.repeat}<span>Iniciar revisão pendente</span></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${renderQuickDrawer('partitura', s.drawer, s.newColor)}
+
+          <div class="pt-chips-zone">
+            <div class="pt-mode-chips" role="tablist" aria-label="Modo de estudo">
+              ${modeChips}
+            </div>
+
+            <div class="pt-filter-chips">
+              <div class="pop-anchor">
+                <button type="button" class="pt-fchip ${s.subjectId !== 'all' ? 'is-active' : ''}" data-action="pt-menu" data-menu="subject">
+                  ${activeSubjColor ? `<span class="subject-dot" style="background:${activeSubjColor.dot}"></span>` : ICO.book}
+                  <span>${esc(activeSubjName)}</span>
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu ${s.openMenu === 'subject' ? 'is-open' : ''}">${subjMenu}</div>
+              </div>
+
+              <div class="pop-anchor">
+                <button type="button" class="pt-fchip ${s.status !== 'all' ? 'is-active' : ''}" data-action="pt-menu" data-menu="status">
+                  ${ICO.filter}
+                  <span>${STATUS_LABELS[s.status]}</span>
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu ${s.openMenu === 'status' ? 'is-open' : ''}">${statusMenu}</div>
+              </div>
+
+              <div class="pop-anchor">
+                <button type="button" class="pt-fchip" data-action="pt-menu" data-menu="sort">
+                  ${ICO.sort}
+                  <span>${sortLabels[s.sortBy]}</span>
+                </button>
+                <div class="pop-menu ${s.openMenu === 'sort' ? 'is-open' : ''}">${sortMenu}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="study-list">${rowsHtml}</div>
+        `;
+      }
+
+      /* ============================================================
+         PROPOSTA 03 — CANTEIRO
+         ============================================================ */
+      function renderCanteiro() {
+        const s = ui.canteiro;
+        const periodItems = db.items.filter(it => matchesPeriod(it.period, s.period));
+
+        const counts = { all: periodItems.length };
+        periodItems.forEach(it => { counts[it.subjectId] = (counts[it.subjectId] || 0) + 1; });
+
+        const filtered = periodItems.filter(it => {
+          if (s.selectedSubjects.length > 0 && !s.selectedSubjects.includes(it.subjectId)) return false;
+          return true;
+        });
+
+        const subjectChips = db.subjects.map(sub => {
+          const col = COLORS[sub.color] || COLORS.pinho;
+          const selected = s.selectedSubjects.includes(sub.id);
+          return `
+            <button type="button"
+              class="ct-chip ${selected ? 'is-selected' : ''}"
+              style="--chip-accent:${col.dot}"
+              aria-pressed="${selected}"
+              data-action="ct-toggle-subject" data-id="${sub.id}">
+              <span>${esc(sub.name)}</span>
+              <span class="chip-count">${counts[sub.id] || 0}</span>
+            </button>
+          `;
+        }).join('');
+
+        const groupLabels = { materia: 'Por matéria', status: 'Por status', periodo: 'Por período' };
+
+        const groupMenu = Object.keys(groupLabels).map(k => `
+          <button type="button" class="pop-item ${s.groupBy === k ? 'is-selected' : ''}"
+            data-action="ct-groupby" data-val="${k}">
+            <span>${groupLabels[k]}</span>
+            ${s.groupBy === k ? ICO.check : ''}
+          </button>
+        `).join('');
+
+        const periodMenu = Object.keys(PERIOD_LABELS).map(k => `
+          <button type="button" class="pop-item ${s.period === k ? 'is-selected' : ''}"
+            data-action="ct-period" data-val="${k}">
+            <span>${PERIOD_LABELS[k]}</span>
+            ${s.period === k ? ICO.check : ''}
+          </button>
+        `).join('');
+
+        let bodyHtml = '';
+        if (!filtered.length) {
+          bodyHtml = `
+            <div class="empty-state">
+              <span>Nenhuma matéria selecionada possui itens neste período.</span>
+              <button type="button" class="btn-link" data-action="ct-clear">Mostrar todas</button>
+            </div>
+          `;
+        } else if (s.layout === 'quadro') {
+          const cols = [
+            { key: 'pendente', title: 'Para estudar', dot: 'var(--c-cobalto)', items: filtered.filter(i => i.status === 'em_dia' || i.status === 'atrasado') },
+            { key: 'revisar', title: 'Revisar hoje', dot: 'var(--c-ocre)', items: filtered.filter(i => i.status === 'revisar') },
+            { key: 'dominado', title: 'Concluído', dot: 'var(--c-pinho)', items: filtered.filter(i => i.status === 'dominado' || i.completed) }
+          ];
+          bodyHtml = `
+            <div class="ct-board">
+              ${cols.map(col => `
+                <div class="ct-board-col">
+                  <div class="ct-board-col-head">
+                    <span class="ct-group-label">
+                      <span class="subject-dot" style="background:${col.dot}"></span>
+                      <span>${col.title}</span>
+                    </span>
+                    <span class="tabular">${col.items.length}</span>
+                  </div>
+                  ${col.items.length ? col.items.map(it => {
+                    const sub = getSubject(it.subjectId);
+                    const c = COLORS[sub.color] || COLORS.pinho;
+                    const nextLabel = col.key === 'pendente' ? 'Revisar' : col.key === 'revisar' ? 'Concluir' : 'Reabrir';
+                    return `
+                      <div class="ct-board-item">
+                        <div class="ct-board-item-top">
+                          <span class="ct-board-bar" style="background:${c.dot}"></span>
+                          <div class="row-main">
+                            <span class="row-title" style="white-space:normal">${esc(it.topic)}</span>
+                            <span class="row-meta"><span class="meta-subject">${esc(sub.name)}</span></span>
+                          </div>
+                        </div>
+                        <div class="ct-board-foot">
+                          <span class="tabular">${getAccuracy(it)}% · ${it.durationMin} min</span>
+                          <button type="button" class="pt-action-btn" data-action="cycle-status" data-id="${it.id}">
+                            <span>${nextLabel}</span>${ICO.arrowRight}
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('') : `<div class="empty-state" style="padding:18px 16px; font-size:12.5px;">Sem itens nesta etapa.</div>`}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          // Lista agrupada dinamicamente
+          const groups = new Map();
+          filtered.forEach(it => {
+            let gKey, gTitle, gColor;
+            if (s.groupBy === 'materia') {
+              const sub = getSubject(it.subjectId);
+              gKey = sub.id; gTitle = sub.name; gColor = COLORS[sub.color].dot;
+            } else if (s.groupBy === 'status') {
+              gKey = it.status; gTitle = STATUS_LABELS[it.status];
+              gColor = it.status === 'atrasado' ? 'var(--c-carmesim)' : it.status === 'revisar' ? 'var(--c-ocre)' : 'var(--c-pinho)';
+            } else {
+              gKey = it.period; gTitle = PERIOD_LABELS[it.period]; gColor = 'var(--c-petroleo)';
+            }
+            if (!groups.has(gKey)) groups.set(gKey, { title: gTitle, color: gColor, items: [] });
+            groups.get(gKey).items.push(it);
+          });
+
+          bodyHtml = Array.from(groups.values()).map(grp => `
+            <div class="ct-group-head">
+              <span class="ct-group-label">
+                <span class="ct-group-bar" style="background:${grp.color}"></span>
+                <span>${esc(grp.title)}</span>
+              </span>
+              <span class="tabular">${grp.items.length} ${grp.items.length === 1 ? 'tópico' : 'tópicos'}</span>
+            </div>
+            <div class="study-list">
+              ${grp.items.map(it => {
+                const sub = getSubject(it.subjectId);
+                const c = COLORS[sub.color] || COLORS.pinho;
+                const pct = getAccuracy(it);
+                return `
+                  <div class="study-row ${it.completed ? 'is-done' : ''}">
+                    <button type="button" class="row-check ${it.completed ? 'is-checked' : ''}"
+                      data-action="toggle-done" data-id="${it.id}" aria-label="Marcar tópico">
+                      ${it.completed ? ICO.check : ''}
+                    </button>
+                    <div class="row-main">
+                      <div class="row-title-line">
+                        <span class="row-title">${esc(it.topic)}</span>
+                      </div>
+                      <div class="row-meta">
+                        <span class="meta-subject">${esc(sub.name)}</span>
+                        <span>${TYPE_LABELS[it.type]}</span>
+                        <span class="tabular">${it.doneCount}/${it.totalCount}</span>
+                      </div>
+                    </div>
+                    <div class="row-right">
+                      <div class="progress-inline">
+                        <div class="progress-rail"><div class="progress-fill" style="width:${pct}%; background:${c.dot}"></div></div>
+                        <span>${pct}%</span>
+                      </div>
+                      <button type="button" class="status-text status-${it.status}" data-action="cycle-status" data-id="${it.id}">
+                        ${STATUS_LABELS[it.status]}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('mount-canteiro').innerHTML = `
+          <div class="ct-toolbar">
+            <div class="ct-group">
+              <div class="pop-anchor">
+                <button type="button" class="ct-btn" data-action="ct-menu" data-menu="groupby">
+                  ${ICO.layers}
+                  <span>${groupLabels[s.groupBy]}</span>
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu align-left ${s.openMenu === 'groupby' ? 'is-open' : ''}">${groupMenu}</div>
+              </div>
+
+              <div class="pop-anchor">
+                <button type="button" class="ct-btn ${s.period !== 'semana' ? 'is-filtered' : ''}" data-action="ct-menu" data-menu="period">
+                  ${ICO.calendar}
+                  <span>${PERIOD_LABELS[s.period]}</span>
+                  ${ICO.chevron}
+                </button>
+                <div class="pop-menu align-left ${s.openMenu === 'period' ? 'is-open' : ''}">${periodMenu}</div>
+              </div>
+            </div>
+
+            <div class="ct-group">
+              <button type="button" class="ct-btn" data-action="toggle-drawer" data-proposal="canteiro" data-drawer="import">
+                ${ICO.upload}<span>Importar</span>
+              </button>
+              <button type="button" class="ct-btn ct-btn-cobalto" data-action="toggle-drawer" data-proposal="canteiro" data-drawer="add">
+                ${ICO.plus}<span>Adicionar matéria</span>
+              </button>
+            </div>
+          </div>
+
+          ${renderQuickDrawer('canteiro', s.drawer, s.newColor)}
+
+          <div class="ct-chips-strip">
+            <div class="ct-chips-list" role="group" aria-label="Filtrar lista por uma ou mais matérias">
+              <button type="button" class="ct-chip is-all ${s.selectedSubjects.length === 0 ? 'is-selected' : ''}"
+                data-action="ct-clear-subjects">
+                <span>Todas</span>
+                <span class="chip-count">${counts.all}</span>
+              </button>
+              ${subjectChips}
+            </div>
+
+            <div class="ct-layout-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" class="ct-layout-btn ${s.layout === 'lista' ? 'is-active' : ''}" data-action="ct-layout" data-val="lista">
+                ${ICO.list}<span>Lista</span>
+              </button>
+              <button type="button" class="ct-layout-btn ${s.layout === 'quadro' ? 'is-active' : ''}" data-action="ct-layout" data-val="quadro">
+                ${ICO.board}<span>Quadro</span>
+              </button>
+            </div>
+          </div>
+
+          ${bodyHtml}
+        `;
+      }
+
+      /* ============================================================
+         PROPOSTA 04 — CADERNO
+         ============================================================ */
+      function renderCaderno() {
+        const s = ui.caderno;
+        const periodItems = db.items.filter(it => matchesPeriod(it.period, s.period));
+        const q = s.search.trim().toLowerCase();
+
+        const counts = { all: periodItems.length };
+        periodItems.forEach(it => { counts[it.subjectId] = (counts[it.subjectId] || 0) + 1; });
+
+        const filtered = periodItems.filter(it => {
+          if (s.subjectId !== 'all' && it.subjectId !== s.subjectId) return false;
+          if (s.status !== 'all' && it.status !== s.status) return false;
+          if (q) {
+            const sub = getSubject(it.subjectId).name.toLowerCase();
+            if (!it.topic.toLowerCase().includes(q) && !sub.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const periodChips = [
+          { id: 'hoje', label: 'Hoje' },
+          { id: 'semana', label: '7 dias' },
+          { id: 'mes', label: '30 dias' },
+          { id: 'edital', label: 'Edital completo' }
+        ].map(p => `
+          <button type="button" class="cd-period-chip ${s.period === p.id ? 'is-active' : ''}"
+            data-action="cd-period" data-val="${p.id}">${p.label}</button>
+        `).join('');
+
+        const subjectChips = db.subjects.map(sub => {
+          const col = COLORS[sub.color] || COLORS.pinho;
+          const active = s.subjectId === sub.id;
+          return `
+            <button type="button"
+              class="cd-chip ${active ? 'is-active' : ''}"
+              style="--chip-soft:${col.soft}; --chip-ink:${col.ink}"
+              data-action="cd-subject" data-id="${sub.id}">
+              <span class="subject-dot" style="background:${col.dot}"></span>
+              <span>${esc(sub.name)}</span>
+              <span class="chip-count">${counts[sub.id] || 0}</span>
+            </button>
+          `;
+        }).join('');
+
+        const rowsHtml = filtered.length ? filtered.map(it => {
+          const sub = getSubject(it.subjectId);
+          const col = COLORS[sub.color] || COLORS.pinho;
+          const pct = getAccuracy(it);
+          const isOpen = s.expandedId === it.id;
+          const errPct = Math.max(0, 100 - pct);
+
+          const expandHtml = isOpen ? `
+            <div class="cd-expand">
+              <div class="cd-expand-controls">
+                <div class="cd-timer-box">
+                  ${ICO.clock}
+                  <span class="tabular" id="cdTimerDisplay">${formatTimer(s.timerSeconds)}</span>
+                  <button type="button" class="cd-btn" data-action="cd-timer-toggle">
+                    ${s.timerRunning ? ICO.pause : ICO.play}
+                    <span>${s.timerRunning ? 'Pausar' : 'Focar 25 min'}</span>
+                  </button>
+                  <button type="button" class="cd-btn" data-action="cd-timer-reset">Zerar</button>
+                </div>
+
+                <div class="pt-mini-actions">
+                  <button type="button" class="pt-action-btn is-good" data-action="cd-plus5" data-id="${it.id}">+5 acertos</button>
+                  <button type="button" class="pt-action-btn is-bad" data-action="pt-add-miss" data-id="${it.id}">+1 erro</button>
+                  <button type="button" class="pt-action-btn is-ocre" data-action="cd-advance-review" data-id="${it.id}">
+                    ${ICO.repeat}<span>Avançar ciclo</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cd-note-preview">
+                ${ICO.repeat}
+                <span>Próxima revisão: <strong>${REVIEW_LABEL[it.reviewStage] || 'Amanhã'}</strong></span>
+              </div>
+
+              <div class="cd-note-row">
+                <input type="text" id="cdNoteInput" value="${esc(it.note || '')}" placeholder="Registrar anotação de estudo..." />
+                <button type="button" class="cd-btn" data-action="cd-save-note" data-id="${it.id}">Salvar nota</button>
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <div class="study-row ${it.completed ? 'is-done' : ''} ${s.highlightIds.includes(it.id) ? 'is-highlighted' : ''}"
+              data-action="cd-expand" data-id="${it.id}" style="cursor:pointer;">
+              <button type="button" class="row-check ${it.completed ? 'is-checked' : ''}"
+                data-action="toggle-done" data-id="${it.id}" aria-label="Concluir estudo">
+                ${it.completed ? ICO.check : ''}
+              </button>
+              <div class="row-main">
+                <div class="row-title-line">
+                  <span class="subject-dot" style="background:${col.dot}"></span>
+                  <span class="row-title">${esc(it.topic)}</span>
+                </div>
+                <div class="row-meta">
+                  <span class="meta-subject">${esc(sub.name)}</span>
+                  <span class="tabular">${it.flashcardsDue} flashcards</span>
+                  <span class="row-meta-item">${ICO.repeat}<span>Ciclo ${it.reviewStage}</span></span>
+                  ${it.note ? `<span class="row-meta-item">${ICO.note}<span>Nota salva</span></span>` : ''}
+                </div>
+              </div>
+              <div class="row-right">
+                <div class="progress-inline" title="${pct}% de acerto em questões">
+                  <div class="cd-acc-bar">
+                    <span class="cd-acc-good" style="width:${pct}%"></span>
+                    <span class="cd-acc-bad" style="width:${errPct}%"></span>
+                  </div>
+                  <span>${pct}%</span>
+                </div>
+                <span class="status-text status-${it.status}">${STATUS_LABELS[it.status]}</span>
+              </div>
+            </div>
+            ${expandHtml}
+          `;
+        }).join('') : `
+          <div class="empty-state">
+            <span>Nenhum estudo encontrado para este período e filtro.</span>
+            <button type="button" class="btn-link" data-action="cd-clear">Ver edital completo</button>
+          </div>
+        `;
+
+        document.getElementById('mount-caderno').innerHTML = `
+          <div class="cd-top">
+            <div class="cd-period-row" role="group" aria-label="Período de estudo">
+              ${periodChips}
+            </div>
+
+            <div class="cd-actions">
+              <div class="cd-search-wrap">
+                ${ICO.search}
+                <input type="search" id="cdSearchInput" value="${esc(s.search)}" placeholder="Filtrar estudos..." aria-label="Filtrar estudos" />
+              </div>
+              <button type="button" class="cd-btn" data-action="toggle-drawer" data-proposal="caderno" data-drawer="import">
+                ${ICO.upload}<span>Importar</span>
+              </button>
+              <button type="button" class="cd-btn cd-btn-pinho" data-action="toggle-drawer" data-proposal="caderno" data-drawer="add">
+                ${ICO.plus}<span>Adicionar matéria</span>
+              </button>
+            </div>
+          </div>
+
+          ${renderQuickDrawer('caderno', s.drawer, s.newColor)}
+
+          <div class="cd-chips-bar">
+            <div class="cd-chips-track" role="tablist" aria-label="Organizar lista por matéria">
+              <button type="button" class="cd-chip ${s.subjectId === 'all' ? 'is-active' : ''}" data-action="cd-subject" data-id="all">
+                <span>Todas as matérias</span>
+                <span class="chip-count">${counts.all}</span>
+              </button>
+              ${subjectChips}
+            </div>
+
+            <div class="cd-status-select">
+              <select id="cdStatusSelect" aria-label="Filtrar por status">
+                ${Object.keys(STATUS_LABELS).map(k => `
+                  <option value="${k}" ${s.status === k ? 'selected' : ''}>${STATUS_LABELS[k]}</option>
+                `).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="study-list">${rowsHtml}</div>
+        `;
+
+        const inp = document.getElementById('cdSearchInput');
+        if (inp) {
+          inp.addEventListener('input', e => {
+            const posStart = e.target.selectionStart;
+            const posEnd = e.target.selectionEnd;
+            ui.caderno.search = e.target.value;
+            renderCaderno();
+            const nextInp = document.getElementById('cdSearchInput');
+            if (nextInp) {
+              nextInp.focus();
+              nextInp.setSelectionRange(posStart, posEnd);
+            }
+          });
+        }
+
+        const sel = document.getElementById('cdStatusSelect');
+        if (sel) {
+          sel.addEventListener('change', e => {
+            ui.caderno.status = e.target.value;
+            renderCaderno();
+          });
+        }
+      }
+
+      /* ============================================================
+         Renderização Global e Sincronização de Tema / Controles
+         ============================================================ */
+      function syncHeaderControls() {
+        const html = document.documentElement;
+        html.setAttribute('data-theme', ui.theme);
+        html.setAttribute('data-density', ui.density);
+        html.setAttribute('data-counts', ui.counts);
+        html.setAttribute('data-contrast', ui.contrast);
+
+        document.getElementById('themeIcon').innerHTML = ui.theme === 'dark' ? ICO.sun : ICO.moon;
+        document.getElementById('themeLabel').textContent = ui.theme === 'dark' ? 'Claro' : 'Escuro';
+
+        document.querySelectorAll('[data-view]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.view === ui.view);
+        });
+        document.querySelectorAll('[data-vp]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.vp === ui.vp);
+        });
+        document.querySelectorAll('[data-vp-stage]').forEach(el => {
+          el.classList.toggle('vp-tablet', ui.vp === 'tablet');
+          el.classList.toggle('vp-mobile', ui.vp === 'mobile');
+        });
+        document.querySelectorAll('[data-density-btn]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.densityBtn === ui.density);
+        });
+        document.querySelectorAll('[data-counts-btn]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.countsBtn === ui.counts);
+        });
+        document.querySelectorAll('[data-contrast-btn]').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.contrastBtn === ui.contrast);
+        });
+
+        document.querySelectorAll('.proposal-section').forEach(sec => {
+          const show = ui.view === 'all' || sec.dataset.proposal === ui.view;
+          sec.classList.toggle('is-hidden', !show);
+        });
+
+        const visibleCount = ui.view === 'all' ? 4 : 1;
+        document.getElementById('globalMeta').textContent =
+          `${visibleCount} ${visibleCount === 1 ? 'proposta' : 'propostas'} · ${db.subjects.length} matérias · ${db.items.length} tópicos`;
+      }
+
+      function renderAll() {
+        syncHeaderControls();
+        renderRegua();
+        renderPartitura();
+        renderCanteiro();
+        renderCaderno();
+        syncChipNavs();
+      }
+
+      /* ============================================================
+         Exportação de CSS de cada proposta
+         ============================================================ */
+      function exportProposalCSS(key) {
+        const specs = {
+          regua: `/* EstudoPro — Proposta Régua */
+.rg-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 20px; background:var(--bg-toolbar); border-bottom:1px solid var(--border-hairline); }
+.rg-chip { display:inline-flex; align-items:center; gap:7px; padding:10px 11px; font-size:13px; font-weight:500; color:var(--ink-secondary); border-bottom:2px solid transparent; }
+.rg-chip.is-active { color:var(--ink-primary); font-weight:600; border-bottom-color:var(--c-pinho); }`,
+          partitura: `/* EstudoPro — Proposta Partitura */
+.pt-split-main { height:34px; padding:0 12px; border-radius:6px 0 0 6px; background:var(--c-terracota); color:#fff; font-weight:600; }
+.pt-mode-chip { height:30px; padding:0 11px; border-radius:99px; border:1px solid var(--border-hairline); background:var(--bg-stage); }
+.pt-mode-chip.is-active { background:var(--ink-primary); color:var(--bg-stage); border-color:var(--ink-primary); }`,
+          canteiro: `/* EstudoPro — Proposta Canteiro */
+.ct-chip { height:31px; padding:0 10px 0 9px; border-radius:5px; display:inline-flex; align-items:center; gap:7px; background:var(--bg-subtle); }
+.ct-chip::before { content:""; width:3px; height:15px; border-radius:2px; background:var(--chip-accent); }
+.ct-chip.is-selected { background:var(--bg-stage); border:1px solid var(--chip-accent); font-weight:600; }`,
+          caderno: `/* EstudoPro — Proposta Caderno */
+.cd-period-chip.is-active { background:var(--c-oliva-soft); color:var(--c-oliva-ink); font-weight:600; }
+.cd-chip.is-active { background:var(--chip-soft); color:var(--chip-ink); font-weight:600; }
+.cd-expand { padding:12px 20px 15px 52px; background:var(--bg-toolbar); border-bottom:1px solid var(--border-hairline); }`
+        };
+        const text = specs[key] || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(`CSS da proposta ${key.charAt(0).toUpperCase() + key.slice(1)} copiado`),
+            () => showToast(`CSS pronto para uso (${key})`)
+          );
+        } else {
+          showToast(`CSS pronto para uso (${key})`);
+        }
+      }
+
+      /* ============================================================
+         Delegação Global de Eventos
+         ============================================================ */
+      document.addEventListener('click', e => {
+        const copyBtn = e.target.closest('[data-copy-css]');
+        if (copyBtn) {
+          exportProposalCSS(copyBtn.dataset.copyCss);
+          return;
+        }
+
+        const target = e.target.closest('[data-action]');
+        if (!target) {
+          // Fecha popovers se clicar fora
+          if (!e.target.closest('.pop-anchor')) {
+            let changed = false;
+            ['regua', 'partitura', 'canteiro'].forEach(k => {
+              if (ui[k].openMenu) { ui[k].openMenu = null; changed = true; }
+            });
+            if (changed) renderAll();
+          }
+          return;
+        }
+
+        const act = target.dataset.action;
+
+        // Menus dropdown
+        if (act === 'rg-menu') {
+          const m = target.dataset.menu;
+          ui.regua.openMenu = ui.regua.openMenu === m ? null : m;
+          renderRegua();
+          return;
+        }
+        if (act === 'pt-menu') {
+          const m = target.dataset.menu;
+          ui.partitura.openMenu = ui.partitura.openMenu === m ? null : m;
+          renderPartitura();
+          return;
+        }
+        if (act === 'ct-menu') {
+          const m = target.dataset.menu;
+          ui.canteiro.openMenu = ui.canteiro.openMenu === m ? null : m;
+          renderCanteiro();
+          return;
+        }
+
+        // Régua ações
+        if (act === 'rg-subject') {
+          ui.regua.subjectId = target.dataset.id;
+          renderRegua();
+          return;
+        }
+        if (act === 'rg-status') {
+          ui.regua.status = target.dataset.val;
+          ui.regua.openMenu = null;
+          renderRegua();
+          return;
+        }
+        if (act === 'rg-period') {
+          ui.regua.period = target.dataset.val;
+          ui.regua.openMenu = null;
+          renderRegua();
+          return;
+        }
+        if (act === 'rg-sort') {
+          ui.regua.sortBy = target.dataset.val;
+          ui.regua.openMenu = null;
+          renderRegua();
+          return;
+        }
+        if (act === 'rg-clear') {
+          ui.regua.subjectId = 'all';
+          ui.regua.status = 'all';
+          ui.regua.period = 'edital';
+          ui.regua.search = '';
+          renderRegua();
+          return;
+        }
+        if (act === 'confirm-pin') {
+          const inp = document.getElementById('pinTopic-regua');
+          const subSel = document.getElementById('pinSubj-regua');
+          const title = inp ? inp.value.trim() : '';
+          if (!title) return;
+          const nid = 'pin-' + Date.now();
+          db.items.unshift({
+            id: nid, subjectId: subSel.value, topic: title, type: 'revisao', status: 'revisar',
+            period: 'hoje', timeSlot: '18:00', durationMin: 25, doneCount: 0, totalCount: 10,
+            flashcardsDue: 4, reviewStage: '1d', note: 'Assunto fixado diretamente na Régua.',
+            cardBack: 'Resumo salvo para revisão ativa.', completed: false
+          });
+          ui.regua.drawer = null;
+          ui.regua.highlightIds = [nid];
+          showToast(`Assunto "${title}" fixado na lista`);
+          renderAll();
+          return;
+        }
+
+        // Partitura ações
+        if (act === 'pt-mode') {
+          ui.partitura.mode = target.dataset.val;
+          ui.partitura.flippedId = null;
+          renderPartitura();
+          return;
+        }
+        if (act === 'pt-period') {
+          ui.partitura.period = target.dataset.val;
+          renderPartitura();
+          return;
+        }
+        if (act === 'pt-subject') {
+          ui.partitura.subjectId = target.dataset.id;
+          ui.partitura.openMenu = null;
+          renderPartitura();
+          return;
+        }
+        if (act === 'pt-status') {
+          ui.partitura.status = target.dataset.val;
+          ui.partitura.openMenu = null;
+          renderPartitura();
+          return;
+        }
+        if (act === 'pt-sort') {
+          ui.partitura.sortBy = target.dataset.val;
+          ui.partitura.openMenu = null;
+          renderPartitura();
+          return;
+        }
+        if (act === 'pt-clear') {
+          ui.partitura.subjectId = 'all';
+          ui.partitura.status = 'all';
+          ui.partitura.mode = 'rotina';
+          ui.partitura.period = 'edital';
+          renderPartitura();
+          return;
+        }
+        if (act === 'pt-add-hit') {
+          const it = db.items.find(i => i.id === target.dataset.id);
+          if (it) {
+            it.doneCount += 1;
+            it.totalCount += 1;
+            renderAll();
+          }
+          return;
+        }
+        if (act === 'cd-plus5') {
+          const it = db.items.find(i => i.id === target.dataset.id);
+          if (it) {
+            it.doneCount += 5;
+            it.totalCount += 5;
+            showToast('+5 acertos registrados');
+            renderAll();
+          }
+          return;
+        }
+        if (act === 'pt-add-miss') {
+          const it = db.items.find(i => i.id === target.dataset.id);
+          if (it) {
+            it.totalCount += 1;
+            it.status = 'revisar';
+            renderAll();
+          }
+          return;
+        }
+        if (act === 'pt-flip') {
+          ui.partitura.flippedId = ui.partitura.flippedId === target.dataset.id ? null : target.dataset.id;
+          renderPartitura();
+          return;
+        }
+        if (act === 'pt-done-card') {
+          const it = db.items.find(i => i.id === target.dataset.id);
+          if (it) {
+            it.flashcardsDue = Math.max(0, it.flashcardsDue - 1);
+            if (it.flashcardsDue === 0 && it.status === 'revisar') it.status = 'em_dia';
+            showToast('Flashcard revisado');
+            renderAll();
+          }
+          return;
+        }
+        if (act === 'pt-quick-review') {
+          ui.partitura.openMenu = null;
+          ui.partitura.mode = 'revisoes';
+          ui.partitura.status = 'all';
+          showToast('Exibindo revisões pendentes');
+          renderPartitura();
+          return;
+        }
+
+        // Canteiro ações
+        if (act === 'ct-toggle-subject') {
+          const id = target.dataset.id;
+          const idx = ui.canteiro.selectedSubjects.indexOf(id);
+          if (idx >= 0) ui.canteiro.selectedSubjects.splice(idx, 1);
+          else ui.canteiro.selectedSubjects.push(id);
+          renderCanteiro();
+          return;
+        }
+        if (act === 'ct-clear-subjects' || act === 'ct-clear') {
+          ui.canteiro.selectedSubjects = [];
+          if (act === 'ct-clear') ui.canteiro.period = 'edital';
+          renderCanteiro();
+          return;
+        }
+        if (act === 'ct-groupby') {
+          ui.canteiro.groupBy = target.dataset.val;
+          ui.canteiro.openMenu = null;
+          ui.canteiro.layout = 'lista';
+          renderCanteiro();
+          return;
+        }
+        if (act === 'ct-period') {
+          ui.canteiro.period = target.dataset.val;
+          ui.canteiro.openMenu = null;
+          renderCanteiro();
+          return;
+        }
+        if (act === 'ct-layout') {
+          ui.canteiro.layout = target.dataset.val;
+          renderCanteiro();
+          return;
+        }
+
+        // Caderno ações
+        if (act === 'cd-period') {
+          ui.caderno.period = target.dataset.val;
+          renderCaderno();
+          return;
+        }
+        if (act === 'cd-subject') {
+          ui.caderno.subjectId = target.dataset.id;
+          renderCaderno();
+          return;
+        }
+        if (act === 'cd-clear') {
+          ui.caderno.subjectId = 'all';
+          ui.caderno.status = 'all';
+          ui.caderno.period = 'edital';
+          ui.caderno.search = '';
+          renderCaderno();
+          return;
+        }
+        if (act === 'cd-expand') {
+          if (e.target.closest('button')) return;
+          const id = target.dataset.id;
+          if (ui.caderno.expandedId === id) {
+            ui.caderno.expandedId = null;
+            stopTimer();
+          } else {
+            ui.caderno.expandedId = id;
+            stopTimer();
+            ui.caderno.timerSeconds = 1500;
+          }
+          renderCaderno();
+          return;
+        }
+        if (act === 'cd-timer-toggle') {
+          if (ui.caderno.timerRunning) {
+            stopTimer();
+            renderCaderno();
+          } else {
+            ui.caderno.timerRunning = true;
+            renderCaderno();
+            timerHandle = setInterval(() => {
+              if (ui.caderno.timerSeconds > 0) {
+                ui.caderno.timerSeconds -= 1;
+                const disp = document.getElementById('cdTimerDisplay');
+                if (disp) disp.textContent = formatTimer(ui.caderno.timerSeconds);
+              } else {
+                stopTimer();
+                showToast('Bloco de foco de 25 min concluído');
+                renderCaderno();
+              }
+            }, 1000);
+          }
+          return;
+        }
+        if (act === 'cd-timer-reset') {
+          stopTimer();
+          ui.caderno.timerSeconds = 1500;
+          renderCaderno();
+          return;
+        }
+        if (act === 'cd-save-note') {
+          const it = db.items.find(i => i.id === target.dataset.id);
+          const inp = document.getElementById('cdNoteInput');
+          if (it && inp) {
+            it.note = inp.value.trim();
+            showToast('Anotação de estudo salva');
+            renderCaderno();
+          }
+          return;
+        }
+
+        // Ações compartilhadas
+        if (act === 'toggle-done') {
+          e.stopPropagation();
+          toggleItemComplete(target.dataset.id);
+          return;
+        }
+        if (act === 'cycle-status') {
+          e.stopPropagation();
+          cycleItemStatus(target.dataset.id);
+          return;
+        }
+        if (act === 'toggle-drawer') {
+          const p = target.dataset.proposal;
+          const d = target.dataset.drawer;
+          ui[p].drawer = ui[p].drawer === d ? null : d;
+          ui[p].openMenu = null;
+          renderAll();
+          return;
+        }
+        if (act === 'close-drawer') {
+          ui[target.dataset.proposal].drawer = null;
+          renderAll();
+          return;
+        }
+        if (act === 'pick-color') {
+          const p = target.dataset.proposal;
+          ui[p].newColor = target.dataset.color;
+          const inpEl = document.getElementById(`newSubj-${p}`);
+          const savedVal = inpEl ? inpEl.value : '';
+          renderAll();
+          const after = document.getElementById(`newSubj-${p}`);
+          if (after) { after.value = savedVal; after.focus(); }
+          return;
+        }
+        if (act === 'confirm-add') {
+          const p = target.dataset.proposal;
+          const inpEl = document.getElementById(`newSubj-${p}`);
+          const typeEl = document.getElementById(`newType-${p}`);
+          if (inpEl && inpEl.value.trim()) {
+            addSubjectAndItem(p, inpEl.value, ui[p].newColor, typeEl ? typeEl.value : 'rotina');
+          } else if (inpEl) {
+            inpEl.focus();
+          }
+          return;
+        }
+        if (act === 'do-import') {
+          importSampleStudyItems(target.dataset.proposal, target.dataset.source);
+          return;
+        }
+      });
+
+      /* ============================================================
+         Controles Globais do Cabeçalho e Faixa de Ajustes
+         ============================================================ */
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        ui.theme = ui.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('estudopro-theme', ui.theme); } catch (_) {}
+        syncHeaderControls();
+      });
+
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.view = btn.dataset.view;
+          syncHeaderControls();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Envio natural com Enter nos campos inline
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const id = e.target && e.target.id ? e.target.id : '';
+          if (id.startsWith('newSubj-')) {
+            const p = id.replace('newSubj-', '');
+            const typeEl = document.getElementById(`newType-${p}`);
+            if (e.target.value.trim()) addSubjectAndItem(p, e.target.value, ui[p].newColor, typeEl ? typeEl.value : 'rotina');
+          } else if (id === 'pinTopic-regua') {
+            const btn = document.querySelector('[data-action="confirm-pin"]');
+            if (btn) btn.click();
+          } else if (id === 'cdNoteInput') {
+            const saveBtn = document.querySelector('[data-action="cd-save-note"]');
+            if (saveBtn) saveBtn.click();
+          }
+        } else if (e.key === 'Escape') {
+          let changed = false;
+          ['regua', 'partitura', 'canteiro'].forEach(k => {
+            if (ui[k].openMenu) { ui[k].openMenu = null; changed = true; }
+          });
+          ['regua', 'partitura', 'canteiro', 'caderno'].forEach(k => {
+            if (ui[k].drawer) { ui[k].drawer = null; changed = true; }
+          });
+          if (changed) renderAll();
+        }
+      });
+
+      // Rolagem horizontal fluida nas faixas de chips com roda do mouse
+      document.addEventListener('wheel', e => {
+        const track = e.target.closest('.chip-scroll-track, .rg-chips-track, .pt-mode-chips, .ct-chips-list, .cd-chips-track');
+        if (!track) return;
+        if (track.scrollWidth <= track.clientWidth) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          track.scrollLeft += e.deltaY;
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      document.querySelectorAll('[data-vp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.vp = btn.dataset.vp;
+          syncHeaderControls();
+        });
+      });
+
+      document.querySelectorAll('[data-density-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.density = btn.dataset.densityBtn;
+          syncHeaderControls();
+        });
+      });
+
+      document.querySelectorAll('[data-counts-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.counts = btn.dataset.countsBtn;
+          syncHeaderControls();
+        });
+      });
+
+      document.querySelectorAll('[data-contrast-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.contrast = btn.dataset.contrastBtn;
+          syncHeaderControls();
+        });
+      });
+
+      document.querySelectorAll('[data-sim-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.simBtn;
+          document.querySelectorAll('[data-sim-btn]').forEach(b => b.classList.toggle('is-active', b === btn));
+          if (mode === 'active') {
+            ui.regua.subjectId = 'mat';
+            ui.regua.status = 'revisar';
+            ui.partitura.status = 'atrasado';
+            ui.partitura.mode = 'revisoes';
+            ui.canteiro.selectedSubjects = ['mat', 'dir', 'qui'];
+            ui.caderno.subjectId = 'bio';
+            ui.caderno.period = 'semana';
+            showToast('Estado com filtros ativos aplicado nas 4 propostas');
+          } else {
+            ui.regua.subjectId = 'all'; ui.regua.status = 'all'; ui.regua.search = '';
+            ui.partitura.subjectId = 'all'; ui.partitura.status = 'all'; ui.partitura.mode = 'rotina';
+            ui.canteiro.selectedSubjects = [];
+            ui.caderno.subjectId = 'all'; ui.caderno.status = 'all'; ui.caderno.search = '';
+          }
+          renderAll();
+        });
+      });
+
+      document.getElementById('resetAllBtn').addEventListener('click', () => {
+        stopTimer();
+        db = getInitialData();
+        ui.regua = { subjectId: 'all', status: 'all', period: 'semana', sortBy: 'manual', customOrder: [], search: '', openMenu: null, drawer: null, newColor: 'terracota', highlightIds: [] };
+        ui.partitura = { mode: 'rotina', period: 'semana', subjectId: 'all', status: 'all', sortBy: 'prioridade', openMenu: null, drawer: null, newColor: 'cobalto', flippedId: null, highlightIds: [] };
+        ui.canteiro = { selectedSubjects: [], period: 'semana', groupBy: 'materia', layout: 'lista', openMenu: null, drawer: null, newColor: 'oliva', highlightIds: [] };
+        ui.caderno = { period: 'hoje', subjectId: 'all', status: 'all', search: '', expandedId: 'it-1', drawer: null, newColor: 'petroleo', timerRunning: false, timerSeconds: 1500, highlightIds: [] };
+        document.querySelectorAll('[data-sim-btn]').forEach(b => b.classList.toggle('is-active', b.dataset.simBtn === 'clean'));
+        showToast('Dados de demonstração restaurados');
+        renderAll();
+      });
+
+      window.addEventListener('resize', () => requestAnimationFrame(syncChipNavs));
+
+      // Restaurar preferência de tema se existir
+      try {
+        const saved = localStorage.getItem('estudopro-theme');
+        if (saved === 'dark' || saved === 'light') ui.theme = saved;
+      } catch (_) {}
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

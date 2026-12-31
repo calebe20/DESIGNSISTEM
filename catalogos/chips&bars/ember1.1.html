@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstudoPro — Chips e Barra de Ferramentas</title>
+<meta name="description" content="Cinco propostas de design para chips e barra de ferramentas do EstudoPro.">
+<style>
+  :root{
+    --bg:#F4F2ED;
+    --surface:#FFFEFB;
+    --surface-2:#EFECE4;
+    --surface-3:#E3DDCF;
+    --ink:#24211C;
+    --ink-2:#4D4841;
+    --muted:#756E64;
+    --line:#DDD6C8;
+    --line-strong:#C4BBA7;
+    --toolbar-2:#FAF8F2;
+    --chip-zone:#F7F3EA;
+    --shadow:0 1px 2px rgba(38,32,22,.05);
+    --menu-shadow:0 10px 28px rgba(38,32,22,.12);
+    --st-pending-bg:#F4EAD0; --st-pending-text:#75530C; --st-pending-line:#DEC998; --st-pending-dot:#A67C14;
+    --st-doing-bg:#EFECE4;   --st-doing-text:#4D4841;   --st-doing-line:#C9C0AD;   --st-doing-dot:#2F6B4F;
+    --st-done-bg:#E1EDE3;    --st-done-text:#28573E;    --st-done-line:#B9CFBE;    --st-done-dot:#2F6B4F;
+    --sage-btn:#2E6046; --sage-btn-text:#F2F8F3;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#171716;
+    --surface:#20201E;
+    --surface-2:#2A2A27;
+    --surface-3:#383833;
+    --ink:#ECE7DC;
+    --ink-2:#CFC9BC;
+    --muted:#A39C8E;
+    --line:#373731;
+    --line-strong:#4C4A42;
+    --toolbar-2:#252522;
+    --chip-zone:#29271F;
+    --shadow:0 1px 2px rgba(0,0,0,.25);
+    --menu-shadow:0 12px 32px rgba(0,0,0,.45);
+    --st-pending-bg:#38301B; --st-pending-text:#EBCB8B; --st-pending-line:#5C4E28; --st-pending-dot:#D9A83E;
+    --st-doing-bg:#2E2E2A;   --st-doing-text:#D8D2C4;   --st-doing-line:#4A4840;   --st-doing-dot:#8FC29D;
+    --st-done-bg:#23362A;    --st-done-text:#A9CFB2;    --st-done-line:#3A5643;    --st-done-dot:#8FC29D;
+    --sage-btn:#2F5D43; --sage-btn-text:#EFF6F0;
+    color-scheme:dark;
+  }
+
+  /* Acento de cada proposta */
+  .p1{--acc:#A84625;--acc-btn:#A84625;--acc-btn-text:#FFF6EE;--acc-soft:#F7E7DB;--acc-text:#8F3E20}
+  .p2{--acc:#2E6046;--acc-btn:#2E6046;--acc-btn-text:#F2F8F3;--acc-soft:#E3EEE5;--acc-text:#28573E}
+  .p3{--acc:#8A5A0B;--acc-btn:#8A5A0B;--acc-btn-text:#FFFBF0;--acc-soft:#F3E8CC;--acc-text:#7C5109}
+  .p4{--acc:#8A6108;--acc-btn:#252420;--acc-btn-text:#F3E3B8;--acc-soft:#F3E8CC;--acc-text:#7C5708}
+  .p5{--acc:#25665C;--acc-btn:#25665C;--acc-btn-text:#EEF7F4;--acc-soft:#DEECE8;--acc-text:#20584F}
+  html[data-theme="dark"] .p1{--acc:#D98A67;--acc-btn:#B85A35;--acc-soft:#3A2A22;--acc-text:#E8A888}
+  html[data-theme="dark"] .p2{--acc:#7FB093;--acc-btn:#2F5D43;--acc-soft:#24362C;--acc-text:#9AC3A8}
+  html[data-theme="dark"] .p3{--acc:#E0B45C;--acc-btn:#9A620E;--acc-soft:#3A301E;--acc-text:#EDC97E}
+  html[data-theme="dark"] .p4{--acc:#E3B04E;--acc-btn:#141413;--acc-soft:#3A301E;--acc-text:#EDC97E}
+  html[data-theme="dark"] .p5{--acc:#71A89F;--acc-btn:#24665D;--acc-soft:#223A37;--acc-text:#9AC7BD}
+
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--acc,#8A6108);outline-offset:2px;border-radius:4px}
+  .ic{width:18px;height:18px;flex:none}
+  .ic-sm{width:15px;height:15px}
+  .ic-xs{width:13px;height:13px}
+
+  /* ---------- Topo ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    background:color-mix(in srgb,var(--bg) 92%,transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1100px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;gap:16px;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{
+    width:36px;height:36px;border-radius:9px;flex:none;
+    background:#A84625;color:#FFF6EE;display:grid;place-items:center;
+  }
+  .brand strong{display:block;font-size:16px;letter-spacing:-.01em;line-height:1.15}
+  .brand span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .top-actions{display:flex;align-items:center;gap:10px}
+  .top-note{font-size:13px;color:var(--muted)}
+  .theme-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;
+    padding:8px 13px;font-weight:600;font-size:13.5px;
+  }
+  .theme-btn:hover{background:var(--surface-2)}
+
+  .page{max-width:1100px;margin:0 auto;padding:28px 20px 70px}
+
+  /* ---------- Intro / índice ---------- */
+  .intro{display:flex;flex-direction:column;gap:18px;margin-bottom:8px}
+  .intro h1{font-size:26px;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+  .intro p{margin:0;color:var(--muted);max-width:660px;font-size:15px}
+  .index-nav{display:flex;flex-wrap:wrap;gap:8px}
+  .index-nav a{
+    text-decoration:none;color:var(--ink-2);background:var(--surface);
+    border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+    font-size:13.5px;font-weight:500;
+  }
+  .index-nav a:hover{border-color:var(--line-strong);background:var(--surface-2)}
+  .index-nav b{color:#A84625;font-weight:700;margin-right:6px}
+  html[data-theme="dark"] .index-nav b{color:#D98A67}
+
+  /* ---------- Seções de proposta ---------- */
+  .proposal{margin-top:44px;scroll-margin-top:88px}
+  .prop-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+  .prop-num{
+    width:38px;height:38px;border-radius:9px;flex:none;
+    display:grid;place-items:center;font-weight:700;font-size:14px;
+    background:var(--acc-soft);color:var(--acc-text);border:1px solid var(--line);
+  }
+  .prop-title{flex:1;min-width:0}
+  .prop-title h2{margin:1px 0 2px;font-size:20px;letter-spacing:-.015em;line-height:1.2}
+  .prop-title p{margin:0;color:var(--muted);font-size:14px}
+  .prop-kind{
+    flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;margin-top:4px;
+  }
+
+  .demo{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+
+  /* ---------- Botões e campos ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;
+    padding:9px 14px;font-weight:600;font-size:14px;line-height:1;white-space:nowrap;
+  }
+  .btn:hover{background:var(--surface-2)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .acc-btn{background:var(--acc-btn);border-color:transparent;color:var(--acc-btn-text)}
+  .acc-btn:hover{background:var(--acc-btn);filter:brightness(1.07)}
+  .sage-btn{background:var(--sage-btn);border-color:transparent;color:var(--sage-btn-text)}
+  .sage-btn:hover{background:var(--sage-btn);filter:brightness(1.08)}
+  .btn-ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn-ghost.is-current{background:var(--surface-2);color:var(--ink)}
+  .icon-btn{
+    width:38px;height:38px;border-radius:8px;flex:none;
+    display:grid;place-items:center;background:var(--surface);
+    border:1px solid var(--line-strong);color:var(--ink-2);
+  }
+  .icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+  .icon-btn[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);border-color:var(--acc-text)}
+  .input{
+    width:100%;height:40px;border:1px solid var(--line-strong);border-radius:8px;
+    background:var(--surface);color:var(--ink);padding:0 11px;font-size:14.5px;
+  }
+  .input:focus{outline:none;border-color:var(--acc-text);box-shadow:0 0 0 3px var(--acc-soft)}
+  select.input{appearance:none;-webkit-appearance:none;padding-right:30px;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+  .field .input{font-weight:400;color:var(--ink)}
+
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+  .subject-name{display:inline-flex;align-items:center;gap:7px;font-weight:500}
+
+  .status{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    border:1px solid;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;
+  }
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .st-pending{background:var(--st-pending-bg);color:var(--st-pending-text);border-color:var(--st-pending-line)}
+  .st-pending::before{background:var(--st-pending-dot)}
+  .st-doing{background:var(--st-doing-bg);color:var(--st-doing-text);border-color:var(--st-doing-line)}
+  .st-doing::before{background:var(--st-doing-dot)}
+  .st-done{background:var(--st-done-bg);color:var(--st-done-text);border-color:var(--st-done-line)}
+  .st-done::before{background:var(--st-done-dot)}
+
+  .feedback{
+    display:flex;align-items:center;gap:8px;padding:10px 18px;font-size:13.5px;font-weight:500;
+    color:var(--st-done-text);background:var(--st-done-bg);border-top:1px solid var(--line);
+  }
+  .feedback .ic{width:15px;height:15px}
+  .empty-state{padding:24px 18px;color:var(--muted);font-size:14px}
+  .list-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:14px 18px 10px;
+  }
+  .list-head h3{margin:0;font-size:14.5px}
+  .list-head span{color:var(--muted);font-size:13px}
+
+  /* ---------- P1 · Barra rápida ---------- */
+  .quick-toolbar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:15px 18px;border-bottom:1px solid var(--line);
+  }
+  .quick-divider{width:1px;height:26px;background:var(--line);flex:none;margin:0 2px}
+  .quick-panel{background:var(--surface-2);border-bottom:1px solid var(--line);padding:15px 18px}
+  .quick-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  .quick-form .field{flex:1 1 190px}
+  .quick-form .field-select{flex:0 1 185px}
+  .quick-form-actions{display:flex;gap:9px;flex-wrap:wrap}
+  .panel-title{margin:0 0 11px;font-size:14.5px}
+  .import-row{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+  .file-badge{
+    width:42px;height:42px;border-radius:9px;flex:none;display:grid;place-items:center;
+    background:var(--acc-soft);color:var(--acc-text);border:1px solid var(--line);
+  }
+  .import-meta{flex:1;min-width:150px}
+  .import-meta strong{display:block;font-size:14.5px}
+  .import-meta span{color:var(--muted);font-size:13px}
+  .progress-track{height:7px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin-top:12px;max-width:460px}
+  .progress-fill{height:100%;width:0;background:var(--acc);border-radius:999px;transition:width .8s ease}
+  .item-row{
+    display:flex;align-items:center;gap:13px;padding:13px 18px;border-top:1px solid var(--line);
+  }
+  .avatar{
+    width:38px;height:38px;border-radius:9px;flex:none;display:grid;place-items:center;
+    background:var(--acc-soft);color:var(--acc-text);font-weight:700;font-size:13px;
+    border:1px solid var(--line);
+  }
+  .item-main{flex:1;min-width:0}
+  .item-main strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-main span{color:var(--muted);font-size:13px}
+  .row-tag{
+    flex:none;font-size:12.5px;font-weight:600;color:var(--ink-2);
+    border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;
+  }
+
+  /* ---------- P2 · Filtros ---------- */
+  .tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    border:0;background:transparent;padding:14px 14px 12px;color:var(--muted);
+    font-weight:550;font-size:14.5px;white-space:nowrap;position:relative;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--ink);font-weight:650}
+  .tab.active::after{
+    content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;
+    border-radius:3px 3px 0 0;background:var(--acc);
+  }
+  .filter-row{
+    display:flex;flex-wrap:wrap;gap:16px 26px;align-items:flex-end;
+    padding:15px 18px;border-bottom:1px solid var(--line);background:var(--toolbar-2);
+  }
+  .filter-group>span{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:7px}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:3px}
+  .seg button{
+    border:0;background:transparent;border-radius:6px;padding:7px 12px;
+    color:var(--muted);font-weight:550;font-size:13.5px;
+  }
+  .seg button:hover{color:var(--ink)}
+  .seg button.active{background:var(--surface);color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(30,25,15,.08)}
+  .filter-clear{margin-left:auto}
+
+  .task-row{
+    display:grid;grid-template-columns:auto 1fr 150px auto;gap:14px;align-items:center;
+    padding:14px 18px;border-top:1px solid var(--line);
+  }
+  .task-check{
+    width:30px;height:30px;border-radius:50%;flex:none;
+    border:1.5px solid var(--line-strong);background:transparent;color:transparent;
+    display:grid;place-items:center;
+  }
+  .task-check:hover{border-color:var(--acc-text)}
+  .task-check.is-done{background:#2F6B4F;border-color:#2F6B4F;color:#F2F8F3}
+  .task-main{min-width:0}
+  .task-main strong{display:block;font-size:15px}
+  .task-main span{color:var(--muted);font-size:13px}
+  .task-main strong.is-done{color:var(--muted);text-decoration:line-through}
+  .task-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px}
+  .task-time{color:var(--muted)}
+
+  /* Dropdowns (P2 e P5) */
+  .dd{position:relative}
+  .dd-btn{height:38px;background:var(--surface)}
+  .dd-menu{
+    position:absolute;top:calc(100% + 7px);left:0;z-index:40;min-width:215px;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;
+    padding:6px;box-shadow:var(--menu-shadow);
+  }
+  .dd-menu.right{left:auto;right:0}
+  .dd-option{
+    display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;
+    padding:9px 10px;border-radius:7px;color:var(--ink-2);font-size:14px;text-align:left;
+  }
+  .dd-option:hover{background:var(--surface-2)}
+  .dd-option.is-active{background:var(--surface-2);color:var(--ink);font-weight:650}
+  .dd-option .dot{opacity:0}
+  .dd-option.is-active .dot{opacity:1;background:var(--acc)}
+
+  /* ---------- P3 · Chips ---------- */
+  .chips-zone{background:var(--chip-zone);border-bottom:1px solid var(--line);padding:16px 18px 13px}
+  .chips-zone-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .chips-zone-head h3{margin:0;font-size:15px}
+  .chips-zone-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .scroll-btns{display:flex;gap:7px;flex:none}
+  .scroll-btns .icon-btn{width:33px;height:33px;background:var(--surface)}
+  .chips-row{
+    display:flex;gap:8px;overflow-x:auto;padding:13px 2px 5px;
+    scrollbar-width:none;scroll-snap-type:x proximity;
+  }
+  .chips-row::-webkit-scrollbar{display:none}
+  .chip{
+    display:inline-flex;align-items:center;flex:none;scroll-snap-align:start;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;
+  }
+  .chip-main{
+    display:inline-flex;align-items:center;gap:8px;background:transparent;border:0;
+    padding:9px 8px 9px 13px;font-weight:550;font-size:14px;color:var(--ink);
+  }
+  .chip .count{color:var(--muted);font-size:12.5px;font-weight:600}
+  .chip-x{
+    display:grid;place-items:center;border:0;background:transparent;color:var(--muted);
+    padding:7px 10px 7px 3px;border-radius:0 999px 999px 0;
+  }
+  .chip-x:hover{color:var(--ink)}
+  .chip.is-active{background:var(--ink);border-color:var(--ink)}
+  .chip.is-active .chip-main{color:var(--surface);font-weight:650}
+  .chip.is-active .count{color:var(--surface);opacity:.72}
+  .chip.is-active .chip-x{color:var(--surface);opacity:.8}
+  .chip-add-btn{background:transparent;border:1px solid var(--line-strong);color:var(--ink-2);font-weight:600}
+  .chip-add-btn:hover{background:var(--surface)}
+  .chip-add{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-top:11px}
+  .chip-add .input{flex:1 1 210px;max-width:320px}
+  .inline-feedback{border:1px solid var(--line);border-radius:8px;margin-top:11px;padding:9px 12px}
+  .undo-btn{
+    margin-left:auto;border:1px solid currentColor;background:transparent;border-radius:7px;
+    padding:5px 11px;font-weight:650;font-size:13px;color:inherit;
+  }
+
+  .flash-row{
+    display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;
+    padding:14px 18px;border-top:1px solid var(--line);
+  }
+  .flash-row .item-main strong{font-size:15px}
+  .flash-row .subject-name{margin-top:2px;color:var(--muted);font-size:13px;font-weight:400}
+  .diff{display:inline-flex;gap:3px;align-items:center}
+  .diff i{width:16px;height:4px;border-radius:999px;background:var(--surface-3);display:block}
+  .diff i.on{background:#B07A1E}
+  html[data-theme="dark"] .diff i.on{background:#D9A83E}
+  .due-text{color:var(--muted);font-size:13px;white-space:nowrap}
+
+  /* ---------- P4 · Rotina ---------- */
+  .day-toolbar{
+    background:#252420;color:#F1EBDD;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:14px 18px;
+  }
+  html[data-theme="dark"] .day-toolbar{background:#121211;border-bottom:1px solid var(--line)}
+  .date-nav{display:flex;align-items:center;gap:9px}
+  .icon-btn-dark{
+    width:36px;height:36px;border-radius:8px;display:grid;place-items:center;flex:none;
+    border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);color:#F1EBDD;
+  }
+  .icon-btn-dark:hover{background:rgba(255,255,255,.13)}
+  .icon-btn-dark:disabled{opacity:.35;cursor:default;background:rgba(255,255,255,.06)}
+  .date-label{min-width:128px;text-align:center;display:flex;flex-direction:column;line-height:1.25}
+  .date-label strong{font-size:14.5px}
+  .date-label span{font-size:12.5px;color:#B9B2A2}
+  .period-seg{
+    margin:0 auto;display:inline-flex;gap:2px;padding:3px;border-radius:9px;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+  }
+  .period-seg button{
+    border:0;background:transparent;border-radius:6px;padding:8px 17px;
+    color:#D8D2C4;font-weight:550;font-size:14px;
+  }
+  .period-seg button.active{background:#D99A26;color:#221A07;font-weight:700}
+  .btn-dark-outline{
+    border:1px solid rgba(255,255,255,.32);background:transparent;color:#F1EBDD;
+  }
+  .btn-dark-outline:hover{background:rgba(255,255,255,.10)}
+  .add-block{
+    display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;
+    background:var(--surface-2);border-bottom:1px solid var(--line);padding:15px 18px;
+  }
+  .add-block .field{flex:1 1 190px}
+  .add-block .field-time{flex:0 1 130px}
+  .add-block .field-select{flex:0 1 180px}
+  .agenda-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:16px 18px 6px;
+  }
+  .agenda-head h3{margin:0;font-size:15px}
+  .agenda-head span{color:var(--muted);font-size:13px}
+  .block-row{
+    display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;
+    margin:0 18px;padding:12px 2px;border-bottom:1px solid var(--line);
+  }
+  .block-row:last-child{border-bottom:0}
+  .block-time{font-weight:650;color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+  .block-main{min-width:0}
+  .block-title{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
+  .block-bar{width:4px;align-self:stretch;border-radius:2px;flex:none}
+  .block-meta{color:var(--muted);font-size:13px;margin-top:1px}
+  .block-dur{color:var(--muted);font-size:13px;white-space:nowrap}
+  .day-group-head{
+    padding:16px 18px 2px;color:var(--muted);font-size:13px;font-weight:650;
+    display:flex;justify-content:space-between;gap:12px;
+  }
+  .week-row{
+    display:grid;grid-template-columns:1fr 190px auto;gap:16px;align-items:center;
+    margin:0 18px;padding:13px 2px;border-bottom:1px solid var(--line);
+  }
+  .week-row:last-child{border-bottom:0}
+  .week-main strong{display:block;font-size:15px}
+  .week-main span{color:var(--muted);font-size:13px}
+  .week-progress .progress-track{margin:0;max-width:none}
+  .week-progress span{display:block;color:var(--muted);font-size:12.5px;margin-top:5px}
+  .agenda-feedback{border-top:1px solid var(--line);margin-top:10px}
+  .agenda-bottom-pad{height:10px}
+
+  /* ---------- P5 · Mesa ---------- */
+  .pro-row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 18px}
+  .search-box{
+    flex:1 1 240px;display:flex;align-items:center;gap:9px;height:40px;
+    border:1px solid var(--line-strong);border-radius:8px;padding:0 12px;
+    background:var(--surface);color:var(--muted);
+  }
+  .search-box:focus-within{border-color:var(--acc-text);box-shadow:0 0 0 3px var(--acc-soft);color:var(--ink)}
+  .search-box input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14.5px;color:var(--ink)}
+  .pro-row2{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    padding:11px 18px;background:var(--toolbar-2);border-top:1px solid var(--line);
+  }
+  .pro-row2 .dd-btn{height:36px;padding:0 11px;font-size:13.5px;background:var(--surface)}
+  .result-count{color:var(--muted);font-size:13px;margin-left:4px}
+  .toolbar-right{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .view-seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+  .view-seg button{
+    width:37px;height:36px;border:0;background:transparent;display:grid;place-items:center;color:var(--muted);
+  }
+  .view-seg button + button{border-left:1px solid var(--line)}
+  .view-seg button.active{background:var(--surface-2);color:var(--ink)}
+
+  .subj-row{
+    display:flex;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line);cursor:pointer;
+  }
+  .subj-row:hover{background:var(--toolbar-2)}
+  .pro-demo.compact .subj-row{padding-top:8px;padding-bottom:8px}
+  .subj-main{flex:1;min-width:170px;display:flex;align-items:center;gap:12px}
+  .subj-name-block strong{display:block;font-size:15px;line-height:1.25}
+  .subj-name-block span{color:var(--muted);font-size:12.5px}
+  .row-progress{width:165px;flex:none}
+  .row-progress .progress-track{margin:0}
+  .row-progress span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+  .meta-block{width:88px;flex:none}
+  .meta-block strong{display:block;font-size:14.5px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .meta-block span{color:var(--muted);font-size:12px}
+  .last-block{width:118px;flex:none;color:var(--muted);font-size:13px}
+  .row-chev{color:var(--muted);flex:none}
+
+  .subject-wrap.grid-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px;padding:16px 18px}
+  .subject-wrap.grid-view .subj-row{
+    flex-direction:column;align-items:stretch;gap:11px;cursor:pointer;
+    border:1px solid var(--line);border-radius:10px;padding:15px;
+  }
+  .subject-wrap.grid-view .subj-row:hover{background:var(--toolbar-2)}
+  .subject-wrap.grid-view .row-progress{width:100%}
+  .subject-wrap.grid-view .meta-block{width:auto}
+  .subject-wrap.grid-view .last-block{display:none}
+  .subject-wrap.grid-view .row-chev{display:none}
+  .subject-wrap.grid-view .subj-status-row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+  .site-footer{
+    margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;
+  }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:900px){
+    .last-block{display:none}
+    .week-row{grid-template-columns:1fr 150px auto}
+  }
+  @media (max-width:760px){
+    .top-note{display:none}
+    .brand span{display:none}
+    .intro h1{font-size:23px}
+    .prop-kind{display:none}
+    .task-row{grid-template-columns:auto 1fr;gap:8px 12px}
+    .task-side{grid-column:2;align-items:flex-start}
+    .task-row .status{grid-column:2;justify-self:start}
+    .flash-row{grid-template-columns:1fr auto}
+    .flash-row .diff{display:none}
+    .row-progress{width:125px}
+    .meta-block{width:72px}
+    .period-seg{margin:0;order:3}
+    .btn-dark-outline{margin-left:auto}
+    .week-row{grid-template-columns:1fr auto}
+    .week-progress{grid-column:1 / -1}
+    .quick-divider{display:none}
+  }
+  @media (max-width:520px){
+    .page{padding:22px 14px 56px}
+    .topbar-inner{padding:11px 14px}
+    .quick-toolbar,.filter-row,.chips-zone,.day-toolbar,.pro-row1,.pro-row2{padding-left:14px;padding-right:14px}
+    .item-row,.task-row,.subj-row{padding-left:14px;padding-right:14px}
+    .list-head,.agenda-head{padding-left:14px;padding-right:14px}
+    .block-row,.week-row{margin-left:14px;margin-right:14px}
+    .subj-row{flex-wrap:wrap;gap:10px 14px}
+    .toolbar-right{margin-left:0}
+    .due-text{display:none}
+    .flash-row{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .progress-fill{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones (Lucide, inline para funcionar offline) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></symbol>
+    <symbol id="i-chev-d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark"><svg class="ic"><use href="#i-book"/></svg></span>
+      <div>
+        <strong>EstudoPro</strong>
+        <span>Chips e barra de ferramentas</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="top-note">Alternância claro / escuro</span>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Alternar entre tema claro e escuro">
+        <svg class="ic ic-sm" id="iconMoon"><use href="#i-moon"/></svg>
+        <svg class="ic ic-sm" id="iconSun" hidden><use href="#i-sun"/></svg>
+        <span id="themeLabel">Escuro</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="intro">
+    <div>
+      <h1>Propostas de Chips e Barra de Ferramentas</h1>
+      <p>Cinco direções visuais para a mesma rotina de estudo — matérias, assuntos, questões, flashcards e revisões. Cada proposta é interativa: teste os botões, filtros e chips antes de escolher.</p>
+    </div>
+    <nav class="index-nav" aria-label="Índice das propostas">
+      <a href="#p1"><b>01</b>Barra rápida</a>
+      <a href="#p2"><b>02</b>Filtros claros</a>
+      <a href="#p3"><b>03</b>Listas em chips</a>
+      <a href="#p4"><b>04</b>Rotina do dia</a>
+      <a href="#p5"><b>05</b>Mesa completa</a>
+    </nav>
+  </div>
+
+  <!-- ============ 01 · BARRA RÁPIDA ============ -->
+  <section class="proposal p1" id="p1">
+    <div class="prop-head">
+      <span class="prop-num">01</span>
+      <div class="prop-title">
+        <h2>Barra rápida</h2>
+        <p>Adicionar matéria, assunto e revisão sem sair da lista.</p>
+      </div>
+      <span class="prop-kind">Ação rápida</span>
+    </div>
+
+    <div class="demo">
+      <div class="quick-toolbar">
+        <button type="button" class="btn acc-btn" data-p1-mode="materia" aria-expanded="false">
+          <svg class="ic ic-sm"><use href="#i-plus"/></svg> Nova matéria
+        </button>
+        <button type="button" class="btn" id="p1ImportBtn" aria-expanded="false">
+          <svg class="ic ic-sm"><use href="#i-up"/></svg> Importar planilha
+        </button>
+        <span class="quick-divider" aria-hidden="true"></span>
+        <button type="button" class="btn btn-ghost" data-p1-mode="assunto" aria-expanded="false">
+          <svg class="ic ic-sm"><use href="#i-layers"/></svg> Novo assunto
+        </button>
+        <button type="button" class="btn btn-ghost" data-p1-mode="revisao" aria-expanded="false">
+          <svg class="ic ic-sm"><use href="#i-cal"/></svg> Agendar revisão
+        </button>
+      </div>
+
+      <div class="quick-panel" id="p1NewPanel" hidden>
+        <h3 class="panel-title" id="p1FormTitle">Nova matéria</h3>
+        <form class="quick-form" id="p1Form">
+          <label class="field">
+            <span id="p1NameLabel">Nome da matéria</span>
+            <input class="input" id="p1Name" type="text" placeholder="Ex.: Física — Mecânica" autocomplete="off">
+          </label>
+          <label class="field field-select">
+            <span id="p1AreaLabel">Área</span>
+            <select class="input" id="p1Area"></select>
+          </label>
+          <div class="quick-form-actions">
+            <button type="submit" class="btn acc-btn" id="p1SubmitBtn">Adicionar matéria</button>
+            <button type="button" class="btn btn-ghost" id="p1Cancel">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="quick-panel" id="p1ImportPanel" hidden>
+        <div class="import-row">
+          <span class="file-badge"><svg class="ic"><use href="#i-file"/></svg></span>
+          <div class="import-meta">
+            <strong>materias-2026.csv</strong>
+            <span>2 matérias encontradas · Geografia e Inglês</span>
+          </div>
+          <button type="button" class="btn acc-btn" id="p1ImportConfirm">
+            <svg class="ic ic-sm"><use href="#i-down"/></svg> Importar 2 matérias
+          </button>
+        </div>
+        <div class="progress-track" id="p1ImportTrack" hidden><div class="progress-fill" id="p1ImportFill"></div></div>
+      </div>
+
+      <div class="list-head">
+        <h3>Adicionados recentemente</h3>
+        <span id="p1Count"></span>
+      </div>
+      <div id="p1List"></div>
+
+      <div class="feedback">
+        <svg class="ic"><use href="#i-check"/></svg>
+        <span id="p1FeedbackText">4 matérias em acompanhamento</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · FILTROS CLAROS ============ -->
+  <section class="proposal p2" id="p2">
+    <div class="prop-head">
+      <span class="prop-num">02</span>
+      <div class="prop-title">
+        <h2>Filtros claros</h2>
+        <p>Período em abas, status em segmented control e matéria em menu.</p>
+      </div>
+      <span class="prop-kind">Filtro de matérias, status e período</span>
+    </div>
+
+    <div class="demo">
+      <div class="tabs" role="tablist" aria-label="Período de estudo" id="p2Tabs">
+        <button type="button" class="tab active" data-period="hoje" role="tab" aria-selected="true">Hoje</button>
+        <button type="button" class="tab" data-period="semana" role="tab" aria-selected="false">Esta semana</button>
+        <button type="button" class="tab" data-period="mes" role="tab" aria-selected="false">Este mês</button>
+        <button type="button" class="tab" data-period="tudo" role="tab" aria-selected="false">Tudo</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-group">
+          <span id="p2StatusLabel">Status</span>
+          <div class="seg" role="group" aria-labelledby="p2StatusLabel" id="p2StatusSeg">
+            <button type="button" class="active" data-status="todos">Todos</button>
+            <button type="button" data-status="pendente">Pendentes</button>
+            <button type="button" data-status="andamento">Em andamento</button>
+            <button type="button" data-status="concluida">Concluídas</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span>Matéria</span>
+          <div class="dd" data-group="p2-subject">
+            <button type="button" class="btn dd-btn" aria-haspopup="true" aria-expanded="false">
+              <svg class="ic ic-sm"><use href="#i-layers"/></svg>
+              <span class="dd-label">Todas as matérias</span>
+              <svg class="ic ic-sm"><use href="#i-chev-d"/></svg>
+            </button>
+            <div class="dd-menu" hidden>
+              <button type="button" class="dd-option is-active" data-value="Todas" data-label="Todas as matérias"><span class="dot"></span>Todas as matérias</button>
+              <button type="button" class="dd-option" data-value="Matemática" data-label="Matemática"><span class="dot" style="background:#A84625"></span>Matemática</button>
+              <button type="button" class="dd-option" data-value="Biologia" data-label="Biologia"><span class="dot" style="background:#2F6B4F"></span>Biologia</button>
+              <button type="button" class="dd-option" data-value="História" data-label="História"><span class="dot" style="background:#8A6D1F"></span>História</button>
+              <button type="button" class="dd-option" data-value="Química" data-label="Química"><span class="dot" style="background:#5C6E2E"></span>Química</button>
+              <button type="button" class="dd-option" data-value="Língua Portuguesa" data-label="Língua Portuguesa"><span class="dot" style="background:#8A5A2B"></span>Língua Portuguesa</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-ghost filter-clear" id="p2Clear">
+          <svg class="ic ic-sm"><use href="#i-x"/></svg> Limpar filtros
+        </button>
+      </div>
+
+      <div class="list-head">
+        <h3>Sessões e revisões</h3>
+        <span id="p2Count"></span>
+      </div>
+      <div id="p2List"></div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · LISTAS EM CHIPS ============ -->
+  <section class="proposal p3" id="p3">
+    <div class="prop-head">
+      <span class="prop-num">03</span>
+      <div class="prop-title">
+        <h2>Listas em chips</h2>
+        <p>Uma barra rolável de listas para alternar entre conjuntos de flashcards.</p>
+      </div>
+      <span class="prop-kind">Chips para organizar listas</span>
+    </div>
+
+    <div class="demo">
+      <div class="chips-zone">
+        <div class="chips-zone-head">
+          <div>
+            <h3>Listas de flashcards</h3>
+            <p>Toque em uma lista para filtrar os cartões abaixo.</p>
+          </div>
+          <div class="scroll-btns">
+            <button type="button" class="icon-btn" id="p3Prev" aria-label="Rolar listas para a esquerda"><svg class="ic ic-sm"><use href="#i-chev-l"/></svg></button>
+            <button type="button" class="icon-btn" id="p3Next" aria-label="Rolar listas para a direita"><svg class="ic ic-sm"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+
+        <div class="chips-row" id="p3Chips" aria-label="Listas de estudo"></div>
+
+        <form class="chip-add" id="p3AddForm" hidden>
+          <input class="input" id="p3NewName" type="text" placeholder="Nome da nova lista" autocomplete="off">
+          <button type="submit" class="btn acc-btn">Criar lista</button>
+          <button type="button" class="btn btn-ghost" id="p3CancelAdd">Cancelar</button>
+        </form>
+
+        <div class="feedback inline-feedback" id="p3Feedback" hidden>
+          <svg class="ic"><use href="#i-check"/></svg>
+          <span id="p3FeedbackText"></span>
+          <button type="button" class="undo-btn" id="p3Undo" hidden>Desfazer</button>
+        </div>
+      </div>
+
+      <div class="list-head">
+        <h3 id="p3ListTitle">Todas</h3>
+        <span id="p3Count"></span>
+      </div>
+      <div id="p3Cards"></div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · ROTINA DO DIA ============ -->
+  <section class="proposal p4" id="p4">
+    <div class="prop-head">
+      <span class="prop-num">04</span>
+      <div class="prop-title">
+        <h2>Rotina do dia</h2>
+        <p>Toolbar escura e enxuta para navegar entre dia, semana e mês.</p>
+      </div>
+      <span class="prop-kind">Período e agenda</span>
+    </div>
+
+    <div class="demo">
+      <div class="day-toolbar">
+        <div class="date-nav">
+          <button type="button" class="icon-btn-dark" id="p4Prev" aria-label="Dia anterior"><svg class="ic ic-sm"><use href="#i-chev-l"/></svg></button>
+          <div class="date-label">
+            <strong id="p4DateMain">Hoje</strong>
+            <span id="p4DateSub">qua · 14 de mai</span>
+          </div>
+          <button type="button" class="icon-btn-dark" id="p4Next" aria-label="Próximo dia"><svg class="ic ic-sm"><use href="#i-chev-r"/></svg></button>
+        </div>
+
+        <div class="period-seg" role="group" aria-label="Período da rotina" id="p4PeriodSeg">
+          <button type="button" class="active" data-period="dia">Dia</button>
+          <button type="button" data-period="semana">Semana</button>
+          <button type="button" data-period="mes">Mês</button>
+        </div>
+
+        <button type="button" class="btn btn-dark-outline" id="p4AddBtn" aria-expanded="false">
+          <svg class="ic ic-sm"><use href="#i-plus"/></svg> Agendar bloco
+        </button>
+      </div>
+
+      <form class="add-block" id="p4AddForm" hidden>
+        <label class="field">
+          <span>Título do bloco</span>
+          <input class="input" id="p4BlockTitle" type="text" placeholder="Ex.: Revisão de genética" autocomplete="off">
+        </label>
+        <label class="field field-select">
+          <span>Matéria</span>
+          <select class="input" id="p4BlockSubject">
+            <option>Matemática</option><option>Biologia</option><option>História</option>
+            <option>Química</option><option>Língua Portuguesa</option><option>Física</option>
+          </select>
+        </label>
+        <label class="field field-time">
+          <span>Horário</span>
+          <input class="input" id="p4BlockTime" type="time" value="18:00">
+        </label>
+        <div class="quick-form-actions">
+          <button type="submit" class="btn acc-btn" style="background:#2E6046;color:#F2F8F3">Adicionar bloco</button>
+          <button type="button" class="btn btn-ghost" id="p4CancelAdd">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="agenda-head">
+        <h3 id="p4AgendaTitle">Blocos de hoje</h3>
+        <span id="p4AgendaMeta"></span>
+      </div>
+      <div id="p4List"></div>
+      <div class="agenda-bottom-pad"></div>
+
+      <div class="feedback agenda-feedback" id="p4Feedback" hidden>
+        <svg class="ic"><use href="#i-check"/></svg>
+        <span id="p4FeedbackText"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · MESA COMPLETA ============ -->
+  <section class="proposal p5" id="p5">
+    <div class="prop-head">
+      <span class="prop-num">05</span>
+      <div class="prop-title">
+        <h2>Mesa completa</h2>
+        <p>Busca, filtros, ordenação e visualização em uma barra de duas linhas.</p>
+      </div>
+      <span class="prop-kind">Barra unificada</span>
+    </div>
+
+    <div class="demo pro-demo" id="p5Demo">
+
+      <div class="pro-row1">
+        <label class="search-box">
+          <svg class="ic ic-sm"><use href="#i-search"/></svg>
+          <input id="p5Search" type="search" placeholder="Buscar matéria ou área" autocomplete="off">
+        </label>
+        <button type="button" class="btn" id="p5Import">
+          <svg class="ic ic-sm"><use href="#i-up"/></svg> Importar
+        </button>
+        <button type="button" class="btn sage-btn" id="p5New">
+          <svg class="ic ic-sm"><use href="#i-plus"/></svg> Nova matéria
+        </button>
+        <button type="button" class="icon-btn" id="p5Compact" aria-pressed="false" title="Alternar densidade da lista" aria-label="Alternar densidade da lista">
+          <svg class="ic ic-sm"><use href="#i-sliders"/></svg>
+        </button>
+      </div>
+
+      <div class="pro-row2">
+        <div class="dd" data-group="p5-subject">
+          <button type="button" class="btn dd-btn" aria-haspopup="true" aria-expanded="false">
+            <span class="dd-label">Matéria: Todas</span><svg class="ic ic-sm"><use href="#i-chev-d"/></svg>
+          </button>
+          <div class="dd-menu" hidden>
+            <button type="button" class="dd-option is-active" data-value="Todas" data-label="Matéria: Todas"><span class="dot"></span>Todas</button>
+            <button type="button" class="dd-option" data-value="Matemática" data-label="Matéria: Matemática"><span class="dot" style="background:#A84625"></span>Matemática</button>
+            <button type="button" class="dd-option" data-value="Biologia" data-label="Matéria: Biologia"><span class="dot" style="background:#2F6B4F"></span>Biologia</button>
+            <button type="button" class="dd-option" data-value="História" data-label="Matéria: História"><span class="dot" style="background:#8A6D1F"></span>História</button>
+            <button type="button" class="dd-option" data-value="Química" data-label="Matéria: Química"><span class="dot" style="background:#5C6E2E"></span>Química</button>
+            <button type="button" class="dd-option" data-value="Física" data-label="Matéria: Física"><span class="dot" style="background:#345E6E"></span>Física</button>
+            <button type="button" class="dd-option" data-value="Língua Portuguesa" data-label="Matéria: Língua Portuguesa"><span class="dot" style="background:#8A5A2B"></span>Língua Portuguesa</button>
+          </div>
+        </div>
+
+        <div class="dd" data-group="p5-status">
+          <button type="button" class="btn dd-btn" aria-haspopup="true" aria-expanded="false">
+            <span class="dd-label">Status: Todos</span><svg class="ic ic-sm"><use href="#i-chev-d"/></svg>
+          </button>
+          <div class="dd-menu" hidden>
+            <button type="button" class="dd-option is-active" data-value="todos" data-label="Status: Todos"><span class="dot"></span>Todos</button>
+            <button type="button" class="dd-option" data-value="andamento" data-label="Status: Em andamento"><span class="dot" style="background:#2F6B4F"></span>Em andamento</button>
+            <button type="button" class="dd-option" data-value="revisao" data-label="Status: Revisão pendente"><span class="dot" style="background:#A67C14"></span>Revisão pendente</button>
+            <button type="button" class="dd-option" data-value="concluida" data-label="Status: Concluída"><span class="dot" style="background:#2E6046"></span>Concluída</button>
+          </div>
+        </div>
+
+        <div class="dd" data-group="p5-period">
+          <button type="button" class="btn dd-btn" aria-haspopup="true" aria-expanded="false">
+            <span class="dd-label">Período: Este mês</span><svg class="ic ic-sm"><use href="#i-chev-d"/></svg>
+          </button>
+          <div class="dd-menu" hidden>
+            <button type="button" class="dd-option" data-value="hoje" data-label="Período: Hoje"><span class="dot"></span>Hoje</button>
+            <button type="button" class="dd-option" data-value="semana" data-label="Período: Esta semana"><span class="dot"></span>Esta semana</button>
+            <button type="button" class="dd-option is-active" data-value="mes" data-label="Período: Este mês"><span class="dot"></span>Este mês</button>
+            <button type="button" class="dd-option" data-value="tudo" data-label="Período: Tudo"><span class="dot"></span>Tudo</button>
+          </div>
+        </div>
+
+        <span class="result-count" id="p5Count"></span>
+
+        <div class="toolbar-right">
+          <div class="dd" data-group="p5-sort">
+            <button type="button" class="btn dd-btn" aria-haspopup="true" aria-expanded="false">
+              <svg class="ic ic-sm"><use href="#i-sort"/></svg>
+              <span class="dd-label">Mais recentes</span><svg class="ic ic-sm"><use href="#i-chev-d"/></svg>
+            </button>
+            <div class="dd-menu right" hidden>
+              <button type="button" class="dd-option is-active" data-value="recentes" data-label="Mais recentes"><span class="dot"></span>Mais recentes</button>
+              <button type="button" class="dd-option" data-value="nome" data-label="Nome (A–Z)"><span class="dot"></span>Nome (A–Z)</button>
+              <button type="button" class="dd-option" data-value="progresso" data-label="Maior progresso"><span class="dot"></span>Maior progresso</button>
+            </div>
+          </div>
+
+          <div class="view-seg" role="group" aria-label="Visualização" id="p5ViewSeg">
+            <button type="button" class="active" data-view="lista" aria-pressed="true" title="Lista" aria-label="Visualizar em lista"><svg class="ic ic-sm"><use href="#i-list"/></svg></button>
+            <button type="button" data-view="grade" aria-pressed="false" title="Grade" aria-label="Visualizar em grade"><svg class="ic ic-sm"><use href="#i-grid"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="feedback" id="p5Feedback" hidden>
+        <svg class="ic"><use href="#i-check"/></svg>
+        <span id="p5FeedbackText"></span>
+      </div>
+
+      <div class="subject-wrap" id="p5List"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>EstudoPro — propostas de chips e barra de ferramentas para teste de uso.</span>
+    <span>Arquivo único, sem dependências externas.</span>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const $  = (s, c) => (c || document).querySelector(s);
+  const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+
+  const subjectColors = {
+    "Matemática":"#A84625","Biologia":"#2F6B4F","História":"#8A6D1F","Química":"#5C6E2E",
+    "Língua Portuguesa":"#8A5A2B","Física":"#345E6E","Geografia":"#6B7A3A","Inglês":"#97602A",
+    "Exatas":"#A84625","Natureza":"#2F6B4F","Humanas":"#8A6D1F","Linguagens":"#8A5A2B","Geral":"#776B4F"
+  };
+  const dot = name => '<span class="dot" style="background:' + (subjectColors[name] || "#776B4F") + '"></span>';
+  const initials = name => name.replace(/[—–-]/g," ").split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0].toUpperCase()).join("") || "?";
+  const slug = s => (s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")) || ("lista-" + Date.now());
+
+  /* ================= Tema claro / escuro ================= */
+  const themeToggle = $("#themeToggle"), themeLabel = $("#themeLabel");
+  const iconMoon = $("#iconMoon"), iconSun = $("#iconSun");
+  function setTheme(t, save){
+    document.documentElement.setAttribute("data-theme", t);
+    const dark = t === "dark";
+    themeLabel.textContent = dark ? "Claro" : "Escuro";
+    iconMoon.hidden = dark;
+    iconSun.hidden = !dark;
+    themeToggle.setAttribute("aria-label", dark ? "Alternar para tema claro" : "Alternar para tema escuro");
+    if (save) { try { localStorage.setItem("estudopro-theme", t); } catch(e){} }
+  }
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("estudopro-theme"); } catch(e){}
+  setTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), false);
+  themeToggle.addEventListener("click", () => {
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+  });
+
+  /* ================= Dropdowns genéricos (P2 e P5) ================= */
+  function closeAllDropdowns(){
+    $$(".dd-menu").forEach(m => { m.hidden = true; });
+    $$(".dd-btn").forEach(b => b.setAttribute("aria-expanded","false"));
+  }
+  function syncDropdown(group, value, label){
+    const dd = $('.dd[data-group="' + group + '"]');
+    if (!dd) return;
+    dd.querySelector(".dd-label").textContent = label;
+    $$(".dd-option", dd).forEach(o => o.classList.toggle("is-active", o.dataset.value === value));
+  }
+
+  /* ================= 01 · Barra rápida ================= */
+  const p1Items = [
+    { name:"Matemática",       meta:"142 questões · 38 flashcards", type:"Matéria" },
+    { name:"Biologia",         meta:"96 questões · 52 flashcards",  type:"Matéria" },
+    { name:"História",         meta:"58 questões · 21 flashcards",  type:"Matéria" },
+    { name:"Língua Portuguesa",meta:"73 questões · 34 flashcards",  type:"Matéria" }
+  ];
+  let p1Mode = "materia", p1Open = null;
+
+  const p1Modes = {
+    materia: { title:"Nova matéria",    nameLabel:"Nome da matéria", placeholder:"Ex.: Física — Mecânica",
+               areaLabel:"Área",   options:["Exatas","Natureza","Linguagens","Humanas"], submit:"Adicionar matéria", type:"Matéria" },
+    assunto: { title:"Novo assunto",    nameLabel:"Nome do assunto", placeholder:"Ex.: Regra de três composta",
+               areaLabel:"Matéria", options:["Matemática","Biologia","História","Química","Língua Portuguesa","Física"], submit:"Criar assunto", type:"Assunto" },
+    revisao: { title:"Agendar revisão", nameLabel:"Tema da revisão", placeholder:"Ex.: Funções — revisão semanal",
+               areaLabel:"Matéria", options:["Matemática","Biologia","História","Química","Língua Portuguesa","Física"], submit:"Agendar revisão", type:"Revisão" }
+  };
+
+  function renderP1(){
+    $("#p1List").innerHTML = p1Items.map(it =>
+      '<div class="item-row">' +
+        '<span class="avatar">' + esc(initials(it.name)) + '</span>' +
+        '<div class="item-main"><strong>' + esc(it.name) + '</strong><span>' + esc(it.meta) + '</span></div>' +
+        '<span class="row-tag">' + esc(it.type) + '</span>' +
+      '</div>'
+    ).join("");
+    $("#p1Count").textContent = p1Items.length + (p1Items.length === 1 ? " item" : " itens");
+  }
+  function setP1Feedback(msg){ $("#p1FeedbackText").textContent = msg; }
+
+  function setP1Mode(mode){
+    p1Mode = mode;
+    const cfg = p1Modes[mode];
+    $("#p1FormTitle").textContent = cfg.title;
+    $("#p1NameLabel").textContent = cfg.nameLabel;
+    $("#p1Name").placeholder = cfg.placeholder;
+    $("#p1AreaLabel").textContent = cfg.areaLabel;
+    $("#p1SubmitBtn").textContent = cfg.submit;
+    $("#p1Area").innerHTML = cfg.options.map(o => '<option>' + esc(o) + '</option>').join("");
+  }
+  function openP1Panel(kind){
+    const newPanel = $("#p1NewPanel"), importPanel = $("#p1ImportPanel");
+    const importBtn = $("#p1ImportBtn");
+    $$("[data-p1-mode]").forEach(b => {
+      b.setAttribute("aria-expanded", (kind === "new" && b.dataset.p1Mode === p1Mode) ? "true" : "false");
+      b.classList.toggle("is-current", kind === "new" && b.dataset.p1Mode === p1Mode && b.dataset.p1Mode !== "materia");
+    });
+    importBtn.setAttribute("aria-expanded", kind === "import" ? "true" : "false");
+    newPanel.hidden = kind !== "new";
+    importPanel.hidden = kind !== "import";
+    if (kind === "import") {
+      $("#p1ImportTrack").hidden = true;
+      $("#p1ImportFill").style.width = "0";
+      const btn = $("#p1ImportConfirm");
+      btn.disabled = false;
+      btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-down"/></svg> Importar 2 matérias';
+    }
+    p1Open = kind;
+    if (kind === "new") setTimeout(() => $("#p1Name").focus(), 30);
+  }
+  $$("[data-p1-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.p1Mode;
+      if (p1Open === "new" && p1Mode === mode) { openP1Panel(null); return; }
+      setP1Mode(mode);
+      openP1Panel("new");
+    });
+  });
+  $("#p1Cancel").addEventListener("click", () => openP1Panel(null));
+  $("#p1ImportBtn").addEventListener("click", () => {
+    openP1Panel(p1Open === "import" ? null : "import");
+  });
+  setP1Mode("materia");
+  renderP1();
+
+  $("#p1Form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#p1Name").value.trim();
+    if (!name) { $("#p1Name").focus(); return; }
+    const area = $("#p1Area").value;
+    const cfg = p1Modes[p1Mode];
+    let meta;
+    if (p1Mode === "materia") meta = area + " · 0 questões · 0 flashcards";
+    else if (p1Mode === "assunto") meta = "em " + area;
+    else meta = area + " · revisão agendada";
+    p1Items.unshift({ name:name, meta:meta, type:cfg.type });
+    renderP1();
+    const doneMsg = p1Mode === "materia" ? "Matéria adicionada: " + name
+                  : p1Mode === "assunto" ? "Assunto criado em " + area + ": " + name
+                  : "Revisão agendada — " + name;
+    setP1Feedback(doneMsg);
+    $("#p1Name").value = "";
+    openP1Panel(null);
+  });
+
+  $("#p1ImportConfirm").addEventListener("click", () => {
+    const btn = $("#p1ImportConfirm");
+    btn.disabled = true;
+    const track = $("#p1ImportTrack"), fill = $("#p1ImportFill");
+    track.hidden = false;
+    requestAnimationFrame(() => { fill.style.width = "100%"; });
+    setTimeout(() => {
+      let added = 0;
+      [["Geografia","Humanas · 0 questões · 0 flashcards"],["Inglês","Linguagens · 0 questões · 0 flashcards"]].forEach(pair => {
+        if (!p1Items.some(i => i.name === pair[0])) { p1Items.unshift({ name:pair[0], meta:pair[1], type:"Matéria" }); added++; }
+      });
+      renderP1();
+      btn.innerHTML = '<svg class="ic ic-sm"><use href="#i-check"/></svg> Importado';
+      setP1Feedback(added ? added + (added === 1 ? " matéria importada" : " matérias importadas") + ": Geografia e Inglês" : "Essas matérias já estavam na lista");
+      setTimeout(() => openP1Panel(null), 650);
+    }, 850);
+  });
+
+  /* ================= 02 · Filtros claros ================= */
+  const periodRank = { hoje:0, semana:1, mes:2 };
+  const statusMeta = {
+    pendente:  { label:"Pendente",     cls:"st-pending" },
+    andamento: { label:"Em andamento", cls:"st-doing" },
+    concluida: { label:"Concluída",    cls:"st-done" }
+  };
+  const p2Tasks = [
+    { id:1, title:"Revisão — Funções e gráficos",   subject:"Matemática",       period:"hoje",   status:"pendente",  time:"Hoje · 08:30",    meta:"24 questões" },
+    { id:2, title:"Flashcards — Citologia básica",  subject:"Biologia",          period:"hoje",   status:"andamento", time:"Hoje · 10:00",    meta:"18 cartões" },
+    { id:3, title:"Revisão — Regência verbal",      subject:"Língua Portuguesa", period:"hoje",   status:"pendente",  time:"Hoje · 19:30",    meta:"12 questões" },
+    { id:4, title:"Leitura — Revolução Francesa",   subject:"História",          period:"semana", status:"andamento", time:"Qua · 19:00",     meta:"Capítulo 4" },
+    { id:5, title:"Simulado — Gramática",           subject:"Língua Portuguesa", period:"semana", status:"pendente",  time:"Sex · 16:00",     meta:"30 questões" },
+    { id:6, title:"Lista — Ligações químicas",      subject:"Química",           period:"semana", status:"concluida", time:"Seg · 20:15",     meta:"22 questões" },
+    { id:7, title:"Revisão espaçada — Organelas",   subject:"Biologia",          period:"mes",    status:"pendente",  time:"28 de mai · 09:00", meta:"26 cartões" },
+    { id:8, title:"Questões — Equações do 2º grau", subject:"Matemática",        period:"mes",    status:"concluida", time:"10 de mai · 08:05", meta:"40 questões" }
+  ];
+  const p2State = { period:"hoje", status:"todos", subject:"Todas" };
+
+  function renderP2(){
+    const maxRank = p2State.period === "tudo" ? 99 : periodRank[p2State.period];
+    const list = p2Tasks.filter(t =>
+      periodRank[t.period] <= maxRank &&
+      (p2State.status === "todos" || t.status === p2State.status) &&
+      (p2State.subject === "Todas" || t.subject === p2State.subject)
+    );
+    $("#p2Count").textContent = list.length + (list.length === 1 ? " item" : " itens");
+    if (!list.length) {
+      $("#p2List").innerHTML = '<div class="empty-state">Nenhum item com esses filtros. Ajuste o período ou limpe os filtros.</div>';
+      return;
+    }
+    $("#p2List").innerHTML = list.map(t => {
+      const sm = statusMeta[t.status];
+      const done = t.status === "concluida";
+      return '<div class="task-row">' +
+        '<button type="button" class="task-check' + (done ? " is-done" : "") + '" data-task-toggle="' + t.id + '" aria-label="' + (done ? "Reabrir tarefa" : "Marcar como concluída") + '"><svg class="ic ic-sm"><use href="#i-check"/></svg></button>' +
+        '<div class="task-main"><strong' + (done ? ' class="is-done"' : "") + '>' + esc(t.title) + '</strong><span>' + esc(t.meta) + '</span></div>' +
+        '<div class="task-side"><span class="subject-name">' + dot(t.subject) + esc(t.subject) + '</span><span class="task-time">' + esc(t.time) + '</span></div>' +
+        '<span class="status ' + sm.cls + '">' + sm.label + '</span>' +
+      '</div>';
+    }).join("");
+  }
+  function syncP2Controls(){
+    $$("#p2Tabs .tab").forEach(b => {
+      const active = b.dataset.period === p2State.period;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    $$("#p2StatusSeg button").forEach(b => b.classList.toggle("active", b.dataset.status === p2State.status));
+    syncDropdown("p2-subject", p2State.subject, p2State.subject === "Todas" ? "Todas as matérias" : p2State.subject);
+  }
+  $$("#p2Tabs .tab").forEach(b => b.addEventListener("click", () => { p2State.period = b.dataset.period; syncP2Controls(); renderP2(); }));
+  $$("#p2StatusSeg button").forEach(b => b.addEventListener("click", () => { p2State.status = b.dataset.status; syncP2Controls(); renderP2(); }));
+  $("#p2Clear").addEventListener("click", () => {
+    p2State.period = "tudo"; p2State.status = "todos"; p2State.subject = "Todas";
+    syncP2Controls(); renderP2();
+  });
+  $("#p2List").addEventListener("click", e => {
+    const btn = e.target.closest("[data-task-toggle]");
+    if (!btn) return;
+    const task = p2Tasks.find(t => t.id === Number(btn.dataset.taskToggle));
+    if (!task) return;
+    task.status = task.status === "concluida" ? "pendente" : "concluida";
+    renderP2();
+  });
+  renderP2();
+
+  /* ================= 03 · Listas em chips ================= */
+  const p3Cards = [
+    { term:"Fotossíntese — etapa fotoquímica",      subject:"Biologia",          tags:["hoje","dificeis","biologia"],        diff:2, due:"Hoje" },
+    { term:"Função quadrática — vértice da parábola", subject:"Matemática",      tags:["hoje","matematica","dificeis"],      diff:3, due:"Hoje" },
+    { term:"Mitocôndria — produção de ATP",        subject:"Biologia",          tags:["hoje","biologia"],                   diff:1, due:"Hoje" },
+    { term:"Ligações covalentes e iônicas",        subject:"Química",           tags:["recentes","quimica"],                diff:1, due:"Amanhã" },
+    { term:"Revolução Francesa — causas principais", subject:"História",        tags:["recentes","historia"],               diff:2, due:"Em 3 dias" },
+    { term:"Equações do 2º grau — fórmula de Bhaskara", subject:"Matemática",   tags:["recentes","matematica"],             diff:2, due:"Em 2 dias" },
+    { term:"Present perfect — usos principais",    subject:"Inglês",            tags:["recentes","ingles","dificeis"],      diff:3, due:"Em 5 dias" },
+    { term:"Divisão celular — mitose e meiose",    subject:"Biologia",          tags:["biologia","dificeis"],               diff:3, due:"Em 4 dias" }
+  ];
+  let p3Lists = [
+    { id:"todas",      label:"Todas",               tag:null,        color:"#776B4F", pinned:true },
+    { id:"hoje",       label:"Para revisar hoje",   tag:"hoje",      color:"#A67C14", pinned:true },
+    { id:"dificeis",   label:"Difíceis",            tag:"dificeis",  color:"#A84625" },
+    { id:"matematica", label:"Matemática",          tag:"matematica",color:"#A84625" },
+    { id:"biologia",   label:"Biologia",            tag:"biologia",  color:"#2F6B4F" },
+    { id:"recentes",   label:"Questões recentes",   tag:"recentes",  color:"#345E6E" }
+  ];
+  let p3Active = "todas";
+  let p3Removed = null;
+  const p3Palette = ["#A84625","#2F6B4F","#8A6D1F","#5C6E2E","#345E6E","#8A5A2B"];
+
+  function p3CountFor(list){ return list.tag ? p3Cards.filter(c => c.tags.includes(list.tag)).length : p3Cards.length; }
+
+  function renderP3Chips(){
+    const wrap = $("#p3Chips");
+    wrap.innerHTML = p3Lists.map(l => {
+      const active = l.id === p3Active;
+      return '<div class="chip' + (active ? " is-active" : "") + '">' +
+        '<button type="button" class="chip-main" data-chip-select="' + l.id + '" aria-pressed="' + active + '">' +
+          '<span class="dot" style="background:' + l.color + '"></span>' + esc(l.label) +
+          '<span class="count">' + p3CountFor(l) + '</span>' +
+        '</button>' +
+        (l.pinned ? "" : '<button type="button" class="chip-x" data-chip-remove="' + l.id + '" aria-label="Remover lista ' + esc(l.label) + '"><svg class="ic ic-xs"><use href="#i-x"/></svg></button>') +
+      '</div>';
+    }).join("") +
+    '<button type="button" class="chip chip-add-btn" id="p3AddBtn"><span class="chip-main"><svg class="ic ic-sm"><use href="#i-plus"/></svg>Nova lista</span></button>';
+
+    const addBtn = $("#p3AddBtn");
+    if (addBtn) addBtn.addEventListener("click", () => {
+      $("#p3AddForm").hidden = false;
+      addBtn.hidden = true;
+      setTimeout(() => $("#p3NewName").focus(), 30);
+    });
+  }
+  function renderP3Cards(){
+    const list = p3Lists.find(l => l.id === p3Active) || p3Lists[0];
+    $("#p3ListTitle").textContent = list.label;
+    const cards = list.tag ? p3Cards.filter(c => c.tags.includes(list.tag)) : p3Cards.slice();
+    $("#p3Count").textContent = cards.length + (cards.length === 1 ? " flashcard" : " flashcards");
+    if (!cards.length) {
+      $("#p3Cards").innerHTML = '<div class="empty-state">Nenhum flashcard nesta lista ainda.</div>';
+      return;
+    }
+    $("#p3Cards").innerHTML = cards.map(c => {
+      const bars = [1,2,3].map(i => '<i' + (i <= c.diff ? ' class="on"' : "") + '></i>').join("");
+      return '<div class="flash-row">' +
+        '<div class="item-main"><strong>' + esc(c.term) + '</strong>' +
+          '<span class="subject-name">' + dot(c.subject) + esc(c.subject) + '</span></div>' +
+        '<span class="diff" role="img" aria-label="Dificuldade ' + c.diff + ' de 3">' + bars + '</span>' +
+        '<span class="due-text">' + esc(c.due) + '</span>' +
+      '</div>';
+    }).join("");
+  }
+  function renderP3(){ renderP3Chips(); renderP3Cards(); }
+  function showP3Feedback(msg, showUndo){
+    const box = $("#p3Feedback");
+    $("#p3FeedbackText").textContent = msg;
+    $("#p3Undo").hidden = !showUndo;
+    box.hidden = false;
+  }
+
+  $("#p3Chips").addEventListener("click", e => {
+    const removeBtn = e.target.closest("[data-chip-remove]");
+    if (removeBtn) {
+      const id = removeBtn.dataset.chipRemove;
+      const idx = p3Lists.findIndex(l => l.id === id);
+      if (idx < 0) return;
+      const removed = p3Lists.splice(idx, 1)[0];
+      p3Removed = { list:removed, index:idx };
+      if (p3Active === id) p3Active = "todas";
+      renderP3();
+      showP3Feedback("Lista removida: " + removed.label, true);
+      return;
+    }
+    const selBtn = e.target.closest("[data-chip-select]");
+    if (selBtn) { p3Active = selBtn.dataset.chipSelect; renderP3(); }
+  });
+  $("#p3Undo").addEventListener("click", () => {
+    if (!p3Removed) return;
+    p3Lists.splice(Math.min(p3Removed.index, p3Lists.length), 0, p3Removed.list);
+    p3Active = p3Removed.list.id;
+    p3Removed = null;
+    renderP3();
+    showP3Feedback("Lista restaurada.", false);
+  });
+  function closeP3Add(){
+    $("#p3AddForm").hidden = true;
+    $("#p3NewName").value = "";
+    renderP3Chips();
+  }
+  $("#p3CancelAdd").addEventListener("click", closeP3Add);
+  $("#p3AddForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#p3NewName").value.trim();
+    if (!name) { $("#p3NewName").focus(); return; }
+    const id = slug(name) + "-" + Date.now().toString(36);
+    p3Lists.push({ id:id, label:name, tag:"__" + id, color:p3Palette[p3Lists.length % p3Palette.length] });
+    p3Active = id;
+    $("#p3NewName").value = "";
+    $("#p3AddForm").hidden = true;
+    renderP3();
+    showP3Feedback("Lista criada: " + name, false);
+    const row = $("#p3Chips");
+    row.scrollTo({ left: row.scrollWidth, behavior:"smooth" });
+  });
+  $("#p3Prev").addEventListener("click", () => $("#p3Chips").scrollBy({ left:-260, behavior:"smooth" }));
+  $("#p3Next").addEventListener("click", () => $("#p3Chips").scrollBy({ left:260, behavior:"smooth" }));
+  renderP3();
+
+  /* ================= 04 · Rotina do dia ================= */
+  const p4Blocks = [
+    { time:"07:30", title:"Revisão de Biologia",        subject:"Biologia",          mins:45 },
+    { time:"09:00", title:"Matemática — Funções",       subject:"Matemática",        mins:60 },
+    { time:"14:00", title:"Questões de Química",        subject:"Química",           mins:40 },
+    { time:"19:30", title:"Flashcards de História",     subject:"História",          mins:30 }
+  ];
+  const p4Week = [
+    { day:"Segunda", meta:"2 blocos · 1h30", items:[
+      { time:"07:30", title:"Matemática — Equações", subject:"Matemática", mins:50 },
+      { time:"19:00", title:"Revisão de Biologia",   subject:"Biologia",   mins:40 } ] },
+    { day:"Quarta", meta:"2 blocos · 1h20", items:[
+      { time:"08:00", title:"História — Idade Média", subject:"História",          mins:45 },
+      { time:"20:00", title:"Língua Portuguesa — Crase", subject:"Língua Portuguesa", mins:35 } ] },
+    { day:"Sexta", meta:"2 blocos · 1h40", items:[
+      { time:"07:30", title:"Física — Cinemática",  subject:"Física",  mins:50 },
+      { time:"18:30", title:"Simulado de Matemática", subject:"Matemática", mins:50 } ] }
+  ];
+  const p4Month = [
+    { label:"Semana de 5 mai",  title:"Biologia — Citologia e genética", percent:80, meta:"16 de 20 revisões" },
+    { label:"Semana de 12 mai", title:"Matemática — Funções e geometria", percent:55, meta:"11 de 20 revisões" },
+    { label:"Semana de 19 mai", title:"História — Brasil Colônia",        percent:25, meta:"5 de 20 revisões" },
+    { label:"Semana de 26 mai", title:"Química — Ligações e mol",         percent:0,  meta:"0 de 20 revisões" }
+  ];
+  const p4Dates = {
+    "-2":{ main:"Segunda", sub:"12 de mai" }, "-1":{ main:"Terça", sub:"13 de mai" },
+    "0":{ main:"Hoje", sub:"qua · 14 de mai" },
+    "1":{ main:"Quinta", sub:"16 de mai" }, "2":{ main:"Sexta", sub:"17 de mai" }
+  };
+  let p4Period = "dia", p4Offset = 0;
+  const fmtMins = m => m >= 60 ? Math.floor(m/60) + "h" + (m % 60 ? String(m % 60).padStart(2,"0") : "") : m + " min";
+
+  function blockRowHTML(b){
+    return '<div class="block-row">' +
+      '<span class="block-time">' + esc(b.time) + '</span>' +
+      '<div class="block-main"><span class="block-title"><span class="block-bar" style="background:' + (subjectColors[b.subject] || "#776B4F") + '"></span>' + esc(b.title) + '</span>' +
+      '<span class="block-meta">' + esc(b.subject) + '</span></div>' +
+      '<span class="block-dur">' + fmtMins(b.mins) + '</span>' +
+    '</div>';
+  }
+  function renderP4(){
+    const date = p4Dates[String(p4Offset)];
+    $("#p4DateMain").textContent = date.main;
+    $("#p4DateSub").textContent = date.sub;
+    $("#p4Prev").disabled = p4Offset <= -2;
+    $("#p4Next").disabled = p4Offset >= 2;
+    $$("#p4PeriodSeg button").forEach(b => b.classList.toggle("active", b.dataset.period === p4Period));
+
+    let html = "";
+    if (p4Period === "dia") {
+      const total = p4Blocks.reduce((s,b) => s + b.mins, 0);
+      const titleByOffset = { "-2":"Blocos de segunda", "-1":"Blocos de ontem", "0":"Blocos de hoje", "1":"Blocos de amanhã", "2":"Blocos de sexta" };
+      $("#p4AgendaTitle").textContent = titleByOffset[String(p4Offset)];
+      $("#p4AgendaMeta").textContent = p4Blocks.length + " blocos · " + fmtMins(total) + " de estudo";
+      html = p4Blocks.map(blockRowHTML).join("");
+    } else if (p4Period === "semana") {
+      $("#p4AgendaTitle").textContent = "Resumo da semana";
+      $("#p4AgendaMeta").textContent = "6 blocos · 3 dias de estudo";
+      html = p4Week.map(g =>
+        '<div class="day-group-head"><span>' + esc(g.day) + '</span><span>' + esc(g.meta) + '</span></div>' +
+        g.items.map(blockRowHTML).join("")
+      ).join("");
+    } else {
+      $("#p4AgendaTitle").textContent = "Marcos do mês";
+      $("#p4AgendaMeta").textContent = "4 semanas · 80 revisões programadas";
+      html = p4Month.map(w =>
+        '<div class="week-row">' +
+          '<div class="week-main"><strong>' + esc(w.title) + '</strong><span>' + esc(w.label) + '</span></div>' +
+          '<div class="week-progress"><div class="progress-track"><div class="progress-fill" style="width:' + w.percent + '%"></div></div><span>' + esc(w.meta) + '</span></div>' +
+          '<span class="block-dur">' + w.percent + '%</span>' +
+        '</div>'
+      ).join("");
+    }
+    $("#p4List").innerHTML = html;
+  }
+  function showP4Feedback(msg){
+    $("#p4FeedbackText").textContent = msg;
+    $("#p4Feedback").hidden = false;
+  }
+  $$("#p4PeriodSeg button").forEach(b => b.addEventListener("click", () => { p4Period = b.dataset.period; renderP4(); }));
+  $("#p4Prev").addEventListener("click", () => { if (p4Offset > -2) { p4Offset--; renderP4(); } });
+  $("#p4Next").addEventListener("click", () => { if (p4Offset < 2)  { p4Offset++; renderP4(); } });
+  $("#p4AddBtn").addEventListener("click", () => {
+    const form = $("#p4AddForm");
+    form.hidden = !form.hidden;
+    $("#p4AddBtn").setAttribute("aria-expanded", form.hidden ? "false" : "true");
+    if (!form.hidden) setTimeout(() => $("#p4BlockTitle").focus(), 30);
+  });
+  $("#p4CancelAdd").addEventListener("click", () => {
+    $("#p4AddForm").hidden = true;
+    $("#p4AddBtn").setAttribute("aria-expanded","false");
+  });
+  $("#p4AddForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const title = $("#p4BlockTitle").value.trim();
+    if (!title) { $("#p4BlockTitle").focus(); return; }
+    const subject = $("#p4BlockSubject").value;
+    const time = $("#p4BlockTime").value || "18:00";
+    p4Blocks.push({ time:time, title:title, subject:subject, mins:45 });
+    p4Blocks.sort((a,b) => a.time.localeCompare(b.time));
+    p4Period = "dia";
+    if (p4Offset !== 0) p4Offset = 0;
+    renderP4();
+    $("#p4BlockTitle").value = "";
+    $("#p4AddForm").hidden = true;
+    $("#p4AddBtn").setAttribute("aria-expanded","false");
+    showP4Feedback("Bloco agendado: " + time + " — " + title);
+  });
+  renderP4();
+
+  /* ================= 05 · Mesa completa ================= */
+  const p5Items = [
+    { name:"Matemática",       area:"Exatas",     status:"andamento", period:"mes",    progress:64, questoes:142, ultimo:"Hoje · 08:12",    order:0 },
+    { name:"Biologia",         area:"Natureza",   status:"andamento", period:"semana", progress:78, questoes:96,  ultimo:"Hoje · 07:40",    order:1 },
+    { name:"Física",           area:"Exatas",     status:"revisao",   period:"hoje",   progress:35, questoes:61,  ultimo:"Hoje · 09:05",    order:2 },
+    { name:"História",         area:"Humanas",    status:"revisao",   period:"mes",    progress:42, questoes:58,  ultimo:"Ontem · 19:20",   order:3 },
+    { name:"Química",          area:"Natureza",   status:"andamento", period:"mes",    progress:51, questoes:84,  ultimo:"Ontem · 21:03",   order:4 },
+    { name:"Língua Portuguesa",area:"Linguagens", status:"concluida", period:"mes",    progress:91, questoes:73,  ultimo:"Seg · 18:30",     order:5 }
+  ];
+  const p5StatusMeta = {
+    andamento: { label:"Em andamento",    cls:"st-doing" },
+    revisao:   { label:"Revisão pendente",cls:"st-pending" },
+    concluida: { label:"Concluída",       cls:"st-done" }
+  };
+  const p5State = { subject:"Todas", status:"todos", period:"mes", sort:"recentes", search:"", view:"lista" };
+
+  function showP5Feedback(msg){
+    $("#p5FeedbackText").textContent = msg;
+    $("#p5Feedback").hidden = false;
+  }
+  function renderP5(){
+    const maxRank = p5State.period === "tudo" ? 99 : periodRank[p5State.period];
+    const q = p5State.search.trim().toLowerCase();
+    let list = p5Items.filter(it =>
+      periodRank[it.period] <= maxRank &&
+      (p5State.status === "todos" || it.status === p5State.status) &&
+      (p5State.subject === "Todas" || it.name === p5State.subject) &&
+      (!q || (it.name + " " + it.area).toLowerCase().includes(q))
+    );
+    if (p5State.sort === "nome") list.sort((a,b) => a.name.localeCompare(b.name, "pt-BR"));
+    else if (p5State.sort === "progresso") list.sort((a,b) => b.progress - a.progress);
+    else list.sort((a,b) => a.order - b.order);
+
+    $("#p5Count").textContent = list.length + (list.length === 1 ? " matéria" : " matérias");
+    const wrap = $("#p5List");
+    wrap.classList.toggle("grid-view", p5State.view === "grade");
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty-state">Nenhuma matéria encontrada com esses critérios.</div>';
+      return;
+    }
+    wrap.innerHTML = list.map(it => {
+      const sm = p5StatusMeta[it.status];
+      return '<article class="subj-row" data-p5-name="' + esc(it.name) + '" tabindex="0" role="button" aria-label="Ver detalhes de ' + esc(it.name) + '">' +
+        '<div class="subj-main">' +
+          '<span class="avatar">' + esc(initials(it.name)) + '</span>' +
+          '<span class="subj-name-block"><strong>' + esc(it.name) + '</strong><span>' + esc(it.area) + '</span></span>' +
+        '</div>' +
+        '<div class="row-progress"><div class="progress-track"><div class="progress-fill" style="width:' + it.progress + '%"></div></div><span>' + it.progress + '% concluído</span></div>' +
+        '<div class="meta-block"><strong>' + it.questoes + '</strong><span>questões</span></div>' +
+        '<span class="status ' + sm.cls + '">' + sm.label + '</span>' +
+        '<span class="last-block">' + esc(it.ultimo) + '</span>' +
+        '<span class="row-chev"><svg class="ic ic-sm"><use href="#i-chev-r"/></svg></span>' +
+      '</article>';
+    }).join("");
+  }
+  $("#p5Search").addEventListener("input", e => { p5State.search = e.target.value; renderP5(); });
+  $("#p5Search").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const name = e.target.value.trim();
+    if (!name) return;
+    if (p5Items.some(i => i.name.toLowerCase() === name.toLowerCase())) {
+      showP5Feedback(name + " já está na lista.");
+      return;
+    }
+    e.preventDefault();
+    p5Items.unshift({ name:name, area:"Geral", status:"andamento", period:"mes", progress:0, questoes:0, ultimo:"Agora", order:-Date.now() });
+    p5State.subject = "Todas"; p5State.status = "todos"; p5State.period = "mes"; p5State.search = "";
+    e.target.value = "";
+    syncDropdown("p5-subject","Todas","Matéria: Todas");
+    syncDropdown("p5-status","todos","Status: Todos");
+    syncDropdown("p5-period","mes","Período: Este mês");
+    renderP5();
+    showP5Feedback("Matéria criada: " + name);
+  });
+  $("#p5New").addEventListener("click", () => {
+    const existing = p5Items.find(i => i.name === "Nova matéria");
+    if (!existing) {
+      p5Items.unshift({ name:"Nova matéria", area:"Geral", status:"andamento", period:"mes", progress:0, questoes:0, ultimo:"Agora", order:-Date.now() });
+      p5State.subject = "Todas"; p5State.status = "todos"; p5State.period = "mes"; p5State.search = "";
+      $("#p5Search").value = "";
+      syncDropdown("p5-subject","Todas","Matéria: Todas");
+      syncDropdown("p5-status","todos","Status: Todos");
+      syncDropdown("p5-period","mes","Período: Este mês");
+      renderP5();
+      showP5Feedback("Nova matéria criada no topo da lista.");
+    } else {
+      showP5Feedback("“Nova matéria” já foi criada — busque por ela para conferir.");
+    }
+    $("#p5Search").focus();
+  });
+  $("#p5Import").addEventListener("click", () => {
+    if (!p5Items.some(i => i.name === "Geografia")) {
+      p5Items.unshift({ name:"Geografia", area:"Humanas", status:"andamento", period:"semana", progress:0, questoes:0, ultimo:"Agora", order:-Date.now() });
+      renderP5();
+      showP5Feedback("Importação concluída: Geografia adicionada à lista.");
+    } else {
+      showP5Feedback("Geografia já foi importada anteriormente.");
+    }
+  });
+  $("#p5Compact").addEventListener("click", e => {
+    const btn = e.currentTarget;
+    const on = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    $("#p5Demo").classList.toggle("compact", on);
+  });
+  $$("#p5ViewSeg button").forEach(b => b.addEventListener("click", () => {
+    p5State.view = b.dataset.view;
+    $$("#p5ViewSeg button").forEach(x => {
+      const active = x === b;
+      x.classList.toggle("active", active);
+      x.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    renderP5();
+  }));
+  $("#p5List").addEventListener("click", e => {
+    const row = e.target.closest("[data-p5-name]");
+    if (!row) return;
+    const it = p5Items.find(i => i.name === row.dataset.p5Name);
+    if (it) showP5Feedback(it.name + " — " + it.progress + "% concluído · " + it.questoes + " questões · última sessão " + it.ultimo.toLowerCase());
+  });
+  renderP5();
+
+  /* ================= Dropdowns: comportamento ================= */
+  $$(".dd-btn").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const menu = btn.parentElement.querySelector(".dd-menu");
+      const willOpen = menu.hidden;
+      closeAllDropdowns();
+      if (willOpen) {
+        menu.hidden = false;
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".dd")) closeAllDropdowns();
+  });
+  $$(".dd-option").forEach(opt => {
+    opt.addEventListener("click", () => {
+      const dd = opt.closest(".dd");
+      const group = dd.dataset.group;
+      const value = opt.dataset.value;
+      const label = opt.dataset.label;
+      syncDropdown(group, value, label);
+      closeAllDropdowns();
+
+      if (group === "p2-subject") { p2State.subject = value; renderP2(); }
+      else if (group === "p5-subject") { p5State.subject = value; renderP5(); }
+      else if (group === "p5-status")  { p5State.status = value;  renderP5(); }
+      else if (group === "p5-period")  { p5State.period = value;  renderP5(); }
+      else if (group === "p5-sort")    { p5State.sort = value;    renderP5(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
